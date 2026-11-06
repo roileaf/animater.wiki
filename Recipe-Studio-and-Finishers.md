@@ -88,3 +88,36 @@ This section comes from the README and wasn't re-checked line by line against th
 ## See also
 
 [[Spell and Action Animations]] · [[Looks and Tokenshade]] · [[Integrations]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/playback/runtime.mjs`, `scripts/engines/finishers/` and `scripts/engines/fragments/` `fragments.mjs` and `fragment-render.mjs`.
+
+### How a recipe plays
+
+Real plays use `sequence.play({})`, relying on Sequencer's own sync, and previews use `{local:true}`. Custom data rides on effects through `addOverride`: `animaterTier`, `animaterLasting`, `animaterLight`, `animaterMark`, `animaterWarp`, `animaterShake`, `animaterTint`, `animaterGround`, `animaterTether` and others. Every client reads them on `createSequencerEffect`.
+
+`motion` and optional effect stages aren't Sequencer effects: motions go over Animater's own socket. If the module socket is unavailable, a real play with motion throws.
+
+Which stages reach which client is on [[Performance and Quality]].
+
+### Finishers
+
+A finisher has no render pass of its own. It rewrites a recipe's stages for the landing square, wall hit or vanish, then plays it through the normal path. There are 44 presets, counted by searching the presets file.
+
+Token moves, hides and defeats are written through `host.commit`, while test plays write nothing. A wall slam probes 25 directions from -90° to +90°. Finishers wait for the kill-cam's length.
+
+### Token fragments
+
+Pieces of the token's own texture:
+
+- **Halves and shards:** a `PIXI.Sprite` masked by a `PIXI.Graphics` polygon.
+- **Dust and pixel grids:** cropped sub-textures with no mask. A comment gives this as why "dozens stay cheap", with no measurement.
+
+They copy the mesh's `elevation`, `sortLayer` and `sort`, and use `zIndex + 1`. Per frame, only transform and alpha change. Tints use PIXI `tint`, and stone adds one shared, reference-counted `ColorMatrixFilter`. There are 15 patterns, 11 behaviours and 9 tints.
+
+**Tokenshade on pieces.** `fragmentFx` wraps all pieces in one container carrying the preset's filters, so it's one pass however many pieces. It's gated by `allowsTokenFx`, so Full only.
+
+**Data.** "Every client derives the same pieces and flights from the shared seed." The stage reaches clients as a motion stage over the socket. *So fragments should run from Full down to Low, as motion stages do. Inferred.*

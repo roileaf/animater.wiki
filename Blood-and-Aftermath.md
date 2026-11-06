@@ -96,3 +96,82 @@ Neither is saved.
 ## See also
 
 [[Combat Drama]] · [[Movement Effects]] · [[Water]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/` `floor-blood.mjs`, `blood-art.mjs`, `blood-bake.mjs` and `aftermath.mjs`, and `scripts/engines/marks/` `mark-paint.mjs`, `ground-marks.mjs` and `reaction-fx.mjs`.
+
+### Floor blood
+
+One sprite per mark from shared canvas art, on `sortLayer` 648, Normal blend. Marks have four states:
+
+| State | Update |
+|---|---|
+| `moving` | In flight (0.24 s) or a spreading pool |
+| `lying` | Checked every 0.5 s, not per frame |
+| `drifting` | On water, per frame while alive |
+| `dressed` | Kept with the scene |
+
+**Time.** Lying blood runs on game time, `game.time.worldTime`. Flight and clouding use the layer's own clock.
+
+**Drying.** Tint only, from white to `DRIED`, over `POOL_DRIES = 45` s or 75% of life if shorter.
+
+**Wet shine.** A second ADD sprite of the stain's own texture on the glow layer, plus a soft "gleam" for pools. Both stop once dry.
+
+**Water.** A per-region container, masked to the region polygons with a `BlurFilter`, existing only while blood is in it. Size is at most `DRIFT_MOST = 2.2` squares. Life is 22 s, or 11 s in swift water.
+
+**Rain.** `WASH_SECONDS = 180`, only under open sky.
+
+**Caps.** 320 marks, or 1500 with **Blood stays until cleared**, oldest dropped. `BLOOD_KEPT_MOST = 1200`, `BLOOD_DRESSED_MOST = 1500`.
+
+**Quality.** *No quality check was found: `floorBloodOn` reads only `bloodTrail` and the Splatter sync. So hits appear to lay blood at Low and Off, although the Off choice says "no Animater visuals or sounds". Read from the code, not tested.*
+
+### How it reaches each screen
+
+- **A hit:** each client reacts to the actor's HP change and draws its own, seeded from the token id and HP values, so every screen draws the same blood. There's no socket, and only tokens this client can see count.
+- **Kept:** scene flag `bloodKept`, saved only by the active GM with `render: false`, every 15 s.
+- **Splat blood:** scene flag `bloodDressed`.
+- **Clear blood:** socket `clear-blood`, accepted from a GM, plus clearing both flags.
+- **Splatter:** with it active and sync on, this layer is off.
+
+### Blood art
+
+Canvas, pixel-worked at a small size and upscaled, with fine spray drawn at full size. Cached per family, variant and colour.
+
+| Family | Variants | Final px | Stain px |
+|---|---|---|---|
+| slash | 3 | 256 | 96 |
+| pierce | 2 | 256 | 96 |
+| blunt | 2 | 256 | 96 |
+| drop | 4 | 40 | 40 |
+| drip | 3 | 96 | 56 |
+| patch | 4 | 160 | 80 |
+| pool | 2 | 192 | 96 |
+
+### Bake blood
+
+Renders the blood layer once to a `RenderTexture` sized to the marks' bounds plus 4 px, with a long side of at most `BAKE_LARGEST = 4096`. It's saved as WebP at quality 0.97 to `worlds/<world>/animater-blood/`, under a name that's never reused. A Tile document is created on the viewed level, one `sort` below the lowest, and then the floor is cleared on every screen. The file and Tile persist with the world.
+
+### Aftermath
+
+Sprites with canvas art painted once. Shots and grounded birds are on `sortLayer` 650, and flies and airborne birds on 750.
+
+`MOST_SPECKS = 36`, `MOST_BIRDS = 9`, `VULTURE_FROM = 3` squares. The engine's default `SHOT_CAP = 60` is overridden: `main.mjs` passes `cap: 40`.
+
+Shots arrive by socket `stuck-shots`, at most 12 per message. Bodies are scanned every 2 s on each client. It's seeded by ids "so screens roughly agree", and nothing is saved.
+
+### Ground marks
+
+A container of sprites, one per blotch, from 256 px render textures, 4 variants per mark, made once a session with `PIXI.Graphics` recipes. An optional polygon mask clips to the area. A scorch adds a rim sprite that cools over 10 s. It's on `sortLayer` 650.
+
+**Updates.** Each mark has a `nextAt`, and a holding mark is left alone.
+
+**Caps.** 60 blotches, or 30 on Low, and Off draws none. Up to 12 blotches a mark. Lasting marks are passed over while their area lives.
+
+**Data.** The mark rides on a Sequencer effect's `animaterMark` tag, so every client paints the same blotches and nothing is saved.
+
+### Element reactions
+
+One `PIXI.Graphics` per reaction, cleared and redrawn every frame from a seed, on `sortLayer` 800. `flare` and `arcs` are ADD. `MAX_REACTIONS = 6`. Each client works it out from the marks it holds.

@@ -102,3 +102,81 @@ Foundry highlights every square a token moves through, which hides what it leave
 ## See also
 
 [[Sounds and Voices]] · [[Blood and Aftermath]] · [[Water]] · [[Scene and Region Options]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/` `movement-feel-render.mjs`, `kick-art.mjs`, `ground-trails.mjs`, `idle-life.mjs`, `breath-vapor.mjs`, `burrow-sink.mjs` and `underwater-appearance.mjs`. Budgets are in `scripts/main.mjs`.
+
+### Quality
+
+Movement doesn't turn off at Low the way most world effects do.
+
+| Level | Particle density | Particles | Prints |
+|---|---|---|---|
+| Full, Light, Balanced | 1 | 120 | 80 |
+| Low | 0.5 | 60 | 40 |
+| Off | 0 | | |
+
+Idle life and breath need rank at least 2.
+
+### The particle layer
+
+The file's own description: "Each particle is drawn once at a fixed size and then only moved, scaled, turned and faded."
+
+| Kind | How it's drawn |
+|---|---|
+| Kicked-up bits | Sprite of a `kick-art.mjs` picture, with an optional soft shadow sprite |
+| Breath | Sprite of a 64 px noise puff |
+| Pressed prints, wet stains | Sprite of a cached 64 px relief or stain |
+| Smoke | Sprite of a 100 px soft disc |
+| Others | `PIXI.Graphics`, one shape in a 100 px box |
+
+**Pressed prints.** Used for snow and mud. A print shape is rendered to a `RenderTexture`, read back with `extract.pixels`, blurred on the CPU and lit from the upper left. Results are cached per gait, floor and one of 16 directions.
+
+**Layers.** `feelRoot` on `sortLayer` 650, and the over-token pass at 750. Tokens sort at 700.
+
+**Budget.** New non-print particles are dropped at the cap, and the oldest print is evicted at the print cap. Nothing is saved: it's derived from token movement on each client.
+
+*The code's own claims, not measured here:* sprite smoke lets "hundreds of puffs batch into a single draw", where a vector shape per puff "cost over a millisecond a frame at a busy table".
+
+### Shadows
+
+- **Round:** 14 stacked ellipses.
+- **In a creature's shape:** a soft black silhouette, 128 px base, from `flier-silhouette.mjs`. Video art uses its live frames with a `BlurFilter`.
+- **Sun shadows** share a container masked by the sunlit floor texture from the wall shadow engine.
+- **Lamp shadows** are masked by a polygon, redrawn only when it changes.
+
+See [[Sun Moon and Shadows]].
+
+### Kick art
+
+`kick-art.mjs` paints canvas pictures on first request and holds them in a module-level `Map`: 19 families at 48, 64 or 96 px.
+
+### Trails
+
+`ground-trails.mjs` is pure logic, seeded by token id and stride so it's the same on every screen. Carried prints last water 6 strides, mud 8, snow 4, blood 8. Its header mentions blood drips, but `main.mjs` passes `blood: () => false`, because blood now has its own layer.
+
+### Idle life
+
+No draw of its own. It keeps records in `ConditionBody`, as its two lowest-priority kinds, so any condition's movement takes over. `IDLE_CAP = 40`, nearest the view's middle. Sync is debounced by 150 ms.
+
+*Comment and code differ:* the header says "a ~1% scale pulse". `idle-breathe` applies up to 2.5% on Y at strength 1.
+
+### Breath
+
+A controller over a second particle layer, on `vaporRoot` at `sortLayer` 900. `VAPOR_CAP = 20` tokens, with 1 to 5 puffs a breath by size, timed from each token's breath period.
+
+### Burrowing and swimming
+
+Neither is a draw pass. Both multiply alpha and scale into the token's own mesh without stacking, and read settings only, with no quality check found.
+
+- **Burrow:** non-owners shrink to `SUNK_SCALE = 0.55`, fade out, and the token is then hidden on that client. Owner and GM see `GHOST_ALPHA = 0.3`. Depth runs over 350 ms.
+- **Underwater:** alpha from `underwaterOpacity`, clamped to at least 0.1, over 450 ms. The tint multiplies red by up to `1 - 0.42` and green by `1 - 0.2`.
+
+Both are worked out on each client and aren't saved.
+
+### Ripples
+
+Step and wake ripples are on the [[Water]] page.

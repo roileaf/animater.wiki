@@ -112,3 +112,79 @@ Region configuration also sets **Flows toward** with a speed: Very slow, Slow, G
 ## See also
 
 [[Region Steps and Painted Floors]] · [[Wildlife and Town Life]] · [[Scene and Region Options]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs` and `drips.mjs`. Wiring is in `scripts/main.mjs`.
+
+**Shared.** Every shader engine here builds `new PIXI.Mesh(geometry, PIXI.Shader.from(...))` with a pass-through vertex shader and premultiplied output. None sets a blend mode, so *PIXI's default applies (inferred, not checked)*. Water, ripples and drips sample the map picture from `canvas.primary.background`, not a capture of the rendered scene, so tiles and tokens aren't in what they refract.
+
+| `sortLayer` | Layer |
+|---|---|
+| 395 | Moving water engine |
+| 643 | Coast |
+| 645 | Waterfall bodies |
+| 646 | Drips, wake ripples |
+| 647 | Step ripples, water mirror |
+| 649 | Beach crabs |
+| 760 | Waterfall mist |
+
+**Quality.** Coast, waterfalls, mirror and drips need rank at least 2 and have no internal simplification. Moving water reads `floorDetail`'s `water` value instead: `full` on Full and Light, `simple` on Balanced, none on Low and Off.
+
+### Moving water
+
+One quad mesh per region with a custom fragment shader. Nothing is rebaked per frame.
+
+**Baked on the CPU** from 2D canvases when a region is built:
+
+- `uMask`, at `min(0.25, 1024 / longest side)`: red is the region's shape, green the distance from the bank, and blue, for a sea, the distance from shore.
+- `uFlow`, at `min(0.05, 256 / longest side)`: direction, smoothed over 3 passes.
+- `uWaves`: a procedural 512×512 tiling sheet, one per engine, with repeat wrap and mipmaps.
+
+**Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`. With no map picture, a 1×1 deep-water colour stands in.
+
+**Limits:** `MOST_FISH = 14`, `MOST_LIGHTS = 6`, `MOST_RINGS = 16`, `RING_LIFE = 3`. Sea uses three sine swells and three shore-wave iterations.
+
+**Updates.** `visible` comes from a box test against the view. Sky values update every 0.5 s (`SKY_EVERY`), or every frame during a lightning flash, and lights every 0.2 s (`LIGHTS_EVERY`). Time and wind update per frame on visible meshes only.
+
+**Rebuild.** A JSON key of areas, holes, angle, current, kind, wind following, wave direction, map, beach, sand, edge, depth, bed and quality. A changed key drops and remakes the mesh and its textures.
+
+**`#define FULL` adds:** the third wave size, rings across a fall's pool, step rings, a third bubble size in sea foam, a second speck size in fall foam, and lapping at the bank.
+
+**Data.** The scene's `movingWater` flag must equal `"on"`. Region flags include `waterKind`, `flowTo`, `current`, `waterDepth`, `waveTo` and `seaBeach`. A region whose water moves shows its painted floor as `uBed`.
+
+### Reflections
+
+`createWaterMirror` uses a holder container masked by a `PIXI.Graphics` of the calm water. Inside are flipped sprites of each token's or tile's own texture, tinted, and one light mesh for lamp columns and the moon path, with no samplers.
+
+**Limits:** `MAX_MIRRORS = 12`, `MAX_COLUMNS = 8`, `MAX_TILES = 16`, `BIGGEST_TILE = 12` squares, `LAMP_REACH = 4` squares. The nearest to the view's centre win. Selection runs every 0.25 s, token positions are fed every 50 ms and tiles every 1000 ms.
+
+### Waterfalls
+
+Two meshes per fall, with no baking and no samplers: the body, the region polygon triangulated with `PIXI.utils.earcut`, and mist, a quad past the foot. Strands are noise on a coordinate using `sqrt(a)`, so they speed up as they fall. Only uniforms update. A rainbow needs sun height at least 15 degrees and strength at least 0.3.
+
+*Comment and code differ:* the header says mist is "over everything". It's at `sortLayer` 760, and some layers sit higher.
+
+### The coast
+
+One quad over the shore field's rectangle, plus sprite crabs. `shoreField` computes signed distance to shore on the CPU, held to `FIELD_RANGE = 5` squares and stored as a byte texture with finer steps near the waterline. One sampler, `uField`, and `uWaves[MAX_WAVES]`, with `MAX_WAVES = 4`.
+
+Wave state is stepped on the CPU per frame while in view, after 40 steps at `dt: 0.75` before the first draw. Tide comes from `game.time.worldTime` and the scene id, with `TIDE_HOURS = 12.4`, while swell uses `Math.random` per client. *So the tide should match between screens and individual waves shouldn't. Inferred, not tested.*
+
+### Wakes and step rings
+
+**Wakes.** Two meshes. Rings are one quad with `uRings[MAX_WAKE_RINGS]`, where `MAX_WAKE_RINGS = 32`. Arms are a strip of up to 480 quads (`MAX_QUADS`, three per point) from `MAX_POINTS = 160`, whose buffers are rewritten per frame while trails exist. The angle each side is `asin(1/3)`, about 19.5 degrees. A water shape is baked into a `RenderTexture` at `min(1, 1024 / longest side)`.
+
+*Comment and code differ:* a comment in `main.mjs` says rings open into a V by themselves. The module builds arm strips, and uses rings only when staying put.
+
+**Step ripples.** One mesh, ring-buffered at `MAX_RIPPLES = 24`, `LIFE = 2.2` s, sampling `uFloor`. Buffers update on `add`, and a frame only moves `uTime`.
+
+### Dripping pools
+
+One quad mesh per area with a per-pixel pool shader, one sampler, `uFloor`. `MAX_DROPS = 16`, `MAX_POINTS = 32`, `MAX_STEPS = 6`. The fragment shader runs a point-in-polygon loop over up to 32 corners, 2 rings and a 7-droplet crown per drop, and a 9-droplet splash per step. No view culling was found. A rebuild resets each pool's `uTime`.
+
+### Shader warm-up
+
+`scene-shaders.mjs` lists the water programs for background compile, except drips. *`fullWater` is passed only when quality is exactly `full`, though Light also draws the full shader, so a Light client would compile it at first draw. Inferred, not tested.*

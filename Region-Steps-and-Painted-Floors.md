@@ -92,3 +92,59 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 ## See also
 
 [[Water]] · [[Movement Effects]] · [[Caves and Underground]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/floor-looks.mjs`, `floor-motion.mjs` and `region-steps.mjs`. `FLOOR_DETAIL` is in `scripts/core/quality.mjs`.
+
+### Region steps
+
+`region-steps.mjs` isn't a renderer. It's pure data and flag helpers: `stepFlags` overlays the active step on the region's flags, and `stepLook` produces the look layer's inputs. A step reaches every screen because it lives on the region's flags, and each screen draws it at its own quality. A step change is saved with `render: false`.
+
+### Quality
+
+| Level | Motion | Blades | Shine | Sheen | Lights | Tile px |
+|---|---|---|---|---|---|---|
+| Full | Yes | Yes | Yes | Yes | 6 | 2048 |
+| Light | Yes | Yes | Yes | Yes | 3 | 2048 |
+| Balanced | No | No | Yes | No | 2 | 1024 |
+| Low | No | No | No | No | 0 | 1024 |
+| Off | Nothing shows | | | | 0 | 1024 |
+
+*A tile already made seems to keep its size if quality changes in that session, because the tile map is keyed by floor and style only. Inferred, not tested.*
+
+### Floor textures
+
+**Tile pass (bake).** Each floor and style is one tile from a generated fragment shader. There are 63 styles across 12 floors. Shaders compile off the main path with `KHR_parallel_shader_compile` where available, and one tile is drawn per frame. It's drawn with raw GL into a framebuffer, read back with `readPixels` and uploaded through `BaseTexture.fromBuffer`, with repeat wrap, mipmaps and anisotropy 8. The picture tile follows the table above, and the "surface" tile (normal and gloss) is always 1024.
+
+**Show pass.** One quad mesh per region with `SHOW_FRAG`, on `sortLayer` 400, with 5 samplers: `uTile`, `uShape`, `uMask`, `uSunlit`, `uTreeShade`. The tile covers 4 squares times `scale` and is sampled twice with a turned UV to hide repeats. Its light loop is `MOST_FLOOR_LIGHTS = 6`.
+
+**Mask.** A `RenderTexture` at `min(0.25, 512 / longest side)`, drawn with `Graphics` and `BlurFilter`.
+
+**Updates.** Uniforms only. Sky updates every 0.5 s and lights every 0.2 s. No tick runs when nothing is fading, shine is off and the floor isn't grass.
+
+*Comment and code differ:* the setting says "Low draws them still". On grass, `swaysInWind` keeps `uTime` and `uWind` running and `uSway` drives a gust brightness shift regardless of shine, so painted grass keeps a moving band of light on Low.
+
+### Grass blades
+
+One shared geometry with two meshes, blades then shadows, as children of the floor mesh. Each blade has 8 vertices and 18 indices, with `MOST_BLADES = 14000` per region. All bending is in the vertex shader, which holds `uLights[6]`, `uLightColors[6]` and `uPress[16]`. Fragment samplers: 3. Presses update at most 30 times a second. Full and Light only.
+
+### Looks
+
+Each look is painted once, then shown as a plain sprite.
+
+1. **Paint:** raw GL into a `RenderTexture` at `min(1, 2048 / longest side)` with a per-look shader. There are 43 painters. Time is fixed at 0, and shaders compile in the background, so the existing image stays until ready.
+2. **Finish:** a mesh with `FINISH_FRAG` renders into a second texture, adding relief, the mask edge and an optional sea clip.
+3. **Spread:** only during a change, a mesh with `SPREAD_FRAG` blends old and new, with a burning edge for some looks. Default time is `STEP_SECONDS = 6`.
+4. **At rest:** a `PIXI.Sprite` on `sortLayer` 410. `BREATHING` varies the alpha of 9 looks by a sine.
+5. **Sheen:** Full and Light only, a separate mesh with `SHEEN_FRAG`, 3 samplers and a 6-light loop, hidden with no sun and no lights.
+
+**Rebuild.** Compares scale, clip, look, shape, cover, edge, strength and sheen. Only a new look on the same shape and edge animates. The sync is debounced by 50 ms.
+
+*Comment and code differ:* a comment says a look "is drawn live only while it changes" and that a finished one "costs no more than a tile". On Full and Light, a finished look with sheen also keeps a per-frame mesh.
+
+### Floor motion
+
+Plain `PIXI.Sprite`s on `sortLayer` 420, recycled through a `spare` list. This is the only engine in this group that sets a blend mode, ADD or Normal per particle. Textures are painted once to canvases. `MOST_PER_REGION = 100`, `MOST_ANYWHERE = 320`, with 26 looks in `MOTIONS`. It moves on the CPU per frame and spawns only for regions in view. Full and Light only.

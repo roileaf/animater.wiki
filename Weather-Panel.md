@@ -151,3 +151,68 @@ These are on-screen previews on a small test map, from one GM's screen. They sho
 ## See also
 
 [[Storm Darkness]] · [[Snow and Wet Ground]] · [[Sun Moon and Shadows]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/sky-light.mjs`, with the weather data in `sky-weather.mjs`, `weather-tune.mjs` and `cloud-deck.mjs`, the bolts in `lightning-bolt.mjs` and the indoor fog in `air-seep.mjs`. Wiring is in `scripts/main.mjs`.
+
+### The surface light engine
+
+`createSurfaceLight` draws almost all the weather with one vertex and fragment shader pair on seven `PIXI.Mesh` quads covering the scene. They share a geometry and differ by the `uMode` uniform:
+
+| Mode | Name | Blend | Parent | What it draws |
+|---|---|---|---|---|
+| 0 | shade | Normal | `skyRoot` | Wet ground, season colour, fallen leaves |
+| 1 | light | ADD | `skyRoot` | Sun sheen, glints, sparkle, puddle sheen, rain rings, moonlight, fireflies |
+| 2 | pale | Normal | `skyRoot` | Ice, lying snow, rainbow, morning mist |
+| 3 | flock | Normal | `birdRoot` | Bird silhouettes. No caller found in 3.2.2, so it looks unused |
+| 4 | veil | Normal | `birdRoot` | Weather light, cloud shadow, storm gloom, fog, mist, what falls, curtains, bands, frost, haze, smoke, glow, wisps, static, tornado |
+| 5 | glow | ADD | `glowRoot` | Rays, aurora, sparks, embers, meteors |
+| 6 | air | MULTIPLY | `birdRoot` | The colour of the open air at this time of day |
+
+**Layers.** `skyRoot` is on `canvas.primary` at `sortLayer` 643. `birdRoot` is at 1100, just above the highest tile, so the veil falls over roofs. `glowRoot` is a child of `canvas.effects` at `zIndex` 99985.
+
+**What's baked and what's live.** `build()` bakes the masks. `look()` only sets uniforms and mesh visibility, and `tick()` advances `uTime` and `uFallTime`. Meshes start hidden and show only when a pass has work. A changed scene weather needs no rebuild, because `skyNeedsBuilding` ignores `weather`, `darknessLevel` and the look-only flags.
+
+**Rebuilds.** `rebuildSky` is debounced by 250 ms and runs on `canvasReady`, region changes, setting changes, `updateWorldTime` and Calendaria or Simple Calendar time and weather hooks. It runs on world time, so the masks are rebaked as the clock moves. A rebuild also resets `uTime` and `uFallTime`.
+
+**Samplers.** The shader uses 16, and a comment calls that the number "a card takes for sure". To stay within it, some masks pack several meanings into their channels.
+
+**Masks.** Scale is `min(0.25, 2048 / longest side)`. Roof picture, FXMaster cloud shadow and lamp reach use half of that.
+
+**Shader limits.**
+
+- At most 2 falling kinds at once, from 11 kinds. `sky-weather.mjs` holds 42 weather recipes.
+- Rain and snow draw 4 depths, or 3 and 4 seen from above. Sand and gusts draw 2, and ember, spore, ash and the generic layer draw 3.
+- `fbm` runs 5 octaves. Meteors loop 6 times, aurora curtains 2.
+- The veil's falling amount is capped at `MOST_FALLING = 1.5`.
+
+**Quality.** The gate is `bothSettingsOn`: world setting on, `...Local` on and rank at least 2. So Full, Light and Balanced build the same passes, and the sky shader has no quality uniform. The only differences are lamp counts on snow, ice and puddles (3, 3 and 2, because `floorDetail` lights are capped at 3) and heat shimmer, which is Full only.
+
+*Comment and code differ:*
+
+- The setting text says everything is drawn "in one pass", and a comment says a blizzard costs what a drizzle does. The effects actually span modes 4 and 5, and a blizzard runs more falling layers than a drizzle. The cost claim isn't shown by the code and wasn't measured.
+- A comment says "Foundry's canvas layer draws its children blended normally", yet mode 6 is set to `MULTIPLY` in that same container. *Which one holds at runtime wasn't confirmed.*
+- **Clouds over the map** gates ash and smoke clouds and storm gloom. The cloud shade itself is gated by **Cloud shadows**.
+
+### Weather panel data
+
+Everything but a slider being dragged is saved with `scene.update`: `weather`, plus `flags.animater` `weatherTune`, `weatherOff`, `fallsDown` and `windFrom`. `cleanTune` sanitises the tune and always writes every key. While dragging, the tune is held in `tuneDragged` on that GM's screen only.
+
+### Lightning
+
+**Flash.** An ADD object in `canvas.effects` at `zIndex` 99995. With rooms in the scene it's a mesh with a baked mask, otherwise a plain white sprite. The mask scale is `min(0.25, 2048 / longest side)`, with rooms held down to `BOUNCED = 0.12` and window patches added in 10 strips. It's rebaked at each strike so the windows facing it light up.
+
+**Bolt.** A `PIXI.Graphics` of strokes plus glow sprites and sparks, all ADD, on `boltRoot` at `zIndex` 99996. It's drawn once per strike and animated by alpha. `BOLT_SECONDS = 0.42`, the light spot's radius is `STRIKE_LIGHT_SQUARES = 9`, and sparks number 15 to 24. Glow and sparks are masked by a light polygon from Foundry's backend, while the bolt itself isn't masked.
+
+**Timing.** `nextStrikeMs` gives 15 to 35 s in a mild storm and 3 to 10 s at the worst. *Strikes come from each client's own `Math.random`, with no socket in the callers read, so screens probably don't flash together. Not confirmed by running it.*
+
+**Lightning flash strength** scales only the flash mask. The bolt, its glow and its sparks use the strike level, so they still draw at 0.
+
+**FXMaster and Calendaria.** FXMaster's Lightning filter is stopped once a second while Animater's is on, and Calendaria's `hudEffect` is swapped in memory.
+
+### Fog indoors
+
+`air-seep.mjs` finds openings: open doors, opened windows and walls with `light === 0`, on a room boundary. `surfaceLight.seep` rebakes the `uFreeze` mask, adding 4 rings per opening to its green channel from Foundry light polygons. `SEEP_IN_SECONDS = 7`, `SEEP_OUT_SECONDS = 10`. It checks at most every 250 ms, and only while fog or mist is drawn or air is still inside.

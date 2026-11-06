@@ -85,3 +85,73 @@ The table above comes from setting text and code, and wasn't measured. No frame-
 ## See also
 
 [[How Settings Work]] · [[Troubleshooting and FAQ]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured. No performance results are written in the code, so none are given here.*
+
+**Source:** `scripts/core/quality.mjs`, `scripts/engines/playback/adaptive.mjs` and `adaptive-host.mjs`, `scripts/integrations/sequencer-turbo/`, and `scripts/engines/motion/scene-shaders.mjs`.
+
+### Quality
+
+A client setting, default `full`, mirrored to a user flag so the client starting an animation can target others. Ranks are full 3, light 3, balanced 2, low 1, off 0.
+
+**Tiers.** Only visual stages are tiered, not sound, motion, tokenfx or scenefx.
+
+- **Tier 0:** the first travel or projectile plus the first impact or template. If neither exists, the first non-sprite visual stage.
+- **Tier 1:** the next 2 non-sprite stages.
+- **Tier 2:** all sprites and everything else.
+
+**Sending.** `usersForTier` lists active users whose flag allows the tier, and the effect gets `.forUsers(users)`. With no allowed users it's skipped.
+
+| | Full | Light | Balanced | Low | Off |
+|---|---|---|---|---|---|
+| Tiers received | 0, 1, 2 | 0, 1, 2 | 0, 1 | 0 | None |
+| Token motion | Yes | Yes | Yes | Yes | No |
+| Token filters | Yes | No | No | No | No |
+| Essential condition looks | Yes | Yes | Yes | Yes | No |
+| Blur and Glow on Sequencer effects | Yes | Removed | Removed | Removed | None |
+| Lasting states per token | No limit | No limit | 3 | 1 | 0 |
+| Map distortion | Yes | No | No | No | No |
+| Camera shake, kill-cam | Yes | Yes | No | No | No |
+| Screen tint, flash screens, dispel shatter | Yes | Yes | Yes | Yes | No |
+| Shader warm-up of token filters | Yes | No | No | No | No |
+
+`lightenEffect` removes the filters on `createSequencerEffect`, only for Animater's own effects.
+
+*Choice labels and code differ:*
+
+- Light and Balanced say they skip token filters, but `fxEssential` condition looks still show.
+- Low's "one effect per token" is the budget for lasting states. A recipe's tier 0 can be more than one stage.
+- Off says "no Animater visuals or sounds". *From reading the code, the moon and air tint passes can still draw at Low and Off with **Moonlight** on, because those paths have no quality test, and floor blood has no check. Not tested.*
+- Balanced doesn't simplify the sky shader. Each world feature is on or off whole.
+
+### Adaptive playback
+
+Per client, reading each incoming Animater effect.
+
+- **Frame monitor:** the 75th percentile of main-thread work over 3000 ms, with at least `MIN_SAMPLES = 10`. "Tight" means over `0.85 ×` the target, which is `1000 / maxFPS`.
+- **Verdicts:** tier 0 and 1 effects small on screen (`SMALL_PX = 48`) are lightened. Tier 2 is dropped when frames were tight or it's small. Tier 0 is never dropped, and lasting and preview effects are always kept.
+- **Stagger:** stages with at least 4 copies start 16 ms apart, capped at 50 ms.
+- **Preload:** the next combatant's weapon assets, up to 6 weapons, and up to 24 recent assets per actor, 2 files at a time.
+
+### Sequencer speed-ups
+
+In-memory patches on Sequencer for every effect in the world. A missing internal means that patch isn't applied. `PATCHES` are engine, effects, sound, culling, preload, stagger, lod and budget.
+
+- **engine:** captures Sequencer's private animation engine with a one-shot `Function.prototype.bind` hook, and replaces `addAnimation`, `nextFrame`, `_animate` and `_animateAttribute`. It's gated by an FNV-1a hash of five method sources against Sequencer 4.3.0, so any other version keeps its own engine.
+- **effects:** dirty-checks four per-frame transform methods with a numeric fingerprint, forcing a recompute every `refreshFrames` frames.
+- **culling:** skips `render()` for effects with filters or masks whose bounds, padded by `SCREEN_MARGIN = 64` plus filter padding, miss the render frame.
+- **sound:** not rendering. It reuses one `PointSoundSource` per placed sound and memoises `_configurePlayback`.
+
+*Setting text and code differ:* the hint says "with no change in how they look". The `budget` patch can drop tier 2 effects when frames are tight.
+
+**Measuring.** `profile(seconds)` wraps `canvas.app.ticker.update` and reports `frames`, `fps`, `avgMs`, `p95Ms` and `maxMs`. `benchmark()` runs 8 phases with 60 effects and 6 sounds, 6 s each by default, and needs 2 visible tokens. It covers engine, effects, sound and culling, but not preload, stagger, lod or budget.
+
+### Shader warm-up
+
+`scene-shaders.mjs` lists floor, water, wake, coast, ripple, mirror, waterfall, sky, lamp and canopy programs. They warm on the first `canvasInit` with `parallel: 4, tick: 20`. The code's claim, in a comment, not measured here: a compile on the main thread "can hold the frame for a few hundred milliseconds" on Windows.
+
+### Rendering not found
+
+`engines/sound/` is Web Audio only, and `engines/media/` has no render pass.

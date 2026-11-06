@@ -74,3 +74,56 @@ The season comes from **Calendaria** or **Simple Calendar Reborn**. Without one,
 ## See also
 
 [[Weather Panel]] · [[Water]] · [[Movement Effects]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** the look is in `scripts/engines/motion/sky-light.mjs`, and the simulation is `createGroundWeather` in `ambient-life.mjs`.
+
+### Ground state
+
+The state is `{ wet, snow, ice, at }`, advanced by the game clock on each `lookSky`.
+
+- **Limits:** at most 48 game hours per step, and a jump over 30 days counts as no time.
+- **Wetting:** `rain * 60 / wetMinutes` per hour.
+- **Snow and ice:** snow lies in 10 game minutes and goes in 20. Ice takes the scene's own pace, between `iceHoursLeast` and `iceHoursMost`.
+- **Saved:** the lead GM writes `flags.animater.ground`, batched after 2000 ms and only after a 0.01 change or 900 game seconds. Every client also keeps a `localStorage` copy. On load, the scene flag wins.
+
+*Comment and code differ:* the setting text says water freezes "faster the colder", but with a pace set, which is the default, ice time doesn't depend on temperature. The panel's Amount tooltip says it sets "how fast snow lies", but the timed path doesn't use amount once snow is past 0.05. *That comes from reading the code and wasn't tested.*
+
+### Wet ground and puddles
+
+Drawn in surface light modes 0 and 1, with no mesh of their own.
+
+- Mode 0 darkens with alpha `min(1, uWet * 0.2 + puddleAt * 0.34)`.
+- `puddleAt` thresholds an `fbm` noise that lowers as wetness rises, and lowers further under roof openings, which are `uFreeze.b`.
+- Mode 1 adds a sun sheen, a cool sheen, lamp reflections and rain rings. Each ring scan covers a 3×3 cell neighbourhood.
+
+### Snow
+
+**Relief bake.** `SNOW_SHAPE` is a filter over a white sprite, rendered to a texture of up to 2048 px on the long side. Red and green hold slope and blue holds height. It's baked at the first snow after each `build()`, so although a comment says "once", a rebuild makes it again.
+
+**Drawing.** Mode 2 draws it with `snowField`, 5 octaves using a sine-free hash so the CPU's `snowPatchAt` can nearly agree on where creature tracks show. It adds slope lighting from `uSnowSun`, one shadow sample toward the sun, tree shade and up to 3 lamps clipped by `uLampReach`. The two aren't identical: the shader adds extra edge terms and a narrower band.
+
+**Sparkle.** Mode 1 tests `frostGlint` first, and reads the relief only for the few cells that pass.
+
+**Lights.** `snowLights` runs at most every 250 ms. `uLampReach` holds up to 3 lights' reach, one per colour channel, and is redrawn only when positions change or walls and regions do. Lamp count is 3 at Full and Light, 2 at Balanced and 0 below.
+
+### Snow on roofs and trees
+
+`createTileSnow` makes one `PIXI.Mesh` per roof or tree tile, with a shader reading the tile's own texture as `uTile` and an optional tiled `uSnowTile`, so 2 samplers. Corners are rotated about the tile's anchor to match Foundry. It lives on `snowRoot`, `sortLayer` 1099, just above the highest tile.
+
+Per frame it updates uniforms only, and rebuilds are debounced by 200 ms on tile, region and setting changes. A roof takes the ground's snow, and a tree `snow * 0.85 * (1 - 0.4 * wind)`. Up to 4 lights are used at Full, not clipped by walls.
+
+*Tile snow and tree sway read `weather.wind`, not the panel's tuned wind, so the panel's Wind slider doesn't reach them. That comes from reading the code and wasn't tested.*
+
+### Heat shimmer
+
+`createHeatShimmer` is one `PIXI.Filter` pushed last on `canvas.primary.filters`, detached below `heat` 0.03. Its mask is baked at `min(0.125, 1024 / longest side)`, and `uAmp = 5.5 * heat`. It's Full only.
+
+*Comment and code differ:* the hint says "with map distortion on", but the check reads `heatShimmerLocal`, not `mapDistortionLocal`. It also shows over lava at a fixed strength and at night for drawn heat, which the hint doesn't mention.
+
+### Rainbow, leaves and the rest
+
+Rainbow, morning mist and ice are branches of mode 2, and season colour and fallen leaves of mode 0. They need no extra meshes. Falling leaves are `uMode 2` of the canopy shader. See [[Sun Moon and Shadows]].

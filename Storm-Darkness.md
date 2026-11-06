@@ -68,3 +68,33 @@ The behaviour above comes from the code and the 3.2.0 and 3.2.1 changelog. The e
 ## See also
 
 [[Weather Panel]] · [[Sun Moon and Shadows]] · [[Integrations]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/storm-darkness.mjs` for the real darkness, `stormGloom` in `sky-light.mjs` for the look, and the wiring in `scripts/main.mjs`.
+
+### The look
+
+`stormGloom` is zero until cloud cover passes 0.9, then a smoothstep up to `most`. Rain adds up to 25%. It's capped at `cap`, default 0.85, and multiplied by `1 - darkness`, so it fades as real night comes on and as real darkness rises.
+
+`most` is the panel's slider if set, otherwise the `cloudDarkness` setting, default 0.5. It needs both `weatherLightOn()` and `weatherCloudsOn()`.
+
+It's drawn in the veil pass (mode 4) of the surface light shader: a cool wash, multiplied down near lights by `lampsOn` and by `1 - uGloomLift` during a lightning flash. `flash()` sets `uGloomLift` to `level * 0.85`. Fog and what falls are composited after it. It writes nothing to the scene.
+
+### The real darkness
+
+`storm-darkness.mjs` draws nothing. It works out what to write.
+
+- **On only if** `stormSceneDarkness` is on, the scene's `stormDarkOff` flag isn't set, and `environment.darknessLock` isn't set.
+- **Target:** `stormGloom` again, with `cap: 1` and without the darkness argument. Below `SMALLEST = 0.02` it counts as none.
+- **Writer:** only the lead GM's client. After a 1500 ms delay it calls `scene.update` with `animateDarkness: 4000`.
+- **State:** `flags.animater.stormDark = { base, target }`. Target changes under `step = 0.05` are ignored, and when the storm ends it restores `base`.
+- **Others setting darkness:** a `preUpdateScene` hook turns their value into the new `base` while the storm holds its own level.
+
+### Worth knowing
+
+The target is gated on `weatherLightOn() && weatherCloudsOn()`, which include the quality rank and `...Local` settings. *So a lead GM at Low quality, or with those switches off on their own screen, would compute no storm and restore the darkness for everyone. That comes from reading the code and wasn't tested.*
+
+*Comment and code differ:* the Weather panel's slider tooltip and a comment on `stormGloom` both say this is only a look. That holds only with **Storms change the scene's darkness** off.

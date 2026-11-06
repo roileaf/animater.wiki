@@ -74,3 +74,70 @@ Fire, lightning and other glowing effects light the scene around them while they
 ## See also
 
 [[Sun Moon and Shadows]] · [[Caves and Underground]] · [[Scene and Region Options]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/` `lamp-air.mjs`, `held-torch.mjs`, `held-lantern.mjs`, `light-flames.mjs`, `light-orb.mjs`, `fire-smoke.mjs`, `flame-wind.mjs` and `wall-reach.mjs`, and `scripts/engines/lighting/` `effect-lights.mjs` and `light-host.mjs`.
+
+**Quality.** Most use rank at least 2 with the world and `...Local` switches: on at Full, Light and Balanced, off at Low and Off, with no simplified variants. Effect lights differ, as described below.
+
+### Sparks, dust and draft flames
+
+`createLampAir` is one full-scene `PIXI.Mesh`, ADD, output alpha 0, in `glowRoot` and clipped to sight. There are no CPU particles.
+
+- **Limit:** `MAX_FIRES = 24`, passed as `uFires[24]`, `uReachA[24]` and `uReachB[24]`.
+- **Samplers:** 3, `uLit`, `uDraft` and `uDraftWas`.
+- **Mask:** `uLit` at `min(0.25, 2048 / longest side)`: each light is 6 stacked circles masked by its lit polygon, blurred by 2.
+- **Rebuild:** debounced by 400 ms on light and wall changes.
+- **Per frame:** the clock and `uDraftMix`. `look` is throttled to 250 ms, or 50 ms near a gust.
+- **Which fires:** fire lights within 2 squares of the view, nearest first, cut to 24.
+
+*Comment and code differ:* the header says "a dungeon of torches costs what one does". The shader loops over `uCount` fires with distance skips, so the cost is bounded, not constant. *It also appears a token's own light is never counted as a fire here, so a carried torch throws no shader sparks. Read from the code, not tested.*
+
+### Smoke in the air
+
+A second mesh sharing that geometry, Normal blend, premultiplied, on `sortLayer` 760. Samplers: `uSmoke`, `uFill`, `uDraft` and `uDraftWas`. `uFill` comes from `createSmokeAir` in `indoor-air.mjs`, stepped at most every 0.25 s. It's shown only in underground scenes.
+
+### Plumes above fires
+
+`fire-smoke.mjs` is CPU particles, one `PIXI.Sprite` per puff from a shared soft disc.
+
+- **Limits:** `SMOKE_CAP = 320` per engine, `SMOKE_FIRES = 24`, at most 3 puffs per fire per tick.
+- **Rate:** `10 * sqrt(size)` puffs a second, with time scaled by `fireSmokeAmount`.
+- **Layers:** `vaporRoot` at `sortLayer` 900, and chimneys on `chimneyRoot` at 1099, just above the highest tile.
+
+### Held torches and lanterns
+
+Each torch is one `PIXI.Mesh` quad with the flame shader, plus `PIXI.Graphics` for handle, ghost, glow and sparks. The shader runs 2 `fbm` calls of 5 octaves per pixel, with no samplers. Glow and sparks are ADD. The handle is rebuilt only when the pose changes, while glow and sparks redraw per frame.
+
+Lanterns reuse the flame shader, with `PIXI.Graphics` parts. `inside` and `halo` redraw per frame, while iron and glass redraw only on a size change. Both use `torchLightRoot`, `zIndex` 250 in `canvas.interface`.
+
+**Moving the real light.** `installTorchLight` wraps `Token.prototype._getLightSourceData` on the client, so a held light's `x, y` moves to the flame, lantern glass or orb. Walls, radius and animation stay Foundry's.
+
+### Flames on map lights
+
+Per fire, a container of flame meshes from `flameMesh` plus two sprites from one shared 64×64 radial texture. Torch has 1 tongue, brazier 3, bonfire 5. Per frame it only sets uniforms and sprite properties, with no `Graphics` redraw, and a comment says redrawing shapes "made the garbage that stalled the canvas". Sync runs every 500 ms, or 100 ms near a gust. No cap on the number of map flames was found.
+
+**Visibility.** Foundry's `testVisibility`, then `flameCovered`. A map's foreground picture hides a fire only if it covers at least `FIXTURE_AROUND = 6` of 8 surrounding points.
+
+### Light orbs
+
+A `PIXI.Mesh` with `ORB_FRAG` (`fbm` 4 octaves, no samplers), plus 4 `PIXI.Graphics` motes per orb, ADD. Dancing Lights makes 4 wisps, and other lights 1. The orb shader isn't in the warm-up list.
+
+### Wind and walls
+
+`flame-wind.mjs` is pure and outputs `{ lean, dip, drift }`. *Comment and code differ:* its header says nothing here changes a real light, which holds for that file. But `gutterFlames` in `main.mjs` adjusts `anim.intensity`, `speed` and `seed` on the live Foundry light source's `animation` object on this client. The document isn't changed.
+
+`wall-reach.mjs` casts 8 octants with a 3-ray fan each, default 4 squares. A wall counts if `move > 0`, so movement restriction, not light restriction, is what stops sparks and smoke.
+
+### Effect lights
+
+No Animater shader here: each is a Foundry light source from `CONFIG.Canvas.lightSourceClass`, drawn by Foundry's lighting.
+
+- **Planning:** the client that starts an animation plans once in `effect-lights.mjs`, and the plan travels as `animaterLight` on the Sequencer effect's data. `perAnimation = 3` spot lights plus 3 flight glows. Radius is clamped to `MIN_SQUARES = 1` and `MAX_SQUARES = 12`.
+- **Host:** `max = 8` lights per client. When full, a new one-shot is skipped.
+- **Per frame:** `source.data.alpha` and `luminosity` are written and `source.refresh()` is called, keeping the wall polygon. Changes under `LEVEL_STEP = 0.002` are skipped. At most one `canvas.perception.update` per frame.
+- **Saved:** nothing.
+- **Quality:** no check in the host. Lights ride tier 0 effects, which reach every level but Off.

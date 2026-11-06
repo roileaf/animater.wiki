@@ -98,3 +98,83 @@ The numbers of rats, bats, moths and crawlers are set per scene. See [[Wildlife 
 ## See also
 
 [[Fire and Lights]] · [[Sounds and Voices]] · [[Scene and Region Options]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/` `cavern.mjs`, `indoor-air.mjs`, `underground-life.mjs`, `vermin.mjs`, `ceiling-dust.mjs`, `energy-blast.mjs` and `webs.mjs`. Wiring is in `scripts/main.mjs`.
+
+**Quality.** All go through `bothSettingsOn`: world and `...Local` switches on and rank at least 2. Full, Light and Balanced draw the same, and Low and Off draw none.
+
+### Cavern
+
+One module holding fungus, crystals, lava, mist and skylights. Layout is seeded from the scene id, so the same areas grow the same fungus, and nothing rendered is saved. A rebuild clears and rebuilds everything, after a 600 ms debounce on scene, region, wall and setting changes.
+
+| Pass | Approach | Layer, blend |
+|---|---|---|
+| Fungus caps | Mesh, `uPass 0`, one quad per cap | `caveFloor` (648), Normal |
+| Fungus glow | Same geometry, `uPass 1` | Glow, ADD |
+| Crystal light | Mesh of triangles with normals, lit per fragment | Glow, ADD |
+| Crystal stone | `PIXI.Graphics`, drawn once | `caveFloor` |
+| Lava | Quad per area, same shader twice | `caveFloor` Normal, glow ADD |
+| Mist | Quad per area | `caveFloor`, Normal |
+| Skylight | Quad per opening | Glow, ADD |
+
+**Uniforms.** `uTouch[12]` holds where creatures were lately. `uLights[8]` and `uLightCol[8]` feed the crystals, from the 8 lights nearest the view's middle. Lava uses a Worley-style cell pattern and a 5-stop colour ramp.
+
+**Masks.** `RenderTexture`s at `min(0.25, 1024 / longest side)`.
+
+**Mist parting.** A CPU `Float32Array` trail at a quarter square per cell, uploaded at most every 0.08 s and only while dirty.
+
+*Comment and code differ:* the header says "a frame only moves the clock". `tick` also advances the door pull, the draft crossfade and the mist trail upload.
+
+### Drafts
+
+A CPU simulation handed to the GPU as a small picture, not a draw pass. Cells default to half a square. `draftField` walks out from the openings, gathers flow downhill and blends directions twice. `draftPixels` packs RG direction, B speed and A gust delay per cell.
+
+The rebuild is debounced by 250 ms, and a door opening sets the gust source for 12 s. Lamp air and cavern mist read it as a texture, while webs and underground life read it on the CPU. The mist crossfades old and new fields over 5 s.
+
+### Underground life
+
+Mostly sprites, one layer of each: floor 649, above 765, plus the glow layer.
+
+| Thing | Cap |
+|---|---|
+| Steam puffs | 90 |
+| Pebbles | 40, then the oldest go, with a 25 s life |
+| Eye pairs | 1, or 2 when set to often |
+| Crawler paths | 40 |
+| Stones per rubble heap | up to 150 + 60 + 14 per fall |
+
+**Rubble is saved:** the last 24 cave-ins are in the scene's `rubble` flag, written by the GM. Each screen plays a fresh one on `updateScene`, and stones rebuild from the seed.
+
+### Rats and bats
+
+Rats are a sprite, a `PIXI.Graphics` tail redrawn per frame and a shadow sprite, and bats a sprite and shadow. Pictures are painted once: rat 96×48 in 4 frames, bat 128×96 in 6. Bats ask about walls every third frame, in turn. Counts are `min(14, max(4, spots/20))` rats and 3 bats, each times the scene's 0 to 3 scale.
+
+*Comment and code differ:* the header says "a dozen at most", but the wiring allows up to 42 rats at the top scale.
+
+### Webs
+
+Per web, a container with a gauze sprite painted once, a fixed-strand `Graphics` drawn once and a loose-strand `Graphics` redrawn per frame, on `sortLayer` 690. Webs out of view are set invisible.
+
+### Ceiling dust
+
+Sprites from two shared render textures, a 16 px chip and a 128 px cloud, on `birdRoot`. It's triggered by a footfall of weight at least 4, not sneaking, under a ceiling. Grit is `round(30 + 90 * heavy)` and puffs `round(3 + 6 * heavy)` per jolt. No cap across overlapping jolts was found.
+
+### Energy blasts
+
+One shader, three meshes on one quad, with a half size of `radius * 1.65`:
+
+| Pass | Layer | Blend | Purpose |
+|---|---|---|---|
+| 0 | `sortLayer` 490 | Normal | Floor bent and marked |
+| 1 | `sortLayer` 770 | Normal | Smoke, ice, cloud over creatures |
+| 2 | Glow | ADD | Light |
+
+There are 10 kinds, chosen by `uType` inside the fragment shader, whose loops include 24 embers, 26 sparkles, 14 bubbles and 8 arcs. `uFloor` is the map's own texture, so with no map picture there is no floor pass.
+
+At `SETTLED = 3.6` s the floor mesh is rendered once to a texture of at most `KEPT_MOST = 2048` px and replaced by a sprite. The rest ends at `ENDS = 5.6` s. At most 12 marks are kept. A comment says the shader "takes up to a second to prepare" the first time, so it's compiled once at `canvasReady`.
+
+It arrives as an `energy-blast` socket message, accepted only from a GM. Nothing is saved.

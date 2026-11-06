@@ -93,3 +93,56 @@ The field beside it sets how many game hours they last, and **Clear** wipes this
 ## See also
 
 [[Water]] · [[Caves and Underground]] · [[Scene and Region Options]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/` `wildlife.mjs`, `field-life.mjs`, `pond-life.mjs`, `town-life.mjs` and `old-tracks.mjs`. Wiring is in `scripts/main.mjs`.
+
+### How they're drawn
+
+None of these uses a custom shader. They are CPU-moved sprites whose pictures are painted once to a canvas, and the files say "nothing here is saved or shared": every screen has its own animals. A shadow is the same texture tinted black on a floor layer. Visibility is asked every 0.2 s. Outdoor wildlife takes 0.05 s substeps, for up to 0.25 s a frame.
+
+| `sortLayer` | What |
+|---|---|
+| 659 | Town life on the ground |
+| 660 | Deer, foxes |
+| 661 | Rabbits, songbirds, fish |
+| 662 | Ducks, herons, frogs |
+| 663 | High fliers' shadows |
+| 750 | Low birds, butterflies, dragonflies |
+| 1100 | High birds, above the highest tile |
+
+Fireflies are ADD sprites on the glow layer in `canvas.effects`.
+
+### Counts before the per-scene scale
+
+| Kind | Count |
+|---|---|
+| Fish | `min(14, max(3, spots/4))`, with at least 2 water spots |
+| Rabbits | `min(10, max(3, squares/80))` |
+| Songbirds | 9 |
+| Crows | 6 per flock |
+| Deer | 4 |
+| Butterflies, dragonflies, fireflies | at most 8, 6, 30 |
+| Ducks, frogs | at most 10, 9 |
+| Gulls | 3, over the sea only |
+
+The per-scene choice scales these from 0 to 3 times, and size from 0.7 to 1.8. Town life, when busy, is 7 to 9 pigeons and 4 to 5 hens per group; when quiet, 4 to 5 and 2 to 3.
+
+### Gates
+
+Wildlife, pond and field life need `outdoorOn("wildlife")` and the scene's `outdoorLife === "on"`. Town life needs `townLife` set to `quiet` or `busy`. `outdoorOn` means world and `...Local` switches on, rank at least 2, and not underground. So Full, Light and Balanced are the same, and Low and Off draw none.
+
+A rebuild happens only when the ground changes enough. Otherwise animals run off or resettle.
+
+### Fish under moving water
+
+Where the water engine draws the surface, fish are hidden here and passed to it as `fishBeneath`, so they draw inside the water shader. See [[Water]].
+
+### Old tracks
+
+Unlike the animals, these are saved. Steps are compact arrays in the scene's `tracks` flag, written only by the active GM on a 30 s timer, with `TRACK_CAP = 1200` and the oldest dropped.
+
+Drawing is one `PIXI.Graphics` on `sortLayer` 644, redrawn whole with two filled shapes per step. On a world-time or scene update it redraws only if the list key changed or 300 game seconds have passed. The first 30 game seconds of a step are skipped. Secret steps are hidden from players at draw time.

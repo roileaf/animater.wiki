@@ -86,3 +86,74 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 ## See also
 
 [[Blood and Aftermath]] · [[Performance and Quality]] · [[For Players]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured. The lens drawing files were read in part.*
+
+**Source:** `scripts/engines/distortion/` `distortion-host.mjs`, `scene-distortion.mjs` and `fire-haze.mjs`; `scripts/engines/tokenshade/filters/scene-warp.mjs`; `scripts/engines/camera/` `camera-shake.mjs`, `screen-tint.mjs`, `kill-cam.mjs` and the `lens-*` files; `scripts/engines/flash/` `flash-render.mjs` and `flash-combat.mjs`; `scripts/engines/playback/shatter-fx.mjs`.
+
+Many of these aren't PIXI passes at all.
+
+| Effect | Approach | Quality |
+|---|---|---|
+| Map distortion | `PIXI.Filter` on `canvas.primary` | Full only |
+| Camera shake | Offset on `canvas.stage.position` | Full, Light |
+| Kill-cam | `canvas.animatePan`, effect playback rate, DOM vignette | Full, Light |
+| Screen tint | DOM overlay | All but Off |
+| Damage lens | DOM canvases with 2D contexts | All but Off; Low is reduced |
+| Flash screens | DOM and CSS, Web Animations API | All but Off |
+| Dispel shatter | `PIXI.Graphics` | All but Off |
+
+### Map distortion
+
+One screen-space filter, pushed last onto `canvas.primary.filters`, existing only while something distorts. With nothing in view, `filter.enabled = false` skips the pass. A shader compile failure turns the feature off with one warning.
+
+**Slots.** `SCENE_WARP_SLOTS = 4`, in uniform arrays rewritten each frame. Over 4, shocks come first, then lasting ones, then those nearest the view's centre. Kinds are shock, haze and warp.
+
+**Constants.** `SHOCK_MS = 1400`, `SHOCK_PX = 24`, `HAZE_PX = 2.5`, `WARP_PX = 10`, ring 3 to 12 squares. Longer reach extends duration, not speed.
+
+**Data.** The starting client plans once and tags a tier 0 effect as `animaterWarp`, so it travels inside Sequencer's own sync and nothing else is written. At most `perAnimation = 4`.
+
+*The setting doesn't mention this:* when frames are tight, a new teleport warp is skipped. Shockwaves and hazes still show.
+
+### Camera shake
+
+No filter. Last frame's offset comes off first, another writer's change becomes the new base, and the position is restored exactly at the end. `MAX_SHAKE_PX = 10`, `MIN_MS = 350`, `MAX_MS = 600`, `STACK = 2`. The waveform is three sines at 23, 31 and 17 Hz with a squared decay. Footfall tremors are 1 to 3 px, `TREMOR_MS = 180`.
+
+### Screen tint
+
+A `position:fixed` div right after the canvas view, `pointer-events:none`. The background is a radial gradient centred on the blast. `mix-blend-mode` is `screen`, or `multiply` for void. Only `opacity` updates per tick. `MAX_ALPHA = 0.42`, `RISE_MS = 90`, `HOLD_MS = 260`, `FADE_MS = 900`, `STACK = 2`.
+
+### Kill-cam
+
+No PIXI pass. It uses `canvas.animatePan` for the camera, `effect.mediaPlaybackRate` at 0.3× on Animater's own effects only, and a DOM div with a radial gradient and `backdrop-filter:saturate(0.4)`. One at a time. It arrives by socket `kill-cam`.
+
+### Damage lens
+
+DOM canvases, not PIXI, and players only.
+
+- `#animater-lens-blood` uses `mix-blend-mode:multiply`, right after `#board`.
+- `#animater-lens-blood-glint` sits above with normal blending, because "multiply can only darken".
+- Further layers: a stains canvas, wound and pulse divs and a flash div.
+- Canvas pixel ratio is capped at 2.
+
+**Baking.** Splats are painted in a worker on `OffscreenCanvas` and returned as `ImageBitmap`s, falling back to the main thread. Effect plans bake static shapes into a cropped sprite. The loop is `requestAnimationFrame`, stopping when nothing is alive.
+
+**Board effects.** Poison sway, sonic and double vision are a short CSS `filter` and `transform` on the board, including an SVG filter.
+
+**Caps.** `maxAlive 20`, `maxDroplets 1100`, `cooldownMs 600` per source. Effects have `maxAlive 4`, `maxEnergy 2`.
+
+**Quality.** Off draws none. Low forces the amount to Subtle and draws static marks only. Balanced, Light and Full are the same. "Every screen decides for itself", from the HP changes and messages it observed.
+
+### Flash screens
+
+Entirely DOM and CSS, driven by the Web Animations API, with no PIXI. Animations are created paused and scrubbable. Sizes use container units, so the small editor frame and the full window match. The overlay is appended to `document.body`, one at a time per client.
+
+**The canvas.** An optional backdrop `freeze` sets a CSS filter on `#board` and stops the canvas ticker until the card ends. Playing music fades to 30% and back.
+
+**Data.** Screens are in world settings, and per-combat picks in combat flags. Playback is a socket message with the whole screen object. *Limits on layer and particle counts weren't confirmed.*
+
+### Dispel shatter
+
+One `PIXI.Graphics` per shatter, cleared and redrawn every frame, on `sortLayer` 800. `SHATTER_MS = 700`, `MAX_SHARDS = 40`, at most 12 at once. It's seeded from the effect id, so shard geometry is the same everywhere.

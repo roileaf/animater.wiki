@@ -91,3 +91,81 @@ Several of these **need Tokenshade token filters on**, meaning **Animation quali
 ## See also
 
 [[Spell and Action Animations]] · [[Recipe Studio and Finishers]] · [[Fire and Lights]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured. Individual filters' shader bodies weren't reviewed one by one.*
+
+**Source:** `scripts/engines/tokenshade/` `engine.mjs`, `filter-factory.mjs`, `glsl.mjs`, `animation.mjs`, `layers.mjs`, `warmup.mjs`, `aura-field.mjs`, `wave-field.mjs`, `swarm-field.mjs` and `filters/*`. Also `scripts/engines/playback/` `aura-fields.mjs`, `persistent-states.mjs`, `tethers.mjs` and `tether-art.mjs`.
+
+### Counts
+
+Counted by importing the 3.2.2 modules in Node:
+
+| What | Count |
+|---|---|
+| Filter types | 60: color 11, light 7, warp 10, elemental 14, field 3, image 3, status 6, damage 2, transition 2, forms 2 |
+| Filters with a second "field" pass | 13 |
+| Filters with image textures | 3 |
+| Built-in preset entries | 308: 263 token, 45 region |
+| Distinct preset names | 307, because `Barkskin` is declared twice |
+| Most layers in a built-in preset | 5 |
+| Layer cap on an edited stage | `MAX_LAYERS = 8` |
+
+A world's own presets, and Token Magic FX's when active, are added at runtime.
+
+### Filters
+
+One `PIXI.Filter` subclass, with each type a plain-data spec: defaults, uniforms, optional textures, reach, time scale, order and a GLSL `main()`. Sources are cached per type.
+
+**Attachment.** Filters go on `token.mesh.filters`, after any other module's. `tip` always draws last. Others sort by `zOrder`, which is `params.zOrder`, else `spec.order`, else 500. No PIXI `blendMode` is set anywhere under `engines/tokenshade/`: blending is done in GLSL. No cap on the total filters per token was found.
+
+**Common uniforms:** `uTime`, `uZoom`, `uCenter`, `uSeed`, `uScreenToArt`, `uArtToScreen`, `uArtSize`, `uTokenSize`, `uReach`, `uFxMix`.
+
+**Update loop.** One ticker callback for all entries, removed when none remain. Each tick writes uniforms and measures transforms, and nothing is rebaked. Animations are pure functions of time. `sync*` types use `game.time.serverTime`, and `driven` ones follow `hpLost`, `height`, `turn`, `darkness` or `weather`, eased over `DRIVE_EASE_MS = 400`.
+
+**Pausing.** If the token or mesh is hidden, not renderable or at zero world alpha, every filter gets `enabled = false` and its uniforms stop advancing. The filters stay attached.
+
+**Field pass.** A spec with `field` first renders its slow silhouette terms into a smaller pooled texture, and the main pass samples it. Resolution is `min(inputResolution, max(inputResolution / 8, 1 / spacing))`.
+
+**Padding.** Worked out from the spec's `reach`, in screen pixels at the current zoom, capped at 2048. Pixels outside the art box and padding pass straight through. `autoFit` is on. *Filter resolution isn't set by this code, so it stays at PIXI's default. Inferred.*
+
+**Fades.** `uFxMix` carries them. `tokenshadeBlend` is 0, 300, 700 or 1500 ms.
+
+### Warm-up
+
+The code's claim, in a comment, not measured here: on Windows (ANGLE to Direct3D) a shader's first compile "takes 0.1–0.9 s". So `warmup.mjs` compiles in the background with `KHR_parallel_shader_compile`, polling `COMPLETION_STATUS_KHR`, then lets PIXI build its own and relies on the browser's shader cache. Without that extension nothing is warmed. Defaults are `parallel = 3`, `tick = 40` ms and `slowBuild = 120` ms. It starts 3000 ms after the trigger, and only on Full. *Aura, wave and swarm shaders aren't on the list, so they compile at first use. Inferred.*
+
+### Who sees what
+
+The engine does no networking, and its header says nothing is synced. That's true of the shader state, but a recipe's one-shot `tokenfx` stage is broadcast by the playback layer as a socket message, validated by each receiver and dropped if `allowsTokenFx` is false. Lasting condition filters use no socket: each client derives them.
+
+`tokenFx.engine.enabled` follows `allowsTokenFx`, so filters run on Full only. The exception is `fxEssential` condition looks, which keep playing at Light, Balanced and Low even though the choice labels say token filters are skipped.
+
+### Aura, wave and swarm fields
+
+A `PIXI.Mesh` with a custom shader on one shared unit quad, one mesh per field. They sit on `auraRoot`, `canvas.primary` at `sortLayer` 660, with premultiplied output and no blend mode set. Uniforms and position update per frame, and nothing is rebaked.
+
+- **Aura:** a crisp edge at the reach, a motif in a band inside it and a faint wash. There are 23 motif ids, 18 edge-band, 4 ground patterns and `swarm`. The motif is chosen by regex over name, description, labels and asset names.
+- **Swarm:** procedural bodies in a moving grid, each pixel checking a 3×3 neighbourhood. There's no count constant, because density comes from cell size.
+
+**Fades.** In over 400 ms, and out over 800 ms when played once. Subtle multiplies alpha by 0.55.
+
+*Not confirmed:* the setting calls the Tokenshade aura "lighter on slower computers". No measurement is in the code.
+
+### Lasting looks
+
+`persistent-states.mjs` has no renderer of its own. It composes Sequencer effects, Tokenshade filters, aura fields and body motion, and each client derives them from native documents, with `sequence.play({local:true})` and `.temporary()` per effect.
+
+Reconciling is debounced by 35 ms and scoped to dirty tokens when possible. A JSON signature decides whether to restart a layer. A changed look keeps showing until its replacement is up.
+
+| Quality | States per token | Layers per state |
+|---|---|---|
+| Full, Light | No limit | No limit |
+| Balanced | 3 | 1 |
+| Low | 1 | 1 |
+| Off | 0 | 0 |
+
+### Tethers
+
+Sustain threads and other travel looks use one container per tether, with textured `PIXI.Mesh` strips and sprites, from `MeshGeometry` and `MeshMaterial`. Textures are painted once to a 2D canvas and cached. Per frame, vertices and UVs are rewritten in place, with no rebuild. There are 9 styles. It's on `sortLayer` 750. Tags travel as `animaterTether` on the effect's data, and ends are read live from each client's mesh position.

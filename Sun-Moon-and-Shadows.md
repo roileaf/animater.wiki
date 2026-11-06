@@ -109,3 +109,65 @@ Tile configuration → Animater decides for one tile.
 ## See also
 
 [[Windows and Doors]] · [[Fire and Lights]] · [[Storm Darkness]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/` `sun.mjs`, `wall-shadows.mjs`, `canopy-light.mjs` and `flier-silhouette.mjs`. Wiring is in `scripts/main.mjs`.
+
+**Quality.** All of these use the same gate: world setting on, `...Local` on and rank at least 2. Full, Light and Balanced draw them the same, and Low and Off drop them whole. No simplified variants were found.
+
+### The sun and moon
+
+`sun.mjs` is pure maths and draws nothing. It outputs `{ angle, height, strength, moon? }`. Noon height is `NOON = 60` degrees, and strength is `height / 8`, clamped. The moon uses `MOON_NOON = 45` and `MOON_SHADOW = 0.35`, and needs at least 0.1 of it lit. `sunReach` is `up / tan(height)`, with height clamped to 3 to 89 degrees.
+
+The result is cached per client and refreshed on hooks, not per frame. Saved data is the scene's `flags.animater.sun` and two hidden world settings.
+
+### Wall shadows
+
+`createWallShadows` draws one `PIXI.Graphics` of black polygons, one quad per wall pushed away from the sun, with a `BlurFilter`, into a `RenderTexture`. That shows as one `PIXI.Sprite` with no custom shader. No blend mode is set.
+
+- **Layer:** `canvas.primary`, `sortLayer` 640.
+- **Resolution:** `RESOLUTION = 0.25`, capped at `MAX_TEXTURE = 4096` per side. Blur is `SOFTNESS = 2`.
+- **Reach:** capped at `WALL_SHADOW_CAP = 12` squares.
+- **Alpha:** `0.35 * sun`, times `max(0, 1 - darkness * 1.2)` unless it's the moon.
+- **Roofs:** polygons of regions with an enabled `suppressWeather` behaviour are erased with `BLEND_MODES.ERASE`.
+- **Sunlit mask:** a second bake, never drawn itself. It masks creatures' sun shadows and feeds floors and water as `uSunlit`.
+- **Per frame:** nothing.
+
+*Comment and code differ:* the header says it's kept "until the sun, the walls or the scene change". `rebuildWallShadows` has no change key, and it runs debounced by 150 ms on `updateWorldTime` and setting changes, so those rebake it even if nothing moved.
+
+*Not confirmed:* a comment says overlapping shadows are never darker, and that wasn't checked by running it.
+
+### Window light
+
+`createWindowShafts` bakes one `PIXI.Graphics`, drawn in `SLICES = 6` from the opening out, or one band per slat. It's masked to the roof polygons and blurred, at the same 0.25 and 4096 rule. It shows as an ADD sprite tinted with the sun or moon colour, plus a `PIXI.Mesh` with `MOTES_FRAG` (ADD) for dust.
+
+It sits on `canvas.primary` at `sortLayer` 645, clipped to what's in sight by `keepToSight`. Per frame only `uTime` moves. `WINDOW_SHAFT_CAP = 8` squares. Alpha by kind is glass 0.8, open 1, curtained 0.4, shuttered 0.55.
+
+### Warm light from windows
+
+`createWindowGlow` bakes the glow in 6 slices with a blur of `SOFTNESS * 2`, masked by an outdoor reach polygon from Foundry's light backend, with tree and roof pictures erased. It shows as a `PIXI.Mesh` with `GLOW_FRAG` (ADD) and two samplers, `uGlow` and `uShade`. It sits in `canvas.effects` at `zIndex` 99985.
+
+**Creature shadows in the glow** are a second render texture, redrawn only when tokens change. Each glow uses `WINDOW_SAMPLES = 4` points across the opening. Each lamp's shadow takes `LAMP_SHARE = 0.7` of the darkness, with silhouettes stretched at most `SHAPE_STRETCH = 2.5`.
+
+**Rebake.** Debounced by 300 ms, and a JSON key skips it when nothing visible changed. It's on when `(darkness - 0.25) / 0.45` or the storm gloom is past 0.02.
+
+**Lights.** It takes all active light sources except the global one. Each opening keeps its brightest light inside the room that reaches it, so one lamp per opening colours and casts.
+
+### Trees and roofs
+
+`createCanopyLight` bakes seven masks: `uTrees`, `uTreesAt`, `uRoofCast`, `uRoofs`, `uRoofArea`, `uIndoor`, `uWater`, at `RESOLUTION = 0.25` and `MAX_TEXTURE = 2048`. Three `PIXI.Mesh` quads share one shader, chosen by `uMode`: 0 shade (Normal), 1 flecks and light through roof holes (ADD), 2 falling leaves. They sit on `canvas.primary` at `sortLayer` 642.
+
+Flecks scan 3×3 cells and leaves 5×5. The cloud check is the same `CLOUD_DECK` GLSL as the sky, so shade and flecks agree. Each tile's shade offset is baked into the mask, so a rebuild follows when the sun moves one rounded degree in angle or half a degree in height. Reach is capped at 6 squares.
+
+**Which tile counts:** own `sunlight` flag first, then non-overhead tiles are ignored, then a tree name unless the picture is at least 0.95 solid, then a roof if it restricts light or weather, has a building name or is at least 0.85 solid. `solidShare` reads the picture once at 32×32 and caches it.
+
+### Trees in the wind
+
+`createTreeSway` adds one `PIXI.Filter` per tree tile mesh, offsetting texture lookups by noise. Amplitude is `(0.01 + 0.05 * wind) * grid`. It's not in the shader warm-up list.
+
+### Creature shadows
+
+`flier-silhouette.mjs` is a texture factory using a 2D canvas: art shrunk once, drawn with `ctx.filter = blur(...)`, then filled black by `source-in`. Longer side is 128, 256 or 512. Art over `SOLID_COVERAGE = 0.82` solid gives no silhouette, so a round shadow is used. At most one is made per 16 ms, and results are cached. See [[Movement Effects]].

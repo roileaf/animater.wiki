@@ -105,3 +105,46 @@ The window types themselves have no on-off setting.
 ## See also
 
 [[Sun Moon and Shadows]] · [[Scene and Region Options]]
+
+## Technical details
+
+*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+
+**Source:** `scripts/engines/motion/window-state.mjs` and the wiring in `scripts/main.mjs`. Light through windows is on [[Sun Moon and Shadows]].
+
+### How a window changes vision without changing the wall
+
+The state is saved on the wall document's flags: `flags.animater.window`, `windowOpen`, `windowSlats` and `windowLocked`. The wall's own `light`, `sight` and `sound` are never written.
+
+Instead, `shapeWindowEdge` finds Foundry's working edge with `canvas.edges.get(doc.id)`, and `applyWindowEdge` assigns new values to it with `Object.assign`. `move` isn't in the assigned object, so movement stays as the wall has it.
+
+| State | light | sight | sound |
+|---|---|---|---|
+| Any kind, open | 0 | 0 | 0 |
+| Shutters, slats open | 20 | 0 | 20 |
+| Wooden window or shutters, shut | 20 | 20 | 20 |
+| Glass, shut | 0 | 0 | 20 |
+
+Here `NONE = 0` and `NORMAL = 20`, matching Foundry's restriction values.
+
+**Keeping it applied.** Foundry makes the edge anew when a wall changes, so at `setup` the module wraps `CONFIG.Wall.documentClass.prototype.initializeEdge` and reapplies after each call. `canvasReady` applies to every wall. On `updateWall` with a window flag it calls `doc.initializeEdge()` and then `canvas.perception.update` with the light, vision and sound rebuilds, because Foundry wouldn't re-check on a flag change alone.
+
+Every client derives its edge from the synced flags, and the edge change itself is never saved. Only `woodWindow`, `shutterWindow` and `glassWindow` touch the edge. The other kinds affect only the drawn light.
+
+**Bands through shutters.** With slats open, `light` stays 20, so by Foundry's rules the light stops there. The bands are drawn by the window light pass.
+
+### Who may change it
+
+`mayUseWindow` allows a GM, or a user with door permission, unpaused and within `WINDOW_REACH_SQUARES = 1.5` past the token's edge. A player's click emits a `window-toggle` socket message, and the active GM's client rechecks everything before writing.
+
+### The icons
+
+`drawWindowIcon` makes one `PIXI.Graphics` per window, in a container on `canvas.controls`, rebuilt on wall changes. Since 3.2.2 it has no box or border. Visibility is rechecked on `sightRefresh`.
+
+### Wall shadows and windows
+
+*`wallsHere` reads the wall document's `light`, not the edge, and `wallShadowStrength` doesn't look at `windowOpen`. So a window wall's sun shadow follows what the GM set on the wall, not whether it stands open. That comes from reading the code and wasn't tested.*
+
+### Door bursts
+
+`scripts/engines/motion/door-burst.mjs` uses a sprite and shadow per creature, plus a tail `PIXI.Graphics` for rats, reusing the vermin art. Rats and shadows sit on `sortLayer` 660 and bats on 1100. Paths are worked out once and followed by Catmull-Rom interpolation. Counts are small 8, medium 16, big 30. Every screen seeds from the wall id and `_stats.modifiedTime`, so flocks match. It needs rank at least 2.
