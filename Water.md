@@ -63,11 +63,11 @@ Choices in the right-click menu for a water region:
 Tick **Stands over water** in Region configuration → Animater → **Floor and water** on a region for a dock, a bridge or a raft. It's off by default, and should stay off for a beach or sandbar laid over a sea.
 
 - **Moving water runs under it** wherever the two overlap, even if the region reaches past the water.
-- **Give it a floor.** Its floor wins for footsteps whichever region is listed first, so set **Animater floor** on it. Left on auto, it has no floor to win with, and the water stays underfoot. A name with a water word in it, such as "River dock", makes it water.
+- **Give it a floor.** Its floor wins for footsteps whichever region is listed first, so set **Animater floor** on it. Left on auto, it has no floor to win with, so the water stays underfoot. A name with a water word in it, such as "River dock", makes it water.
 - **Elevation counts underfoot.** Its floor only applies at elevations the region covers, so a creature below an elevated dock is still in the water. The water is drawn under the region at every elevation.
-- **Waves** are cut off at its edge and carry on past it. As with a hole, one several squares across should make a shore.
+- **Waves** are cut off at its edge and carry on past a narrow one. A wide one makes a shore, as a hole does.
 - **It only affects moving water.** A painted look on a water region whose water isn't moving still shows over it.
-- **Animals** don't read this box where they check the exact floor under them. There, whichever region is listed last still decides, so one may still swim across a dock.
+- **Swimmers keep out from under it** at any elevation: ducks, fish and frogs. Ticking the box is noticed at once. Birds in flight can still pass over it.
 
 ## The older checkboxes: "This is the sea" and "This is a waterfall"
 
@@ -171,7 +171,7 @@ Only red is held. Green and the sea's blue are still blurred, by 0.36 and 1.5 sq
 
 **Stands over water (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. `shapeOf` erases them with `destination-out`, the blur still applying, in every shape: mask, bank, shore and flow. So they behave as holes do, and the elevation isn't looked at. The cuts are part of the rebuild key.
 
-`movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. `movementFeelFloor` and `movingWaterList` are all that read the flag. The animals' `floorHere` builds its own unsorted list, and the coast, reflections and painted looks don't look at it.
+`movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. The animals' `wildGround` sorts its list the same way for `floorHere`, and adds `overDock`, a test of the regions' areas with no elevation, which takes those points out of `waters` and `inWater`. The flag is also in `wildKeyOf`'s floors key, so ticking the box rebuilds the map at once. The coast, reflections and painted looks don't read it.
 
 **Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`. With no map picture, a 1×1 deep-water colour stands in.
 
