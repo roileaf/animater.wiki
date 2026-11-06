@@ -22,7 +22,7 @@ If your browser asks sites for reduced motion, camera shake, the damage lens, da
 
 ## Choose your immersion
 
-**Floor & world → Show and choose** opens a window of the features your GM has on. Click one to see it on the open scene, and untick what you don't want. It only changes what you see and hear.
+**Floor & world → Show and choose** opens a window of the features your GM has on. Click one to see it on the open scene, and untick what you don't want. It only changes what you see and hear. You can always open it here. *From 3.4.0, not yet on the Foundry listing,* it only opens by itself for you if your GM has turned on **Ask players to choose their immersion**.
 
 ## Your own animations
 

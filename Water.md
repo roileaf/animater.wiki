@@ -80,16 +80,16 @@ Tick **Stands over water** on a region for a dock, a bridge or a raft. It's in R
 
 ### Shadows on the water
 
-*New in 3.3.4, which isn't released yet. Read from the code, not tested live.*
+*New in 3.4.0, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.*
 
 A region with **Casts a shadow** on throws a shadow on moving water under it. That's on by default for a region with **Stands over water**. See [[Region Steps and Painted Floors]] for the box, the types and where to set them.
 
-- **On moving water,** the water draws the shadow. It trembles with the waves, the sun's glitter stops in it, and the water is darker right under the region's edges. With little sun the shadow is fainter, but the dark under the edges stays.
-- **Length** comes from the region's bottom elevation minus the water's bottom elevation, and with several regions on one water, all use the highest.
+- **On moving water,** the water draws the shadow, deep blue with the waves still showing. It trembles with the waves and the sun's glitter stops in it. With little sun it's fainter.
+- **Length** comes from the region's bottom elevation minus the water's bottom elevation, and with several regions on one water, all use the highest. A shadow only separates from the deck once its offset is more than the deck's width.
 - **Several regions over one water** each keep their own type, softness of edge and darkness. Soft patterns inside the shadows are shared, at the softest of them.
 - **Casts a shadow without Stands over water** shades the water but doesn't hide it.
 - **A painted dock:** the water runs a little under its edge, so no gap shows.
-- **Posts** can stand in moving water, with ripples round them. See [[Region Steps and Painted Floors]].
+- **Old boards and Railed pier** can stand posts in moving water, with ripples. See [[Region Steps and Painted Floors]].
 
 ## The older checkboxes: "This is the sea" and "This is a waterfall"
 
@@ -159,7 +159,7 @@ Region configuration also sets **Flows toward** with a speed: Very slow, Slow, G
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2 and 3.3.3 changes and the unreleased 3.3.4 ones added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2, 3.3.3 and 3.4.0 changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs` and `drips.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -205,11 +205,11 @@ The menu's tick is in `ui/region-steps-ui.mjs`, shown when `menu.reflections` is
 
 `movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. For an `overWater` region, `onWhatStandsOver` in `movement-feel.mjs` is true when the token is below the region's `bottom` and its `movementAction` isn't `swim`, and the test then uses `bottom` instead. A call with no token skips this. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. The animals' `wildGround` sorts its list the same way for `floorHere`, and adds `overDock`, a test of the regions' areas with no elevation, which takes those points out of `waters` and `inWater`. The flag is also in `wildKeyOf`'s floors key, so ticking the box rebuilds the map at once. The coast, reflections and painted looks don't read it.
 
-**Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`, and from the unreleased 3.3.4 a ninth, `uOver`. With no map picture, a 1×1 deep-water colour stands in.
+**Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`, and from 3.4.0 a ninth, `uOver`. With no map picture, a 1×1 deep-water colour stands in.
 
-**Shadows on the water (3.3.4, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` passes `over`, the regions with `overWater` or `castsShadow` whose bounding boxes meet the water's, each with `overShadowOf` from `region-steps.mjs`, `cut` for `overWater`, `casts` for `castsShadow`, and `painted`. This replaces `cuts`: `takenOut` erases each `cut` region from the mask's red, 2 cells short of its edge when it's painted, so the water runs under it whatever Soft edge says. A dock's boards follow one another along its longer side, so they lie across it (`across`). `make` bakes them into `uOver`, at the mask's scale, only when there are some: red is the shape times darkness, blurred by `0.05 + soft * 0.5` squares, green the shape blurred by 0.28 squares, and blue which shadow it is and which way its boards go.
+**Shadows on the water (new in 3.4.0).** *Read from the 3.4.0 code, and not run.* `movingWaterList` passes `over`, the regions with `overWater` or `castsShadow` whose bounding boxes meet the water's, each with `overShadowOf` from `region-steps.mjs`, `cut` for `overWater`, `casts` for `castsShadow`, and `painted`. This replaces `cuts`: `takenOut` erases each `cut` region from the mask's red, 2 cells short of its edge when it's painted, so the water runs under it whatever Soft edge says. A dock's boards follow one another along its longer side, so they lie across it (`across`). `make` bakes them into `uOver`, at the mask's scale, only when there are some: red is the shape times darkness, blurred by `0.05 + soft * 0.5` squares, green is unused while `contact` is false, and blue which shadow it is and which way its boards go.
 
-The shader samples it at `vWorld + uToSun * uOverLift * (1 + 1.6 * clamp((0.62 - uSunColor.b) / 0.45, 0, 1))` plus a wave wobble, so a low, warm sun makes it up to 2.6 times as long. Here the colour of the sun decides that, while on the ground its height does. `overPattern` picks the shadow's pattern, `uOverSoft` is the softest dock's softness times 0.3, and the result is scaled by `0.25 + 0.75 * uSun`. It cuts `sunHere`, which the glitter reads, and darkens the colour with `(1 - overShade) * (1 - overUnder * 0.42)`. `overUnder` doesn't move with the sun. Coloured light adds a per-pane hue.
+The shader samples it at `vWorld + uToSun * uOverLift * (1 + 1.6 * clamp((0.62 - uSunColor.b) / 0.45, 0, 1))` plus a wave wobble, so a low, warm sun makes it up to 2.6 times as long. Here the colour of the sun decides that, while on the ground its height does. `overPattern` picks the shadow's pattern, `uOverSoft` is the softest dock's softness times 0.3, and the result is scaled by `0.25 + 0.75 * uSun`. It cuts `sunHere`, which the glitter reads. `movingWaterList` always sets `watery`, so the colour mixes toward `col * vec3(0.3, 0.4, 0.48)` by `overShade * 2.1`, which keeps the waves in it. It also passes `contact: false`, so the green channel stays empty and `overUnder` is 0 on moving water. Coloured light adds a per-pane hue.
 
 `overLiftOf` in `water-engine.mjs` is pure. A bottom that isn't finite counts as 0, so a dock and water with no bottom elevation get the shortest length, 0.15 squares. Under a roof `uSun` is 0.
 

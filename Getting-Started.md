@@ -40,7 +40,7 @@ Animater does a lot, and not every table wants all of it. Open **Animater settin
 - The GM chooses for the whole table.
 - Each player chooses for their own screen, from what the GM left on.
 
-The window also asks once after an update that brings a new feature.
+The window also opens by itself once after an update that brings a new feature. *From 3.4.0, not yet on the Foundry listing,* that's only for the GM. **Ask players to choose their immersion**, in the same tab and off by default, brings it back for players, and skips features whose player settings are all hard-locked with BBMM. A soft lock still asks.
 
 ![Choose your immersion window with a ticked list of features](images/immersion-window.png)
 

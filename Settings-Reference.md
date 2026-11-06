@@ -1,6 +1,6 @@
 # Settings reference
 
-Every setting in **Configure Settings → Animater → Animater settings**, tab by tab and in the window's own order. Names and defaults were read from the module's code at version 3.3.3, and the descriptions are the module's own text. For how the switches work, see [[How Settings Work]].
+Every setting in **Configure Settings → Animater → Animater settings**, tab by tab and in the window's own order. Names and defaults were read from the module's code at version 3.4.0, and the descriptions are the module's own text. For how the switches work, see [[How Settings Work]].
 
 **How to read the columns**
 
@@ -93,6 +93,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
+| **Ask players to choose their immersion** | Off | — | — | On, players are shown Choose your immersion when new features arrive, except features you have locked for them with BBMM. Off, they aren't asked and keep what you set; they can still open it from their Animater settings. |
 | **Ground marks** | On | On | — | Fire, frost, acid and other elemental hits leave a fading mark on the floor where they landed. Marks are drawn on each screen and never saved. |
 | ↳ **Ground mark lifetime (minutes)** | 5 | — | 0 to 60 | How long a ground mark stays before it is gone: fully visible for the first 40%, then fading. 0 keeps marks until the scene changes or the page reloads. |
 | **Element reactions** | On | On | — | A new ground mark that lands on an older one can react: fire on frost puffs steam and melts it, frost on a scorch hisses out in smoke, fire on poison flares, lightning on acid arcs to the creatures standing in it, and acid on frost sizzles. Drawn on each screen that shows ground marks. |
