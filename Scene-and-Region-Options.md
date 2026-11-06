@@ -48,7 +48,8 @@ The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow str
 |---|---|---|
 | **Animater floor** | From the name, or a floor | What's walked on inside. |
 | **Stands over water** | Tick | *New in 3.3.3, not yet on the Foundry listing:* for a dock, bridge or raft. Moving water runs under it and its floor is walked on. See [[Water]]. |
-| **Its shadow on the water** | The floor's shadows | *New in 3.3.4, not released yet.* For a region with a floor other than water. What it throws when it stands over water. See [[Water]]. |
+| **Casts a shadow** | Tick | *New in 3.3.4, not released yet.* For a region with a floor other than water. On by default with **Stands over water**. See [[Region Steps and Painted Floors]]. |
+| **Its shadow** | The floor's shadows | *New in 3.3.4, not released yet.* Which shadow it throws. |
 | **Never freezes** | Tick | Stays open in a hard frost. |
 | **This is the sea** | Tick | Waves, tide and crabs. See [[Water]]. |
 | **This is a tavern** | Tick | Murmur of a crowd, on any floor. |

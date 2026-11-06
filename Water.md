@@ -71,40 +71,24 @@ Choices in the right-click menu for a water region:
 
 Tick **Stands over water** on a region for a dock, a bridge or a raft. It's in Region configuration → Animater → **Floor and water**, and in the right-click menu of a region whose floor isn't water. It's off by default, and should stay off for a beach or sandbar laid over a sea.
 
-- **It hides the water,** sharply, wherever the two overlap, even if the region reaches past the water. The water, its waves, shores and depth run on unbroken beneath it as if it weren't there, at any width, so it never makes a shore.
+- **It hides moving water from view,** sharply, wherever the two overlap, even if the region reaches past the water. The water, its waves, shores and depth run on unbroken beneath it as if it weren't there, at any width, so it never makes a shore.
 - **Give it a floor.** Its floor wins for footsteps whichever region is listed first, so set **Animater floor** on it. Left on auto, it has no floor to win with, so the water stays underfoot. A name with a water word in it, such as "River dock", makes it water.
 - **Both can be reached from the map.** The right-click menu has a tab for the region and one for the water under it. See [[Region Steps and Painted Floors]].
 - **Below it, only a swimmer is in the water.** A creature below the region's elevation counts as on it unless it's using the Swim movement action. Above the region's top, it no longer counts as on it. A region without the box keeps the plain elevation rule. The water is drawn under the region at every elevation.
 - **It only affects moving water.** A painted look on a water region whose water isn't moving still shows over it.
 - **Swimmers keep out from under it** at any elevation: ducks, fish and frogs. Ticking the box is noticed at once. Birds in flight can still pass over it.
 
-### Its shadow on the water
+### Shadows on the water
 
 *New in 3.3.4, which isn't released yet. Read from the code, not tested live.*
 
-A region set to **Stands over water** throws a shadow on the moving water under it. The shadow falls away from the sun, lengthens as the sun gets low and trembles with the waves. The sun's glitter stops in it, and the water is darker right under the region's edges. With little sun the shadow is fainter, but the dark under the edges stays.
+A region with **Casts a shadow** on throws a shadow on moving water under it. That's on by default for a region with **Stands over water**. See [[Region Steps and Painted Floors]] for the box, the types and where to set them.
 
-**Length.** The base length comes from the region's bottom elevation minus the water's bottom elevation: 0.45 of a square per square of height, between 0.15 and 3 squares. With several docks on one water, all use the highest.
-
-**Type.** Each floor has its own set, the usual one first:
-
-| Floor | Shadows |
-|---|---|
-| Wood | Planks, Slats, Beams, Solid |
-| Stone | Solid, Arches |
-| Metal | Solid, Grate, Beams |
-| Glass | Coloured light, Frosted, Leaded |
-| Ice | Faint, Cracked |
-| Grass, Dirt, Mud | Dappled, Solid |
-| Sand, Pebbles, Snow | Solid, Dappled |
-
-Any other floor is Solid. A region keeps one choice per floor, so changing its floor and back finds your choice again.
-
-**Where to set it.**
-
-- **Type** is **Its shadow** in the right-click menu, and **Its shadow on the water** in Region configuration → Animater → **Floor and water**.
-- **Shadow softness** (0% to 100%, usually 0%) and **Shadow darkness** (10% to 90%, usually 45%) are in the right-click menu only. A region has one of each, whichever floor it's on.
-- **Several docks over one water** each keep their own type, softness of edge and darkness. Soft patterns inside the shadows are shared, at the softest of them.
+- **On moving water,** the water draws the shadow. It trembles with the waves, the sun's glitter stops in it, and the water is darker right under the region's edges. With little sun the shadow is fainter, but the dark under the edges stays.
+- **Length** comes from the region's bottom elevation minus the water's bottom elevation, and with several regions on one water, all use the highest.
+- **Several regions over one water** each keep their own type, softness of edge and darkness. Soft patterns inside the shadows are shared, at the softest of them.
+- **Casts a shadow without Stands over water** shades the water but doesn't hide it.
+- **A painted dock:** the water runs a little under its edge, so no gap shows.
 
 ## The older checkboxes: "This is the sea" and "This is a waterfall"
 
@@ -222,9 +206,9 @@ The menu's tick is in `ui/region-steps-ui.mjs`, shown when `menu.reflections` is
 
 **Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`, and from the unreleased 3.3.4 a ninth, `uOver`. With no map picture, a 1×1 deep-water colour stands in.
 
-**Dock shadows (3.3.4, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` passes `over`, the `overWater` regions whose bounding boxes meet the water's, each with `overShadowOf` from `region-steps.mjs`. A dock's boards follow one another along its longer side, so they lie across it (`across`). `make` bakes them into `uOver`, at the mask's scale, only when there are some: red is the shape times darkness, blurred by `0.05 + soft * 0.5` squares, green the shape blurred by 0.28 squares, and blue which shadow it is and which way its boards go.
+**Shadows on the water (3.3.4, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` passes `over`, the regions with `overWater` or `castsShadow` whose bounding boxes meet the water's, each with `overShadowOf` from `region-steps.mjs`, `cut` for `overWater`, `casts` for `castsShadow`, and `painted`. This replaces `cuts`: `takenOut` erases each `cut` region from the mask's red, 2 cells short of its edge when it's painted, so the water runs under it whatever Soft edge says. A dock's boards follow one another along its longer side, so they lie across it (`across`). `make` bakes them into `uOver`, at the mask's scale, only when there are some: red is the shape times darkness, blurred by `0.05 + soft * 0.5` squares, green the shape blurred by 0.28 squares, and blue which shadow it is and which way its boards go.
 
-The shader samples it at `vWorld + uToSun * uOverLift * (1 + 1.6 * clamp((0.62 - uSunColor.b) / 0.45, 0, 1))` plus a wave wobble, so a low, warm sun makes it up to 2.6 times as long. The colour of the sun decides that, not its height. `overPattern` picks the shadow's pattern, `uOverSoft` is the softest dock's softness times 0.3, and the result is scaled by `0.25 + 0.75 * uSun`. It cuts `sunHere`, which the glitter reads, and darkens the colour with `(1 - overShade) * (1 - overUnder * 0.42)`. `overUnder` doesn't move with the sun. Coloured light adds a per-pane hue.
+The shader samples it at `vWorld + uToSun * uOverLift * (1 + 1.6 * clamp((0.62 - uSunColor.b) / 0.45, 0, 1))` plus a wave wobble, so a low, warm sun makes it up to 2.6 times as long. Here the colour of the sun decides that, while on the ground its height does. `overPattern` picks the shadow's pattern, `uOverSoft` is the softest dock's softness times 0.3, and the result is scaled by `0.25 + 0.75 * uSun`. It cuts `sunHere`, which the glitter reads, and darkens the colour with `(1 - overShade) * (1 - overUnder * 0.42)`. `overUnder` doesn't move with the sun. Coloured light adds a per-pane hue.
 
 `overLiftOf` in `water-engine.mjs` is pure. A bottom that isn't finite counts as 0, so a dock and water with no bottom elevation get the shortest length, 0.15 squares. Under a roof `uSun` is 0.
 

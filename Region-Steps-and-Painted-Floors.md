@@ -33,13 +33,13 @@ After its own list, each floor adds what any floor can become, such as Bloodied,
 | **Texture style** | Choose among the floor's styles while it's painted. |
 | **Look strength** | 10% to 200%. How strong the look is, such as how much blood. |
 | **Pattern size** | 25% to 300%. Bigger or smaller, such as more panes of glass. *New in 3.3.3, not yet on the Foundry listing:* it moves in 5% steps and can be exactly 100%. |
-| **Soft edge** | *New in 3.3.3, not yet on the Foundry listing.* Off gives a hard edge along the region's own line, for painted looks and moving water, and hides **Edge softness**. On restores the softness you had. Also in the steps editor. |
+| **Soft edge** | *New in 3.3.3, not yet on the Foundry listing.* Off gives a hard edge along the region's own line, for painted looks and moving water, and hides **Edge softness**. On restores the softness you had. Also in the steps editor. *New in 3.3.4, not released yet:* a painted floor meets its region's line. |
 | **Edge softness** | How far the edge fades, in about squares (0.1 to 3). |
 | **Affected by season** | Grassy floors: whether the season colours it. |
 | **Animal sounds** | Sounds of animals inside this region. |
 | **Dripping sound** | A dripping region that isn't water. |
 | **Stands over water** | *New in 3.3.3, not yet on the Foundry listing.* A region whose floor isn't water: a dock, a bridge or a raft. See [[Water]]. |
-| **Its shadow**, **Shadow softness**, **Shadow darkness** | *New in 3.3.4, not released yet.* A region with **Stands over water** ticked. See [[Water]]. |
+| **Casts a shadow**, **Its shadow**, **Shadow softness**, **Shadow darkness** | *New in 3.3.4, not released yet.* A region whose floor isn't water. See [Casting a shadow](#casting-a-shadow). |
 | **Edit steps…** | Opens the editor below. |
 
 Water regions have more. See [[Water]].
@@ -51,6 +51,37 @@ Water regions have more. See [[Water]].
 - **Regions with no floor get no tab,** and with one region there are no tabs at all.
 
 *New in 3.3.2, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.* Narrow holes cut in a region stay clear in every painted look.
+
+## Casting a shadow
+
+*New in 3.3.4, which isn't released yet. Read from the code, not tested live.*
+
+Tick **Casts a shadow** on any region with a floor other than water, in Region configuration → Animater → **Floor and water** or in the right-click menu. It's off by default, except on a region with **Stands over water**, where it's on unless you turn it off. In the menu, the type, softness and darkness show once it's on.
+
+- **Where it falls:** on the ground, lower floors and moving water. Never on the region itself, or on floors at the same height or higher.
+- **How it falls:** away from the sun, longer as the sun gets low. It's fainter with less light, and there's none with no light, where walls or trees already keep the light off, or from a region under a roof.
+- **Length:** the region's bottom elevation minus the highest floor below it, or the level's base: 0.45 of a square per square of height, between 0.15 and 3 squares. A region with no bottom elevation counts as at the level's base, so give it an elevation for more than a short shadow.
+- **It needs** what painted floors need: region steps on, and a quality that shows them.
+- **On moving water,** see [[Water]].
+
+**Type.** Each floor has its own set, the usual one first:
+
+| Floor | Shadows |
+|---|---|
+| Wood | Planks, Slats, Beams, Solid |
+| Stone | Solid, Arches |
+| Metal | Solid, Grate, Beams |
+| Glass | Coloured light, Frosted, Leaded |
+| Ice | Faint, Cracked |
+| Grass, Dirt, Mud | Dappled, Solid |
+| Sand, Pebbles, Snow | Solid, Dappled |
+
+Any other floor is Solid. A region keeps one choice per floor, so changing its floor and back finds your choice again.
+
+**Where to set it.**
+
+- **Type** is **Its shadow**, in the right-click menu and in Region configuration.
+- **Shadow softness** (0% to 100%, usually 0%) and **Shadow darkness** (10% to 90%, usually 45%) are in the right-click menu only. A region has one of each, whichever floor it's on.
 
 ## The steps editor
 
@@ -106,7 +137,7 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2 and 3.3.3 changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2 and 3.3.3 changes and the unreleased 3.3.4 ones added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/floor-looks.mjs`, `floor-motion.mjs` and `region-steps.mjs`. `FLOOR_DETAIL` is in `scripts/core/quality.mjs`.
 
@@ -131,6 +162,10 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 **Tile pass (bake).** Each floor and style is one tile from a generated fragment shader. There are 63 styles across 12 floors. Shaders compile off the main path with `KHR_parallel_shader_compile` where available, and one tile is drawn per frame. It's drawn with raw GL into a framebuffer, read back with `readPixels` and uploaded through `BaseTexture.fromBuffer`, with repeat wrap, mipmaps and anisotropy 8. The picture tile follows the table above, and the "surface" tile (normal and gloss) is always 1024.
 
 **Menu tabs (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* `floorRegionsAt` in `main.mjs` lists the regions with a plain floor whose polygons hold the point, using `pointInPolygon`, so elevation is ignored and a hole counts as outside. `stepMenuClick` opens on `floorRegionAt`, which uses `testPoint` at the level's base elevation, or else the last of that list. `stepTabs` in `ui/region-steps-ui.mjs` puts that region first, then the rest in list order. A region with no name is called "Floor region", and names that match get their floor in brackets. With tabs showing, the menu's title is the floor, not the name. A tab's floor is the region's plain floor, not one from its current step.
+
+**Cast shadows (3.3.4, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `floor-shadows.mjs` draws one quad per casting region, on `sortLayer` 405, built by `syncFloorShadows` in `main.mjs`. A region is left out with a water floor, with `castsShadow` false, or under a ceiling (`roofedRegion`). `uShape` holds the shape in red, and in green `blockers`: itself, floors with a bottom at or above its own, and moving water, which draws its own. The shader samples the shape at `vWorld + uToSun * uLift * (1 + 1.6 * uLow)`, where `uLow` is `(45 - height) / 45`, up to 2.6 times as long. It multiplies by `overPattern`, shared with the water, by `uSun` and by `sunReach`, and is culled by its box. Coloured light adds a tint at 0.26 alpha. `overLiftOf` takes the bottom and `max(base, floors below)`, using floors whose boxes meet it.
+
+**Hard edges (3.3.4, unreleased).** `uTight` of 2, when `edge` is 0, makes `inside` a `smoothstep(uPeak * 0.25, uPeak * 0.5, ...)` with no wobble, in the show pass and the look images, so the floor meets the line.
 
 **Soft edge and Pattern size (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* The `stepEdgeOff` flag makes `stepEdge` return 0, and `stepEdge` itself stays saved, which is how the softness comes back. At 0, `maskOf` adds no `BlurFilter`. The line is still as fine as the mask, at `min(0.25, 512 / longest side)`. The Pattern size slider's step is 0.05, where it was 0.1, and from a minimum of 0.25 only the smaller step lands on 1.
 
