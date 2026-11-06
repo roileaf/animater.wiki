@@ -350,6 +350,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 |---|---|---|---|
 | Configure Settings | **Animater workspace** (button *Open Animater*) | GM | Browse assets, build recipes, preview, and configure automatic triggers. Players open their own Studio from the Token controls or with Alt+Shift+A. |
 | Configure Settings | **Show the Weather button** | My screen, default On | In the Animater controls: choose the scene's weather and tune its amount, size, speed, colour, fog, lightning, wind and clouds. Unlike the other button switches, this one is not in the Interface & performance tab, as of the unreleased 3.2.3 code. It stays in Configure Settings. |
+| Configure Settings | **Show the Animals button** | My screen, default On | In the Animater controls: choose how many of each animal a scene has, and put them down by hand. New in 3.2.3, not released yet. Like the Weather one, it isn't in the settings window. |
 
 ### Hit sounds window
 

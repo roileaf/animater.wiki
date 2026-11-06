@@ -48,6 +48,32 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 
 *The Keep out ticks in Region configuration. The animals themselves aren't pictured.*
 
+## The Animals panel
+
+*New in 3.2.3, which isn't released yet. Adding and removing were tested on PF2e with in-memory values. Clicking the map to place an animal hasn't been tested live, because that saves to the scene.*
+
+**Where:** the **Animals** button in the Animater controls, right after Weather, GM only.
+
+**It isn't a separate set of values.** The panel edits the same scene settings as Scene configuration → Animater → **Creatures** and **Outdoor life**, so changing either place changes both. Changes save to the scene as you click.
+
+| Control | What it does |
+|---|---|
+| **Outdoor life on this scene** | Off or On, with a count of how many are about on your screen. |
+| **Quiet**, **Usual**, **Lively** | Sets every outdoor kind at once: Few, Usual or Many. That's the open ground and water groups. **Dark places** are left alone, and sizes aren't changed. |
+| **Reshuffle** | Scatters the animals afresh, on your own screen only. Each screen scatters its own. |
+| **Open ground**, **Water**, **Dark places** | A row per kind. How many: None, Few, Usual, More or Many. How big: S, M, L or XL. |
+
+### Placing animals by hand
+
+Under **Place by hand**, pick a **Rabbit**, **Bird**, **Deer** or **Fox**, then click the map as many times as you like. Escape or a right click stops. A click outside the scene does nothing.
+
+- **Saved with the scene:** up to 40. Past that, the oldest goes.
+- **Same start, different paths:** each one starts at that spot on every screen, then wanders separately on each screen, because each screen simulates its own animals.
+- **Taking one away:** the **−** button removes the last one of that kind. The number beside it shows how many there are.
+- **Only with Outdoor life on:** with it off for the scene, or **Birds, rabbits and fish** off, they don't show, though the list stays saved.
+
+To keep animals out of an area, use the region's **Keep out**, as below.
+
 ## Town life
 
 **Turn it on:** Scene configuration → Animater → **Town life**.
@@ -84,6 +110,7 @@ The field beside it sets how many game hours they last, and **Clear** wipes this
 | **Dawn chorus and night shift** | On | On | — | Birds sing all around at first light and go quiet as the sun sets; a hush falls, and the crickets take over once it is dark. Needs Wildlife sounds on. Drawn at Balanced quality or better. |
 | **Town life** | On | On | — | Where a scene asks for it (Scene configuration → Animater → Town life; off otherwise): pigeons, chickens, a cat on the walls and a stray dog, who run from noise and from your creatures. Drawn at Balanced quality or better. |
 | **Old tracks** | On | On | — | Where a scene asks for it (Scene configuration → Animater → Old tracks; off otherwise), prints stay and age by the game's clock, softer and fainter the older they are, so you can read who passed and how long ago. Mud and dirt keep them longest, stone hardly at all. The GM chooses for each scene whether only the GM or everyone sees them, and how long they last. Drawn at Balanced quality or better. |
+| **Show the Animals button** | — | On | — | In the Animater controls: choose how many of each animal a scene has, and put them down by hand. |
 
 ## Limits
 
@@ -146,3 +173,21 @@ Where the water engine draws the surface, fish are hidden here and passed to it 
 Unlike the animals, these are saved. Steps are compact arrays in the scene's `tracks` flag, written only by the active GM on a 30 s timer, with `TRACK_CAP = 1200` and the oldest dropped.
 
 Drawing is one `PIXI.Graphics` on `sortLayer` 644, redrawn whole with two filled shapes per step. On a world-time or scene update it redraws only if the list key changed or 300 game seconds have passed. The first 30 game seconds of a step are skipped. Secret steps are hidden from players at draw time.
+
+### The Animals panel (3.2.3, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release. The map click path wasn't exercised live.*
+
+**Source:** `scripts/ui/animals-panel.mjs`, with `add` and `removeAdded` in `wildlife.mjs` and `field-life.mjs`.
+
+No new rendering: a placed animal is pushed into the same arrays as the others, as a sprite and shadow pair, tagged with `placed`. Rabbits and birds go to `wildlife.mjs`, deer and foxes to `field-life.mjs`.
+
+**Data.** `flags.animater.placedAnimals` holds `{ id, kind, x, y }`. `placedList` tidies it and keeps the last `MOST_PLACED = 40`. `withoutPlaced` removes the last of a kind. Writes use `scene.update`, and placing is GM only.
+
+**Each screen.** `placedChanges` compares the ids this screen has added against the list, and `syncPlacedAnimals` adds or removes the difference. It treats the list as empty unless `wildHere()` holds. From there each client's own `Math.random` drives it, so screens diverge.
+
+**Reshuffle** sets `wildKey` to null and calls `lifeSoon`, so only this client rebuilds. A rebuild clears the engines and `placedShown`, so placed animals go back to their saved spots.
+
+**Presets.** `animalPreset` writes every kind outside `Dark places` at one amount, and no `Size` flags.
+
+*Text and code differ:* the panel's warning calls the setting "Animals in the wild", but the setting's name is **Birds, rabbits and fish**.
