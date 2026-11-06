@@ -34,9 +34,15 @@ They react to the world:
 Scene configuration → Animater → **Creatures** has a row for each kind, with two choices:
 
 - **How many:** None, Few (half the usual), Usual number, More (twice), Many (three times)
-- **How big:** Small, Usual size, Big, Huge
+- **How big:** a slider from 10% to 300% of the usual size, in 5% steps. *New in 3.4.1, not yet on the Foundry listing.* It replaces Small, Big and Huge, and a scene that chose those keeps them as 70%, 140% and 180%.
 
-The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.3.0:* **Squirrels** and **Snakes** rows, a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats**.
+The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.3.0:* **Squirrels** and **Snakes** rows, a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats** for how many, and by the **Owls** slider for how big.
+
+**All animals on this map** is a slider above the rows, with the same range, for a map drawn at a different scale. *New in 3.4.1, not yet on the Foundry listing.* It multiplies every size, and the combined size is limited to 5% to 400%.
+
+- **Size only.** Speed and behaviour don't change. Frogs' lily pads scale with the frogs.
+- **Placed animals** follow the same sizes, and wolves have their own slider.
+- **No slider:** pigeons, hens, cats, dogs and crabs have no size, so **All animals on this map** doesn't change them.
 
 ### Keeping them out of one place
 
@@ -132,7 +138,8 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 | **Outdoor life on this scene** | Off or On, with a count of how many are about on your screen. |
 | **Quiet**, **Usual**, **Lively** | Sets every outdoor kind at once: Few, Usual or Many. That's the open ground and water groups. **Dark places** and **Wolves** are left alone, and sizes aren't changed. |
 | **Reshuffle** | Scatters the animals afresh, on your own screen only. Each screen scatters its own. |
-| **Open ground**, **Water**, **Dark places** | A row per kind. How many: None, Few, Usual, More or Many. How big: S, M, L or XL. |
+| **All animals on this map** | *New in 3.4.1, not yet on the Foundry listing.* Multiplies every size below. |
+| **Open ground**, **Water**, **Dark places** | A row per kind. How many: None, Few, Usual, More or Many. How big: a slider from 10% to 300%. Letting go of a slider saves it for everyone, and the animals scatter afresh. |
 
 ### Placing animals by hand
 
@@ -230,7 +237,7 @@ Fireflies are ADD sprites on the glow layer in `canvas.effects`.
 | Ducks, frogs | at most 10, 9 |
 | Gulls | 3, over the sea only |
 
-The per-scene choice scales these from 0 to 3 times, and size from 0.7 to 1.8. Town life, when busy, is 7 to 9 pigeons and 4 to 5 hens per group; when quiet, 4 to 5 and 2 to 3.
+The per-scene choice scales these from 0 to 3 times, and size by `creatureSize` in `vermin.mjs`: `sizePercent` of the kind times `sizePercent` of the scene's `animalScale`, held to 0.05 to 4. `sizePercent` turns the old names into 70, 140 and 180 and clamps a number to 10 to 300. From 3.4.1 the numbers only reach the drawing code and ripple sizes, not the step functions. Outdoor bats are drawn with `birdSize`, which `field-life.mjs` gets from `many.owlsSize`. `town-life.mjs` has no size. Town life, when busy, is 7 to 9 pigeons and 4 to 5 hens per group; when quiet, 4 to 5 and 2 to 3.
 
 ### Gates
 
