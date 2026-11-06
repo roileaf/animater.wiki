@@ -98,7 +98,7 @@ Any other floor is Solid. A region keeps one choice per floor, so changing its f
 | Stone | 0.18 |
 | Others | 0.1 |
 
-**The band against it.** A darker band lies on the ground against the region, except with **Coloured light**, **Frosted** and **Leaded** shadows.
+**The band against it.** A darker band lies on the ground against the region, except with **Coloured light**, **Frosted** and **Leaded** shadows. It stays, fainter, with no sun, when the shadow itself is gone.
 
 **Posts.** A box for wood, stone and metal floors, off by default. It's in Region configuration, and in the right-click menu once **Casts a shadow** is on.
 
