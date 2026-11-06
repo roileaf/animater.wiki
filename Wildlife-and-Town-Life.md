@@ -42,6 +42,13 @@ The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and 
 
 Draw a region over it and use Region configuration → Animater → **Keep out**. Tick any of Rats, Bats, Moths, Crawlers, Eyes, Rabbits, Songbirds, Fish, Water birds, Frogs, Deer, Foxes, Insects or Town animals. One already inside runs out.
 
+*New in 3.3.1, which isn't released yet.* Keep out also has **All animals**, which counts as every box listed, and its own **Wolves**, **Squirrels** and **Snakes** boxes. Things to know:
+
+- **If you used Foxes or Rabbits to hold these back, tick the new boxes.** In 3.3.0 wolves went by Foxes, and squirrels and snakes by Rabbits. Those boxes no longer hold them.
+- **Hawk, crows and owl have no box,** so they still pass over, even with All animals.
+- **Ticking only Wolves, Squirrels or Snakes** may not move one that's already inside until the animals next rebuild, such as on a reload or with Reshuffle on that screen. *Read from the code, not tested.*
+- The picture below predates these boxes.
+
 A wall can also tick **Wildlife passes through**, for a thicket animals can cross but characters can't. A region's right-click menu has **Animal sounds** to silence those inside it.
 
 ![Region configuration with the Keep out ticks](images/region-keep-out-and-steps.png)
@@ -65,7 +72,7 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 - **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill hauls it off the nearest map edge with a clear line, and the rest follow. It goes round walls, and if it's still at it after 25 seconds it forces a straight way out, even through a wall. That's only the animal's path: nothing about the wall changes. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
 - **If the pack is driven off a carcass,** it comes back for it once things are calm and the leader is trotting again, and then hauls it away. If it can't get there after two tries, it forces a way. So a carcass doesn't lie for good while the pack is on the map, although nothing removes one on a timer.
 - **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view. A wolf keeps running only while someone is still close. **Wolves, deer and foxes** all stop after a few seconds, even if they've ended up on ground they'd normally avoid.
-- **Keeping them out:** there's no Wolves tick under Keep out. Wolves go by the **Foxes** tick.
+- **Keeping them out:** in 3.3.0 wolves went by the **Foxes** tick. *New in 3.3.1, which isn't released yet.* They have their own **Wolves** box. On a haul, heading to a carcass or wading after the pack, they go round a kept-out region, but one stuck for 25 seconds on a haul forces its way straight out, through the region if need be. After two failed tries at reaching a carcass it forces a way there too.
 
 ### Squirrels and snakes
 
@@ -76,13 +83,13 @@ Unlike wolves, **both start at the usual amount**, so any scene with Outdoor lif
 **Squirrels** forage in quick bursts near a tree, and are out by day. When a token comes within 3 squares, or on a noise, one races to the nearest tree and hides under it for 8 to 25 seconds. It comes back out on a side with nobody within 3 squares, and won't bolt back from a token on the way out, though a noise still sends it racing.
 
 - **Trees have to be tiles.** Only trees drawn as tiles count. On a map whose trees are painted into the picture, a squirrel can't hide, so it bolts about 6 squares away instead.
-- A tree inside a region with the **Rabbits** Keep out doesn't count as cover.
+- A tree inside a region with the **Rabbits** Keep out doesn't count as cover in 3.3.0. From 3.3.1, which isn't released yet, it's the **Squirrels** box.
 
 **Snakes** lie still for long stretches and slide slowly on a little, by day. When a token comes within 2 squares, or on a noise, one goes off quickly the other way.
 
 - **They aren't shown when it's wet or wintry:** while snow lies on the ground, or rain is falling. This goes by the weather and the ground, not the temperature.
 
-**Keeping them out:** there are no ticks of their own under Keep out. Both go by the **Rabbits** tick.
+**Keeping them out:** in 3.3.0 both go by the **Rabbits** tick. *New in 3.3.1, which isn't released yet.* Each has its own box, and Rabbits no longer holds them.
 
 ### A balanced wild
 
@@ -252,7 +259,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Rendering.** Nothing new: wolves are CPU-moved sprite and shadow pairs from `wolfArt`, on the same floor layer as deer and foxes in `field-life.mjs`, with frames chosen by gait. There are 3 coats.
 
-**`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt`, `drag`, `away` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a light within 2.5. Lights come from `wildLamps`: not carried, not under a ceiling, and at most the 2 nearest the view's middle, so which lights count differs by screen. Keep out and walkable ground use `ok('foxes', x, y)`.
+**`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt`, `drag`, `away` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a light within 2.5. Lights come from `wildLamps`: not carried, not under a ceiling, and at most the 2 nearest the view's middle, so which lights count differs by screen. Keep out and walkable ground use `ok('foxes', x, y)` in 3.3.0, and `ok('wolves', x, y)` from the unreleased 3.3.1.
 
 **Hunting.** Only the leader starts one, when its `wait` runs out, `full` is 0 and a deer is within 10 squares. Until then, a hungry leader turns its `want` slowly toward the nearest deer. A hunt ends past 6 s. In the `field-life.mjs` tick each wolf gets one try per hunt within 1 square, with `Math.random() < 0.4`. On a kill the deer's mode is `dead`, the wolf that made it moves to the front of the array and so becomes the leader, and every wolf gets `mode: 'rest'`, `wait: 45` and `full: 240`. `prey2` is empty unless deer are showing (`alpha > 0.01`) and fewer than 3 carcasses lie, so wolves can't hunt or range otherwise.
 
@@ -284,4 +291,14 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Numbers.** `wildNumbers` asks for `Math.round(3 * many.squirrels)` with any open spots, and `Math.round(many.snakes)` with at least 25. `creatureAmount` gives 1 for an unset amount, so they're on by default where Outdoor life is on. `balancedLife` caps them at 6 and 3, outside the room shared by the others. `animalPreset` includes them.
 
-**Keep out and walkable ground** use `ok('rabbits', x, y)`.
+**Keep out and walkable ground** use `ok('rabbits', x, y)` in 3.3.0, and `ok('squirrels', x, y)` and `ok('snakes', x, y)` from the unreleased 3.3.1.
+
+### Keep out (3.3.1, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release.*
+
+`KEEP_OUT` in `main.mjs` lists the kinds, and `own.all || own[kind]` makes the All box count for each of them. Hawk, crows and owl aren't listed. `fieldHomes` gives wolves, squirrels and snakes their own open spots, and `wildTrees` filters by the squirrels' box.
+
+**Wolf routes.** `wolfStep` takes `kept`, which has no water in it. `walk` and `wades` refuse a step into a kept-out region unless the wolf is already in one, so `round` steers past it. On a haul, `open` is true within `grid * 1.8` of the target or once `forcing`, and that skips the check. Heading to a carcass, `clear: left.tries > 2 ? Infinity : 0` skips it too.
+
+*The `regions` part of `wildKeyOf` lists rabbits, songbirds, fish, waterBirds, frogs, deer, foxes and insects, but not the new three. So changing only one of their boxes returns early from `rebuildWildlife`, with no `runOff` or new `homes`, although `ok` and `kept` read the new region at once. Read from the code, not tested.*
