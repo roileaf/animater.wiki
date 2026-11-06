@@ -72,6 +72,7 @@ Tick **Stands over water** in Region configuration → Animater → **Floor and 
 
 - **Moving water runs under it** wherever the two overlap, even if the region reaches past the water.
 - **Give it a floor.** Its floor wins for footsteps whichever region is listed first, so set **Animater floor** on it. Left on auto, it has no floor to win with, so the water stays underfoot. A name with a water word in it, such as "River dock", makes it water.
+- **Both can be reached from the map.** The right-click menu has a tab for the region and one for the water under it. See [[Region Steps and Painted Floors]].
 - **Elevation counts underfoot.** Its floor only applies at elevations the region covers, so a creature below an elevated dock is still in the water. The water is drawn under the region at every elevation.
 - **Waves** are cut off at its edge and carry on past a narrow one. A wide one makes a shore, as a hole does.
 - **It only affects moving water.** A painted look on a water region whose water isn't moving still shows over it.

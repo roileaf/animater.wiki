@@ -87,7 +87,7 @@ The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow str
 
 ## Region right-click menu
 
-As GM with tokens selectable, a quick right-click on a region with a floor. See [[Region Steps and Painted Floors]] and [[Water]].
+As GM with tokens selectable, a quick right-click on a region with a floor. *New in 3.3.3, not released yet:* a tab for each region with a floor at that spot. See [[Region Steps and Painted Floors]] and [[Water]].
 
 ## Wall configuration
 
