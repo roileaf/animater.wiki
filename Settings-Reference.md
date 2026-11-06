@@ -1,6 +1,6 @@
 # Settings reference
 
-Every setting in **Configure Settings → Animater → Animater settings**, tab by tab and in the window's own order. Names and defaults were read from the module's code at version 3.4.1, and the descriptions are the module's own text. For how the switches work, see [[How Settings Work]].
+Every setting in **Configure Settings → Animater → Animater settings**, tab by tab and in the window's own order. Names and defaults were read from the module's code at version 3.5.0, and the descriptions are the module's own text. For how the switches work, see [[How Settings Work]].
 
 **How to read the columns**
 
@@ -236,6 +236,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
+| **All Animater sounds** | On | On | — | Every sound Animater makes: animations, footsteps, voices, weather, water, animals and the rest, for the whole table. Off: Animater is silent and everything else still plays. Your other sound settings stay as they are for when you turn it back on. |
 | **Room acoustics from walls** | On | On | — | In scenes without an Acoustics choice, Animater's sounds echo to fit the space around them, worked out from the walls: dry outdoors, tight in small rooms, ringing in halls. |
 | **Muffle sounds behind walls** | — | On | — | Animater's sounds from beyond a wall sound muffled, as Foundry's own sounds do. |
 | **Footstep sounds** | On | On | — | Moving tokens make their sounds: footsteps by floor and feet, wing beats, a burrower's churn, a swimmer's stroke, the thud of a landing. Off: tokens move silently; the view still shakes under giant footfalls (Giant footfalls shake the view). |

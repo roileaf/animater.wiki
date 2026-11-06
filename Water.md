@@ -11,7 +11,7 @@ There are two parts that work independently:
 
 1. Draw a region over the water.
 2. In Region configuration → Animater → **Floor and water**, set the floor to **Water**, or name the region for water (river, lake, pond, sea, stream, swamp), which counts as water when the floor is left on auto.
-3. With tokens selectable (the Token or Animater controls), **quickly right-click the region** on the map as GM. A hold or drag pans as usual, and a token keeps its own right-click.
+3. With tokens selectable (the Token or Animater controls), **quickly right-click the region** on the map as GM. A hold or drag pans as usual, and a token keeps its own right-click, as does a window's or door's icon.
 
 To see waves, set Scene configuration → Animater → **Moving water** to On as well. It works on any scene, including one with no map image, where the water brings its own colour.
 
@@ -37,7 +37,7 @@ Choices in the right-click menu for a water region:
 |---|---|
 | **Flows toward** | A compass direction, or Follows the wind. Rivers, rapids and waterfalls. |
 | **Waves toward** and **Beach along the shore** | Sea only. With the beach on, Animater's own sand runs up to a wandering waterline. With it off, the map's own ground shows through the shallows and the water fills its region to the edge. |
-| **Depth** | Shallow, Medium, Deep or Very deep. Changes the look only. Not on a waterfall. |
+| **Depth** | Shallow, Medium, Deep or Very deep. Changes the look only. Not on a waterfall. *New in 3.5.0, not yet on the Foundry listing:* **Clear turquoise** uses the water's own colours, not the map's, from pale turquoise to deep blue. |
 | **Moving water** | Lets one region opt out of a scene that has it on. |
 | **Water sound**, **Animal sounds** | Turn those off for this region. |
 | **Turn reflections off** | Reflections, for this region. |
@@ -62,8 +62,21 @@ Choices in the right-click menu for a water region:
 *New in 3.3.3, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.*
 
 - **Without a beach,** a sea's waterline runs along the region's edge rather than a rounded line inside it. This holds for a sea of any size.
-- **Narrow water,** up to about a dozen squares across, has its shore and shallows scaled to the distance from its middle to its nearest shore, so its middle no longer reads as shallows. It has fewer wave fronts and little breaking surf. A side along the map's edge doesn't count as a shore.
+- **Narrow water,** up to about a dozen squares across, has its shore and shallows scaled to the distance from its middle to its nearest shore, so its middle no longer reads as shallows. A side along the map's edge doesn't count as a shore. Its waves cross it one way, as below.
 - **Wider seas with a beach** look as they did.
+
+## Waves that break
+
+*New in 3.5.0, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.*
+
+On a small sea, or a sea with **Waves toward** set to a compass direction, waves cross one way and break on a shore ahead of them. The shore they left stays calm. A small sea here is one narrower than about a dozen squares, as above.
+
+**To see breakers, raise the wind.** With no wind there are none. The wind is the **Strength** in the [[Weather Panel]], or the weather's own.
+
+- **What a breaker looks like:** a sharp bright front, foam behind it that ages into lace, a dark band ahead of the crest and pale water behind.
+- **Timing follows the wind,** as on the Beaufort scale: a wave about every 2.5 seconds in a light air, up to about every 8 seconds in a gale. They cross at a steady pace of about 0.9 squares a second, a little slower on very small water. A change of wind takes about 20 seconds to come through.
+- **In a light air** there are no foam lines, only ripples, soft bands and drifting gusts, and a lip of foam if there's a drawn beach.
+- **A large sea following the wind,** with no compass direction in **Waves toward**, keeps its older foam on every shore.
 
 ## Docks, bridges and rafts
 
@@ -159,7 +172,7 @@ Region configuration also sets **Flows toward** with a speed: Very slow, Slow, G
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2, 3.3.3 and 3.4.0 changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2, 3.3.3, 3.4.0 and 3.5.0 changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs` and `drips.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -195,9 +208,13 @@ Only red is held. Green and the sea's blue are still blurred, by 0.36 and at mos
 
 **Small seas (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* `shoreFits` draws the sea at `min(0.05, 256 / longest side)` and `deepestInside` runs a two-pass distance transform over it, giving the distance from its middle to its nearest shore, at least 0.3 squares. Sides on the map's edge aren't shore, and regions standing over the water don't change it.
 
-`seaBlurs` turns that `middle` into `shore: min(1.5 squares, middle * 0.5)` and `deep: min(3.5 squares, middle * 0.6)`. `uFronts` is `deep / 3.5 squares`. It multiplies the wave phase, and `smoothstep(0.2, 0.8, uFronts)` scales the surf crest and the bore. Worked out from those numbers, for an even strip of water: everything is full size from about 11.7 squares across, surf is at full strength from about 9.3, and there's none below about 2.3.
+`seaBlurs` turns that `middle` into `shore: min(1.5 squares, middle * 0.5)` and `deep: min(3.5 squares, middle * 0.6)`. Worked out from those numbers, for an even strip of water, everything is full size from about 11.7 squares across. In 3.5.0 `uFronts` is gone, and `deep` below 3.5 squares makes the sea `uAimed` instead.
 
 Without a beach, the waterline reads `mask.g`, blurred by 0.36 squares, instead of `mask.b`. `seaShore`, which painted looks use for the sea clip, takes the same blurs.
+
+**Waves that break (new in 3.5.0).** *Read from the 3.5.0 code, and not run.* `uAimed` is 1 when `spec.waves` is a number, from a compass **Waves toward**, or `deep` is under 3.5 squares. `wavePeriod` is `2.5 + 5.5 * wind`, and `waveGap` is `max(1.5, min(0.9 * period, wide * 0.55))`, so the pace is 0.9 squares a second until the water's width shortens the gap. `uSeaState` is the wind, eased over about 20 s as is the direction (`turnedToward`). `breaker` works out `dense`, `line`, `dark` and `milk`, with its breaking scaled by `smoothstep(0.03, 0.3, uSeaState)`, and the Full shader runs a second, slanted set. Foam is a Voronoi tile from `foamCells`, in `uCells`. `facing` keeps it to shores ahead of the waves, and `shoreLip` needs `uBeach`. With `uAimed` 0 the older `bore`, `spray` and shore-wave loop stay.
+
+**Clear turquoise (new in 3.5.0).** `waterDepthLook` gives `tint`, and `uDepthTint` mixes the colour 92% toward a ramp from `vec3(0.42, 0.78, 0.76)` to `vec3(0.025, 0.25, 0.37)` by depth. It's in the moving water shader only.
 
 **Stands over water (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. Only the sharp shape takes them: `shapeOf` erases them with `destination-out` at a 1 px blur, and `heldInside` carries that into the mask's red, which decides what shows. The bank and shore channels, the flow and the sea's depth are drawn without them, and so are `shoreFits` and `seaShore`, so nothing about the water's motion changes. Unlike a hole in the water's own region, it never makes a shore. The elevation isn't looked at, and the cuts are part of the rebuild key.
 
@@ -205,7 +222,7 @@ The menu's tick is in `ui/region-steps-ui.mjs`, shown when `menu.reflections` is
 
 `movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. For an `overWater` region, `onWhatStandsOver` in `movement-feel.mjs` is true when the token is below the region's `bottom` and its `movementAction` isn't `swim`, and the test then uses `bottom` instead. A call with no token skips this. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. The animals' `wildGround` sorts its list the same way for `floorHere`, and adds `overDock`, a test of the regions' areas with no elevation, which takes those points out of `waters` and `inWater`. The flag is also in `wildKeyOf`'s floors key, so ticking the box rebuilds the map at once. The coast, reflections and painted looks don't read it.
 
-**Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`, and from 3.4.0 a ninth, `uOver`. With no map picture, a 1×1 deep-water colour stands in.
+**Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`, from 3.4.0 a ninth, `uOver`, and from 3.5.0 a tenth, `uCells`. With no map picture, a 1×1 deep-water colour stands in.
 
 **Shadows on the water (new in 3.4.0).** *Read from the 3.4.0 code, and not run.* `movingWaterList` passes `over`, the regions with `overWater` or `castsShadow` whose bounding boxes meet the water's, each with `overShadowOf` from `region-steps.mjs`, `cut` for `overWater`, `casts` for `castsShadow`, and `painted`. This replaces `cuts`: `takenOut` erases each `cut` region from the mask's red, 2 cells short of its edge when it's painted, so the water runs under it whatever Soft edge says. A dock's boards follow one another along its longer side, so they lie across it (`across`). `make` bakes them into `uOver`, at the mask's scale, only when there are some: red is the shape times darkness, blurred by `0.05 + soft * 0.5` squares, green is unused while `contact` is false, and blue which shadow it is and which way its boards go.
 

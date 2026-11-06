@@ -58,13 +58,22 @@ An attacking creature now and then grunts, snarls or roars. A hurt one now and t
 
 Once it keeps any, only those play.
 
+## Turning them all off
+
+*New in 3.5.0 and not yet on the Foundry listing. Read from the code, not tested live.*
+
+**All Animater sounds**, at the top of the Sound tab, silences everything Animater plays. There's a switch for the whole table, and one for each player on their own screen. Sounds already playing stop, and your other sound settings stay as they are.
+
+- **Previews** you click in Animater's windows still play.
+- **The game's sound and other modules' sound** aren't touched.
+
 ## Sounds of places
 
 | Feature | How to get it |
 |---|---|
 | **Rivers** | Any water region with a way to flow. Loudest at the bank, silent while frozen. |
 | **Waterfalls** | Heard while **River sounds** are on. |
-| **The sea** | A region marked as the sea. |
+| **The sea** | A region marked as the sea. *New in 3.5.0, not yet on the Foundry listing:* a calm-sea loop in light wind, fading to surf between 0.1 and 0.4 on the wind's scale of 0 to 1. |
 | **Tavern murmur** | Region configuration → Animater → **This is a tavern**, on any floor. Loud inside, faint through its walls, spilling out of an open door. |
 | **Rain, wind, hail, thunder** | **Weather sounds**. Muffled under a roof. Calendaria's own weather sound stands down on this screen for the weathers sounded here, and its fantasy weathers keep theirs. |
 | **Animals** | **Wildlife sounds**. *New in 3.3.1:* wolves howl and growl. See [[Wildlife and Town Life]]. |
@@ -80,6 +89,8 @@ A region's right-click menu can turn off its **Water sound**, **Dripping sound**
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
+| **All Animater sounds** | On | On | — | Every sound Animater makes: animations, footsteps, voices, weather, water, animals and the rest, for the whole table. Off: Animater is silent and everything else still plays. Your other sound settings stay as they are for when you turn it back on. |
+| **All Animater sounds** | On | On | — | Every sound Animater makes: animations, footsteps, voices, weather, water, animals and the rest, for the whole table. Off: Animater is silent and everything else still plays. Your other sound settings stay as they are for when you turn it back on. |
 | **Room acoustics from walls** | On | On | — | In scenes without an Acoustics choice, Animater's sounds echo to fit the space around them, worked out from the walls: dry outdoors, tight in small rooms, ringing in halls. |
 | **Muffle sounds behind walls** | — | On | — | Animater's sounds from beyond a wall sound muffled, as Foundry's own sounds do. |
 | **Footstep sounds** | On | On | — | Moving tokens make their sounds: footsteps by floor and feet, wing beats, a burrower's churn, a swimmer's stroke, the thud of a landing. Off: tokens move silently; the view still shakes under giant footfalls (Giant footfalls shake the view). |

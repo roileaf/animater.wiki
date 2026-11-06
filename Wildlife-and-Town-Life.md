@@ -36,7 +36,7 @@ Scene configuration → Animater → **Creatures** has a row for each kind, with
 - **How many:** None, Few (half the usual), Usual number, More (twice), Many (three times)
 - **How big:** a slider from 10% to 300% of the usual size, in 5% steps. *New in 3.4.1, not yet on the Foundry listing.* It replaces Small, Big and Huge, and a scene that chose those keeps them as 70%, 140% and 180%.
 
-The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.3.0:* **Squirrels** and **Snakes** rows, a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats** for how many, and by the **Owls** slider for how big.
+The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.3.0:* **Squirrels** and **Snakes** rows, a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats**, for how many and how big.
 
 **All animals on this map** is a slider above the rows, with the same range, for a map drawn at a different scale. *New in 3.4.1, not yet on the Foundry listing.* It multiplies every size, and the combined size is limited to 5% to 400%.
 
@@ -86,7 +86,7 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 - **A pack walks in** from the edge of the map and keeps together behind its leader. It trots about and lies up now and then.
 - **They hunt deer.** A hungry pack ranges toward the nearest deer, in no hurry. When the leader is ready and a deer is within 10 squares, the pack gives chase for up to 6 seconds. Each wolf gets one try, with about a 2 in 5 chance of bringing the deer down. Deer are only out by day, so that's when hunts happen. They don't hunt while 3 carcasses lie on the map.
 - **Stragglers:** a wolf more than 6 squares behind crosses water to catch up, and any left behind follow the pack off the map.
-- **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill hauls it off the nearest map edge with a clear line, and the rest follow. It goes round walls, and if it's still at it after 25 seconds it forces a straight way out, even through a wall. That's only the animal's path: nothing about the wall changes. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
+- **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill walks up to the deer and hauls it off the nearest map edge with a clear line, holding it by its mouth at any animal size, and the rest follow. If it can't reach the deer within 12 seconds, it leaves it lying and goes on alone. *That walk is new in 3.5.0 and not yet on the Foundry listing.* It goes round walls, and if it's still at it after 25 seconds it forces a straight way out, even through a wall. That's only the animal's path: nothing about the wall changes. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
 - **If the pack is driven off a carcass,** it comes back for it once things are calm and the leader is trotting again, and then hauls it away. If it can't get there after two tries, it forces a way. So a carcass doesn't lie for good while the pack is on the map, although nothing removes one on a timer.
 - **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view. A wolf keeps running only while someone is still close. **Wolves, deer and foxes** all stop after a few seconds, even if they've ended up on ground they'd normally avoid.
 - **Howling.** *New in 3.3.1.* The pack's leader howls on coming in from the edge, and otherwise now and then when at ease, more at night, and a pack may join in. They don't howl while hunting, hauling or running. You can hear a howl from up to 45 squares away, and at least 60 to 150 real seconds pass between calls of a kind, so a new scene can stay quiet for over a minute, even when a pack walks in. It follows **Wildlife sounds**. A placed wolf doesn't walk in, so it doesn't howl on arrival.
@@ -237,7 +237,7 @@ Fireflies are ADD sprites on the glow layer in `canvas.effects`.
 | Ducks, frogs | at most 10, 9 |
 | Gulls | 3, over the sea only |
 
-The per-scene choice scales these from 0 to 3 times, and size by `creatureSize` in `vermin.mjs`: `sizePercent` of the kind times `sizePercent` of the scene's `animalScale`, held to 0.05 to 4. `sizePercent` turns the old names into 70, 140 and 180 and clamps a number to 10 to 300. From 3.4.1 the numbers only reach the drawing code and ripple sizes, not the step functions. Outdoor bats are drawn with `birdSize`, which `field-life.mjs` gets from `many.owlsSize`. `town-life.mjs` has no size. Town life, when busy, is 7 to 9 pigeons and 4 to 5 hens per group; when quiet, 4 to 5 and 2 to 3.
+The per-scene choice scales these from 0 to 3 times, and size by `creatureSize` in `vermin.mjs`: `sizePercent` of the kind times `sizePercent` of the scene's `animalScale`, held to 0.05 to 4. `sizePercent` turns the old names into 70, 140 and 180 and clamps a number to 10 to 300. From 3.4.1 the numbers only reach the drawing code and ripple sizes, not the step functions. Since 3.5.0 outdoor bats are drawn with `batSize`, from `many.batsSize`. `town-life.mjs` has no size. Town life, when busy, is 7 to 9 pigeons and 4 to 5 hens per group; when quiet, 4 to 5 and 2 to 3.
 
 ### Gates
 
@@ -278,6 +278,8 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 *Checked against the 3.3.0 code. A kill wasn't seen live.*
 
 **Rendering.** Nothing new: wolves are CPU-moved sprite and shadow pairs from `wolfArt`, on the same floor layer as deer and foxes in `field-life.mjs`, with frames chosen by gait. There are 3 coats.
+
+**Hauling (changed in 3.5.0).** The puller has `goingTo`, the carcass, and walks to `wolfGrip`, `grid * (0.4 * wolfSize + 0.35 * deerSize)`, before dragging. After 12 s without reaching it, `pulling` goes false and the carcass stays.
 
 **`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt`, `drag`, `away` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a light within 2.5. Lights come from `wildLamps`: not carried, not under a ceiling, and at most the 2 nearest the view's middle, so which lights count differs by screen. Keep out and walkable ground use `ok('wolves', x, y)`. In 3.3.0 it was `ok('foxes', x, y)`.
 

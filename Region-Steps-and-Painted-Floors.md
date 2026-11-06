@@ -4,7 +4,7 @@ Change the ground during play without opening a window. Fresh grass burns, clear
 
 ## Using steps
 
-**As GM, with tokens selectable (the Token or Animater controls), quickly right-click a region that has a floor.** A hold or drag pans as usual, and a token keeps its own right-click.
+**As GM, with tokens selectable (the Token or Animater controls), quickly right-click a region that has a floor.** A hold or drag pans as usual, and a token keeps its own right-click, as does a window's or door's icon.
 
 The menu lists the region's steps. Click one and the floor changes, spreading from where you clicked (or from upstream on a river).
 
