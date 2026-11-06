@@ -115,7 +115,7 @@ Region configuration also sets **Flows toward** with a speed: Very slow, Slow, G
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs` and `drips.mjs`. Wiring is in `scripts/main.mjs`.
 

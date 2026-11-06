@@ -12,7 +12,7 @@ Calendaria isn't required. Without a calendar weather, the panel starts from cle
 
 ## What's active on this scene
 
-*New in 3.2.3, which isn't released yet.* The picture further down predates this list. The list has been seen working in Foundry on PF2e.
+*New in 3.3.0.* The picture further down predates this list. The list has been seen working in Foundry on PF2e.
 
 The top of the panel lists what's at work on this scene and where it comes from. It keeps up as things change, except while you're dragging a slider.
 
@@ -172,7 +172,7 @@ These are on-screen previews on a small test map, from one GM's screen. They sho
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/sky-light.mjs`, with the weather data in `sky-weather.mjs`, `weather-tune.mjs` and `cloud-deck.mjs`, the bolts in `lightning-bolt.mjs` and the indoor fog in `air-seep.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -185,7 +185,7 @@ These are on-screen previews on a small test map, from one GM's screen. They sho
 | 0 | shade | Normal | `skyRoot` | Wet ground, season colour, fallen leaves |
 | 1 | light | ADD | `skyRoot` | Sun sheen, glints, sparkle, puddle sheen, rain rings, moonlight, fireflies |
 | 2 | pale | Normal | `skyRoot` | Ice, lying snow, rainbow, morning mist |
-| 3 | flock | Normal | `birdRoot` | Bird silhouettes. No caller found in 3.2.2, so it looks unused |
+| 3 | flock | Normal | `birdRoot` | Bird silhouettes. No caller found in 3.3.0, so it looks unused |
 | 4 | veil | Normal | `birdRoot` | Weather light, cloud shadow, storm gloom, fog, mist, what falls, curtains, bands, frost, haze, smoke, glow, wisps, static, tornado |
 | 5 | glow | ADD | `glowRoot` | Rays, aurora, sparks, embers, meteors |
 | 6 | air | MULTIPLY | `birdRoot` | The colour of the open air at this time of day |
@@ -235,9 +235,9 @@ Everything but a slider being dragged is saved with `scene.update`: `weather`, p
 
 `air-seep.mjs` finds openings: open doors, opened windows and walls with `light === 0`, on a room boundary. `surfaceLight.seep` rebakes the `uFreeze` mask, adding 4 rings per opening to its green channel from Foundry light polygons. `SEEP_IN_SECONDS = 7`, `SEEP_OUT_SECONDS = 10`. It checks at most every 250 ms, and only while fog or mist is drawn or air is still inside.
 
-### What's active (3.2.3, unreleased)
+### What's active (new in 3.3.0)
 
-*Read from the uncommitted working tree, so it may change before release.*
+*Checked against the 3.3.0 code.*
 
 `activeWeather` in `scripts/ui/weather-panel.mjs` is pure and returns one row each: `{ key, icon, name, detail, source, action, data }`. A row with no `action` has no off button. `main.mjs` passes the calendar's weather from `getCurrentWeather`, the scene's `stormDark` flag, and FXMaster's `effects` and `filters` scene flags.
 

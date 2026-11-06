@@ -31,7 +31,7 @@ In **Recipe settings**, choose **Attack rolled** or **Damage rolled**, then **Ap
 
 ### Starter recipes
 
-*New in 3.2.3, which isn't released yet. Read from the code, and not seen running in a D&D world.*
+*New in 3.3.0. Read from the code, and not seen running in a D&D world.*
 
 Animater comes with a few starter recipes, such as Fire nova. A starter you haven't edited now only plays where nothing else would, so it no longer takes over a catalog animation or blocks one. Turning it off doesn't stop the catalog's own animation for that item.
 
@@ -39,7 +39,7 @@ A recipe you've edited still wins over the catalog. What counts as edited is cha
 
 ### Heroic resource recipes
 
-*New in 3.2.3, which isn't released yet.* The trigger option has been seen in Foundry on PF2e. Hope and Victory haven't been tested live.
+*New in 3.3.0.* The trigger option has been seen in Foundry on PF2e. Hope and Victory haven't been tested live.
 
 In a recipe's **When it plays** section, set **Trigger** to **Heroic resource gained or spent**, then choose **Plays when**. The recipe plays in place of the usual glow, on the character's tokens. The Source is the token and nobody is targeted.
 
@@ -120,7 +120,7 @@ This section comes from the README and wasn't re-checked line by line against th
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/playback/runtime.mjs`, `scripts/engines/finishers/` and `scripts/engines/fragments/` `fragments.mjs` and `fragment-render.mjs`.
 
@@ -151,17 +151,17 @@ They copy the mesh's `elevation`, `sortLayer` and `sort`, and use `zIndex + 1`. 
 
 **Data.** "Every client derives the same pieces and flights from the shared seed." The stage reaches clients as a motion stage over the socket. *So fragments should run from Full down to Low, as motion stages do. Inferred.*
 
-### Heroic resource trigger (3.2.3, unreleased)
+### Heroic resource trigger (new in 3.3.0)
 
-*Read from the uncommitted working tree, so it may change before release.*
+*Checked against the 3.3.0 code.*
 
 `GLOW_RESOURCES` in `scripts/systems/hero-points.mjs` lists each resource, and `heroicChoices` builds the choices from each one's `gained` and `spent` looks, so Hero Point and Victory have no spent choice. `validateRecipe` in `scripts/core/model.mjs` keeps `heroic` only in the form `name:gained` or `name:spent`.
 
 In the `updateActor` hook, `heroicRecipe` finds the first enabled, non-finisher recipe with that choice. A recipe with no valid choice for this system answers to the system's first. If one matches, the active GM calls `runtime.play` for each of the actor's active tokens, and the glow doesn't apply. One update plays one look, a spend over a gain.
 
-### Starter recipes and catalogs (3.2.3, unreleased)
+### Starter recipes and catalogs (new in 3.3.0)
 
-*Read from the uncommitted working tree, so it may change before release.*
+*Checked against the 3.3.0 code.*
 
 `starterGivesWay` in `scripts/core/presets.mjs` wraps the catalog lookup in `systemRecipe` in `main.mjs`. It first resolves with `own`, the saved recipes minus unedited starters. Only if that finds nothing, and the event has no `skipReason`, does it resolve again with the full list.
 

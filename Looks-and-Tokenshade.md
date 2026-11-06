@@ -6,7 +6,7 @@ In a PF2e test world at 3.2.2, its page listed 263 token presets and 45 region p
 
 ## Where to find it
 
-- **Tokenshade page** in the workspace (Tools): browse, build and save your own. *New in 3.2.3, which isn't released yet.* Its search stays as you move between Token, Region and Mine.
+- **Tokenshade page** in the workspace (Tools): browse, build and save your own. *New in 3.3.0.* Its search stays as you move between Token, Region and Mine.
 - **Recipe Studio:** open *Customize effect* on a token filter stage to change every layer's settings. GMs can save the result to **My presets**.
 
 ![Tokenshade page with a preset list, preview and layer controls](images/workspace-tokenshade.png)
@@ -94,7 +94,7 @@ Several of these **need Tokenshade token filters on**, meaning **Animation quali
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured. Individual filters' shader bodies weren't reviewed one by one.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured. Individual filters' shader bodies weren't reviewed one by one.*
 
 **Source:** `scripts/engines/tokenshade/` `engine.mjs`, `filter-factory.mjs`, `glsl.mjs`, `animation.mjs`, `layers.mjs`, `warmup.mjs`, `aura-field.mjs`, `wave-field.mjs`, `swarm-field.mjs` and `filters/*`. Also `scripts/engines/playback/` `aura-fields.mjs`, `persistent-states.mjs`, `tethers.mjs` and `tether-art.mjs`.
 

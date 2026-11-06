@@ -77,7 +77,7 @@ Fire, lightning and other glowing effects light the scene around them while they
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `lamp-air.mjs`, `held-torch.mjs`, `held-lantern.mjs`, `light-flames.mjs`, `light-orb.mjs`, `fire-smoke.mjs`, `flame-wind.mjs` and `wall-reach.mjs`, and `scripts/engines/lighting/` `effect-lights.mjs` and `light-host.mjs`.
 

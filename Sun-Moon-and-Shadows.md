@@ -112,7 +112,7 @@ Tile configuration → Animater decides for one tile.
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `sun.mjs`, `wall-shadows.mjs`, `canopy-light.mjs` and `flier-silhouette.mjs`. Wiring is in `scripts/main.mjs`.
 

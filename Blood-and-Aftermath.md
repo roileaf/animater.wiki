@@ -99,7 +99,7 @@ Neither is saved.
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `floor-blood.mjs`, `blood-art.mjs`, `blood-bake.mjs` and `aftermath.mjs`, and `scripts/engines/marks/` `mark-paint.mjs`, `ground-marks.mjs` and `reaction-fx.mjs`.
 

@@ -36,7 +36,7 @@ Scene configuration → Animater → **Creatures** has a row for each kind, with
 - **How many:** None, Few (half the usual), Usual number, More (twice), Many (three times)
 - **How big:** Small, Usual size, Big, Huge
 
-The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.2.3, not released yet:* **Squirrels** and **Snakes** rows, a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats**.
+The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.3.0:* **Squirrels** and **Snakes** rows, a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats**.
 
 ### Keeping them out of one place
 
@@ -50,7 +50,7 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 
 ## Wolves, balance and newcomers
 
-*New in 3.2.3, which isn't released yet. A wolf bringing down a deer, the haul afterwards and the return for a carcass haven't been seen in Foundry, and the details below are read from the code.*
+*New in 3.3.0. A wolf bringing down a deer, the haul afterwards and the return for a carcass haven't been seen in Foundry, and the details below are read from the code.*
 
 **Each screen runs its own animals.** So a hunt, a kill and the animal that replaces it aren't shared. One player may see a pack bring down a deer while another doesn't.
 
@@ -101,7 +101,7 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 
 ## The Animals panel
 
-*New in 3.2.3, which isn't released yet. Adding and removing were tested on PF2e with in-memory values. Clicking the map to place an animal hasn't been tested live, because that saves to the scene.*
+*New in 3.3.0. Adding and removing were tested on PF2e with in-memory values. Clicking the map to place an animal hasn't been tested live, because that saves to the scene.*
 
 **Where:** the **Animals** button in the Animater controls, right after Weather, GM only.
 
@@ -175,7 +175,7 @@ The field beside it sets how many game hours they last, and **Clear** wipes this
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `wildlife.mjs`, `field-life.mjs`, `pond-life.mjs`, `town-life.mjs` and `old-tracks.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -197,7 +197,7 @@ Fireflies are ADD sprites on the glow layer in `canvas.effects`.
 
 ### Counts before the per-scene scale
 
-*These are the 3.2.2 numbers. In the unreleased 3.2.3, `balancedLife` limits the open ground kinds afterwards. See below.*
+*These are what each kind asks for. Since 3.3.0, `balancedLife` limits the open ground kinds afterwards. See below.*
 
 | Kind | Count |
 |---|---|
@@ -228,9 +228,9 @@ Unlike the animals, these are saved. Steps are compact arrays in the scene's `tr
 
 Drawing is one `PIXI.Graphics` on `sortLayer` 644, redrawn whole with two filled shapes per step. On a world-time or scene update it redraws only if the list key changed or 300 game seconds have passed. The first 30 game seconds of a step are skipped. Secret steps are hidden from players at draw time.
 
-### The Animals panel (3.2.3, unreleased)
+### The Animals panel (new in 3.3.0)
 
-*Read from the uncommitted working tree, so it may change before release. The map click path wasn't exercised live.*
+*Checked against the 3.3.0 code. The map click path wasn't exercised live.*
 
 **Source:** `scripts/ui/animals-panel.mjs`, with `add` and `removeAdded` in `wildlife.mjs` and `field-life.mjs`.
 
@@ -246,13 +246,13 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 *Text and code differ:* the panel's warning calls the setting "Animals in the wild", but the setting's name is **Birds, rabbits and fish**.
 
-### Wolves, balance and newcomers (3.2.3, unreleased)
+### Wolves, balance and newcomers (new in 3.3.0)
 
-*Read from the uncommitted working tree, so it may change before release. A kill wasn't seen live.*
+*Checked against the 3.3.0 code. A kill wasn't seen live.*
 
 **Rendering.** Nothing new: wolves are CPU-moved sprite and shadow pairs from `wolfArt`, on the same floor layer as deer and foxes in `field-life.mjs`, with frames chosen by gait. There are 3 coats.
 
-**`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt`, `drag`, `away` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a light within 2.5. Lights come from `wildLamps`: not carried, not under a ceiling, and at most the 2 nearest the view's middle, so which lights count differs by screen. These values have been retuned during 3.2.3, so treat them and the other tuning values here as still moving until release. Keep out and walkable ground use `ok('foxes', x, y)`.
+**`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt`, `drag`, `away` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a light within 2.5. Lights come from `wildLamps`: not carried, not under a ceiling, and at most the 2 nearest the view's middle, so which lights count differs by screen. Keep out and walkable ground use `ok('foxes', x, y)`.
 
 **Hunting.** Only the leader starts one, when its `wait` runs out, `full` is 0 and a deer is within 10 squares. Until then, a hungry leader turns its `want` slowly toward the nearest deer. A hunt ends past 6 s. In the `field-life.mjs` tick each wolf gets one try per hunt within 1 square, with `Math.random() < 0.4`. On a kill the deer's mode is `dead`, the wolf that made it moves to the front of the array and so becomes the leader, and every wolf gets `mode: 'rest'`, `wait: 45` and `full: 240`. `prey2` is empty unless deer are showing (`alpha > 0.01`) and fewer than 3 carcasses lie, so wolves can't hunt or range otherwise.
 
@@ -270,9 +270,9 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Placed wolves** come through `add` with `newWolf`, at the end of the array, and start trotting, not walking in. They skip `balancedLife`.
 
-### Squirrels and snakes (3.2.3, unreleased)
+### Squirrels and snakes (new in 3.3.0)
 
-*Read from the uncommitted working tree, so it may change before release. Racing under a tree wasn't seen live.*
+*Checked against the 3.3.0 code. Racing under a tree wasn't seen live.*
 
 **Rendering.** Nothing new: CPU-moved sprite and shadow pairs from canvas art painted once, on the same floor layer as deer and foxes in `field-life.mjs`. Squirrels have 2 coats, snakes 2. A hiding squirrel or an unshown snake is hidden, but keeps stepping.
 

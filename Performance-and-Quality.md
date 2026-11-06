@@ -88,7 +88,7 @@ The table above comes from setting text and code, and wasn't measured. No frame-
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured. No performance results are written in the code, so none are given here.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured. No performance results are written in the code, so none are given here.*
 
 **Source:** `scripts/core/quality.mjs`, `scripts/engines/playback/adaptive.mjs` and `adaptive-host.mjs`, `scripts/integrations/sequencer-turbo/`, and `scripts/engines/motion/scene-shaders.mjs`.
 

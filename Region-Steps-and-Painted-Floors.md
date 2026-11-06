@@ -95,7 +95,7 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/floor-looks.mjs`, `floor-motion.mjs` and `region-steps.mjs`. `FLOOR_DETAIL` is in `scripts/core/quality.mjs`.
 

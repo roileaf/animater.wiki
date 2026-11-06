@@ -56,7 +56,7 @@ GMs have their own group in the left-hand scene controls, on the token layer, so
 | **Clear ground marks** | Wipes every ground mark, on every screen | Show the Clear ground marks button |
 | **Energy blast** | Pick a kind, click where it goes off | Show the Energy Blast button |
 | **Weather** | Opens the [[Weather Panel]] | Show the Weather button |
-| **Animals** | Opens the [Animals panel](Wildlife-and-Town-Life#the-animals-panel). *New in 3.2.3, not released yet* | Show the Animals button |
+| **Animals** | Opens the [Animals panel](Wildlife-and-Town-Life#the-animals-panel). *New in 3.3.0* | Show the Animals button |
 | **Clouds** | Clouds over the map, on or off, for everyone | Show the Clouds button |
 
 **Flames** is in the lighting controls instead, because it works on selected lights. See [[Fire and Lights]]. It's hidden with **Show the Flames button**.

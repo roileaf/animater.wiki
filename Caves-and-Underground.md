@@ -61,7 +61,7 @@ A [region step](Region-Steps-and-Painted-Floors) can also switch most of these o
 
 **Energy blast** is also in the Animater controls. Pick a kind (fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind), scroll to size it and click. You get a flash, a shockwave, the energy and a mark left behind.
 
-**Fire melts snow.** *New in 3.2.3, which isn't released yet, and not tested live.* An Energy blast of fire melts the lying snow where it lands, with an uneven edge. It's only a look and nothing is saved. The snow clears in about a second, then creeps back over the last fifth of the **How long blood stays on the floor** setting, in real time, not by the game clock. At the default of 300 seconds, that's the last minute of five.
+**Fire melts snow.** *New in 3.3.0, and not tested live.* An Energy blast of fire melts the lying snow where it lands, with an uneven edge. It's only a look and nothing is saved. The snow clears in about a second, then creeps back over the last fifth of the **How long blood stays on the floor** setting, in real time, not by the game clock. At the default of 300 seconds, that's the last minute of five.
 
 Both are **a show only: no one is hurt**. Energy blasts are heavy on the graphics card for the few seconds they play.
 
@@ -103,7 +103,7 @@ The numbers of rats, bats, moths and crawlers are set per scene. See [[Wildlife 
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `cavern.mjs`, `indoor-air.mjs`, `underground-life.mjs`, `vermin.mjs`, `ceiling-dust.mjs`, `energy-blast.mjs` and `webs.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -181,6 +181,6 @@ At `SETTLED = 3.6` s the floor mesh is rendered once to a texture of at most `KE
 
 It arrives as an `energy-blast` socket message, accepted only from a GM. Nothing is saved.
 
-### Fire melting snow (3.2.3, unreleased)
+### Fire melting snow (new in 3.3.0)
 
 A fire blast also melts lying snow. See the technical details on [[Snow and Wet Ground]].

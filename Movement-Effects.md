@@ -105,7 +105,7 @@ Foundry highlights every square a token moves through, which hides what it leave
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `movement-feel-render.mjs`, `kick-art.mjs`, `ground-trails.mjs`, `idle-life.mjs`, `breath-vapor.mjs`, `burrow-sink.mjs` and `underwater-appearance.mjs`. Budgets are in `scripts/main.mjs`.
 

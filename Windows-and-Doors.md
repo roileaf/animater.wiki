@@ -108,7 +108,7 @@ The window types themselves have no on-off setting.
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/window-state.mjs` and the wiring in `scripts/main.mjs`. Light through windows is on [[Sun Moon and Shadows]].
 

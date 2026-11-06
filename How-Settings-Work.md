@@ -12,7 +12,7 @@ Changes apply as soon as you make them. There is no Save button in this window.
 
 *A test world's window: values shown may differ from the defaults.*
 
-**Searching.** *New in 3.2.3, which isn't released yet.* Clicking a tab during a search keeps your words and shows that tab's matches. Typing again looks through every tab.
+**Searching.** *New in 3.3.0.* Clicking a tab during a search keeps your words and shows that tab's matches. Typing again looks through every tab.
 
 ## Everyone and My screen
 
