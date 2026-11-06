@@ -1,0 +1,66 @@
+# Storm darkness
+
+When a storm shuts the sky altogether by day, the outdoors dims. By default that's **only a look**. A separate setting can make it real.
+
+## When it happens
+
+The sky has to close completely:
+
+- a thunderstorm, a blizzard, or another weather with a fully closed sky
+- **Cloud cover** at or near full in the [[Weather Panel]]
+
+Plain cloud and overcast only dull the day. Technically, the dimming starts only above 90% cloud cover.
+
+It also needs **Weather light** and **Clouds over the map** on. It's a little darker in rain, and it fades away as real night comes on, so night is no darker for it.
+
+Lamps, torches and fires show up against the dark, as far as walls let their light go, and a lightning strike lifts it for a moment. Light from indoors spills out through open doors and windows as it does at night, only fainter.
+
+## The two modes
+
+| | **Look only** (default) | **Storms change the scene's darkness** on |
+|---|---|---|
+| What changes | What's drawn on each screen | The scene's real Darkness Level |
+| Vision and rules | Unchanged: nobody sees less | Foundry's vision, PF2e light levels and PF2e Visioner all follow it |
+| How dark | **Storm darkness** sets it. The look stays readable, stopping at 85% strength. | **Storm darkness** sets it, and 100% is fully dark. |
+| When the storm ends | The look fades | The Darkness Level goes back, easing over a few seconds |
+
+### What real darkness means for players
+
+**Past the scene's global light limit, creatures without darkvision or a light lose sight of the outdoors.** That can blind a party mid-fight, so try it on a test scene first. A lower **Storm darkness** value keeps the scene below that limit.
+
+### While it's running
+
+- The scene keeps following the clock during a storm. If the clock or a GM sets the darkness while the storm holds it, that value is what it returns to afterwards.
+- Small changes wait, so a gust of wind doesn't save the scene over and over.
+- A GM has to be connected, because the GM's client writes the change.
+- It won't touch a scene whose darkness is locked in Foundry's scene settings.
+
+## Settings
+
+| Setting | Everyone (GM) | My screen | Choices or range | What it does |
+|---|---|---|---|---|
+| **Weather light** | On | On | — | The weather lights the outdoors its own way: a grey sky's flat, cool light, rain's grey-blue, a thunderstorm's dark green-grey (deeper the fiercer), falling snow's pale cold, a sandstorm's dusty amber; over the roofs too, while a room you look into keeps its own light. Stands in for Calendaria's “Sync Scene Ambience with Weather”, which colours the whole scene one hue (turned off while this is on). Drawn at Balanced quality or better. |
+| **Storm darkness** | 0.5 | — | 0 to 1 | How dark the outdoors gets by day when a storm shuts the sky altogether (a thunderstorm, a blizzard, or Cloud cover at full): 0 not at all, the default about dusk. Plain cloud and overcast only dull the day. Lights show up against it. A scene can say otherwise in the Weather panel. |
+| **Storms change the scene's darkness** | Off | — | — | A storm that shuts the sky raises the scene's real Darkness Level, and puts it back when the storm ends, so vision, the rules and modules that read it (PF2e light levels, PF2e Visioner) treat it as the darkness it is. Storm darkness says how far: at 100% the scene is fully dark. Past the scene's global light limit, creatures without darkvision or a light lose sight of the outdoors. Off: storm darkness is only a look. A scene can opt out in its configuration. |
+
+The **Storm darkness** setting runs from 0 to 1, where 1 is the 100% this page talks about.
+
+## On one scene
+
+| Field | Where | What it does |
+|---|---|---|
+| **Storm darkness** slider | [[Weather Panel]], under Sky | This scene's own value, in place of the world's. Default when untouched: follows the setting above. |
+| **Storms leave the darkness alone** | Scene configuration → Animater | With the real-darkness setting on, storms here are only a look. |
+| **No weather on this scene** | Scene configuration → Animater, or the panel's **No weather** | No storm, so no storm darkness. |
+
+## Things to watch for
+
+- The Weather panel's tooltip on its **Storm darkness** slider says "Only a look: nobody sees less by the rules". That's true only with **Storms change the scene's darkness** off. With it on, the slider sets real darkness.
+
+## How far this was checked
+
+The behaviour above comes from the code and the 3.2.0 and 3.2.1 changelog. The effect on PF2e and PF2e Visioner wasn't tested in a live game while writing this page.
+
+## See also
+
+[[Weather Panel]] · [[Sun Moon and Shadows]] · [[Integrations]]

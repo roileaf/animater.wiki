@@ -1,0 +1,99 @@
+# Sun, moon and shadows
+
+Animater works out where the sun and moon are and casts shadows from them. All of it is drawn separately on each screen.
+
+## Setting the sun
+
+- **For the world:** Animater settings → Floor & world → **Sun and time of day** (GM).
+- **For one scene:** Scene configuration → Animater, on the sun dial.
+
+| Mode | What it does |
+|---|---|
+| **World default** | Scenes only: uses the world's sun. |
+| **Time of day** | Follows the clock: long shadows at dawn and dusk, short at noon, none at night. Drag the dial to set where east lies on this map. The sun rises there, crosses the south at noon and sets in the west. Scrub the day ruler to preview an hour, which doesn't change the game's clock. |
+| **Fixed** | Stays where you put it. Drag the sun round the dial for its direction, and toward the middle for a higher sun. By night, the moon shines from the same spot if a calendar gives its phase. The world's default is Fixed. |
+| **No sun** | Only lights cast shadows here. For caves, dungeons and some overcast scenes. |
+
+**Shadow strength** (0% to 100%) sets how dark the shadows are.
+
+### Which calendar tells the time
+
+The **Sun and time of day** window chooses the clock: **Automatic** (Calendaria, else Simple Calendar Reborn, else Foundry's clock), Calendaria, Simple Calendar Reborn, or Foundry's own clock. With no clock, sunrise is 06:00 and sunset 18:00.
+
+### The moon
+
+**Moonlight** tints the map silver-blue at night and casts faint shadows, by how much of the moon is lit: bright at full, nothing at new. It needs Calendaria or Simple Calendar Reborn for the phase.
+
+## Colour at dawn and dusk
+
+**Sunrise and sunset colour** turns everything outdoors golden, then deep orange at the horizon, with a rose afterglow. The scene's lighting and darkness aren't changed. Roofs and tokens take the colour, and a room seen under a faded roof keeps its own.
+
+It only shows where the sun follows the time of day. With it on, Calendaria's own **Sync Scene Ambience with Time of Day** is turned off so the map isn't coloured twice. A scene can choose its own (as the module's setting, off, subtle or strong) in Scene configuration.
+
+## Shadows from creatures
+
+- **Shadows under every token** is **off by default**. Without it, only fliers cast shadows.
+- **Shadows in creatures' shapes** uses each creature's outline. Art with no outline of its own, like an opaque square portrait, always casts a round shadow.
+- **A shadow for each light** lets a creature lit by both the sun and a lamp cast one from each.
+- **Flier shadows fall on creatures** also darkens the creatures a flier passes over.
+
+A token can opt out with Token configuration → **Animater casts no shadow**, for a ghost, a marker or art with its own shadow drawn in.
+
+## Shadows from walls
+
+**Walls cast shadows in sunlight** is **off by default**. Each wall that stops light throws a shadow away from the sun. Windows and foliage cast half, open doors none. There are none at night, in a scene with no sun, or under a roof.
+
+**A wall's height** comes from, in order:
+
+1. The Wall Height module's top and bottom, if it's active
+2. The wall's own **Shadow top** and **Shadow bottom** fields
+3. The level's ceiling
+4. The **Wall height (squares)** setting
+
+A wall can also tick **Casts no shadow**, for one round the map's edge or one that only stops movement.
+
+## Light through windows and trees
+
+- **Light through windows** shines through windows and open doors onto the floor inside. It shows only under a roof, a region that keeps the weather out. Shutters with their slats open give bands of light. See [[Windows and Doors]].
+- **Warm light from windows** spills a lit room's light outside at night, in the light's colour. A room is a region that keeps the weather out.
+- **Light through trees** casts shade from overhead tree tiles, broken by sun flecks.
+- **Roof shadows** casts a building's shadow from overhead roof tiles, and lets the sun in through their holes.
+
+### Which tiles count
+
+Tile configuration → Animater decides for one tile.
+
+| Field | Choices | Auto does |
+|---|---|---|
+| **Sunlight** | Auto, Tree, Roof, None | A tile named as a tree (tree, oak, pine, canopy, foliage…) is a tree. One named as a building (roof, house, tower, tent…) or drawn solid is a roof. A tile that restricts light or weather is a roof. Anything else lets the sun be. |
+| **Leaves** | Auto, Sparse, Medium, Dense | By its name (a birch, willow or palm is sparse; an oak, pine or fir dense), else by the gaps in its picture. |
+| **Height** | A number, or Auto | A roof is as tall as its level's storey. A tree goes by its name: an oak or pine 30 ft, a bush or hedge 6 ft, other trees 25 ft. |
+
+## Settings
+
+| Setting | Everyone (GM) | My screen | Choices or range | What it does |
+|---|---|---|---|---|
+| **Sunrise and sunset colour** | On | On | — | In scenes whose sun follows the time of day, the low sun turns everything outdoors golden, then deep orange at the horizon, with a rose afterglow just after sunset and before sunrise (and moonlight by night, below). Roofs and tokens take it too; a room seen under a faded roof keeps its own colour. Drawn on each screen: the scene's own lighting and darkness are not changed. A scene can say otherwise in its configuration. On, it turns off Calendaria's own “Sync Scene Ambience with Time of Day”, so the map is not coloured twice. |
+| **Colour strength** | 0.6 | — | 0.1 to 1 | How strongly dawn and dusk colour the map. |
+| **Moonlight** | On | — | — | By night the moon tints the map silver-blue and casts faint shadows from creatures and walls, by how much of it is lit: bright at full moon, nothing at new moon. Needs Calendaria or Simple Calendar Reborn for the moon's phase. |
+| **Shadows under every token** | Off | On | — | Every creature standing on the ground casts its shadows too, not only fliers, so tokens sit on the map instead of floating over it, and taking off reads at a glance. Needs Movement effects on. |
+| **Flier shadows fall on creatures** | On | On | — | A flying creature’s shadow darkens the creatures it passes over, not only the floor between them; so does a large or bigger creature’s standing between a light and smaller creatures. |
+| **Shadows in creatures' shapes** | On | On | — | Each creature's shadow is its own outline (wings, tail and all), laid on the floor and stretched along the light. Off: the round shadows. Art with no outline of its own (an opaque square portrait) always casts a round one. |
+| **A shadow for each light** | On | On | — | A creature lit by both the sun and a lamp (a torch, a lantern, a Light orb, a placed light) casts a shadow from each, as dark as that light's share: in full day the torch's is faint, at dusk both show, at night only the torch's. Off: one shadow, from the stronger light. |
+| **Walls cast shadows in sunlight** | Off | On | — | Each wall that stops light throws its shadow on the floor away from the sun, longer as the sun sinks, and a creature standing in one casts no sun shadow of its own. Windows and foliage cast half, open doors none. None at night, in a scene with no sun, or inside a region that suppresses weather (a roof). Lights already stop at walls. Drawn at Balanced quality or better. |
+| **Wall height (squares)** | 2 | — | 0.5 to 10 | How tall walls stand for their shadows, when neither the Wall Height module nor the scene's level gives a height. |
+| **Light through windows** | On | On | — | The sun shines through windows and open doors onto the floor inside, in from where it stands: short shafts at noon, long golden ones at dawn and dusk, silver under a bright moon. Shows only under a roof, a region that keeps the weather out (as for snow and rain). Drawn at Balanced quality or better. |
+| **Warm light from windows** | On | On | — | At night a lit room's light spills out of its windows and open doors onto the ground outside, in the light's colour, further the brighter the room. A room is a region that keeps the weather out; any light inside it that reaches the window lights it. Drawn at Balanced quality or better. |
+| **Light through trees** | On | On | — | Overhead tree tiles cast their shade on the ground away from the sun, broken by sun flecks that drift and wink as the leaves move: short at noon, long and golden at dawn and dusk, silver under a bright moon, faint under clouds. A tile counts as a tree when its file name says so (tree, oak, pine, canopy, foliage…); Tile configuration → Animater → Sunlight decides for one tile. Drawn at Balanced quality or better. |
+| **Roof shadows** | On | On | — | Overhead roof tiles cast a building's shadow on the open ground away from the sun, and let the sun in through their holes onto the floor inside (a ruin, a broken roof). A tile counts as a roof when its file name says so (roof, house, tower, tent…) or its picture is solid; Tile configuration → Animater → Sunlight decides for one tile. Drawn at Balanced quality or better. |
+| **Sun on water, snow and ice** | On | On | — | Small glints of sun and a faint drifting sheen on water, more in a wind; snow and ice sparkle. Golden at dusk, silver under the moon. Water, snow and ice are the regions with that floor (or named as water), and the scene's own floor. Drawn at Balanced quality or better. |
+| **Creatures lit by their surroundings** | On | On | — | A creature near a light (a torch, a brazier, a glowing spell) takes on its colour and catches a rim of it on the side facing it. Strongest in the dark. Needs Tokenshade token filters on. |
+
+## Limits
+
+- Most of these are drawn at Balanced quality or better. See [[Performance and Quality]].
+- They only change what's drawn. Vision and the rules aren't affected.
+
+## See also
+
+[[Windows and Doors]] · [[Fire and Lights]] · [[Storm Darkness]]

@@ -1,0 +1,96 @@
+# Caves and underground
+
+Animater can make a dungeon feel lived in, with moving air, vermin, dripping water and things in the dark.
+
+## What counts as underground
+
+A scene is underground when you tick Scene configuration → Animater → **Underground**, or when its **Acoustics** is set to hall or cave. Rooms under a roof region count as under a ceiling too, so dust can fall there.
+
+Underground, the sun and moon don't reach the floor except through a region marked **Open to the sky**.
+
+## Features that work on the whole scene
+
+These need only an underground scene:
+
+| Feature | What it does |
+|---|---|
+| **Drafts** | The air flows through every open door toward the way out. Opening a door sends a gust that settles into a steady draft. A sealed room's air stands still. |
+| **Smoke in the air** | The fires' smoke gathers in their rooms, never through a wall or a shut door, and streams out of open doors along the draft. |
+| **Rats and bats** | Rats scurry along the walls, keeping out of the light. A few bats flit overhead. |
+| **Moths and crawlers** | Moths loop round fires. Beetles and a centipede run along the foot of the walls. |
+| **Eyes in the dark** | A pair of eyes glints back from the dark, and is gone when a light or creature comes near. Scene configuration sets how often: Now and then (default), Often or Never. |
+| **Soot over torches** | The wall behind each fire light against a wall is blackened. |
+| **Pebbles underfoot** | A step on stone or earth now and then kicks a pebble ahead. |
+| **Dust from the ceiling** | A heavy creature's step shakes grit down around it. Also in rooms under a roof. |
+
+Moths can also come to one light on any map. See [[Fire and Lights]].
+
+## Features you place with a region
+
+Region configuration → Animater → **Underground** → **Cavern** holds one of these per region:
+
+| Cavern choice | What it does |
+|---|---|
+| **Mist on the floor** | Low mist hugs the floor and parts as you walk through it. |
+| **Glowing fungus** (green, blue, violet) | Clusters that breathe brighter and dimmer. Brushing past dims them for a few seconds. |
+| **Crystals** (amethyst, clear quartz, rose) | Grow from the region's walls, lit as they turn toward a nearby light. |
+| **Lava** | A black crust over molten rock. Lights the rock around it orange. |
+| **Cobwebs** | Hang in the corners and stir in the draft. Now and then a spider lowers itself. |
+| **Wet walls** | Water seeps down the walls and glistens. |
+| **Steam vents** | Steam breathes up from cracks and drifts off on the draft. |
+| **Bad air** | A sickly haze. Fires in it burn low, and their light reaches less far on every screen. |
+
+Other region fields:
+
+| Field | What it does |
+|---|---|
+| **Drips from the ceiling** | Water drips into a pool filling the region. **Drip pace:** Slow, Steady, Fast or Very fast. **Pool depth:** a puddle, a pool or deep water. A pool or deep water counts as a water floor for creatures walking through. |
+| **Open to the sky** | A hole in the ceiling, a shaft or a cave mouth. Weather reaches the floor as wet ground, puddles and snow, with daylight or moonlight falling in. Lightning can come down through it. Falling rain and snow, fog and cloud stay out of the room. |
+| **Opens to the outside** | A way out: stairs up, a cave mouth, an air shaft. The air flows toward it. Doors on the scene's edge standing open, and regions that lead elsewhere (teleport, change level), count without this. |
+| **Keep out** | Creatures that never come in. See [[Wildlife and Town Life]]. |
+
+A [region step](Region-Steps-and-Painted-Floors) can also switch most of these on during play.
+
+## Cave-ins and blasts (GM)
+
+**Cave-in** is a button in the Animater controls. Click where the ceiling comes down, and scroll to size it. Or use Region configuration → **Cave-in** → **Bring the ceiling down**. The view shakes, rocks fall, dust rolls out, and the rubble stays. **Clear rubble** takes it away, after asking you.
+
+**Energy blast** is also in the Animater controls. Pick a kind (fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind), scroll to size it and click. You get a flash, a shockwave, the energy and a mark left behind.
+
+Both are **a show only: no one is hurt**. Energy blasts are heavy on the graphics card for the few seconds they play.
+
+## Doors
+
+Bats or rats can burst through a door as it opens. See [[Windows and Doors]].
+
+## Settings
+
+| Setting | Everyone (GM) | My screen | Choices or range | What it does |
+|---|---|---|---|---|
+| **Drafts** | On | On | — | In an underground scene (or one with a region marked as open to the outside), the air flows through every open door toward the way out: dust streams with it, sparks are carried along, smoke drains out. Opening a door sends a gust that settles into a steady draft; a sealed room's air stands still. Drawn at Balanced quality or better. |
+| **Smoke in the air** | On | On | — | In an underground scene, the fires' smoke gathers in their rooms in slow rolling layers, lit by the fires, never through a wall or a shut door, and streams out through the open doors along the draft toward the way out. Drawn at Balanced quality or better. |
+| **Rats and bats** | On | On | — | In an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics), rats scurry along the walls, keeping out of the light and scattering from anyone who comes close, and a few bats flit high overhead. Drawn at Balanced quality or better. |
+| **Rat and bat sounds** | On | On | — | The rats' claws and squeaks, sharper when one bolts, and the bats' wings and chirps, quietly and a few at a time, only near enough to be heard, ringing in the room and muffled by walls. With Rats and bats on. |
+| **Moths and crawlers** | On | On | — | In an underground scene, moths loop round the fires, their shadows flicking over the floor, and beetles and a centipede run along the foot of the walls, freezing and darting off, keeping out of the light. On any other map, moths come to a light set to them (Light configuration → Animater → Moths: On). Drawn at Balanced quality or better. |
+| **Eyes in the dark** | On | On | — | In an underground scene, now and then a pair of eyes glints back from the dark at the edge of the view, blinks, and is gone when a light or a creature comes near. Drawn at Balanced quality or better. |
+| **Soot over torches** | On | On | — | In an underground scene, the wall behind each fire light standing against a wall is blackened with soot, spreading along it. Drawn at Balanced quality or better. |
+| **Pebbles underfoot** | On | On | — | In an underground scene, now and then a step on stone or earth kicks a pebble skittering ahead, bouncing and rolling to a stop. Drawn at Balanced quality or better. |
+| **Dust from the ceiling** | On | On | — | Under a ceiling (an underground scene, or a room under a roof), a heavy creature's step shakes grit and dust down around it, settling on the floor: more and wider the bigger it is. Drawn at Balanced quality or better. |
+| **Dripping water** | On | On | — | Where a region is marked as dripping (Region configuration → Drips from the ceiling), water drips into dark, glistening puddles, each drop sending out a ring. Drawn at Balanced quality or better. |
+| **Cavern mist** | On | On | — | Where a region is marked as mist (Region configuration → Cavern), low mist hugs the floor and drifts; walking through parts it, the trail closing slowly behind. Drawn at Balanced quality or better. |
+| **Glowing fungus** | On | On | — | Where a region is marked as glowing fungus (Region configuration → Cavern), clusters of small glowing caps grow on a faint web of threads, breathing slowly brighter and dimmer; brushing past dims them for a few seconds. Green, blue or violet. Drawn at Balanced quality or better. |
+| **Crystals** | On | On | — | Where a region is marked as crystals (Region configuration → Cavern), clusters of crystal grow out of its walls: dull in the dark, each face lit as it turns toward a nearby light, flashing when one lines up. Amethyst, clear quartz or rose. Drawn at Balanced quality or better. |
+| **Lava** | On | On | — | Where a region is marked as lava (Region configuration → Cavern), a black crust drifts in plates over molten rock glowing up through the cracks; bubbles burst, the rock around is lit orange, and the air shimmers over it (with Heat shimmer). Drawn at Balanced quality or better. |
+| **Cobwebs** | On | On | — | Where a region is marked as cobwebs (Region configuration → Cavern), dusty, torn webs hang in the corners of its walls and stir in the draft; now and then a spider lowers itself on a thread and climbs back. Drawn at Balanced quality or better. |
+| **Wet walls** | On | On | — | Where a region is marked as wet walls (Region configuration → Cavern), water seeps down the walls: a dark wet band at their foot, with runs out from it, glistening where the light catches it. Drawn at Balanced quality or better. |
+| **Steam vents** | On | On | — | Where a region is marked as steam vents (Region configuration → Cavern), steam breathes up from cracks in the floor, warm-lit, now and then puffing out in a burst, and drifts off on the draft. Drawn at Balanced quality or better. |
+| **Bad air** | On | On | — | Where a region is marked as bad air (Region configuration → Cavern), a sickly haze hangs, swelling and thinning, leaning down the draft; the fires in it burn low, their light reaching less far. Drawn at Balanced quality or better. |
+| **Light through openings to the sky** | On | On | — | In an underground scene, where a region is marked as open to the sky (Region configuration → Animater → Open to the sky: a hole in the ceiling, a shaft, a cave mouth), daylight falls in as a pool on the floor with a faint shaft of light and dust turning in it, away from the sun and longer when it is low; golden at dawn and dusk, silver moonlight at night. Nowhere else underground does the sun or moon reach. Drawn at Balanced quality or better. |
+| **Cave-ins** | On | On | — | The GM can bring a ceiling down (the Cave-in button in the Animater controls, scroll to size it; or Region configuration → Animater → Cave-in): the view shakes, rocks fall and bounce, dust rolls out on the air, and the rubble stays where it fell. Drawn at Balanced quality or better. |
+| **Energy blasts** | On | On | — | The GM can set off a blast of fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind (the Energy blast button in the Animater controls; scroll to size it): a flash, a shockwave bending the floor, the energy, and a mark left behind. A show only: no one is hurt. Heavy on the graphics card for the few seconds it plays. Drawn at Balanced quality or better. |
+
+The numbers of rats, bats, moths and crawlers are set per scene. See [[Wildlife and Town Life]].
+
+## See also
+
+[[Fire and Lights]] · [[Sounds and Voices]] · [[Scene and Region Options]]

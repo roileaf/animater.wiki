@@ -1,1 +1,57 @@
-Welcome to the animater wiki!
+# Animater
+
+Animater brings a Foundry VTT game to life. It plays automatic animations and sounds for spells, attacks and abilities, and it can add weather, moving water, lighting, shadows, wildlife and sound around them, all from your normal game workflow.
+
+It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has catalogs for **Pathfinder 2e, Starfinder 2e, D&D 5e, Daggerheart and Draw Steel**. PF2e has had the most live table testing.
+
+> **About this wiki.** It covers Animater **3.2.1**. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Nothing was tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
+
+## Start here
+
+| I want to… | Go to |
+|---|---|
+| Install it and see what it needs | [[Installation and Requirements]] |
+| Get my first animation playing | [[Getting Started]] |
+| Understand "Everyone" and "My screen" | [[How Settings Work]] |
+| Know what's on my screen as a player | [[For Players]] |
+| Fix something that isn't working | [[Troubleshooting and FAQ]] |
+| Look up any setting | [[Settings Reference]] |
+
+## Animations
+
+- [[The Animater Workspace]]: the main window and its pages
+- [[Spell and Action Animations]]: catalogs for spells, feats, actions, weapons, conditions and NPCs
+- [[Recipe Studio and Finishers]]: build your own animations and finishing moves
+- [[Looks and Tokenshade]]: conditions, auras and effects on the token's artwork
+- [[Combat Drama]]: damage lens, camera shake, kill-cam, flash screens
+
+## The world
+
+- [[Weather Panel]]: build a scene's weather, presets, fog, lightning and thunder
+- [[Storm Darkness]]: how dark storms get, and whether the rules notice
+- [[Snow and Wet Ground]]: lying snow, puddles, ice and the seasons
+- [[Sun Moon and Shadows]]: time of day, shadows, light through windows and trees
+- [[Water]]: still pools, rivers, rapids, waterfalls and the sea
+- [[Region Steps and Painted Floors]]: change the ground during play
+- [[Windows and Doors]]: windows that open, shutters and things behind doors
+- [[Fire and Lights]]: flames, smoke, sparks and held torches
+- [[Wildlife and Town Life]]: animals, birds, town life and old tracks
+- [[Caves and Underground]]: drafts, rats, fungus, cave-ins and more
+
+## Creatures and sound
+
+- [[Movement Effects]]: dust, prints, wakes, burrowing and idle breathing
+- [[Blood and Aftermath]]: blood on the floor, stuck arrows, flies and crows
+- [[Sounds and Voices]]: hit sounds, footsteps, acoustics and creature voices
+
+## Reference
+
+- [[Scene and Region Options]]: every Animater field on scenes, regions, walls, lights, tiles and tokens
+- [[Integrations]]: how it works with other modules
+- [[Performance and Quality]]: keeping it smooth on slower computers
+- [[Settings Reference]]: every setting, tab by tab
+
+## Help and links
+
+- [Report a bug or request a feature](https://github.com/roileaf/animater/issues)
+- [Releases](https://github.com/roileaf/animater/releases)

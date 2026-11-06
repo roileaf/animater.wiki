@@ -1,0 +1,78 @@
+# Recipe Studio and finishers
+
+## Recipe Studio
+
+A timeline editor for building your own animation or customizing a catalog entry. Saved recipes play automatically when **Play my own recipes automatically** is on, which it isn't by default.
+
+| Part | What it does |
+|---|---|
+| **Preview monitor** | Play, pause, stop, loop and scrub. |
+| **Tracks** | Caster, Flight, Target, Token motion, Sound, and Filters & scene, plus Teleport on a teleport recipe. Add stages with the track's **+** button. |
+| **Clips** | Drag to change timing, drag the right edge to trim, right-click to duplicate or delete. Clips snap to other clips and the playhead. Hold **Alt** to place freely. |
+| **Choreography** | Start a stage *With* or *After* another stage, or *At a set time*. Linked stages stay attached when timing changes. |
+| **Mute and solo** | Isolate tracks while previewing. |
+| **Stage inspector** | Choose assets, stage types and options. Visuals have previews, sounds a listen player and volume. |
+| **Recipe settings** | The **⚙** trigger chip: trigger, bound item, description, category and accent. |
+| **Table playback** | Try a private local preview, then **Play at table** to share it. |
+
+FXMaster particles can play in the preview monitor. FXMaster scene filters need **Play at table** to inspect them.
+
+### One animation for a whole strike type
+
+In **Recipe settings**, choose **Attack rolled** or **Damage rolled**, then **Applies to: All melee strikes** or **All ranged strikes**. A recipe's Applies to also lists the system's own categories, such as PF2e weapon groups or D&D 5e weapon types. A recipe for a specific item wins over a category, and a category wins over all melee or all ranged.
+
+### Teleport recipes
+
+A teleport recipe has a **Teleport** track with one stage. The token vanishes as it starts and reappears at the picked spot when it ends. Its length, **Gone for**, defaults to 0.5 seconds, and 0 means reappear at once. **Teleport look** in Recipe settings sets the departure and arrival effects, including your own media.
+
+### Your own media
+
+**Assets → Folder sources:** enter a source name, choose **Add folder**, and pick its folder. Animater indexes animations, images and sounds in it and its subfolders, without needing Sequencer's database. Sources are remembered per user. **Refresh** picks up new files, and **Remove** stops indexing without deleting anything.
+
+### Shortcuts
+
+**Space** play/pause · **Home/End** jump · **L** loop · **Ctrl+D** duplicate · **Delete** remove a clip · **Ctrl+S** save · **Ctrl+wheel** zoom the timeline
+
+### Sharing a recipe
+
+Right-click it on the Recipes or Finishers page:
+
+- **Copy share code** gives one line to paste into **Import** in another world. Several codes at once work too.
+- **Copy as macro** gives a script macro that imports it when a GM runs it.
+
+## Finishers
+
+The **Finishers** page holds your finishing moves. Design one in the studio or copy a preset such as Launch, Cleave, Burn to ash or Shatter.
+
+**Assign it** from either side: the finisher's **Applies to** list, or the Finisher dropdown on a catalog entry. It plays on a killing blow or on every successful use.
+
+**Finishers really move the token**, and the ending plays: it vanishes, stays as a Defeated body, or stays put. Unhide the token and remove Defeated to undo. It stays on the square where it landed. Player-side moves are written by the active GM.
+
+**Movement** is a keyframed path you draw: drag points on a grid and retime keyframes. At the table it's aimed away from the attacker and stopped at walls.
+
+**Token fragments** split the token's artwork into pieces drawn on every client while the token itself stays hidden. Presets: Slice in half, Bisect, Shatter into shards, Disintegrate, Sky launch, Ragdoll tumble, Vortex spiral, Pancake.
+
+**Players' finishers:** the GM gives finishers to players with **Available to**. Each player picks one per item, in PF2e Combater or through the API. That option shows only with PF2e Combater.
+
+**Slow-motion kill-cam**, if on, plays first, and the finisher waits for it. See [[Combat Drama]].
+
+## For developers
+
+```js
+const animater = game.modules.get("animater").api;
+await animater.play("Fireball", { source: canvas.tokens.controlled[0], targets: Array.from(game.user.targets) });
+await animater.preview("Fireball"); // local only
+animater.resolve(message);          // the recipe automatic playback would use, or null
+animater.handles(item);             // true when Animater would animate this item or message
+await animater.stop();
+animater.clearGroundMarks();
+await animater.importRecipes(code); // GM only
+```
+
+Hooks: `animater.preDispatch(event, recipe)` runs before automatic playback, and returning `false` claims the event. `animater.played(event, recipe)` runs afterwards.
+
+This section comes from the README and wasn't re-checked line by line against the code.
+
+## See also
+
+[[Spell and Action Animations]] · [[Looks and Tokenshade]] · [[Integrations]]

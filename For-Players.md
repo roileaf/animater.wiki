@@ -1,0 +1,37 @@
+# For players
+
+You don't have to set anything up. Whatever your GM has turned on just plays. This page covers what you can control yourself.
+
+## Your own settings
+
+Open **Configure Settings → Animater → Animater settings**. You'll see only what you can set for your own device. Nothing here affects anyone else.
+
+The ones people change most:
+
+| If… | Change this | Tab |
+|---|---|---|
+| The game runs slowly | **Animation quality (this device)** | Look & light |
+| Screen shake or flashing bothers you | **Camera shake on my screen**, **Screen tint on my screen**, **Lightning flash strength**, **Map distortion on my screen** | Motion, Floor & world |
+| Blood on the screen isn't for you | **Damage lens on my screen**, or set **Damage lens amount** to None. In the **Hit sounds** window, **Blood** set to Off also turns off the lens | Combat drama, Sound |
+| A heartbeat or dark edges distract you | **Heartbeat when hurt**, **Tunnel vision when hurt**, **Wounded view** | Combat drama |
+| The world is too loud | **River volume**, **Waterfall volume**, **Footstep sounds on my screen**, **Weather sounds on my screen** | Floor & world, Sound |
+| Thunder should play in both ears | **Thunder from the side it struck** | Floor & world |
+| Effects look wrong in general | **Faster animations (this device)** | Interface & performance |
+
+If your browser asks sites for reduced motion, camera shake, the damage lens, damage type effects and tunnel vision all start off for you. You can turn them back on.
+
+## Choose your immersion
+
+**Floor & world → Show and choose** opens a window of the features your GM has on. Click one to see it on the open scene, and untick what you don't want. It only changes what you see and hear.
+
+## Your own animations
+
+Press **Alt+Shift+A**, or the wand in the Token controls, to open your own Studio. You can build animations under **My animations** and browse **Assets**. Your GM reviews the animations you make: they appear on the GM's Recipes page for approval.
+
+## Windows
+
+If your character is within reach, you can click a window's control on the map, as with a door. See [[Windows and Doors]].
+
+## What you see can differ from your GM
+
+Animater draws much of what it shows separately on each screen. Your **Animation quality** and your **My screen** switches change what you see, so you and your GM may not see exactly the same thing. That's expected.
