@@ -50,7 +50,7 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 
 ## Wolves, balance and newcomers
 
-*New in 3.2.3, which isn't released yet. A wolf bringing down a deer, and the drag afterwards, haven't been seen in Foundry.*
+*New in 3.2.3, which isn't released yet. A wolf bringing down a deer, the haul afterwards and the return for a carcass haven't been seen in Foundry, and the details below are read from the code.*
 
 **Each screen runs its own animals.** So a hunt, a kill and the animal that replaces it aren't shared. One player may see a pack bring down a deer while another doesn't.
 
@@ -60,10 +60,11 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 
 - **Out by day and by night.** They need the same Outdoor life switch as the other animals, and room on the map.
 - **A pack walks in** from the edge of the map and keeps together behind its leader. It trots about and lies up now and then.
-- **They hunt deer.** When the leader is ready and a deer is within 8 squares, the pack gives chase for up to 6 seconds. Each wolf gets one try, with about a 2 in 5 chance of bringing the deer down. Deer are only out by day, so that's when hunts happen.
-- **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill drags it off the nearest map edge it can reach, and the rest follow. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
-- **When the carcass stays:** if the pack is walled in, is driven off while feeding or mid-drag, or the drag takes longer than 45 seconds, the carcass stays where it lies. Nothing removes it on a timer.
-- **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view.
+- **They hunt deer.** A hungry pack ranges toward the nearest deer, in no hurry. When the leader is ready and a deer is within 10 squares, the pack gives chase for up to 6 seconds. Each wolf gets one try, with about a 2 in 5 chance of bringing the deer down. Deer are only out by day, so that's when hunts happen. They don't hunt while 3 carcasses lie on the map.
+- **Stragglers:** a wolf more than 6 squares behind crosses water to catch up, and any left behind follow the pack off the map.
+- **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill hauls it off the nearest map edge with a clear line, and the rest follow. It goes round walls, and if it's still at it after 25 seconds it forces a straight way out, even through a wall. That's only the animal's path: nothing about the wall changes. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
+- **If the pack is driven off a carcass,** it comes back for it once things are calm and the leader is trotting again, and then hauls it away. If it can't get there after two tries, it forces a way. So a carcass doesn't lie for good while the pack is on the map, although nothing removes one on a timer.
+- **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view. A wolf keeps running only while someone is still close. **Wolves, deer and foxes** all stop after a few seconds, even if they've ended up on ground they'd normally avoid.
 - **Keeping them out:** there's no Wolves tick under Keep out. Wolves go by the **Foxes** tick.
 
 ### Squirrels and snakes
@@ -72,7 +73,7 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 
 Unlike wolves, **both start at the usual amount**, so any scene with Outdoor life on has about 3 squirrels and 1 snake unless you change it. Set them to None in the Animals panel or Scene configuration → Animater → **Creatures**, where each has an amount and a size. Quiet, Usual and Lively do change them. You can also place both by hand.
 
-**Squirrels** forage in quick bursts near a tree, and are out by day. When a token comes within 3 squares, or on a noise, one races to the nearest tree and hides under it for 8 to 25 seconds before coming back out.
+**Squirrels** forage in quick bursts near a tree, and are out by day. When a token comes within 3 squares, or on a noise, one races to the nearest tree and hides under it for 8 to 25 seconds. It comes back out on a side with nobody within 3 squares, and won't bolt back from a token on the way out, though a noise still sends it racing.
 
 - **Trees have to be tiles.** Only trees drawn as tiles count. On a map whose trees are painted into the picture, a squirrel can't hide, so it bolts about 6 squares away instead.
 - A tree inside a region with the **Rabbits** Keep out doesn't count as cover.
@@ -96,7 +97,7 @@ A map only gets what its open ground has room for, however high the amounts are 
 
 ### Newcomers
 
-A rabbit or deer that gets caught is replaced in a while by another walking in from the map's edge. For a rabbit it's 45 to 120 seconds, and for a deer 60 to 150 seconds after the kill. If there's no clear way in, it tries again 20 seconds later.
+A rabbit or deer that gets caught is replaced in a while by another walking in from the map's edge. For a rabbit it's 45 to 120 seconds. Every rabbit taken is replaced, one at a time, 20 to 60 seconds apart when several are owed. For a deer it's 60 to 150 seconds after the kill. If there's no clear way in, it tries again 20 seconds later.
 
 ## The Animals panel
 
@@ -253,15 +254,19 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt`, `drag`, `away` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a light within 2.5. Lights come from `wildLamps`: not carried, not under a ceiling, and at most the 2 nearest the view's middle, so which lights count differs by screen. These values have been retuned during 3.2.3, so treat them and the other tuning values here as still moving until release. Keep out and walkable ground use `ok('foxes', x, y)`.
 
-**Hunting.** Only the leader starts one, when its `wait` runs out, `full` is 0 and a deer is within 8 squares. A hunt ends past 6 s. In the `field-life.mjs` tick each wolf gets one try per hunt within 1 square, with `Math.random() < 0.4`. On a kill the deer's mode is `dead`, the wolf that made it moves to the front of the array and so becomes the leader, and every wolf gets `mode: 'rest'`, `wait: 45` and `full: 240`. `prey2` is empty unless deer are showing (`alpha > 0.01`), so wolves can't hunt when deer are in.
+**Hunting.** Only the leader starts one, when its `wait` runs out, `full` is 0 and a deer is within 10 squares. Until then, a hungry leader turns its `want` slowly toward the nearest deer. A hunt ends past 6 s. In the `field-life.mjs` tick each wolf gets one try per hunt within 1 square, with `Math.random() < 0.4`. On a kill the deer's mode is `dead`, the wolf that made it moves to the front of the array and so becomes the leader, and every wolf gets `mode: 'rest'`, `wait: 45` and `full: 240`. `prey2` is empty unless deer are showing (`alpha > 0.01`) and fewer than 3 carcasses lie, so wolves can't hunt or range otherwise.
 
-**The drag.** `packFeeds` is 12 to 20 s. When it runs out with the leader still resting, `edgeExit` in `wildlife.mjs` looks for a point `grid * 1.2` past the nearest edge with no wall on the way, trying edges nearest first. If there is one, every wolf gets `mode: 'drag'`, `pulling` on the first only, and a shared `back` of 90 to 180 s. The carcass follows the puller each frame, about 0.75 squares ahead of it, and is removed when the puller reaches `away`. If the puller stops dragging, `kill` clears and the carcass stays, with no timer on it. A drag gives up at 45 s. Followers whose leader leaves the drag go back to trotting. Past `back`, `edgeArrival` brings them in again.
+**Running.** Past 3.2 s of `flee`, a wolf keeps going only while there's danger, and on ground it would avoid for up to 3 more turns, counted by `ranOn`. `deerStep` and `foxStep` use the same count, at 3.8 s and 2.6 s. Followers set `wading` past 6 squares from their place, which skips the ground check but not walls.
+
+**The drag.** `packFeeds` is 12 to 20 s. When it runs out with the leader still resting, `edgeExit` in `wildlife.mjs` looks for a point `grid * 1.2` past the nearest edge with a clear line, trying edges nearest first, else the nearest edge anyway. Every wolf gets `mode: 'drag'`, `pulling` on the first only, and a shared `back` of 90 to 180 s. `round` steers round walls, keeping to one side. Past 25 s, `forcing` ignores `blocked`. The carcass follows the puller each frame, about 0.75 squares ahead of it, and is removed when the puller reaches `away`. If the puller stops dragging, `kill` clears and the carcass stays, with no timer on it. A drag gives up at 120 s. Followers whose leader leaves the drag go back to trotting, and any whose leader is `away` follow it out. Past `back`, `edgeArrival` brings them in again.
+
+**Going back for a carcass.** Every 8 to 20 s (`fetchIn`), with no feeding due and the leader in `trot`, it picks a carcass. Within 1.5 squares the pack rests and `packFeeds` is 3 to 6 s, leading to another haul. Otherwise the leader walks there as `arrive`, and `left.tries` above 2 sets `clear: Infinity`, which ignores walls.
 
 **`balancedLife`** in `wildlife.mjs`: `room` is `Math.round(squares / 20)`, clamped to 6 to 24. It caps wolves at 5, foxes at 2, deer at 8, songbirds at 12 and crows at 8. When rabbits and deer exceed what's left, both scale down, keeping at least 1 of each asked for. `left` never goes below 2. Before the caps, `wildNumbers` in `main.mjs` asks for `Math.round(3 * many.wolves)` wolves, with at least 25 open spots. The panel's amounts use `creatureAmount`, whose hint gives few as half, more as twice and many as three times.
 
-**`edgeArrival`** tries 12 random open spots, and keeps the one nearest an edge with no wall on the way. It starts `grid * 0.6` off the map. It returns null if there's no way, and the caller retries after 20 s. A pack with no way in starts near one spot on the map instead.
+**`edgeArrival`** tries 12 random open spots, and keeps the one nearest an edge with no wall on the way. It starts `grid * 0.6` off the map. It checks the line from just inside the edge, and returns a small `clear` distance so a newcomer can cross the map's boundary. It returns null if there's no way, and the caller retries after 20 s. A pack with no way in starts near one spot on the map instead.
 
-**Replacements.** `spareIn` is 45 to 120 s for a rabbit. For a deer, `deerIn` is 60 to 150 s from the kill. Nothing is saved or sent: this all runs on each client.
+**Replacements.** `spareIn` is 45 to 120 s for a rabbit, and `spareOwed` counts each one taken, so further ones follow 20 to 60 s apart. For a deer, `deerIn` is 60 to 150 s from the kill. Nothing is saved or sent: this all runs on each client.
 
 **Placed wolves** come through `add` with `newWolf`, at the end of the array, and start trotting, not walking in. They skip `balancedLife`.
 
@@ -271,7 +276,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Rendering.** Nothing new: CPU-moved sprite and shadow pairs from canvas art painted once, on the same floor layer as deer and foxes in `field-life.mjs`. Squirrels have 2 coats, snakes 2. A hiding squirrel or an unshown snake is hidden, but keeps stepping.
 
-**`squirrelStep`** is pure, with modes `forage`, `dash`, `race` and `hide`. Danger is a heard noise or anyone within 3 squares. `trees` comes from `sunlitTiles().tree` in `main.mjs`, each `{ x, y, r }`, without those kept out by the Rabbits tick. With no trees, the target is 6 squares away from the danger. A placed squirrel takes the nearest tree.
+**`squirrelStep`** is pure, with modes `forage`, `dash`, `race` and `hide`. Danger is a heard noise or anyone within 3 squares, though `emerging` ignores a nearby token until it's out. On leaving `hide` it picks a random side, and tries again after 1.5 to 4 s if anyone is within 3 squares of that spot. `trees` comes from `sunlitTiles().tree` in `main.mjs`, each `{ x, y, r }`, without those kept out by the Rabbits tick. With no trees, the target is 6 squares away from the danger. A placed squirrel takes the nearest tree.
 
 **`snakeStep`** is pure, with modes `lie`, `slide` and `flee`. Danger is a heard noise or anyone within 2 squares. It flees for at least 2.5 s.
 
