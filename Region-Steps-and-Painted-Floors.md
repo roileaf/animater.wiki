@@ -21,6 +21,10 @@ After its own list, each floor adds what any floor can become, such as Bloodied,
 
 ## The right-click menu
 
+![Right-click menu on a water region, listing steps and water options](images/region-steps-menu.png)
+
+*The menu on a water region. It scrolls: the rest of the list, and **Edit steps…** below, are out of view.*
+
 | Choice | What it does |
 |---|---|
 | **The steps** | Click to move to one. The menu shows where you are, and "Walks as…" when a step changes what the floor walks as. |
@@ -43,6 +47,10 @@ Water regions have more. See [[Water]].
 
 For each step you set its name, its **look on the floor**, what it **walks as** (its footsteps, sounds and prints), and the **effect it switches on**.
 
+![Steps editor listing steps with look, walks as and effect](images/region-steps-editor.png)
+
+*The steps editor for a water region.*
+
 | Field | Choices |
 |---|---|
 | **Look on the floor** | As painted; weather and wear (Wet, Frozen solid, Snowed over, Frost, Slush, Flooded and more); Blood, Dried blood, Bones; Moss, Vines, Flowers, Blight; Arcane glow, Consecrated, Cursed, Dead magic, Electrified; Burnt, Burning, Ash, Oil, Acid, Poison, Boiling, Red-hot, Lava cracks |
@@ -56,7 +64,7 @@ For each step you set its name, its **look on the floor**, what it **walks as** 
 
 ![Region configuration with the Edit steps button](images/region-keep-out-and-steps.png)
 
-*The Edit steps button in Region configuration. The right-click menu, the editor and the floor looks aren't pictured.*
+*The Edit steps button in Region configuration. The floor looks themselves aren't pictured.*
 
 ## Painted floors
 

@@ -17,6 +17,10 @@ A hit throws blood on the floor, away from the attacker and shaped by the wound,
 
 All three buttons are in the Animater controls. Splat and Bake are GM only.
 
+![A patch of red blood and small drops on grass](images/demo-blood.jpg)
+
+*Blood from a hit, on grass. This is an on-screen example from Choose your immersion.*
+
 ## Blood and the world
 
 - **Rain washes it away:** about three minutes of game time in hard rain, far longer in a drizzle. Never under a roof.
@@ -36,6 +40,10 @@ Token configuration → **Animater blood colour** overrides one token: Use creat
 
 **With Splatter active, Splatter decides the colours instead.** Its Blood Sheet takes over the creature types, and **Splatter: blood follows the damage** hands the floor's blood to Splatter. See [[Integrations]].
 
+![Blood colours window listing creature types with colours](images/blood-colours.png)
+
+*The Blood colours window. Struck-out types, such as Construct and Ooze, are set to No blood.*
+
 ## Ground marks
 
 Fire, frost, acid and other elemental hits leave a fading mark on the floor. A new mark on an older one can react: fire on frost puffs steam, lightning on acid arcs to the creatures in it.
@@ -54,6 +62,10 @@ game.modules.get("animater").api.clearGroundMarks()
 - **Bodies draw flies and crows:** after a while a body on the map draws flies, and out of doors by day crows come down (a vulture for a big one). They scatter when anyone comes near. Not for bloodless creatures.
 
 Neither is saved.
+
+![A crow beside dark dried blood, with an arrow in the floor at lower right](images/demo-aftermath.jpg)
+
+*A crow by dried blood, with an arrow in the floor at lower right. This is an on-screen example from Choose your immersion, and it's fast-forwarded: in play the flies take half a minute and the crows a few.*
 
 ## Settings
 

@@ -8,6 +8,8 @@ Spell and weapon sounds come from the packs you install: **GGG**, **PSFX**, **So
 
 Weapon hits also sound like what they land on: metal armour, leather, flesh, a spider's shell, stone, a magical ward. The full table is in the [[Settings Reference]].
 
+![Hit sounds window with world and device settings](images/hit-sounds.png)
+
 ## Rooms and walls
 
 Sounds echo to fit the space, worked out from the walls: dry outdoors, tight in small rooms, ringing in halls. The edge of the canvas counts as open, not as a wall.

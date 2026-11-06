@@ -16,6 +16,10 @@ Animater works out where the sun and moon are and casts shadows from them. All o
 
 **Shadow strength** (0% to 100%) sets how dark the shadows are.
 
+![Sun window with a dial, day ruler, Shadow strength and Time of day from](images/sun-dial.png)
+
+*The world's Sun window, set to Time of day in a test world. A scene's own version adds a World default button.*
+
 ### Which calendar tells the time
 
 The **Sun and time of day** window chooses the clock: **Automatic** (Calendaria, else Simple Calendar Reborn, else Foundry's clock), Calendaria, Simple Calendar Reborn, or Foundry's own clock. With no clock, sunrise is 06:00 and sunset 18:00.
@@ -23,6 +27,10 @@ The **Sun and time of day** window chooses the clock: **Automatic** (Calendaria,
 ### The moon
 
 **Moonlight** tints the map silver-blue at night and casts faint shadows, by how much of the moon is lit: bright at full, nothing at new. It needs Calendaria or Simple Calendar Reborn for the phase.
+
+![Sun and shadows row open in the Choose your immersion window](images/immersion-sun-row.png)
+
+*To see shadows on your own scene, click **Sun and shadows** in Choose your immersion. This picture shows only the window, not the shadows.*
 
 ## Colour at dawn and dusk
 

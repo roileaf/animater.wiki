@@ -38,6 +38,10 @@ Animater does a lot, and not every table wants all of it. Open **Animater settin
 
 The window also asks once after an update that brings a new feature.
 
+![Choose your immersion window with a ticked list of features](images/immersion-window.png)
+
+*The window as a GM sees it. The list scrolls: there are more features below these.*
+
 ## 5. Make the scene yours
 
 Some features are per scene or per region, and several are **off until you turn them on**:

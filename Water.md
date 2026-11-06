@@ -27,6 +27,10 @@ Pick these from the region's right-click menu, under **Water**.
 | **Waterfall** | Water drops into a pool, with foam and rings where it lands. It's as loud as its stream is strong. Set to Swift. Nothing lives on it. | **Flows toward**. With the wind, it takes the nearest compass direction and turns only when the wind really turns. |
 | **Sea** | Waves swing round to the shore, crowd in the shallows and arrive in sets. | **Waves toward**: a compass direction, or With the wind |
 
+![Right-click menu on a water region, set to River](images/region-steps-menu.png)
+
+*The right-click menu on a test region set to River. The water itself isn't pictured.*
+
 Choices in the right-click menu for a water region:
 
 | Choice | What it does |
@@ -41,7 +45,7 @@ Choices in the right-click menu for a water region:
 
 ![Region configuration, Floor and water section](images/region-floor-and-water.png)
 
-*The Floor and water section of Region configuration. The right-click menu and the water itself aren't pictured.*
+*The Floor and water section of Region configuration.*
 
 ## The older checkboxes: "This is the sea" and "This is a waterfall"
 
