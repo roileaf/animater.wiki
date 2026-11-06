@@ -6,13 +6,17 @@ A timeline editor for building your own animation or customizing a catalog entry
 
 ![Recipes page listing saved recipes](images/workspace-recipes.png)
 
-*The Recipes page, where you open a recipe in the studio. The studio itself and the Finishers page aren't pictured.*
+*The Recipes page, where you open a recipe in the studio. The Finishers page and the finisher editor aren't pictured.*
+
+![Recipe studio with a preview monitor, stage settings and a timeline](images/recipe-studio.png)
+
+*The studio, open on a saved recipe.*
 
 | Part | What it does |
 |---|---|
 | **Preview monitor** | Play, pause, stop, loop and scrub. |
-| **Tracks** | Caster, Flight, Target, Token motion, Sound, and Filters & scene, plus Teleport on a teleport recipe. Add stages with the track's **+** button. |
-| **Clips** | Drag to change timing, drag the right edge to trim, right-click to duplicate or delete. Clips snap to other clips and the playhead. Hold **Alt** to place freely. |
+| **Tracks** | Source, Flight, Target, Token motion, Sound, Tokenshade, and Scene & overlays, plus Teleport on a teleport recipe. Add stages with the track's **+** button. |
+| **Clips** | Drag to change timing, drag the right edge to trim, right-click to duplicate or delete. Clips snap to other clips and the playhead. A linked clip stays linked and shifts its offset, and holding **Alt** unlinks it. |
 | **Choreography** | Start a stage *With* or *After* another stage, or *At a set time*. Linked stages stay attached when timing changes. |
 | **Mute and solo** | Isolate tracks while previewing. |
 | **Stage inspector** | Choose assets, stage types and options. Visuals have previews, sounds a listen player and volume. |
@@ -32,6 +36,10 @@ A teleport recipe has a **Teleport** track with one stage. The token vanishes as
 ### Your own media
 
 **Assets → Folder sources:** enter a source name, choose **Add folder**, and pick its folder. Animater indexes animations, images and sounds in it and its subfolders, without needing Sequencer's database. Sources are remembered per user. **Refresh** picks up new files, and **Remove** stops indexing without deleting anything.
+
+![Media library with animation families, filters and a preview](images/workspace-media-library.png)
+
+*The Media library, the **Assets** page, opened while choosing art for a stage. The numbers depend on the packs installed.*
 
 ### Shortcuts
 

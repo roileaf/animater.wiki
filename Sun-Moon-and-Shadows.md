@@ -77,6 +77,10 @@ Tile configuration → Animater decides for one tile.
 | **Leaves** | Auto, Sparse, Medium, Dense | By its name (a birch, willow or palm is sparse; an oak, pine or fir dense), else by the gaps in its picture. |
 | **Height** | A number, or Auto | A roof is as tall as its level's storey. A tree goes by its name: an oak or pine 30 ft, a bush or hedge 6 ft, other trees 25 ft. |
 
+![Animater section of Tile configuration: Sunlight, Leaves and Height](images/tile-config-animater.png)
+
+*The Animater section of Tile configuration, on a tile set to Roof.*
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |

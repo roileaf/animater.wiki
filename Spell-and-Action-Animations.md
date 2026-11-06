@@ -28,6 +28,16 @@ You can also preview any entry, adjust its token motion, sounds and volume from 
 
 *The PF2e spell catalog. No animation is playing in this picture.*
 
+The other catalogs work the same way. The numbers on these pages are from one PF2e test world, so yours may differ.
+
+![PF2e active feat catalog](images/workspace-feats.png)
+
+*Feats.*
+
+![PF2e NPC ability catalog with its three switches](images/workspace-npc-abilities.png)
+
+*NPC abilities. The three switches here are the same as the settings below, and **Leave out** skips one ability.*
+
 ## Systems
 
 | System | Notes |

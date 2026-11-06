@@ -43,3 +43,8 @@ Multiplayer playback has also had less testing than single-table PF2e use.
 ## If something is missing
 
 The workspace shows a warning at the top of every page if Sequencer isn't ready or JB2A is missing, with a button to its Setup page. More in [[Troubleshooting and FAQ]].
+
+![Setup page with Sequencer, JB2A and system checks](images/workspace-setup.png)
+
+*The Setup page when everything is in place. The versions shown are from one test world.*
+

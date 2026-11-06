@@ -50,6 +50,10 @@ Scene configuration → **Climate** can force this: From the weather and floor (
 
 Token configuration → Appearance → **Animater movement sounds** offers per-token gait, body and flight overrides, or silent movement. Contact and body volume and pitch, weight and bass volume, and camera tremor strength are independent (1 is the default, 0 off, up to 2). **Play four steps** previews your choices on any floor. It plays only on your device and moves no token. Save Token Configuration to apply them.
 
+![Animater fields on Token configuration, ending in Animater movement sounds](images/token-config-animater.png)
+
+*The Animater fields on Token configuration's Appearance tab, with **Animater movement sounds** collapsed at the bottom.*
+
 ## The ruler
 
 Foundry highlights every square a token moves through, which hides what it leaves behind. **Walked path highlight** fades the squares already walked. Set it to *As Foundry draws it* to leave Foundry's highlight alone.

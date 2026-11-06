@@ -23,6 +23,16 @@ Persistent looks follow a token while the native condition or effect is active, 
 - **Subtle effects, conditions and auras** draws them all smaller, fainter and calmer. Attack, spell and one-time animations, and your own recipes, are unchanged.
 - **Lasting condition animations (this device)** lets each player show them always, on application and at the creature's turn, or only on application.
 
+Each conditions and effects catalog has a **Lasting animation** choice: Stay while active, Play once, then fade, or Play once and at turn start. The conditions catalog also has a **Condition look** switch. The numbers on these pages are from one PF2e test world, so yours may differ.
+
+![PF2e condition catalog with Condition look and Lasting animation](images/workspace-conditions.png)
+
+*Conditions.*
+
+![PF2e effect catalog with Lasting animation](images/workspace-effects.png)
+
+*Effects.*
+
 ## Auras
 
 **Aura style** chooses how an aura's reach is drawn:

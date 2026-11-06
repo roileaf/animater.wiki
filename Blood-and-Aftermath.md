@@ -44,6 +44,10 @@ Token configuration → **Animater blood colour** overrides one token: Use creat
 
 *The Blood colours window. Struck-out types, such as Construct and Ooze, are set to No blood.*
 
+![Animater blood colour field on Token configuration](images/token-config-animater.png)
+
+*Animater blood colour on Token configuration.*
+
 ## Ground marks
 
 Fire, frost, acid and other elemental hits leave a fading mark on the floor. A new mark on an older one can react: fire on frost puffs steam, lightning on acid arcs to the creatures in it.

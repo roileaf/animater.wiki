@@ -39,6 +39,10 @@ An attacking creature now and then grunts, snarls or roars. A hurt one now and t
 
 **On PF2e with PF2e Creature Sounds active**, that module voices them instead. Its first choice is *Use PF2e Creature Sounds*. Picking an Animater voice mutes that module for the token's actor, and going back restores its sound set.
 
+![Animater creature voice with Attack, Hurt and Death buttons](images/token-config-animater.png)
+
+*Animater creature voice on Token configuration, shown with PF2e Creature Sounds active.*
+
 ### Your own voice folder
 
 **Creature voices from my own folder** points at a folder in your Data folder. Each sub-folder is one voice, filed by its name (Huge Dragon, orc, banshee, Crow…), with `attack`, `hurt` and `death` folders holding the takes.

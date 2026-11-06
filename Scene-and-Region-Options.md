@@ -102,9 +102,13 @@ As GM with tokens selectable, a quick right-click on a region with a floor. See 
 
 **Flame, Fire, Flame size, Moths, Soot, Smoke, Heat haze, Chimney smoke.** See [[Fire and Lights]].
 
+![Animater section of Light configuration](images/light-config-animater.png)
+
 ## Tile configuration
 
 **Sunlight, Leaves, Height.** See [[Sun Moon and Shadows]].
+
+![Animater section of Tile configuration](images/tile-config-animater.png)
 
 ## Token configuration
 
@@ -117,5 +121,7 @@ As GM with tokens selectable, a quick right-click on a region with a floor. See 
 | **Animater blood colour** | Appearance | Creature type, No blood or a colour. Splatter decides when active. |
 | **Animater creature voice** | Appearance | See [[Sounds and Voices]]. |
 | **Animater movement sounds** | Appearance | See [[Movement Effects]]. |
+
+![Animater fields on Token configuration](images/token-config-animater.png)
 
 These work on a placed token and on its actor's prototype token.

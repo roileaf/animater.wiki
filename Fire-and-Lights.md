@@ -19,6 +19,10 @@ The same options are on each light: Light configuration → Light Animation → 
 | **Heat haze** | Auto, On, Off | The heat shimmer over it. |
 | **Chimney smoke** | Auto, On, Off | A hearth in a room smokes from the roof above it while the roof is drawn. On always smokes above the roofs, like a forge. Off never. |
 
+![Animater section of Light configuration](images/light-config-animater.png)
+
+*The Animater section of Light configuration, with test values.*
+
 ## Fire on creatures
 
 A creature whose own light burns holds a small burning torch in its square, or carries a hanging lantern. A creature lit by a Light spell has an orb floating at its shoulder. In each case its light comes from what it holds.

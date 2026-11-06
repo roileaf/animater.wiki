@@ -10,6 +10,10 @@ Any of these work:
 
 A GM whose table plays nothing automatically yet starts on the **Setup** page, where the catalogs are turned on.
 
+![Setup page headed Ready for the table](images/workspace-setup.png)
+
+*The Setup page, with each requirement checked. The left-hand list is collapsed to icons here.*
+
 ## 2. Turn on some animations
 
 **Automatic playback is off until you enable it.** Open a catalog in the left-hand list (Spells, Feats, Weapons and so on), then either:

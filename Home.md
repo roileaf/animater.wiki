@@ -6,7 +6,7 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 
 > **About this wiki.** It covers Animater **3.2.2**. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
 >
-> **About the pictures.** They are real captures from a PF2e test scene, limited to what could be reached without changing the world. So they mostly show windows and forms, plus a few on-screen examples. Many features aren't pictured in action, and some pages have no picture yet.
+> **About the pictures.** They are real captures from a PF2e test scene, limited to what could be reached without changing the world. So they mostly show windows, forms and workspace pages, plus a few on-screen examples. Many features aren't pictured in action, and some pages have no picture yet.
 
 ## Start here
 

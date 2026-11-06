@@ -45,6 +45,10 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 
 *A test world's window: values shown may differ from the defaults.*
 
+![Flash screens page with title card previews and on-off switches](images/workspace-flash-screens.png)
+
+*The Flash screens page. Screens are grouped by when they play, and each has an on-off switch.*
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |

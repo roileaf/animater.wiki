@@ -29,6 +29,18 @@ The left-hand list has these, grouped:
 
 Players get a shorter list: **My animations**, **Assets** and **Activity**.
 
+![Setup page headed Ready for the table, with Sequencer, JB2A and system checks](images/workspace-setup.png)
+
+*The Setup page, with the left-hand list collapsed to icons.*
+
+![Creature showcase page with Boss entrance options](images/workspace-creature-showcase.png)
+
+*The Creature showcase, on a scene with no NPC tokens, so its creature list is empty.*
+
+![Flagged looks page with nothing flagged](images/workspace-flagged.png)
+
+*The Flagged page, with nothing flagged yet. It explains how to flag a look.*
+
 ## The Animater controls
 
 GMs have their own group in the left-hand scene controls, on the token layer, so tokens stay selectable with it open.
