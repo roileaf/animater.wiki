@@ -56,6 +56,14 @@ Choices in the right-click menu for a water region:
 - **Narrow holes** stay clear in every painted region look, not only water. See [[Region Steps and Painted Floors]].
 - **Waves** are cut off at a small hole and carry on past it, as if running under it. A hole only makes a shore when it's several squares across.
 
+## Small seas
+
+*New in 3.3.3, which isn't released yet. Read from the code, not tested live.*
+
+- **Without a beach,** a sea's waterline runs along the region's edge rather than a rounded line inside it. This holds for a sea of any size.
+- **Narrow water,** up to about a dozen squares across, has its shore and shallows scaled to the distance from its middle to its nearest shore, so its middle no longer reads as shallows. It has fewer wave fronts and little breaking surf. A side along the map's edge doesn't count as a shore.
+- **Wider seas with a beach** look as they did.
+
 ## Docks, bridges and rafts
 
 *New in 3.3.3, which isn't released yet. Read from the code, not tested live.*
@@ -167,7 +175,13 @@ One quad mesh per region with a custom fragment shader. Nothing is rebaked per f
 
 **Edges and holes (new in 3.3.2).** A blur spreads past a region's edge and over any hole narrower than itself. So with a floor texture (`spec.bed`), `heldInside` gives each point of the mask's red the lesser of the blurred shape and one blurred by 1 px, and returns `peak`, the most any point holds. Without a texture the two shapes are the same. The output alpha is now `smoothstep(uPeak * 0.4, uPeak * 0.7, mask.r)`, where it was `smoothstep(0.0, 0.5, mask.r)`, for all moving water, so a narrow stream that never reaches full still shows.
 
-Only red is held. Green and the sea's blue are still blurred, by 0.36 and 1.5 squares, so a hole narrower than those blurs barely changes them. That's why waves run on as if under a small hole, and a hole needs several squares to make a shore. *The module gives no exact width, and this wasn't run.*
+Only red is held. Green and the sea's blue are still blurred, by 0.36 and at most 1.5 squares, so a hole narrower than those blurs barely changes them. That's why waves run on as if under a small hole, and a hole needs several squares to make a shore. *The module gives no exact width, and this wasn't run.*
+
+**Small seas (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `shoreFits` draws the sea at `min(0.05, 256 / longest side)` and `deepestInside` runs a two-pass distance transform over it, giving the distance from its middle to its nearest shore, at least 0.3 squares. Sides on the map's edge aren't shore, and regions standing over the water are.
+
+`seaBlurs` turns that `middle` into `shore: min(1.5 squares, middle * 0.5)` and `deep: min(3.5 squares, middle * 0.6)`. `uFronts` is `deep / 3.5 squares`. It multiplies the wave phase, and `smoothstep(0.2, 0.8, uFronts)` scales the surf crest and the bore. Worked out from those numbers, for an even strip of water: everything is full size from about 11.7 squares across, surf is at full strength from about 9.3, and there's none below about 2.3.
+
+Without a beach, the waterline reads `mask.g`, blurred by 0.36 squares, instead of `mask.b`. `seaShore`, which painted looks use for the sea clip, takes the same blurs.
 
 **Stands over water (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. `shapeOf` erases them with `destination-out`, the blur still applying, in every shape: mask, bank, shore and flow. So they behave as holes do, and the elevation isn't looked at. The cuts are part of the rebuild key.
 
