@@ -51,6 +51,7 @@ Choices in the right-click menu for a water region:
 
 *New in 3.3.2, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.*
 
+- **Soft edge,** *new in 3.3.3 and not released yet,* can be turned off for a hard edge along the region's own line. See [[Region Steps and Painted Floors]]. A sea with a beach still has its wandering waterline.
 - **Moving water with a floor texture** stops at the region's edge and leaves holes clear, such as one left for a pier or boats. It used to spill past the edge and cover them, and **Edge softness** can no longer carry it out.
 - **Painted water that isn't moving** reaches nearer its edge.
 - **Narrow holes** stay clear in every painted region look, not only water. See [[Region Steps and Painted Floors]].
@@ -176,6 +177,8 @@ One quad mesh per region with a custom fragment shader. Nothing is rebaked per f
 **Edges and holes (new in 3.3.2).** A blur spreads past a region's edge and over any hole narrower than itself. So with a floor texture (`spec.bed`), `heldInside` gives each point of the mask's red the lesser of the blurred shape and one blurred by 1 px, and returns `peak`, the most any point holds. Without a texture the two shapes are the same. The output alpha is now `smoothstep(uPeak * 0.4, uPeak * 0.7, mask.r)`, where it was `smoothstep(0.0, 0.5, mask.r)`, for all moving water, so a narrow stream that never reaches full still shows.
 
 Only red is held. Green and the sea's blue are still blurred, by 0.36 and at most 1.5 squares, so a hole narrower than those blurs barely changes them. That's why waves run on as if under a small hole, and a hole needs several squares to make a shore. *The module gives no exact width, and this wasn't run.*
+
+**Soft edge off (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `stepEdge` returning 0 sets `hard`, and the mask's red and the sharp shape are drawn with no blur. The mask's scale still limits how fine the line is. A beach's `seaEdge` reads `mask.b`, which isn't changed, and `uSoft` at 0 only leaves the base width of its fade, so that waterline stays uneven.
 
 **Small seas (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `shoreFits` draws the sea at `min(0.05, 256 / longest side)` and `deepestInside` runs a two-pass distance transform over it, giving the distance from its middle to its nearest shore, at least 0.3 squares. Sides on the map's edge aren't shore, and regions standing over the water don't change it.
 
