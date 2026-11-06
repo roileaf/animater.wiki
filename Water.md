@@ -89,6 +89,7 @@ A region with **Casts a shadow** on throws a shadow on moving water under it. Th
 - **Several regions over one water** each keep their own type, softness of edge and darkness. Soft patterns inside the shadows are shared, at the softest of them.
 - **Casts a shadow without Stands over water** shades the water but doesn't hide it.
 - **A painted dock:** the water runs a little under its edge, so no gap shows.
+- **Posts** can stand in moving water, with ripples round them. See [[Region Steps and Painted Floors]].
 
 ## The older checkboxes: "This is the sea" and "This is a waterfall"
 

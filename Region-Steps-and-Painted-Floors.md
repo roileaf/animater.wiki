@@ -39,7 +39,7 @@ After its own list, each floor adds what any floor can become, such as Bloodied,
 | **Animal sounds** | Sounds of animals inside this region. |
 | **Dripping sound** | A dripping region that isn't water. |
 | **Stands over water** | *New in 3.3.3, not yet on the Foundry listing.* A region whose floor isn't water: a dock, a bridge or a raft. See [[Water]]. |
-| **Casts a shadow**, **Its shadow**, **Shadow softness**, **Shadow darkness** | *New in 3.3.4, not released yet.* A region whose floor isn't water. See [Casting a shadow](#casting-a-shadow). |
+| **Casts a shadow**, **Its shadow**, **Shadow softness**, **Shadow darkness**, **Posts** | *New in 3.3.4, not released yet.* A region whose floor isn't water. See [Casting a shadow](#casting-a-shadow). |
 | **Edit steps…** | Opens the editor below. |
 
 Water regions have more. See [[Water]].
@@ -82,6 +82,30 @@ Any other floor is Solid. A region keeps one choice per floor, so changing its f
 
 - **Type** is **Its shadow**, in the right-click menu and in Region configuration.
 - **Shadow softness** (0% to 100%, usually 0%) and **Shadow darkness** (10% to 90%, usually 45%) are in the right-click menu only. A region has one of each, whichever floor it's on.
+
+### Raised floors
+
+*New in 3.3.4, which isn't released yet. Read from the code, not tested live.*
+
+**Its side and lip.** A floor with **Casts a shadow** on that also paints its texture shows, from its own texture, its side away from the sun and a lit lip on the sun's side. The side's thickness goes by the floor:
+
+| Floor | Thickness in squares |
+|---|---|
+| Metal | 0.06 |
+| Glass | 0.05 |
+| Ice | 0.08 |
+| Wood | 0.11 |
+| Stone | 0.18 |
+| Others | 0.1 |
+
+**The band against it.** A darker band lies on the ground against the region, except with **Coloured light**, **Frosted** and **Leaded** shadows.
+
+**Posts.** A box for wood, stone and metal floors, off by default. It's in Region configuration, and in the right-click menu once **Casts a shadow** is on.
+
+- **What they are:** round wooden posts, square stone pillars or thin metal struts, made from the floor's own texture. It doesn't need to be painting its floor for them.
+- **Where they go:** along the region's long edges, just outside them. Wood and metal are about 1.7 squares apart and stone about 2.6, at most 24 to a region.
+- **What they stand on:** moving water, or lower ground if the region is raised. A region at the level's base on dry ground shows none.
+- **What they do:** each has a small shadow of its own, and those in moving water make ripples.
 
 ## The steps editor
 
@@ -164,6 +188,10 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 **Menu tabs (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* `floorRegionsAt` in `main.mjs` lists the regions with a plain floor whose polygons hold the point, using `pointInPolygon`, so elevation is ignored and a hole counts as outside. `stepMenuClick` opens on `floorRegionAt`, which uses `testPoint` at the level's base elevation, or else the last of that list. `stepTabs` in `ui/region-steps-ui.mjs` puts that region first, then the rest in list order. A region with no name is called "Floor region", and names that match get their floor in brackets. With tabs showing, the menu's title is the floor, not the name. A tab's floor is the region's plain floor, not one from its current step.
 
 **Cast shadows (3.3.4, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `floor-shadows.mjs` draws one quad per casting region, on `sortLayer` 405, built by `syncFloorShadows` in `main.mjs`. A region is left out with a water floor, with `castsShadow` false, or under a ceiling (`roofedRegion`). `uShape` holds the shape in red, and in green `blockers`: itself, floors with a bottom at or above its own, and moving water, which draws its own. The shader samples the shape at `vWorld + uToSun * uLift * (1 + 1.6 * uLow)`, where `uLow` is `(45 - height) / 45`, up to 2.6 times as long. It multiplies by `overPattern`, shared with the water, by `uSun` and by `sunReach`, and is culled by its box. Coloured light adds a tint at 0.26 alpha. `overLiftOf` takes the bottom and `max(base, floors below)`, using floors whose boxes meet it.
+
+**Raised floors (3.3.4, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `floor-shadows.mjs` adds a second mesh with `EDGE_FRAG`, on `sortLayer` 406, over the floors, sampling `uTile` and a sharp outline. It's made when the region has a tile and either paints its floor or has posts. `floorBody` holds each floor's thickness and post size, spacing and shape. A pixel outside the shape is side if `shape(vWorld + uToSun * uThick)` is inside. A pixel inside is lip within 0.04 squares of the sun's side, and a dimmed rim within 0.22 squares of the other. `uSee` is `min(1, 0.25 + shine * 1.2)`, so these still show with no sun.
+
+The shadow pass's blue holds the shape blurred by 0.2 squares, and `against` darkens with it when `contactOf` allows, at `0.4 + 0.6 * uSun * reach`, so the band stays without sun. `postSpots` is pure: it keeps edges at least `max(1.5 squares, 40% of the longest)`, and a post `where` it's over water (`waterEngine.holds`) or `bottom > base`. `EDGE_FRAG` loops over `uPosts[24]` per pixel. A post's shadow is a fixed offset of 1.4 radii, so it doesn't lengthen with the sun or the height. `ripples` runs every 1.4 s, with a 45% chance per post in water.
 
 **Hard edges (3.3.4, unreleased).** `uTight` of 2, when `edge` is 0, makes `inside` a `smoothstep(uPeak * 0.25, uPeak * 0.5, ...)` with no wobble, in the show pass and the look images, so the floor meets the line.
 
