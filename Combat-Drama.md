@@ -30,7 +30,7 @@ Bloodless creatures, creatures that screen can't see and hidden tokens never ble
 - **Damage-typed knockouts:** a creature dropping to 0 HP goes down in the look of what dropped it.
 - **Dispels shatter lasting effects:** a successful counteract or dispel breaks lasting areas and auras like glass.
 - **Hide the result of private GM rolls:** a GM's private attack animates without showing whether it hit. **Off by default.**
-- **Hero Point, Mythic Point and Heroic Inspiration glows:** a character awarded one glows, in the systems that have them.
+- **Hero Point, Mythic Point and Heroic Inspiration glows:** a character awarded one glows, in the systems that have them. *New in 3.2.3, which isn't released yet, and not tested live:* **Hope glow** in Daggerheart and **Victory glow** in Draw Steel. A recipe can play in place of any of them. See [[Recipe Studio and Finishers]].
 - **Wait for Dice So Nice:** attack and damage animations start when the 3D dice have landed.
 
 Finishers are on [[Recipe Studio and Finishers]].
@@ -54,9 +54,11 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
 | **Momentum** | On | — | — | Hits in a row by the same attacker on the same target, in one turn (or within 12 seconds out of combat), land harder: bigger, louder and with stronger ripples. A miss starts the streak over. In PF2e and SF2e, a third Strike in a turn that misses looks strained. |
-| **Hero Point glow** | On | On | — | A character awarded a Hero Point glows gold for a moment, on every screen that can see their token. *(Only PF2e and SF2e.)* |
-| **Mythic Point glow** | On | — | — | A character who gains a Mythic Point pulses violet and gold; one who spends one flares violet. *(Only PF2e and SF2e.)* |
-| **Heroic Inspiration glow** | On | On | — | A character given Heroic Inspiration glows gold for a moment; one who spends it flares bright. On every screen that can see their token. *(Only D&D 5e.)* |
+| **Hero Point glow** | On | On | — | A character awarded a Hero Point glows gold for a moment, on every screen that can see their token. A recipe with the Heroic resource trigger plays instead. *(Only PF2e and SF2e.)* |
+| **Mythic Point glow** | On | — | — | A character who gains a Mythic Point pulses violet and gold; one who spends one flares violet. A recipe with the Heroic resource trigger plays instead. *(Only PF2e.)* |
+| **Heroic Inspiration glow** | On | On | — | A character given Heroic Inspiration glows gold for a moment; one who spends it flares bright. On every screen that can see their token. A recipe with the Heroic resource trigger plays instead. *(Only D&D 5e.)* |
+| **Hope glow** | On | On | — | A character who gains Hope glows gold for a moment; one who spends it flares bright. On every screen that can see their token. A recipe with the Heroic resource trigger plays instead. *(Only Daggerheart. New in 3.2.3, not released yet.)* |
+| **Victory glow** | On | On | — | A hero who earns a Victory glows gold for a moment, on every screen that can see their token. A recipe with the Heroic resource trigger plays instead. *(Only Draw Steel. New in 3.2.3, not released yet.)* |
 | **Damage lens** | On | On (off at first if the browser asks for reduced motion) | — | Blood on the lens, on players' screens only. When a creature is hurt, its blood splats on the screens of players whose creature stands next to it, whoever struck it (Enemy blood reaches), more for more damage, on the side it is; a ranged attacker far off sees none. When the player's own creature is hit, the view closes in (tunnel vision) and its own blood splashes the screen; a badly hurt creature keeps a faint tunnel in combat. Uses Splatter's blood colours and bloodless creatures when Splatter is active. Bloodless creatures, creatures that screen cannot see and hidden tokens never bleed on it. Players' Blood sounds choice (Hit sounds) Off turns it off, Subtle makes it subtle. |
 | **Damage lens amount** | — | Heavy | Heavy / Subtle / None (no blood) | Heavy: bigger splats that drip and stay about four and a half seconds for a big hit. Subtle: a few small splats near the edges for about three seconds, and a lighter tunnel vision. None: no blood on the screen, with tunnel vision and the heartbeat kept by their own switches. Low animation quality draws Subtle in place of Heavy. How long it stays is set with Damage lens duration. |
 | **Tunnel vision when hurt** | — | On (off at first if the browser asks for reduced motion) | — | When your creature is hit, the view closes in from the edges for a few seconds, harder hits closer. Off at first when this browser asks for reduced motion. |

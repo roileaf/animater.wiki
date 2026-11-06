@@ -13,6 +13,8 @@ Falling snow whitens the open ground within minutes of game time, first in patch
 - Nearby lamps and fires catch the side of each rise that faces them.
 - A river's frozen look or any ice floor only takes a dusting, so its own look still shows.
 
+**Fire melts snow.** *New in 3.2.3, which isn't released yet, and not tested live.* An Energy blast of fire melts the lying snow where it lands, with an uneven edge. It's only a look and nothing is saved. The snow clears in about a second, then creeps back over the last fifth of the **How long blood stays on the floor** setting, in real time, not by the game clock. At the default of 300 seconds, that's the last minute of five. See [[Caves and Underground]].
+
 **Snow on roofs and trees** follows the ground: a roof under a blanket, a tree's leaves caught white on top, less in a wind. A roof fading for a creature inside takes its snow with it.
 
 ## Wet ground and puddles
@@ -127,3 +129,13 @@ Per frame it updates uniforms only, and rebuilds are debounced by 200 ms on tile
 ### Rainbow, leaves and the rest
 
 Rainbow, morning mist and ice are branches of mode 2, and season colour and fallen leaves of mode 0. They need no extra meshes. Falling leaves are `uMode 2` of the canopy shader. See [[Sun Moon and Shadows]].
+
+### Fire melting snow (3.2.3, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release. Not tested live.*
+
+`meltsSnow` in `energy-blast.mjs` is true only for `fire`. `playBlast` in `main.mjs` records `radius * 1.1` and the time, on each screen. `meltSpots` keeps the latest 4: strength rises over 1 s, holds, and falls over the last 20% of `seconds`, which is the `floorBloodSeconds` setting. It runs on `performance.now()`, updated at most every 100 ms, and clears at `canvasTearDown`. Nothing is saved.
+
+In `sky-light.mjs`, `surfaceLight.melt` writes `uMelt[4]`, a uniform array, so it uses no new sampler. `meltAt` loops over the 4 spots with a `patchNoise` edge, and its result raises the snow line by `meltAt(px) * 1.6` in modes 2 (lying snow) and 1 (sparkle).
+
+*The roof and tree snow shader has no melt uniform, so those should stay white. Read from the code, not tested.*

@@ -29,6 +29,27 @@ FXMaster particles can play in the preview monitor. FXMaster scene filters need 
 
 In **Recipe settings**, choose **Attack rolled** or **Damage rolled**, then **Applies to: All melee strikes** or **All ranged strikes**. A recipe's Applies to also lists the system's own categories, such as PF2e weapon groups or D&D 5e weapon types. A recipe for a specific item wins over a category, and a category wins over all melee or all ranged.
 
+### Heroic resource recipes
+
+*New in 3.2.3, which isn't released yet.* The trigger option has been seen in Foundry on PF2e. Hope and Victory haven't been tested live.
+
+In a recipe's **When it plays** section, set **Trigger** to **Heroic resource gained or spent**, then choose **Plays when**. The recipe plays in place of the usual glow, on the character's tokens. The Source is the token and nobody is targeted.
+
+| System | Choices |
+|---|---|
+| PF2e | Hero Point gained, Mythic Point gained, Mythic Point spent |
+| SF2e | Hero Point gained |
+| D&D 5e | Heroic Inspiration gained, Heroic Inspiration spent |
+| Daggerheart | Hope gained, Hope spent |
+| Draw Steel | Victory gained |
+
+Things to know, read from the code and not tested:
+
+- **The glow's setting still counts.** With that resource's glow off for everyone, neither the glow nor the recipe plays.
+- **A player's own switch doesn't stop it.** The glow's **My screen** switch hides only the glow.
+- **It doesn't need Play my own recipes automatically.** That check isn't on this path.
+- **A GM has to be connected,** because the active GM starts it.
+
 ### Teleport recipes
 
 A teleport recipe has a **Teleport** track with one stage. The token vanishes as it starts and reappears at the picked spot when it ends. Its length, **Gone for**, defaults to 0.5 seconds, and 0 means reappear at once. **Teleport look** in Recipe settings sets the departure and arrival effects, including your own media.
@@ -121,3 +142,11 @@ They copy the mesh's `elevation`, `sortLayer` and `sort`, and use `zIndex + 1`. 
 **Tokenshade on pieces.** `fragmentFx` wraps all pieces in one container carrying the preset's filters, so it's one pass however many pieces. It's gated by `allowsTokenFx`, so Full only.
 
 **Data.** "Every client derives the same pieces and flights from the shared seed." The stage reaches clients as a motion stage over the socket. *So fragments should run from Full down to Low, as motion stages do. Inferred.*
+
+### Heroic resource trigger (3.2.3, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release.*
+
+`GLOW_RESOURCES` in `scripts/systems/hero-points.mjs` lists each resource, and `heroicChoices` builds the choices from each one's `gained` and `spent` looks, so Hero Point and Victory have no spent choice. `validateRecipe` in `scripts/core/model.mjs` keeps `heroic` only in the form `name:gained` or `name:spent`.
+
+In the `updateActor` hook, `heroicRecipe` finds the first enabled, non-finisher recipe with that choice. A recipe with no valid choice for this system answers to the system's first. If one matches, the active GM calls `runtime.play` for each of the actor's active tokens, and the glow doesn't apply. One update plays one look, a spend over a gain.

@@ -10,6 +10,24 @@ If the panel shows a warning at the top, the weather won't appear yet. It warns 
 
 Calendaria isn't required. Without a calendar weather, the panel starts from clear skies and you choose from there.
 
+## What's active on this scene
+
+*New in 3.2.3, which isn't released yet.* The picture further down predates this list. The list has been seen working in Foundry on PF2e.
+
+The top of the panel lists what's at work on this scene and where it comes from. It keeps up as things change, except while you're dragging a slider.
+
+| Row | Source shown | Can you turn it off from the row? |
+|---|---|---|
+| **No weather on this scene** | Animater | Yes |
+| The scene's own weather | Animater, or Foundry if it isn't one of Animater's | Yes |
+| The calendar's weather | Calendaria | No, change it in Calendaria |
+| What you set falling, and any **Cloud cover**, **Storm darkness**, **Fog**, **Lightning**, wind **Strength** or **Temperature** you set | Animater | Yes |
+| Any effect you turned on | Animater | Yes |
+| **Storm darkness**, while a storm is raising the scene's real darkness | Animater | No, this row has no off button. See [[Storm Darkness]] |
+| FXMaster's effects and filters | FXMaster | No, turn them off in FXMaster |
+
+With nothing active it says "No weather or effects on this scene."
+
 ![Weather panel: Start from, Precipitation, Direction and Sky](images/weather-panel-top.png)
 
 ## Start from
@@ -216,3 +234,11 @@ Everything but a slider being dragged is saved with `scene.update`: `weather`, p
 ### Fog indoors
 
 `air-seep.mjs` finds openings: open doors, opened windows and walls with `light === 0`, on a room boundary. `surfaceLight.seep` rebakes the `uFreeze` mask, adding 4 rings per opening to its green channel from Foundry light polygons. `SEEP_IN_SECONDS = 7`, `SEEP_OUT_SECONDS = 10`. It checks at most every 250 ms, and only while fog or mist is drawn or air is still inside.
+
+### What's active (3.2.3, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release.*
+
+`activeWeather` in `scripts/ui/weather-panel.mjs` is pure and returns one row each: `{ key, icon, name, detail, source, action, data }`. A row with no `action` has no off button. `main.mjs` passes the calendar's weather from `getCurrentWeather`, the scene's `stormDark` flag, and FXMaster's `effects` and `filters` scene flags.
+
+The panel rerenders 400 ms after an `updateScene` touching `weather`, `flags.fxmaster` or Animater's flags, or an `updateSetting` of `calendaria.currentWeather`, and not while `tuneDragged` is set.
