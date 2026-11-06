@@ -40,12 +40,26 @@ The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and 
 
 ### Keeping them out of one place
 
-Draw a region over it and use Region configuration → Animater → **Keep out**. Tick any of Rats, Bats, Moths, Crawlers, Eyes, Rabbits, Songbirds, Fish, Water birds, Frogs, Deer, Foxes, Insects or Town animals. One already inside runs out.
+Draw a region over it and use Region configuration → Animater → **Keep out**. In 3.3.0 the boxes are Rats, Bats, Moths, Crawlers, Eyes, Rabbits, Songbirds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Town animals.
 
-*New in 3.3.1, which isn't released yet.* Keep out also has **All animals**, which counts as every box listed, and its own **Wolves**, **Squirrels** and **Snakes** boxes. Things to know:
+*New in 3.3.1, which isn't released yet.* Keep out has a box per animal, plus **All animals**, which counts as every one of them:
+
+| Group | Boxes |
+|---|---|
+| Underground | Rats, Bats, Moths, Crawlers, Eyes |
+| On the ground | Rabbits, Deer, Foxes, Wolves, Squirrels, Snakes |
+| Birds | Songbirds, Crows, Hawk, Owl |
+| Water | Fish, Frogs, Ducks, Herons, Gulls |
+| Insects | Butterflies, Dragonflies, Fireflies |
+| Town | Pigeons, Hens, Cats, Dogs |
+
+Things to know:
 
 - **If you used Foxes or Rabbits to hold these back, tick the new boxes.** In 3.3.0 wolves went by Foxes, and squirrels and snakes by Rabbits. Those boxes no longer hold them.
-- **Hawk, crows and owl have no box,** so they still pass over, even with All animals.
+- **Old boxes are gone but still work.** Water birds became Ducks, Herons and Gulls. Insects became Butterflies, Dragonflies and Fireflies. Town animals became Pigeons, Hens, Cats and Dogs. A region with an old box saved keeps working, and shows those animals ticked.
+- **Fliers can't all be stopped at the edge.** Crows and the owl choose a line that misses the region, or skip that pass. The hawk moves its circle away and won't dive at prey inside. Gulls only stop fishing there, and may still glide over.
+- **Bats** out of doors skip lamps in a kept-out region.
+- **An animal already inside** can't come back once it leaves, but rabbits, deer, foxes, wolves, squirrels and snakes aren't sent out when you tick a box, so one that's resting may stay a while. *Read from the code, not tested.*
 - The picture below predates these boxes.
 
 A wall can also tick **Wildlife passes through**, for a thicket animals can cross but characters can't. A region's right-click menu has **Animal sounds** to silence those inside it.
@@ -62,7 +76,7 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 
 ### Wolves
 
-**None until you choose an amount for the scene,** in the Animals panel or Scene configuration → Animater → **Wolves**. Quiet, Usual and Lively leave them alone. They have no sounds yet.
+**None until you choose an amount for the scene,** in the Animals panel or Scene configuration → Animater → **Wolves**. Quiet, Usual and Lively leave them alone. They have no sounds in 3.3.0.
 
 - **Out by day and by night.** They need the same Outdoor life switch as the other animals, and room on the map.
 - **A pack walks in** from the edge of the map and keeps together behind its leader. It trots about and lies up now and then.
@@ -71,6 +85,7 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 - **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill hauls it off the nearest map edge with a clear line, and the rest follow. It goes round walls, and if it's still at it after 25 seconds it forces a straight way out, even through a wall. That's only the animal's path: nothing about the wall changes. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
 - **If the pack is driven off a carcass,** it comes back for it once things are calm and the leader is trotting again, and then hauls it away. If it can't get there after two tries, it forces a way. So a carcass doesn't lie for good while the pack is on the map, although nothing removes one on a timer.
 - **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view. A wolf keeps running only while someone is still close. **Wolves, deer and foxes** all stop after a few seconds, even if they've ended up on ground they'd normally avoid.
+- **Howling.** *New in 3.3.1, which isn't released yet.* The pack's leader howls on coming in from the edge, and otherwise now and then when at ease, more at night, and a pack may join in. Wolves are silent while hunting, hauling or running. You can hear a howl from up to 45 squares away, and at least 60 to 150 real seconds pass between calls of a kind, so a new scene can stay quiet for over a minute, even when a pack walks in. It follows **Wildlife sounds**. A placed wolf doesn't walk in, so it doesn't howl on arrival.
 - **Keeping them out:** in 3.3.0 wolves went by the **Foxes** tick. *New in 3.3.1, which isn't released yet.* They have their own **Wolves** box. On a haul, heading to a carcass or wading after the pack, they go round a kept-out region, but one stuck for 25 seconds on a haul forces its way straight out, through the region if need be. After two failed tries at reaching a carcass it forces a way there too.
 
 ### Squirrels and snakes
@@ -296,10 +311,20 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 *Read from the uncommitted working tree, so it may change before release.*
 
-`KEEP_OUT` in `main.mjs` lists the kinds, and `own.all || own[kind]` makes the All box count for each of them. Hawk, crows and owl aren't listed. `fieldHomes` gives wolves, squirrels and snakes their own open spots, and `wildTrees` filters by the squirrels' box.
+`KEEP_OUT` in `main.mjs` lists the kinds. `keepsOut` in `wildlife.mjs` is true for `own.all`, the kind's own box, or its old group through `KEEP_GROUPS`, which is how an old saved box keeps working and shows ticked. `fieldHomes` gives wolves, squirrels and snakes their own open spots, and `wildTrees` filters by the squirrels' box.
 
 **Wolf routes.** `wolfStep` takes `kept`, which has no water in it. `walk` and `wades` refuse a step into a kept-out region unless the wolf is already in one, so `round` steers past it. On a haul, `open` is true within `grid * 1.8` of the target or once `forcing`, and that skips the check. Heading to a carcass, `clear: left.tries > 2 ? Infinity : 0` skips it too.
 
-**Noticing a change.** The `regions` part of `wildKeyOf` lists the new three, so ticking one of their boxes refreshes `homes` at once, and `ok` and `kept` read the region straight away.
+**Fliers.** `crossesKept` samples a path at 24 points, or 16 for the hawk. A crow flock gets 8 tries at a line and the owl 8, and a pass with none is skipped. The hawk checks its ring every 3 s and drifts to a clear one, with 12 tries. `preyFor` skips rabbits inside its region. Gulls lose only the fish inside as prey. `wantBats` filters lamps by the bats' box.
 
-*`runOff` only moves an animal where `bad` holds, and that's `flooded`: bad floors, not kept-out regions. So one already inside isn't sent out directly. It isn't held in, because `free` lets it move when its own spot isn't `ok`, and it can't step back in. This holds for the older kinds too. Read from the code, not tested.*
+**Noticing a change.** The `regions` part of `wildKeyOf` lists the outdoor kinds, so ticking one of their boxes refreshes `homes` at once, and `ok` and `kept` read the region straight away.
+
+*In `wildlife.mjs` and `field-life.mjs`, `runOff` only moves an animal where `bad` holds, and that's `flooded`: bad floors, not kept-out regions. So one already inside isn't sent out directly. It isn't held in, because `free` lets it move when its own spot isn't `ok`, and it can't step back in. The form no longer says one inside runs out. Read from the code, not tested.*
+
+### Wolf howls (3.3.1, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release.*
+
+`wolfCallNow` in `field-life.mjs` is pure and returns null, `wolfHowl` or `wolfPack`. Only the first wolf in the array calls. Going from `arrive` to `trot` always asks for a call, and in `trot` or `rest` the chance per second is `0.005 + 0.012 * night`. A pack of more than one calls `wolfPack` half the time, and on arrival always.
+
+`wildVoice` in `main.mjs` then applies the region's **Animal sounds**, `bothSettingsOn("wildlifeSounds")`, and `wildCalls.wanted`, with `WILD_GAPS` of 60 to 150 s per kind, so even an arrival's call can be dropped. `WILD_SOUND` gives both kinds `reach: 45`. There are 3 howl files and 2 pack files under `assets/sounds/wildlife/wolf/`.
