@@ -41,7 +41,7 @@ Choices in the right-click menu for a water region:
 | **Moving water** | Lets one region opt out of a scene that has it on. |
 | **Water sound**, **Animal sounds** | Turn those off for this region. |
 | **Turn reflections off** | Reflections, for this region. |
-| **Speed, this step** | Very slow, Slow, Gentle or Swift, where a [[step|Region Steps and Painted Floors]] sets it. |
+| **Speed, this step** | Very slow, Slow, Gentle or Swift, where a [step](Region-Steps-and-Painted-Floors) sets it. |
 
 ![Region configuration, Floor and water section](images/region-floor-and-water.png)
 
