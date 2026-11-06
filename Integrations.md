@@ -97,6 +97,10 @@ Its tracker has the flash screen menus.
 | **Big Bad Module Manager** | Lock players' Animater options. See [[How Settings Work]]. |
 | **GGG, PSFX, SoundFx Library** | Sound packs. Whichever are active get used. |
 
+![Animater settings, Integrations tab with one row](images/settings-integrations.png)
+
+*Only rows for active modules show. This world had PF2e Visioner active and none of the others listed there, so there is one row, and its value isn't the default.*
+
 ## How far this was checked
 
 Setting names and defaults were read from the code. Other modules' behaviour wasn't tested live while writing this page, and module version numbers come from the changelog and setting text.

@@ -18,6 +18,14 @@ Wooden shutters take three clicks to go round: shut, slats open, open, then shut
 
 Air and fog also come through only when a window is open.
 
+![Wall configuration with the Animater window section](images/wall-window-setting.png)
+
+*The Window choice in Wall configuration, set to Wooden shutters.*
+
+![Window icons on a hut: open shutters, shut glass and an open wooden window](images/map-windows.jpg)
+
+*Window controls on the map at 3.2.2. Top: Wooden shutters, open. Right: Glass, shut. Bottom: Wooden window, open.*
+
 ### Who can use them
 
 | Who | When |
@@ -33,7 +41,7 @@ Air and fog also come through only when a window is open.
 - **Movement is never affected.** It stays as the wall has it, so a wall that stops creatures still stops them with the window open.
 - Windows make no sound of their own.
 
-The icon shows each window's type and state, and a locked one has a red edge and a padlock.
+The icon shows each window's type and state, with no box or border round it, and a locked one shows a padlock.
 
 ### Other window choices
 

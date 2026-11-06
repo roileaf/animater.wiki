@@ -44,6 +44,10 @@ Draw a region over it and use Region configuration → Animater → **Keep out**
 
 A wall can also tick **Wildlife passes through**, for a thicket animals can cross but characters can't. A region's right-click menu has **Animal sounds** to silence those inside it.
 
+![Region configuration with the Keep out ticks](images/region-keep-out-and-steps.png)
+
+*The Keep out ticks in Region configuration. The animals themselves aren't pictured.*
+
 ## Town life
 
 **Turn it on:** Scene configuration → Animater → **Town life**.

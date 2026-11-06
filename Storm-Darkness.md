@@ -53,6 +53,10 @@ The **Storm darkness** setting runs from 0 to 1, where 1 is the 100% this page t
 | **Storms leave the darkness alone** | Scene configuration → Animater | With the real-darkness setting on, storms here are only a look. |
 | **No weather on this scene** | Scene configuration → Animater, or the panel's **No weather** | No storm, so no storm darkness. |
 
+![Scene configuration with No weather and Storms leave the darkness alone](images/scene-weather-options.png)
+
+*The scene fields in Scene configuration. Storm darkness itself isn't pictured.*
+
 ## Things to watch for
 
 - The Weather panel's tooltip on its **Storm darkness** slider says "Only a look: nobody sees less by the rules". That's true only with **Storms change the scene's darkness** off. With it on, the slider sets real darkness.

@@ -51,6 +51,10 @@ Other region fields:
 
 A [region step](Region-Steps-and-Painted-Floors) can also switch most of these on during play.
 
+![Region configuration with Opens to the outside, Keep out and Cave-in](images/region-keep-out-and-steps.png)
+
+*Part of Region configuration. The cave effects themselves aren't pictured.*
+
 ## Cave-ins and blasts (GM)
 
 **Cave-in** is a button in the Animater controls. Click where the ceiling comes down, and scroll to size it. Or use Region configuration → **Cave-in** → **Bring the ceiling down**. The view shakes, rocks fall, dust rolls out, and the rubble stays. **Clear rubble** takes it away, after asking you.

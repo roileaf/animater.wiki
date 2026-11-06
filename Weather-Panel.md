@@ -10,6 +10,8 @@ If the panel shows a warning at the top, the weather won't appear yet. It warns 
 
 Calendaria isn't required. Without a calendar weather, the panel starts from clear skies and you choose from there.
 
+![Weather panel: Start from, Precipitation, Direction and Sky](images/weather-panel-top.png)
+
 ## Start from
 
 The top row sets the base weather.
@@ -25,6 +27,10 @@ The top row sets the base weather.
 | **Fog** | Fog, Mist, Rolling Fog, Ashfall, Wildfire Smoke |
 | **Seasons** | Sakura Bloom, Autumn Leaves, Spore Cloud |
 | **Strange** | Everything else: Luminous Sky, Black Sun, Ley Surge, Aether Haze, Nullfront, Gravewind, Veilfall, Arcane Winds, Acid Rain, Blood Rain, Meteor Shower, Divine Light, Plague Miasma |
+
+![Weather panel with the Storms family open](images/weather-panel-storms.png)
+
+*Choosing a family shows its weathers.*
 
 ## Precipitation
 
@@ -70,6 +76,8 @@ Low mist, Rain sheets, Spiral clouds, Tornado, Dust devil, Smoke, Heat haze, Fro
 - **Glow, Aurora, Sparks and Wisps** also have a colour.
 - **Rainbow** also has **Rotation** (0° is up the map, turning clockwise; Auto is away from the sun) and **Size**. It comes and goes over some seconds.
 
+![Weather panel: Sky, Effects, Wind and My presets](images/weather-panel-effects.png)
+
 ## Wind
 
 **Strength** sets how hard it blows, for the clouds, the grass, the leaves and the water too. **Blows from** is a compass, with north up the map. The middle button is the weather's own direction.
@@ -99,6 +107,22 @@ Without the panel, weather comes from these sources:
 ## Fog
 
 Fog and mist creep indoors through open doors and walls that let light through, as far as the room's walls allow. They go further with the wind blowing in and hardly at all against it, and linger after the door shuts. An open window lets fog through too. See [[Windows and Doors]].
+
+## What it looks like
+
+These are on-screen previews on a small test map, from one GM's screen. They show what's falling and the colour of the light, and nothing more: no lightning strike, lying snow, wet ground, puddles or storm darkness is in these pictures.
+
+![A hut seen from above in falling rain](images/weather-rain.jpg)
+
+*Rain.*
+
+![The same hut in heavier rain under a thunderstorm](images/weather-thunderstorm.jpg)
+
+*Thunderstorm, with no strike in frame.*
+
+![The same hut with snow falling](images/weather-snow.jpg)
+
+*Falling snow, before any has settled.*
 
 ## Settings
 

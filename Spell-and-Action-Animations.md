@@ -24,6 +24,10 @@ You can also preview any entry, adjust its token motion, sounds and volume from 
 
 **Catalogs play on their own switch** (Plug & play). **Play my own recipes automatically** covers only your own recipes, not the catalogs.
 
+![PF2e spell catalog with filters and the Fireball entry](images/workspace-spells.png)
+
+*The PF2e spell catalog. No animation is playing in this picture.*
+
 ## Systems
 
 | System | Notes |
@@ -45,6 +49,10 @@ Glowing effects light the scene around them while they play. See [[Fire and Ligh
 ## Scene weather from spells
 
 With FXMaster active, weather-like catalog spells add brief scene effects such as rain, fog or embers. Skipped automatically when the module is missing.
+
+![Animater settings, Automation and catalogs tab](images/settings-automation.png)
+
+*A test world's window: the values shown aren't the defaults.*
 
 ## Settings
 

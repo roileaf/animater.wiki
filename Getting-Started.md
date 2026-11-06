@@ -19,6 +19,10 @@ A GM whose table plays nothing automatically yet starts on the **Setup** page, w
 
 While a whole catalog is on, hover a card and use **⊘** to leave that entry out. Excluded cards appear dimmed.
 
+![PF2e spell catalog in the workspace](images/workspace-spells.png)
+
+*The PF2e spell catalog, in a world where it is already on.*
+
 ## 3. Play
 
 Cast, attack or use the ability the normal way in your system. To preview without rolling anything, select a caster token, target any affected creatures, and use the preview in the workspace.

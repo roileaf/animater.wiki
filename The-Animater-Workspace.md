@@ -4,6 +4,10 @@ The main window, for browsing, building and previewing.
 
 **Open it:** **Alt+Shift+A**, the wand in the Animater controls (players: the Token controls), or Configure Settings → **Open Animater** (GM).
 
+![Animater workspace on the Recipes page](images/workspace-recipes.png)
+
+*The Recipes page. The left-hand list scrolls, so Setup is just out of view here.*
+
 ## Pages
 
 The left-hand list has these, grouped:
@@ -56,6 +60,10 @@ Hovering a token shows what Animater is playing on it right now: each animation'
 |---|---|
 | **Alt+Shift+A** | Open Animater |
 | No key by default | **Clear ground marks** (GM). Bind it under Configure Controls. |
+
+![Animater settings, Interface and performance tab, listing button switches](images/settings-interface.png)
+
+*A test world's window: the values shown aren't the defaults.*
 
 ## Settings
 

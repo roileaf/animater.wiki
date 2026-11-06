@@ -66,6 +66,10 @@ Once it keeps any, only those play.
 
 A region's right-click menu can turn off its **Water sound**, **Dripping sound** or **Animal sounds**.
 
+![Animater settings, Sound tab](images/settings-sound.png)
+
+*A test world's window: the values shown aren't the defaults.*
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |

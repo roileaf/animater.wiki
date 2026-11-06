@@ -39,6 +39,10 @@ Choices in the right-click menu for a water region:
 | **Turn reflections off** | Reflections, for this region. |
 | **Speed, this step** | Very slow, Slow, Gentle or Swift, where a [[step|Region Steps and Painted Floors]] sets it. |
 
+![Region configuration, Floor and water section](images/region-floor-and-water.png)
+
+*The Floor and water section of Region configuration. The right-click menu and the water itself aren't pictured.*
+
 ## The older checkboxes: "This is the sea" and "This is a waterfall"
 
 Region configuration → Animater → **Floor and water** has two ticks that draw **their own effects, separately** from the moving-water kinds above. Choosing the Sea or Waterfall kind doesn't tick them, and ticking them doesn't choose a kind.

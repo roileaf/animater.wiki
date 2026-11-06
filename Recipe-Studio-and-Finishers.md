@@ -4,6 +4,10 @@
 
 A timeline editor for building your own animation or customizing a catalog entry. Saved recipes play automatically when **Play my own recipes automatically** is on, which it isn't by default.
 
+![Recipes page listing saved recipes](images/workspace-recipes.png)
+
+*The Recipes page, where you open a recipe in the studio. The studio itself and the Finishers page aren't pictured.*
+
 | Part | What it does |
 |---|---|
 | **Preview monitor** | Play, pause, stop, loop and scrub. |

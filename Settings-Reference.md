@@ -1,6 +1,6 @@
 # Settings reference
 
-Every setting in **Configure Settings → Animater → Animater settings**, tab by tab and in the window's own order. Names and defaults were read from the module's code at version 3.2.1, and the descriptions are the module's own text. For how the switches work, see [[How Settings Work]].
+Every setting in **Configure Settings → Animater → Animater settings**, tab by tab and in the window's own order. Names and defaults were read from the module's code at version 3.2.2, and the descriptions are the module's own text. For how the switches work, see [[How Settings Work]].
 
 **How to read the columns**
 
@@ -10,6 +10,10 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 - Rows marked *Only…* show in the window only in that system or with that module active.
 
 ## Look & light
+
+![Animater settings, Look & light tab](images/settings-look-and-light.png)
+
+*A test world's window: the values shown aren't the defaults. Check the table for those.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -53,6 +57,10 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ## Motion
 
+![Animater settings, Motion tab](images/settings-motion.png)
+
+*A test world's window: the values shown aren't the defaults. Check the table for those.*
+
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
@@ -75,6 +83,10 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 
 ## Floor & world
+
+![Animater settings, Floor & world tab](images/settings-floor-and-world.png)
+
+*A test world's window: the values shown aren't the defaults. Check the table for those.*
 
 
 **Choose your immersion** is a button labelled *Show and choose*. Each immersion feature explained and shown on the scene that is open, to choose which to use.
@@ -216,6 +228,10 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ## Sound
 
+![Animater settings, Sound tab](images/settings-sound.png)
+
+*A test world's window: the values shown aren't the defaults. Check the table for those.*
+
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
@@ -233,6 +249,10 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 
 ## Combat drama
+
+![Animater settings, Combat drama tab](images/settings-combat-drama.png)
+
+*A test world's window: the values shown aren't the defaults. Check the table for those.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -263,6 +283,10 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ## Automation & catalogs
 
+![Animater settings, Automation & catalogs tab](images/settings-automation.png)
+
+*A test world's window: the values shown aren't the defaults. Check the table for those.*
+
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
@@ -275,6 +299,10 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 
 ## Interface & performance
+
+![Animater settings, Interface & performance tab](images/settings-interface.png)
+
+*A test world's window: the values shown aren't the defaults. Check the table for those.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -297,6 +325,10 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ## Integrations
 
+![Animater settings, Integrations tab](images/settings-integrations.png)
+
+*A test world's window: the values shown aren't the defaults. Check the table for those.*
+
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
@@ -315,7 +347,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 | Where | Name | Who | Notes |
 |---|---|---|---|
 | Configure Settings | **Animater workspace** (button *Open Animater*) | GM | Browse assets, build recipes, preview, and configure automatic triggers. Players open their own Studio from the Token controls or with Alt+Shift+A. |
-| Configure Settings | **Show the Weather button** | My screen, default On | In the Animater controls: choose the scene's weather and tune its amount, size, speed, colour, fog, lightning, wind and clouds. Unlike the other button switches, this one is not in the Interface & performance tab at 3.2.1. It stays in Configure Settings. |
+| Configure Settings | **Show the Weather button** | My screen, default On | In the Animater controls: choose the scene's weather and tune its amount, size, speed, colour, fog, lightning, wind and clouds. Unlike the other button switches, this one is not in the Interface & performance tab at 3.2.2. It stays in Configure Settings. |
 
 ### Hit sounds window
 

@@ -16,6 +16,10 @@ Each player chooses for themselves, so one slow computer doesn't change what any
 
 The player who starts an animation only sends optional layers to viewers whose level allows them, so slower computers never load footage they won't show.
 
+![Animater settings with Animation quality at the top](images/settings-look-and-light.png)
+
+*A test world's window: the values shown aren't the defaults.*
+
 ### What each level draws in the world
 
 | Feature | Full | Light | Balanced | Low |

@@ -2,12 +2,16 @@
 
 **Tokenshade** is Animater's built-in shader engine for effects on the token's own artwork: flames off the outline, frost creeping in, auras, force fields, material changes and bindings. It needs no other module, and it's drawn on each screen, so nothing is written to tokens or scenes. Hidden tokens pause their effects.
 
-It has 164 built-in presets, according to the README. Every Token Magic FX preset name works, so older recipes keep playing. With Token Magic FX active, your world's own presets are listed too and drawn by Tokenshade.
+In a PF2e test world at 3.2.2, its page listed 263 token presets and 45 region presets. Every Token Magic FX preset name works, so older recipes keep playing. With Token Magic FX active, your world's own presets are listed too and drawn by Tokenshade.
 
 ## Where to find it
 
 - **Tokenshade page** in the workspace (Tools): browse, build and save your own.
 - **Recipe Studio:** open *Customize effect* on a token filter stage to change every layer's settings. GMs can save the result to **My presets**.
+
+![Tokenshade page with a preset list, preview and layer controls](images/workspace-tokenshade.png)
+
+*The Tokenshade page, with the Bevel preset open.*
 
 ## Conditions and effects
 
@@ -44,6 +48,10 @@ Persistent looks follow a token while the native condition or effect is active, 
 | **Defeated look** | How a Defeated token is drawn. New defeats only. |
 
 Several of these **need Tokenshade token filters on**, meaning **Animation quality** at Full on that screen. See [[Performance and Quality]].
+
+![Animater settings, Look and light tab](images/settings-look-and-light.png)
+
+*A test world's window: the values shown aren't the defaults.*
 
 ## Settings
 

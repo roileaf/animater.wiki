@@ -54,6 +54,10 @@ For each step you set its name, its **look on the floor**, what it **walks as** 
 
 **Back to the … list** restores the floor's ready-made steps. Changing a region to another floor gives it that floor's list until you set it back.
 
+![Region configuration with the Edit steps button](images/region-keep-out-and-steps.png)
+
+*The Edit steps button in Region configuration. The right-click menu, the editor and the floor looks aren't pictured.*
+
 ## Painted floors
 
 For a bare or blank map, a region can paint its floor, including grass blades that respond to wind, sun and whatever walks through them.

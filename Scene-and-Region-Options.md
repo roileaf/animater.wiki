@@ -18,6 +18,8 @@ Every Animater field on Foundry's own configuration windows.
 | **Sunrise and sunset colour** | As the module's setting, Off here, Subtle here, Strong here | As the module's setting | This scene's say over the setting. |
 | **Floor** | From the scene (auto), or a floor | From the scene | What tokens walk on. See [[Movement Effects]]. |
 
+![Scene configuration, part of the This place section](images/scene-weather-options.png)
+
 ### Sun
 
 The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow strength**. See [[Sun Moon and Shadows]].
@@ -50,6 +52,8 @@ The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow str
 | **Flows toward** | Still, Follows the wind, a compass point; Very slow, Slow, Gentle, Swift | Direction and speed. |
 | **Reflections** | On, Off | For this region. |
 
+![Region configuration, Floor and water section](images/region-floor-and-water.png)
+
 ### Dripping water
 
 | Field | Choices |
@@ -76,6 +80,8 @@ The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow str
 
 **Edit steps…** See [[Region Steps and Painted Floors]].
 
+![Region configuration, lower part](images/region-keep-out-and-steps.png)
+
 ## Region right-click menu
 
 As GM with tokens selectable, a quick right-click on a region with a floor. See [[Region Steps and Painted Floors]] and [[Water]].
@@ -89,6 +95,8 @@ As GM with tokens selectable, a quick right-click on a region with a floor. See 
 | Animater shadow | **Casts no shadow** | Tick |
 | Animater shadow | **Shadow top**, **Shadow bottom** | Numbers. Hidden with the Wall Height module. |
 | Animater wildlife | **Wildlife passes through** | Tick |
+
+![Wall configuration, Animater sections](images/wall-window-setting.png)
 
 ## Light configuration → Light Animation
 

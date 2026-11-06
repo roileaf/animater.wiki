@@ -54,6 +54,10 @@ Token configuration → Appearance → **Animater movement sounds** offers per-t
 
 Foundry highlights every square a token moves through, which hides what it leaves behind. **Walked path highlight** fades the squares already walked. Set it to *As Foundry draws it* to leave Foundry's highlight alone.
 
+![Animater settings, Floor and world tab, showing Movement effects](images/settings-floor-and-world.png)
+
+*A test world's window: the values shown aren't the defaults.*
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |

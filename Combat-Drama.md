@@ -41,6 +41,10 @@ Full-screen cards for moments in combat, built on the workspace's **Flash screen
 
 The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current combat: a screen, Random or None, plus ▶ to preview. PF2e HUD's tracker has the same menus. A combat that picks nothing uses the world default. Screens such as Last One Standing, Enemy Defeated and Party Member Down wait for a kill finisher to end.
 
+![Animater settings, Combat drama tab](images/settings-combat-drama.png)
+
+*A test world's window: the values shown aren't the defaults.*
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
