@@ -51,7 +51,7 @@ Choices in the right-click menu for a water region:
 
 *New in 3.3.2, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.*
 
-- **Soft edge,** *new in 3.3.3 and not released yet,* can be turned off for a hard edge along the region's own line. See [[Region Steps and Painted Floors]]. A sea with a beach still has its wandering waterline.
+- **Soft edge,** *new in 3.3.3 and not yet on the Foundry listing,* can be turned off for a hard edge along the region's own line. See [[Region Steps and Painted Floors]]. A sea with a beach still has its wandering waterline.
 - **Moving water with a floor texture** stops at the region's edge and leaves holes clear, such as one left for a pier or boats. It used to spill past the edge and cover them, and **Edge softness** can no longer carry it out.
 - **Painted water that isn't moving** reaches nearer its edge.
 - **Narrow holes** stay clear in every painted region look, not only water. See [[Region Steps and Painted Floors]].
@@ -59,7 +59,7 @@ Choices in the right-click menu for a water region:
 
 ## Small seas
 
-*New in 3.3.3, which isn't released yet. Read from the code, not tested live.*
+*New in 3.3.3, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.*
 
 - **Without a beach,** a sea's waterline runs along the region's edge rather than a rounded line inside it. This holds for a sea of any size.
 - **Narrow water,** up to about a dozen squares across, has its shore and shallows scaled to the distance from its middle to its nearest shore, so its middle no longer reads as shallows. It has fewer wave fronts and little breaking surf. A side along the map's edge doesn't count as a shore.
@@ -67,7 +67,7 @@ Choices in the right-click menu for a water region:
 
 ## Docks, bridges and rafts
 
-*New in 3.3.3, which isn't released yet. Read from the code, not tested live.*
+*New in 3.3.3, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.*
 
 Tick **Stands over water** on a region for a dock, a bridge or a raft. It's in Region configuration → Animater → **Floor and water**, and in the right-click menu of a region whose floor isn't water. It's off by default, and should stay off for a beach or sandbar laid over a sea.
 
@@ -146,7 +146,7 @@ Region configuration also sets **Flows toward** with a speed: Very slow, Slow, G
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2 and unreleased 3.3.3 changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2 and 3.3.3 changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs` and `drips.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -178,15 +178,15 @@ One quad mesh per region with a custom fragment shader. Nothing is rebaked per f
 
 Only red is held. Green and the sea's blue are still blurred, by 0.36 and at most 1.5 squares, so a hole narrower than those blurs barely changes them. That's why waves run on as if under a small hole, and a hole needs several squares to make a shore. *The module gives no exact width, and this wasn't run.*
 
-**Soft edge off (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `stepEdge` returning 0 sets `hard`, and the mask's red and the sharp shape are drawn with no blur. The mask's scale still limits how fine the line is. A beach's `seaEdge` reads `mask.b`, which isn't changed, and `uSoft` at 0 only leaves the base width of its fade, so that waterline stays uneven.
+**Soft edge off (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* `stepEdge` returning 0 sets `hard`, and the mask's red and the sharp shape are drawn with no blur. The mask's scale still limits how fine the line is. A beach's `seaEdge` reads `mask.b`, which isn't changed, and `uSoft` at 0 only leaves the base width of its fade, so that waterline stays uneven.
 
-**Small seas (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `shoreFits` draws the sea at `min(0.05, 256 / longest side)` and `deepestInside` runs a two-pass distance transform over it, giving the distance from its middle to its nearest shore, at least 0.3 squares. Sides on the map's edge aren't shore, and regions standing over the water don't change it.
+**Small seas (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* `shoreFits` draws the sea at `min(0.05, 256 / longest side)` and `deepestInside` runs a two-pass distance transform over it, giving the distance from its middle to its nearest shore, at least 0.3 squares. Sides on the map's edge aren't shore, and regions standing over the water don't change it.
 
 `seaBlurs` turns that `middle` into `shore: min(1.5 squares, middle * 0.5)` and `deep: min(3.5 squares, middle * 0.6)`. `uFronts` is `deep / 3.5 squares`. It multiplies the wave phase, and `smoothstep(0.2, 0.8, uFronts)` scales the surf crest and the bore. Worked out from those numbers, for an even strip of water: everything is full size from about 11.7 squares across, surf is at full strength from about 9.3, and there's none below about 2.3.
 
 Without a beach, the waterline reads `mask.g`, blurred by 0.36 squares, instead of `mask.b`. `seaShore`, which painted looks use for the sea clip, takes the same blurs.
 
-**Stands over water (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. Only the sharp shape takes them: `shapeOf` erases them with `destination-out` at a 1 px blur, and `heldInside` carries that into the mask's red, which decides what shows. The bank and shore channels, the flow and the sea's depth are drawn without them, and so are `shoreFits` and `seaShore`, so nothing about the water's motion changes. Unlike a hole in the water's own region, it never makes a shore. The elevation isn't looked at, and the cuts are part of the rebuild key.
+**Stands over water (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. Only the sharp shape takes them: `shapeOf` erases them with `destination-out` at a 1 px blur, and `heldInside` carries that into the mask's red, which decides what shows. The bank and shore channels, the flow and the sea's depth are drawn without them, and so are `shoreFits` and `seaShore`, so nothing about the water's motion changes. Unlike a hole in the water's own region, it never makes a shore. The elevation isn't looked at, and the cuts are part of the rebuild key.
 
 The menu's tick is in `ui/region-steps-ui.mjs`, shown when `menu.reflections` is null, which is when the region's floor isn't wet.
 

@@ -32,18 +32,18 @@ After its own list, each floor adds what any floor can become, such as Bloodied,
 | **Show floor texture** or **Hide floor texture** | Paints the region's floor over the map, or stops. |
 | **Texture style** | Choose among the floor's styles while it's painted. |
 | **Look strength** | 10% to 200%. How strong the look is, such as how much blood. |
-| **Pattern size** | 25% to 300%. Bigger or smaller, such as more panes of glass. *New in 3.3.3, not released yet:* it moves in 5% steps and can be exactly 100%. |
-| **Soft edge** | *New in 3.3.3, not released yet.* Off gives a hard edge along the region's own line, for painted looks and moving water, and hides **Edge softness**. On restores the softness you had. Also in the steps editor. |
+| **Pattern size** | 25% to 300%. Bigger or smaller, such as more panes of glass. *New in 3.3.3, not yet on the Foundry listing:* it moves in 5% steps and can be exactly 100%. |
+| **Soft edge** | *New in 3.3.3, not yet on the Foundry listing.* Off gives a hard edge along the region's own line, for painted looks and moving water, and hides **Edge softness**. On restores the softness you had. Also in the steps editor. |
 | **Edge softness** | How far the edge fades, in about squares (0.1 to 3). |
 | **Affected by season** | Grassy floors: whether the season colours it. |
 | **Animal sounds** | Sounds of animals inside this region. |
 | **Dripping sound** | A dripping region that isn't water. |
-| **Stands over water** | *New in 3.3.3, not released yet.* A region whose floor isn't water: a dock, a bridge or a raft. See [[Water]]. |
+| **Stands over water** | *New in 3.3.3, not yet on the Foundry listing.* A region whose floor isn't water: a dock, a bridge or a raft. See [[Water]]. |
 | **Edit steps…** | Opens the editor below. |
 
 Water regions have more. See [[Water]].
 
-**Overlapping regions.** *New in 3.3.3, which isn't released yet. Read from the code, not tested live.* Where two or more regions with a floor overlap at the click, the menu shows a tab for each, at any elevation, so an elevated dock and the water under it can both be reached.
+**Overlapping regions.** *New in 3.3.3, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.* Where two or more regions with a floor overlap at the click, the menu shows a tab for each, at any elevation, so an elevated dock and the water under it can both be reached.
 
 - **It opens on** the region it always chose: the last listed with a floor at the level's base elevation. If none matches there, it's the last listed at that spot, which also makes a region reachable when it's only at another elevation.
 - **Tabs use the region's name,** adding its floor where two read alike.
@@ -105,7 +105,7 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2 and unreleased 3.3.3 changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2 and 3.3.3 changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/floor-looks.mjs`, `floor-motion.mjs` and `region-steps.mjs`. `FLOOR_DETAIL` is in `scripts/core/quality.mjs`.
 
@@ -129,9 +129,9 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 
 **Tile pass (bake).** Each floor and style is one tile from a generated fragment shader. There are 63 styles across 12 floors. Shaders compile off the main path with `KHR_parallel_shader_compile` where available, and one tile is drawn per frame. It's drawn with raw GL into a framebuffer, read back with `readPixels` and uploaded through `BaseTexture.fromBuffer`, with repeat wrap, mipmaps and anisotropy 8. The picture tile follows the table above, and the "surface" tile (normal and gloss) is always 1024.
 
-**Menu tabs (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `floorRegionsAt` in `main.mjs` lists the regions with a plain floor whose polygons hold the point, using `pointInPolygon`, so elevation is ignored and a hole counts as outside. `stepMenuClick` opens on `floorRegionAt`, which uses `testPoint` at the level's base elevation, or else the last of that list. `stepTabs` in `ui/region-steps-ui.mjs` puts that region first, then the rest in list order. A region with no name is called "Floor region", and names that match get their floor in brackets. With tabs showing, the menu's title is the floor, not the name. A tab's floor is the region's plain floor, not one from its current step.
+**Menu tabs (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* `floorRegionsAt` in `main.mjs` lists the regions with a plain floor whose polygons hold the point, using `pointInPolygon`, so elevation is ignored and a hole counts as outside. `stepMenuClick` opens on `floorRegionAt`, which uses `testPoint` at the level's base elevation, or else the last of that list. `stepTabs` in `ui/region-steps-ui.mjs` puts that region first, then the rest in list order. A region with no name is called "Floor region", and names that match get their floor in brackets. With tabs showing, the menu's title is the floor, not the name. A tab's floor is the region's plain floor, not one from its current step.
 
-**Soft edge and Pattern size (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* The `stepEdgeOff` flag makes `stepEdge` return 0, and `stepEdge` itself stays saved, which is how the softness comes back. At 0, `maskOf` adds no `BlurFilter`. The line is still as fine as the mask, at `min(0.25, 512 / longest side)`. The Pattern size slider's step is 0.05, where it was 0.1, and from a minimum of 0.25 only the smaller step lands on 1.
+**Soft edge and Pattern size (new in 3.3.3).** *Read from the 3.3.3 code, and not run.* The `stepEdgeOff` flag makes `stepEdge` return 0, and `stepEdge` itself stays saved, which is how the softness comes back. At 0, `maskOf` adds no `BlurFilter`. The line is still as fine as the mask, at `min(0.25, 512 / longest side)`. The Pattern size slider's step is 0.05, where it was 0.1, and from a minimum of 0.25 only the smaller step lands on 1.
 
 **Edges and holes (new in 3.3.2).** `maskOf` blurs the region's shape, then erases each hole again, sharp, with `BLEND_MODES.ERASE`, because the blur runs over a hole narrower than itself. The show pass and the look images both use it, so every painted look gets this. `inside` now ends its fade at `uPeak * (0.97 - 0.27 * uTight)`. `uTight` is 1 only for the `water` floor in the show pass, so painted water is full at 0.70 of the peak and everything else at 0.97. The look images don't set it.
 
