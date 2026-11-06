@@ -13,7 +13,13 @@ Falling snow whitens the open ground within minutes of game time, first in patch
 - Nearby lamps and fires catch the side of each rise that faces them.
 - A river's frozen look or any ice floor only takes a dusting, so its own look still shows.
 
-**Fire melts snow.** *New in 3.3.0, and not tested live.* An Energy blast of fire melts the lying snow where it lands, with an uneven edge. It's only a look and nothing is saved. The snow clears in about a second, then creeps back over the last fifth of the **How long blood stays on the floor** setting, in real time, not by the game clock. At the default of 300 seconds, that's the last minute of five. See [[Caves and Underground]].
+**Fire melts snow.** *New in 3.3.0, and not tested live.* An Energy blast of fire melts the lying snow where it lands, with an uneven edge. The patch clears in about a second of real time. It's only a look and nothing is saved. In 3.3.0 the snow creeps back in real time, over the last fifth of the **How long blood stays on the floor** setting.
+
+*New in 3.3.1, which isn't released yet.* *Read from the code, not tested live.* The patch comes back by the game clock instead, and no longer uses the blood setting:
+
+- **It fills back in** at the same rate snow is settling in that weather, only while snow is falling and it's cold enough to stay. Nothing changes while the clock stands still.
+- **If the weather has changed,** it stays melted until snow falls again or the lying snow goes. When the snow goes, the patch goes with it.
+- **Winding the clock back** to before the blast restores the snow at once.
 
 **Snow on roofs and trees** follows the ground: a roof under a blanket, a tree's leaves caught white on top, less in a wind. A roof fading for a creature inside takes its snow with it.
 
@@ -135,6 +141,12 @@ Rainbow, morning mist and ice are branches of mode 2, and season colour and fall
 *Checked against the 3.3.0 code. Not tested live.*
 
 `meltsSnow` in `energy-blast.mjs` is true only for `fire`. `playBlast` in `main.mjs` records `radius * 1.1` and the time, on each screen. `meltSpots` keeps the latest 4: strength rises over 1 s, holds, and falls over the last 20% of `seconds`, which is the `floorBloodSeconds` setting. It runs on `performance.now()`, updated at most every 100 ms, and clears at `canvasTearDown`. Nothing is saved.
+
+**In 3.3.1 (unreleased, from the uncommitted working tree).** Each spot also holds `world`, the game time of the blast, `was`, the clock last seen, and `left`, from 1 to 0. Strength is now `min(1, (now - at) / 1000, left)`, so the clearing second is still real time, and `seconds` is gone.
+
+The weather update calls `meltsFilled(spots, worldTime, snowRate)`. It drops a spot whose `world` is ahead of the clock, and takes `hours * perHour` off `left`, dropping the spot at 0. `hours` never goes below 0, so a partly filled patch doesn't melt again when the clock is wound back to a time after the blast.
+
+`snowRate` calls `snowLiesRate` in `ambient-life.mjs`, the same function that adds to lying snow. It's 0 unless snow is above 0.05 and the temperature is 2 °C or less, or unknown. Otherwise, per game hour, it's `1 / SNOW_LIES_HOURS` (10 game minutes) when `pace()` is set, or `snow / SNOWS_HOURS * 2`, so an hour in the heaviest snow and longer in lighter. All spots are cleared once `ground.snow` isn't above 0.
 
 In `sky-light.mjs`, `surfaceLight.melt` writes `uMelt[4]`, a uniform array, so it uses no new sampler. `meltAt` loops over the 4 spots with a `patchNoise` edge, and its result raises the snow line by `meltAt(px) * 1.6` in modes 2 (lying snow) and 1 (sparkle).
 

@@ -67,7 +67,7 @@ Once it keeps any, only those play.
 | **The sea** | A region marked as the sea. |
 | **Tavern murmur** | Region configuration → Animater → **This is a tavern**, on any floor. Loud inside, faint through its walls, spilling out of an open door. |
 | **Rain, wind, hail, thunder** | **Weather sounds**. Muffled under a roof. Calendaria's own weather sound stands down on this screen for the weathers sounded here, and its fantasy weathers keep theirs. |
-| **Animals** | **Wildlife sounds**. *New in 3.3.1, not released yet:* wolves howl. See [[Wildlife and Town Life]]. |
+| **Animals** | **Wildlife sounds**. *New in 3.3.1, not released yet:* wolves howl and growl. See [[Wildlife and Town Life]]. |
 | **Rats and bats** | **Rat and bat sounds**. See [[Caves and Underground]]. |
 
 A region's right-click menu can turn off its **Water sound**, **Dripping sound** or **Animal sounds**.
