@@ -36,7 +36,7 @@ Scene configuration → Animater → **Creatures** has a row for each kind, with
 - **How many:** None, Few (half the usual), Usual number, More (twice), Many (three times)
 - **How big:** Small, Usual size, Big, Huge
 
-The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.2.3, not released yet:* a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats**.
+The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.2.3, not released yet:* **Squirrels** and **Snakes** rows, a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats**.
 
 ### Keeping them out of one place
 
@@ -66,6 +66,23 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 - **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view.
 - **Keeping them out:** there's no Wolves tick under Keep out. Wolves go by the **Foxes** tick.
 
+### Squirrels and snakes
+
+*Both have been seen present and without errors on one scene. A squirrel racing under a tree hasn't been seen live. Neither has any sound.*
+
+Unlike wolves, **both start at the usual amount**, so any scene with Outdoor life on has about 3 squirrels and 1 snake unless you change it. Set them to None in the Animals panel or Scene configuration → Animater → **Creatures**, where each has an amount and a size. Quiet, Usual and Lively do change them. You can also place both by hand.
+
+**Squirrels** forage in quick bursts near a tree, and are out by day. When a token comes within 3 squares, or on a noise, one races to the nearest tree and hides under it for 8 to 25 seconds before coming back out.
+
+- **Trees have to be tiles.** Only trees drawn as tiles count. On a map whose trees are painted into the picture, a squirrel can't hide, so it bolts about 6 squares away instead.
+- A tree inside a region with the **Rabbits** Keep out doesn't count as cover.
+
+**Snakes** lie still for long stretches and slide slowly on a little, by day. When a token comes within 2 squares, or on a noise, one goes off quickly the other way.
+
+- **They aren't shown when it's wet or wintry:** while snow lies on the ground, or rain is falling. This goes by the weather and the ground, not the temperature.
+
+**Keeping them out:** there are no ticks of their own under Keep out. Both go by the **Rabbits** tick.
+
 ### A balanced wild
 
 A map only gets what its open ground has room for, however high the amounts are set. So asking for Many on a small map won't crowd it.
@@ -74,6 +91,7 @@ A map only gets what its open ground has room for, however high the amounts are 
 - Hunters come first: at most 5 wolves and 2 foxes. Rabbits and deer share what's left, with at least one of each you asked for, and at most 8 deer.
 - Birds have their own limits: 12 songbirds and 8 crows.
 - **Animals you place by hand are extra,** and don't count.
+- Squirrels and snakes don't share that room. They have their own limits: 6 squirrels and 3 snakes.
 - Fish, water birds, frogs and insects aren't part of this.
 
 ### Newcomers
@@ -97,7 +115,7 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 
 ### Placing animals by hand
 
-Under **Place by hand**, pick a **Rabbit**, **Bird**, **Deer**, **Fox** or **Wolf**, then click the map as many times as you like. Escape or a right click stops. A click outside the scene does nothing.
+Under **Place by hand**, pick a **Rabbit**, **Bird**, **Deer**, **Fox**, **Wolf**, **Squirrel** or **Snake**, then click the map as many times as you like. Escape or a right click stops. A click outside the scene does nothing.
 
 - **Saved with the scene:** up to 40. Past that, the oldest goes.
 - **A placed wolf** joins any pack on the map, and leads if it's the first.
@@ -246,3 +264,19 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 **Replacements.** `spareIn` is 45 to 120 s for a rabbit. For a deer, `deerIn` is 60 to 150 s from the kill. Nothing is saved or sent: this all runs on each client.
 
 **Placed wolves** come through `add` with `newWolf`, at the end of the array, and start trotting, not walking in. They skip `balancedLife`.
+
+### Squirrels and snakes (3.2.3, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release. Racing under a tree wasn't seen live.*
+
+**Rendering.** Nothing new: CPU-moved sprite and shadow pairs from canvas art painted once, on the same floor layer as deer and foxes in `field-life.mjs`. Squirrels have 2 coats, snakes 2. A hiding squirrel or an unshown snake is hidden, but keeps stepping.
+
+**`squirrelStep`** is pure, with modes `forage`, `dash`, `race` and `hide`. Danger is a heard noise or anyone within 3 squares. `trees` comes from `sunlitTiles().tree` in `main.mjs`, each `{ x, y, r }`, without those kept out by the Rabbits tick. With no trees, the target is 6 squares away from the danger. A placed squirrel takes the nearest tree.
+
+**`snakeStep`** is pure, with modes `lie`, `slide` and `flee`. Danger is a heard noise or anyone within 2 squares. It flees for at least 2.5 s.
+
+**Shown when.** Both sit inside the `alpha > 0.01` branch, so they're out by day only. Snakes also need `warm`, which `main.mjs` sets as `!(groundOf().now.snow > 0) && !(skyFalling.rain > 0.15)`.
+
+**Numbers.** `wildNumbers` asks for `Math.round(3 * many.squirrels)` with any open spots, and `Math.round(many.snakes)` with at least 25. `creatureAmount` gives 1 for an unset amount, so they're on by default where Outdoor life is on. `balancedLife` caps them at 6 and 3, outside the room shared by the others. `animalPreset` includes them.
+
+**Keep out and walkable ground** use `ok('rabbits', x, y)`.
