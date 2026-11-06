@@ -29,6 +29,14 @@ FXMaster particles can play in the preview monitor. FXMaster scene filters need 
 
 In **Recipe settings**, choose **Attack rolled** or **Damage rolled**, then **Applies to: All melee strikes** or **All ranged strikes**. A recipe's Applies to also lists the system's own categories, such as PF2e weapon groups or D&D 5e weapon types. A recipe for a specific item wins over a category, and a category wins over all melee or all ranged.
 
+### Starter recipes
+
+*New in 3.2.3, which isn't released yet. Read from the code, and not seen running in a D&D world.*
+
+Animater comes with a few starter recipes, such as Fire nova. A starter you haven't edited now only plays where nothing else would, so it no longer takes over a catalog animation or blocks one. Turning it off doesn't stop the catalog's own animation for that item.
+
+A recipe you've edited still wins over the catalog. What counts as edited is changing its name, trigger, item names, or its stages' kinds or art. Turning a starter off or changing its description doesn't count.
+
 ### Heroic resource recipes
 
 *New in 3.2.3, which isn't released yet.* The trigger option has been seen in Foundry on PF2e. Hope and Victory haven't been tested live.
@@ -150,3 +158,13 @@ They copy the mesh's `elevation`, `sortLayer` and `sort`, and use `zIndex + 1`. 
 `GLOW_RESOURCES` in `scripts/systems/hero-points.mjs` lists each resource, and `heroicChoices` builds the choices from each one's `gained` and `spent` looks, so Hero Point and Victory have no spent choice. `validateRecipe` in `scripts/core/model.mjs` keeps `heroic` only in the form `name:gained` or `name:spent`.
 
 In the `updateActor` hook, `heroicRecipe` finds the first enabled, non-finisher recipe with that choice. A recipe with no valid choice for this system answers to the system's first. If one matches, the active GM calls `runtime.play` for each of the actor's active tokens, and the glow doesn't apply. One update plays one look, a spend over a gain.
+
+### Starter recipes and catalogs (3.2.3, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release.*
+
+`starterGivesWay` in `scripts/core/presets.mjs` wraps the catalog lookup in `systemRecipe` in `main.mjs`. It first resolves with `own`, the saved recipes minus unedited starters. Only if that finds nothing, and the event has no `skipReason`, does it resolve again with the full list.
+
+`starterUnchanged` compares `lookOf` against the shipped starter: name, trigger, match, and each stage's kind and assets. So `enabled` and the description aren't part of it.
+
+**D&D 5e.** In `scripts/catalogs/dnd5e/dnd5e-catalog.mjs`, a `use` event with no targets waits for a later roll if `rollComesLater` says one is coming, setting `skipReason`. Otherwise `withoutTargets` rewrites the recipe: `aura` and `sound` stages on `targets` move to `source`, and `travel`, `projectile`, `impact` and other target stages are dropped, unless optional or aimed at an area. `breathes` tests the name for "breath" or "exhale", except a spell's `utility` activity, and pins an inhale to the first non-sound stage.

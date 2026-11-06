@@ -44,9 +44,16 @@ The other catalogs work the same way. The numbers on these pages are from one PF
 |---|---|
 | **PF2e** | Spells, feats, actions, class features, weapons, items, conditions, effects, NPC abilities. Weapon rune flourishes. |
 | **SF2e** | Its own catalogs. Can borrow PF2e's, and PF2e can borrow its, with **Also use the … catalogs**. |
-| **D&D 5e** | Public 2014 and 2024 SRD content. Passive features are excluded from active ability catalogs. |
+| **D&D 5e** | Public 2014 and 2024 SRD content. Passive features are excluded from active ability catalogs. See the changes below. |
 | **Daggerheart** | The system's own domain cards, weapons and conditions. Animations are designed from the card's domain and kind or the weapon's family and range, not from card text. |
 | **Draw Steel** | Hero abilities, with a fallback for monsters and homebrew, and its ten conditions. |
+
+### D&D 5e changes in 3.2.3
+
+*New in 3.2.3, which isn't released yet. Read from the code, and not seen running in a D&D world.*
+
+- **Casting with nobody targeted.** A spell with no roll to wait for, such as Dragon's Breath, now plays on the caster. What would fall on the target falls on the caster, and what flies or strikes at a target is left out. A spell with an attack, damage or healing roll to come, or a save that deals damage, still waits for that roll, when its targets are known.
+- **Breath.** Catalog breath weapons and exhales now draw breath first, but only with a sound pack that has an inhale.
 
 ## Teleports
 
