@@ -39,6 +39,7 @@ After its own list, each floor adds what any floor can become, such as Bloodied,
 | **Animal sounds** | Sounds of animals inside this region. |
 | **Dripping sound** | A dripping region that isn't water. |
 | **Stands over water** | *New in 3.3.3, not yet on the Foundry listing.* A region whose floor isn't water: a dock, a bridge or a raft. See [[Water]]. |
+| **Its shadow**, **Shadow softness**, **Shadow darkness** | *New in 3.3.4, not released yet.* A region with **Stands over water** ticked. See [[Water]]. |
 | **Edit steps…** | Opens the editor below. |
 
 Water regions have more. See [[Water]].
