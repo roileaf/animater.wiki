@@ -68,7 +68,7 @@ A region's right-click menu can turn off its **Water sound**, **Dripping sound**
 
 ![Animater settings, Sound tab](images/settings-sound.png)
 
-*A test world's window: the values shown aren't the defaults.*
+*A test world's window: values shown may differ from the defaults.*
 
 ## Settings
 

@@ -51,7 +51,7 @@ Several of these **need Tokenshade token filters on**, meaning **Animation quali
 
 ![Animater settings, Look and light tab](images/settings-look-and-light.png)
 
-*A test world's window: the values shown aren't the defaults.*
+*A test world's window: values shown may differ from the defaults.*
 
 ## Settings
 

@@ -13,7 +13,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ![Animater settings, Look & light tab](images/settings-look-and-light.png)
 
-*A test world's window: the values shown aren't the defaults. Check the table for those.*
+*A test world's window: values shown may differ from the defaults, which are in the table.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -59,7 +59,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ![Animater settings, Motion tab](images/settings-motion.png)
 
-*A test world's window: the values shown aren't the defaults. Check the table for those.*
+*A test world's window: values shown may differ from the defaults, which are in the table.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -86,7 +86,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ![Animater settings, Floor & world tab](images/settings-floor-and-world.png)
 
-*A test world's window: the values shown aren't the defaults. Check the table for those.*
+*A test world's window: values shown may differ from the defaults, which are in the table.*
 
 
 **Choose your immersion** is a button labelled *Show and choose*. Each immersion feature explained and shown on the scene that is open, to choose which to use.
@@ -230,7 +230,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ![Animater settings, Sound tab](images/settings-sound.png)
 
-*A test world's window: the values shown aren't the defaults. Check the table for those.*
+*A test world's window: values shown may differ from the defaults, which are in the table.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -252,7 +252,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ![Animater settings, Combat drama tab](images/settings-combat-drama.png)
 
-*A test world's window: the values shown aren't the defaults. Check the table for those.*
+*A test world's window: values shown may differ from the defaults, which are in the table.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -285,7 +285,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ![Animater settings, Automation & catalogs tab](images/settings-automation.png)
 
-*A test world's window: the values shown aren't the defaults. Check the table for those.*
+*A test world's window: values shown may differ from the defaults, which are in the table.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -302,7 +302,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ![Animater settings, Interface & performance tab](images/settings-interface.png)
 
-*A test world's window: the values shown aren't the defaults. Check the table for those.*
+*A test world's window: values shown may differ from the defaults, which are in the table.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -327,7 +327,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ![Animater settings, Integrations tab](images/settings-integrations.png)
 
-*A test world's window: the values shown aren't the defaults. Check the table for those.*
+*A test world's window: values shown may differ from the defaults, which are in the table.*
 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |

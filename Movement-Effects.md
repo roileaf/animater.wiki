@@ -56,7 +56,7 @@ Foundry highlights every square a token moves through, which hides what it leave
 
 ![Animater settings, Floor and world tab, showing Movement effects](images/settings-floor-and-world.png)
 
-*A test world's window: the values shown aren't the defaults.*
+*A test world's window: values shown may differ from the defaults.*
 
 ## Settings
 

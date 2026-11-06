@@ -18,7 +18,7 @@ The player who starts an animation only sends optional layers to viewers whose l
 
 ![Animater settings with Animation quality at the top](images/settings-look-and-light.png)
 
-*A test world's window: the values shown aren't the defaults.*
+*A test world's window: values shown may differ from the defaults.*
 
 ### What each level draws in the world
 

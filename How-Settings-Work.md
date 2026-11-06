@@ -10,7 +10,7 @@ Changes apply as soon as you make them. There is no Save button in this window.
 
 ![Animater settings window, Motion tab, with Everyone and My screen switches](images/settings-motion.png)
 
-*A test world's window: the values shown aren't the defaults.*
+*A test world's window: values shown may differ from the defaults.*
 
 ## Everyone and My screen
 

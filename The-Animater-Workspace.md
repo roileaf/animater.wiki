@@ -63,7 +63,7 @@ Hovering a token shows what Animater is playing on it right now: each animation'
 
 ![Animater settings, Interface and performance tab, listing button switches](images/settings-interface.png)
 
-*A test world's window: the values shown aren't the defaults.*
+*A test world's window: values shown may differ from the defaults.*
 
 ## Settings
 

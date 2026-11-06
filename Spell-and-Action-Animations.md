@@ -52,7 +52,7 @@ With FXMaster active, weather-like catalog spells add brief scene effects such a
 
 ![Animater settings, Automation and catalogs tab](images/settings-automation.png)
 
-*A test world's window: the values shown aren't the defaults.*
+*A test world's window: values shown may differ from the defaults.*
 
 ## Settings
 

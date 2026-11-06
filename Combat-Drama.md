@@ -43,7 +43,7 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 
 ![Animater settings, Combat drama tab](images/settings-combat-drama.png)
 
-*A test world's window: the values shown aren't the defaults.*
+*A test world's window: values shown may differ from the defaults.*
 
 ## Settings
 
