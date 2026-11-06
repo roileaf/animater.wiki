@@ -171,7 +171,7 @@ Only red is held. Green and the sea's blue are still blurred, by 0.36 and 1.5 sq
 
 **Stands over water (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. `shapeOf` erases them with `destination-out`, the blur still applying, in every shape: mask, bank, shore and flow. So they behave as holes do, and the elevation isn't looked at. The cuts are part of the rebuild key.
 
-`movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. Those two functions and `movingWaterList` are all that read the flag. The animals' `floorHere` builds its own unsorted list, and the coast, reflections and painted looks don't look at it.
+`movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. `movementFeelFloor` and `movingWaterList` are all that read the flag. The animals' `floorHere` builds its own unsorted list, and the coast, reflections and painted looks don't look at it.
 
 **Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`. With no map picture, a 1×1 deep-water colour stands in.
 
