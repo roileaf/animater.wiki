@@ -74,7 +74,7 @@ Tick **Stands over water** on a region for a dock, a bridge or a raft. It's in R
 - **It only hides the water,** sharply, wherever the two overlap, even if the region reaches past the water. The water, its waves, shores and depth run on unbroken beneath it as if it weren't there, at any width, so it never makes a shore.
 - **Give it a floor.** Its floor wins for footsteps whichever region is listed first, so set **Animater floor** on it. Left on auto, it has no floor to win with, so the water stays underfoot. A name with a water word in it, such as "River dock", makes it water.
 - **Both can be reached from the map.** The right-click menu has a tab for the region and one for the water under it. See [[Region Steps and Painted Floors]].
-- **Elevation counts underfoot.** Its floor only applies at elevations the region covers, so a creature below an elevated dock is still in the water. The water is drawn under the region at every elevation.
+- **Below it, only a swimmer is in the water.** A creature below the region's elevation counts as on it unless it's using the Swim movement action. Above the region's top, it no longer counts as on it. A region without the box keeps the plain elevation rule. The water is drawn under the region at every elevation.
 - **It only affects moving water.** A painted look on a water region whose water isn't moving still shows over it.
 - **Swimmers keep out from under it** at any elevation: ducks, fish and frogs. Ticking the box is noticed at once. Birds in flight can still pass over it.
 
@@ -190,7 +190,7 @@ Without a beach, the waterline reads `mask.g`, blurred by 0.36 squares, instead 
 
 The menu's tick is in `ui/region-steps-ui.mjs`, shown when `menu.reflections` is null, which is when the region's floor isn't wet.
 
-`movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. The animals' `wildGround` sorts its list the same way for `floorHere`, and adds `overDock`, a test of the regions' areas with no elevation, which takes those points out of `waters` and `inWater`. The flag is also in `wildKeyOf`'s floors key, so ticking the box rebuilds the map at once. The coast, reflections and painted looks don't read it.
+`movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. For an `overWater` region, `onWhatStandsOver` in `movement-feel.mjs` is true when the token is below the region's `bottom` and its `movementAction` isn't `swim`, and the test then uses `bottom` instead. A call with no token skips this. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. The animals' `wildGround` sorts its list the same way for `floorHere`, and adds `overDock`, a test of the regions' areas with no elevation, which takes those points out of `waters` and `inWater`. The flag is also in `wildKeyOf`'s floors key, so ticking the box rebuilds the map at once. The coast, reflections and painted looks don't read it.
 
 **Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`. With no map picture, a 1×1 deep-water colour stands in.
 
