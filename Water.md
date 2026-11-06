@@ -68,13 +68,12 @@ Choices in the right-click menu for a water region:
 
 *New in 3.3.3, which isn't released yet. Read from the code, not tested live.*
 
-Tick **Stands over water** in Region configuration → Animater → **Floor and water** on a region for a dock, a bridge or a raft. It's off by default, and should stay off for a beach or sandbar laid over a sea.
+Tick **Stands over water** on a region for a dock, a bridge or a raft. It's in Region configuration → Animater → **Floor and water**, and in the right-click menu of a region whose floor isn't water. It's off by default, and should stay off for a beach or sandbar laid over a sea.
 
-- **Moving water runs under it** wherever the two overlap, even if the region reaches past the water.
+- **It only hides the water,** sharply, wherever the two overlap, even if the region reaches past the water. The water, its waves, shores and depth run on unbroken beneath it as if it weren't there, at any width, so it never makes a shore.
 - **Give it a floor.** Its floor wins for footsteps whichever region is listed first, so set **Animater floor** on it. Left on auto, it has no floor to win with, so the water stays underfoot. A name with a water word in it, such as "River dock", makes it water.
 - **Both can be reached from the map.** The right-click menu has a tab for the region and one for the water under it. See [[Region Steps and Painted Floors]].
 - **Elevation counts underfoot.** Its floor only applies at elevations the region covers, so a creature below an elevated dock is still in the water. The water is drawn under the region at every elevation.
-- **Waves** are cut off at its edge and carry on past a narrow one. A wide one makes a shore, as a hole does.
 - **It only affects moving water.** A painted look on a water region whose water isn't moving still shows over it.
 - **Swimmers keep out from under it** at any elevation: ducks, fish and frogs. Ticking the box is noticed at once. Birds in flight can still pass over it.
 
@@ -178,13 +177,15 @@ One quad mesh per region with a custom fragment shader. Nothing is rebaked per f
 
 Only red is held. Green and the sea's blue are still blurred, by 0.36 and at most 1.5 squares, so a hole narrower than those blurs barely changes them. That's why waves run on as if under a small hole, and a hole needs several squares to make a shore. *The module gives no exact width, and this wasn't run.*
 
-**Small seas (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `shoreFits` draws the sea at `min(0.05, 256 / longest side)` and `deepestInside` runs a two-pass distance transform over it, giving the distance from its middle to its nearest shore, at least 0.3 squares. Sides on the map's edge aren't shore, and regions standing over the water are.
+**Small seas (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `shoreFits` draws the sea at `min(0.05, 256 / longest side)` and `deepestInside` runs a two-pass distance transform over it, giving the distance from its middle to its nearest shore, at least 0.3 squares. Sides on the map's edge aren't shore, and regions standing over the water don't change it.
 
 `seaBlurs` turns that `middle` into `shore: min(1.5 squares, middle * 0.5)` and `deep: min(3.5 squares, middle * 0.6)`. `uFronts` is `deep / 3.5 squares`. It multiplies the wave phase, and `smoothstep(0.2, 0.8, uFronts)` scales the surf crest and the bore. Worked out from those numbers, for an even strip of water: everything is full size from about 11.7 squares across, surf is at full strength from about 9.3, and there's none below about 2.3.
 
 Without a beach, the waterline reads `mask.g`, blurred by 0.36 squares, instead of `mask.b`. `seaShore`, which painted looks use for the sea clip, takes the same blurs.
 
-**Stands over water (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. `shapeOf` erases them with `destination-out`, the blur still applying, in every shape: mask, bank, shore and flow. So they behave as holes do, and the elevation isn't looked at. The cuts are part of the rebuild key.
+**Stands over water (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. Only the sharp shape takes them: `shapeOf` erases them with `destination-out` at a 1 px blur, and `heldInside` carries that into the mask's red, which decides what shows. The bank and shore channels, the flow and the sea's depth are drawn without them, and so are `shoreFits` and `seaShore`, so nothing about the water's motion changes. Unlike a hole in the water's own region, it never makes a shore. The elevation isn't looked at, and the cuts are part of the rebuild key.
+
+The menu's tick is in `ui/region-steps-ui.mjs`, shown when `menu.reflections` is null, which is when the region's floor isn't wet.
 
 `movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. The animals' `wildGround` sorts its list the same way for `floorHere`, and adds `overDock`, a test of the regions' areas with no elevation, which takes those points out of `waters` and `inWater`. The flag is also in `wildKeyOf`'s floors key, so ticking the box rebuilds the map at once. The coast, reflections and painted looks don't read it.
 

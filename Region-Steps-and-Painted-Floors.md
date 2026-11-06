@@ -37,6 +37,7 @@ After its own list, each floor adds what any floor can become, such as Bloodied,
 | **Affected by season** | Grassy floors: whether the season colours it. |
 | **Animal sounds** | Sounds of animals inside this region. |
 | **Dripping sound** | A dripping region that isn't water. |
+| **Stands over water** | *New in 3.3.3, not released yet.* A region whose floor isn't water: a dock, a bridge or a raft. See [[Water]]. |
 | **Edit steps…** | Opens the editor below. |
 
 Water regions have more. See [[Water]].
