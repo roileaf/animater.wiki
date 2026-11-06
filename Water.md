@@ -222,11 +222,11 @@ The menu's tick is in `ui/region-steps-ui.mjs`, shown when `menu.reflections` is
 
 **Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`, and from the unreleased 3.3.4 a ninth, `uOver`. With no map picture, a 1×1 deep-water colour stands in.
 
-**Dock shadows (3.3.4, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` passes `over`, the `overWater` regions whose bounding boxes meet the water's, each with `overShadowOf` from `region-steps.mjs`. Boards run along a dock's longer side (`across`). `make` bakes them into `uOver`, at the mask's scale, only when there are some: red is the shape times darkness, blurred by `0.05 + soft * 0.5` squares, green the shape blurred by 0.28 squares, and blue which shadow it is and which way its boards go.
+**Dock shadows (3.3.4, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` passes `over`, the `overWater` regions whose bounding boxes meet the water's, each with `overShadowOf` from `region-steps.mjs`. A dock's boards follow one another along its longer side, so they lie across it (`across`). `make` bakes them into `uOver`, at the mask's scale, only when there are some: red is the shape times darkness, blurred by `0.05 + soft * 0.5` squares, green the shape blurred by 0.28 squares, and blue which shadow it is and which way its boards go.
 
 The shader samples it at `vWorld + uToSun * uOverLift * (1 + 1.6 * clamp((0.62 - uSunColor.b) / 0.45, 0, 1))` plus a wave wobble, so a low, warm sun makes it up to 2.6 times as long. The colour of the sun decides that, not its height. `overPattern` picks the shadow's pattern, `uOverSoft` is the softest dock's softness times 0.3, and the result is scaled by `0.25 + 0.75 * uSun`. It cuts `sunHere`, which the glitter reads, and darkens the colour with `(1 - overShade) * (1 - overUnder * 0.42)`. `overUnder` doesn't move with the sun. Coloured light adds a per-pane hue.
 
-`overLiftOf` in `water-engine.mjs` is pure. A bottom that isn't finite counts as 0, so a dock with no bottom elevation gets the shortest length, 0.15 squares. Under a roof `uSun` is 0.
+`overLiftOf` in `water-engine.mjs` is pure. A bottom that isn't finite counts as 0, so a dock and water with no bottom elevation get the shortest length, 0.15 squares. Under a roof `uSun` is 0.
 
 **Limits:** `MOST_FISH = 14`, `MOST_LIGHTS = 6`, `MOST_RINGS = 16`, `RING_LIFE = 3`. Sea uses three sine swells and three shore-wave iterations.
 
