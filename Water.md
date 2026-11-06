@@ -47,6 +47,15 @@ Choices in the right-click menu for a water region:
 
 *The Floor and water section of Region configuration.*
 
+## Keeping to the region
+
+*New in 3.3.2, which is on GitHub but not yet on the Foundry listing. Read from the code, not tested live.*
+
+- **Moving water with a floor texture** stops at the region's edge and leaves holes clear, such as one left for a pier or boats. It used to spill past the edge and cover them, and **Edge softness** can no longer carry it out.
+- **Painted water that isn't moving** reaches nearer its edge.
+- **Narrow holes** stay clear in every painted region look, not only water. See [[Region Steps and Painted Floors]].
+- **Waves** are cut off at a small hole and carry on past it, as if running under it. A hole only makes a shore when it's several squares across.
+
 ## The older checkboxes: "This is the sea" and "This is a waterfall"
 
 Region configuration → Animater → **Floor and water** has two ticks that draw **their own effects, separately** from the moving-water kinds above. Choosing the Sea or Waterfall kind doesn't tick them, and ticking them doesn't choose a kind.
@@ -115,7 +124,7 @@ Region configuration also sets **Flows toward** with a speed: Very slow, Slow, G
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0 and 3.3.2 changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs` and `drips.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -142,6 +151,10 @@ One quad mesh per region with a custom fragment shader. Nothing is rebaked per f
 - `uMask`, at `min(0.25, 1024 / longest side)`: red is the region's shape, green the distance from the bank, and blue, for a sea, the distance from shore.
 - `uFlow`, at `min(0.05, 256 / longest side)`: direction, smoothed over 3 passes.
 - `uWaves`: a procedural 512×512 tiling sheet, one per engine, with repeat wrap and mipmaps.
+
+**Edges and holes (new in 3.3.2).** A blur spreads past a region's edge and over any hole narrower than itself. So with a floor texture (`spec.bed`), `heldInside` gives each point of the mask's red the lesser of the blurred shape and one blurred by 1 px, and returns `peak`, the most any point holds. Without a texture the two shapes are the same. The output alpha is now `smoothstep(uPeak * 0.4, uPeak * 0.7, mask.r)`, where it was `smoothstep(0.0, 0.5, mask.r)`, for all moving water, so a narrow stream that never reaches full still shows.
+
+Only red is held. Green and the sea's blue are still blurred, by 0.36 and 1.5 squares, so a hole narrower than those blurs barely changes them. That's why waves run on as if under a small hole, and a hole needs several squares to make a shore. *The module gives no exact width, and this wasn't run.*
 
 **Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`. With no map picture, a 1×1 deep-water colour stands in.
 
