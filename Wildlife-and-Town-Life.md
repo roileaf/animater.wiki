@@ -36,7 +36,7 @@ Scene configuration → Animater → **Creatures** has a row for each kind, with
 - **How many:** None, Few (half the usual), Usual number, More (twice), Many (three times)
 - **How big:** Small, Usual size, Big, Huge
 
-The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. Bats round lamps out of doors go by **Bats**.
+The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.2.3, not released yet:* a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats**.
 
 ### Keeping them out of one place
 
@@ -47,6 +47,37 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 ![Region configuration with the Keep out ticks](images/region-keep-out-and-steps.png)
 
 *The Keep out ticks in Region configuration. The animals themselves aren't pictured.*
+
+## Wolves, balance and newcomers
+
+*New in 3.2.3, which isn't released yet. A wolf bringing down a deer hasn't been seen in Foundry.*
+
+**Each screen runs its own animals.** So a hunt, a kill and the animal that replaces it aren't shared. One player may see a pack bring down a deer while another doesn't.
+
+### Wolves
+
+**None until you choose an amount for the scene,** in the Animals panel or Scene configuration → Animater → **Wolves**. Quiet, Usual and Lively leave them alone. They have no sounds yet.
+
+- **Out by day and by night.** They need the same Outdoor life switch as the other animals, and room on the map.
+- **A pack walks in** from the edge of the map and keeps together behind its leader. It trots about and lies up now and then.
+- **They hunt deer.** When the leader is ready and a deer is within 8 squares, the pack gives chase for up to 6 seconds. Each wolf gets one try, with about a 2 in 5 chance of bringing the deer down. Deer are only out by day, so that's when hunts happen.
+- **After a kill,** the deer stays down for about 30 seconds and fades, and the pack rests beside it. The wolves then leave deer alone for about two and a half minutes.
+- **They run** from anyone who comes close, from noise, and from fires nearby.
+- **Keeping them out:** there's no Wolves tick under Keep out. Wolves go by the **Foxes** tick.
+
+### A balanced wild
+
+A map only gets what its open ground has room for, however high the amounts are set. So asking for Many on a small map won't crowd it.
+
+- Room is one animal per 20 open squares, at least 6 and at most 24, shared by rabbits, deer, foxes and wolves.
+- Hunters come first: at most 5 wolves and 2 foxes. Rabbits and deer share what's left, with at least one of each you asked for, and at most 8 deer.
+- Birds have their own limits: 12 songbirds and 8 crows.
+- **Animals you place by hand are extra,** and don't count.
+- Fish, water birds, frogs and insects aren't part of this.
+
+### Newcomers
+
+A rabbit or deer that gets caught is replaced in a while by another walking in from the map's edge. For a rabbit it's 45 to 120 seconds, and for a deer 60 to 150 seconds after the body fades. If there's no clear way in, it tries again 20 seconds later.
 
 ## The Animals panel
 
@@ -59,15 +90,16 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 | Control | What it does |
 |---|---|
 | **Outdoor life on this scene** | Off or On, with a count of how many are about on your screen. |
-| **Quiet**, **Usual**, **Lively** | Sets every outdoor kind at once: Few, Usual or Many. That's the open ground and water groups. **Dark places** are left alone, and sizes aren't changed. |
+| **Quiet**, **Usual**, **Lively** | Sets every outdoor kind at once: Few, Usual or Many. That's the open ground and water groups. **Dark places** and **Wolves** are left alone, and sizes aren't changed. |
 | **Reshuffle** | Scatters the animals afresh, on your own screen only. Each screen scatters its own. |
 | **Open ground**, **Water**, **Dark places** | A row per kind. How many: None, Few, Usual, More or Many. How big: S, M, L or XL. |
 
 ### Placing animals by hand
 
-Under **Place by hand**, pick a **Rabbit**, **Bird**, **Deer** or **Fox**, then click the map as many times as you like. Escape or a right click stops. A click outside the scene does nothing.
+Under **Place by hand**, pick a **Rabbit**, **Bird**, **Deer**, **Fox** or **Wolf**, then click the map as many times as you like. Escape or a right click stops. A click outside the scene does nothing.
 
 - **Saved with the scene:** up to 40. Past that, the oldest goes.
+- **A placed wolf** joins any pack on the map, and leads if it's the first.
 - **Same start, different paths:** each one starts at that spot on every screen, then wanders separately on each screen, because each screen simulates its own animals.
 - **Taking one away:** the **−** button removes the last one of that kind. The number beside it shows how many there are.
 - **Only with Outdoor life on:** with it off for the scene, or **Birds, rabbits and fish** off, they don't show, though the list stays saved.
@@ -145,6 +177,8 @@ Fireflies are ADD sprites on the glow layer in `canvas.effects`.
 
 ### Counts before the per-scene scale
 
+*These are the 3.2.2 numbers. In the unreleased 3.2.3, `balancedLife` limits the open ground kinds afterwards. See below.*
+
 | Kind | Count |
 |---|---|
 | Fish | `min(14, max(3, spots/4))`, with at least 2 water spots |
@@ -188,6 +222,24 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Reshuffle** sets `wildKey` to null and calls `lifeSoon`, so only this client rebuilds. A rebuild clears the engines and `placedShown`, so placed animals go back to their saved spots.
 
-**Presets.** `animalPreset` writes every kind outside `Dark places` at one amount, and no `Size` flags.
+**Presets.** `animalPreset` writes every kind outside `Dark places` at one amount, except `wolves`, and no `Size` flags.
 
 *Text and code differ:* the panel's warning calls the setting "Animals in the wild", but the setting's name is **Birds, rabbits and fish**.
+
+### Wolves, balance and newcomers (3.2.3, unreleased)
+
+*Read from the uncommitted working tree, so it may change before release. A kill wasn't seen live.*
+
+**Rendering.** Nothing new: wolves are CPU-moved sprite and shadow pairs from `wolfArt`, on the same floor layer as deer and foxes in `field-life.mjs`, with frames chosen by gait. There are 3 coats.
+
+**`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a fire within 2.5. Those two were retuned while this was written, so treat them and the other tuning values here as still moving until release. Keep out and walkable ground use `ok('foxes', x, y)`.
+
+**Hunting.** Only the leader starts one, when its `wait` runs out, `full` is 0 and a deer is within 8 squares. A hunt ends past 6 s. In the `field-life.mjs` tick each wolf gets one try per hunt within 1 square, with `Math.random() < 0.4`. On a kill the deer's mode is `dead`, and every wolf gets `mode: 'rest'`, a `wait` of 20 to 35 s and `full: 150`. `prey2` is empty unless deer are showing (`alpha > 0.01`), so wolves can't hunt when deer are in.
+
+**`balancedLife`** in `wildlife.mjs`: `room` is `Math.round(squares / 20)`, clamped to 6 to 24. It caps wolves at 5, foxes at 2, deer at 8, songbirds at 12 and crows at 8. When rabbits and deer exceed what's left, both scale down, keeping at least 1 of each asked for. `left` never goes below 2. Before the caps, `wildNumbers` in `main.mjs` asks for `Math.round(3 * many.wolves)` wolves, with at least 25 open spots. The panel's amounts use `creatureAmount`, whose hint gives few as half, more as twice and many as three times.
+
+**`edgeArrival`** tries 12 random open spots, and keeps the one nearest an edge with no wall on the way. It starts `grid * 0.6` off the map. It returns null if there's no way, and the caller retries after 20 s. A pack with no way in starts near one spot on the map instead.
+
+**Replacements.** `spareIn` is 45 to 120 s for a rabbit. For a deer, a body lasts 30 s, fading over the last 8, then `deerIn` is 60 to 150 s. Nothing is saved or sent: this all runs on each client.
+
+**Placed wolves** come through `add` with `newWolf`, at the end of the array, and start trotting, not walking in. They skip `balancedLife`.

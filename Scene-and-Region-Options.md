@@ -29,6 +29,7 @@ The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow str
 | Field | Choices | Default | What it does |
 |---|---|---|---|
 | **Rats, Bats, Moths, Crawlers, Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects, Owls** | How many: None, Few, Usual number, More, Many. How big: Small, Usual size, Big, Huge | Usual number, Usual size | See [[Wildlife and Town Life]]. |
+| **Wolves** | How many: None, Few, Usual number, More, Many. How big: Small, Usual size, Big, Huge | **None**, Usual size | *New in 3.2.3, not released yet.* See [[Wildlife and Town Life]]. |
 | **Eyes in the dark** | Now and then, Often, Never | Now and then | Underground. |
 | **Night sounds** | On, Off | On | The crickets out of doors after dark. |
 | **Reflections on still water** | On, Off | On | For a map that paints its own water. |
