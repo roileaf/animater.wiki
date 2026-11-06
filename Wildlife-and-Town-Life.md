@@ -46,7 +46,6 @@ Draw a region over it and use Region configuration → Animater → **Keep out**
 
 - **If you used Foxes or Rabbits to hold these back, tick the new boxes.** In 3.3.0 wolves went by Foxes, and squirrels and snakes by Rabbits. Those boxes no longer hold them.
 - **Hawk, crows and owl have no box,** so they still pass over, even with All animals.
-- **Ticking only Wolves, Squirrels or Snakes** may not move one that's already inside until the animals next rebuild, such as on a reload or with Reshuffle on that screen. *Read from the code, not tested.*
 - The picture below predates these boxes.
 
 A wall can also tick **Wildlife passes through**, for a thicket animals can cross but characters can't. A region's right-click menu has **Animal sounds** to silence those inside it.
@@ -301,4 +300,6 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Wolf routes.** `wolfStep` takes `kept`, which has no water in it. `walk` and `wades` refuse a step into a kept-out region unless the wolf is already in one, so `round` steers past it. On a haul, `open` is true within `grid * 1.8` of the target or once `forcing`, and that skips the check. Heading to a carcass, `clear: left.tries > 2 ? Infinity : 0` skips it too.
 
-*The `regions` part of `wildKeyOf` lists rabbits, songbirds, fish, waterBirds, frogs, deer, foxes and insects, but not the new three. So changing only one of their boxes returns early from `rebuildWildlife`, with no `runOff` or new `homes`, although `ok` and `kept` read the new region at once. Read from the code, not tested.*
+**Noticing a change.** The `regions` part of `wildKeyOf` lists the new three, so ticking one of their boxes refreshes `homes` at once, and `ok` and `kept` read the region straight away.
+
+*`runOff` only moves an animal where `bad` holds, and that's `flooded`: bad floors, not kept-out regions. So one already inside isn't sent out directly. It isn't held in, because `free` lets it move when its own spot isn't `ok`, and it can't step back in. This holds for the older kinds too. Read from the code, not tested.*
