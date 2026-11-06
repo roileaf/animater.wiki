@@ -56,6 +56,19 @@ Choices in the right-click menu for a water region:
 - **Narrow holes** stay clear in every painted region look, not only water. See [[Region Steps and Painted Floors]].
 - **Waves** are cut off at a small hole and carry on past it, as if running under it. A hole only makes a shore when it's several squares across.
 
+## Docks, bridges and rafts
+
+*New in 3.3.3, which isn't released yet. Read from the code, not tested live.*
+
+Tick **Stands over water** in Region configuration → Animater → **Floor and water** on a region for a dock, a bridge or a raft. It's off by default, and should stay off for a beach or sandbar laid over a sea.
+
+- **Moving water runs under it** wherever the two overlap, even if the region reaches past the water.
+- **Give it a floor.** Its floor wins for footsteps whichever region is listed first, so set **Animater floor** on it. Left on auto, it has no floor to win with, and the water stays underfoot. A name with a water word in it, such as "River dock", makes it water.
+- **Elevation counts underfoot.** Its floor only applies at elevations the region covers, so a creature below an elevated dock is still in the water. The water is drawn under the region at every elevation.
+- **Waves** are cut off at its edge and carry on past it. As with a hole, one several squares across should make a shore.
+- **It only affects moving water.** A painted look on a water region whose water isn't moving still shows over it.
+- **Animals** don't read this box where they check the exact floor under them. There, whichever region is listed last still decides, so one may still swim across a dock.
+
 ## The older checkboxes: "This is the sea" and "This is a waterfall"
 
 Region configuration → Animater → **Floor and water** has two ticks that draw **their own effects, separately** from the moving-water kinds above. Choosing the Sea or Waterfall kind doesn't tick them, and ticking them doesn't choose a kind.
@@ -124,7 +137,7 @@ Region configuration also sets **Flows toward** with a speed: Very slow, Slow, G
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0 and 3.3.2 changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2 and unreleased 3.3.3 changes added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs` and `drips.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -155,6 +168,10 @@ One quad mesh per region with a custom fragment shader. Nothing is rebaked per f
 **Edges and holes (new in 3.3.2).** A blur spreads past a region's edge and over any hole narrower than itself. So with a floor texture (`spec.bed`), `heldInside` gives each point of the mask's red the lesser of the blurred shape and one blurred by 1 px, and returns `peak`, the most any point holds. Without a texture the two shapes are the same. The output alpha is now `smoothstep(uPeak * 0.4, uPeak * 0.7, mask.r)`, where it was `smoothstep(0.0, 0.5, mask.r)`, for all moving water, so a narrow stream that never reaches full still shows.
 
 Only red is held. Green and the sea's blue are still blurred, by 0.36 and 1.5 squares, so a hole narrower than those blurs barely changes them. That's why waves run on as if under a small hole, and a hole needs several squares to make a shore. *The module gives no exact width, and this wasn't run.*
+
+**Stands over water (3.3.3, unreleased).** *Read from the uncommitted working tree, so it may change before release.* `movingWaterList` in `main.mjs` passes each water region `cuts`, the areas of the other regions with the `overWater` flag. `shapeOf` erases them with `destination-out`, the blur still applying, in every shape: mask, bank, shore and flow. So they behave as holes do, and the elevation isn't looked at. The cuts are part of the rebuild key.
+
+`movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. Those two functions and `movingWaterList` are all that read the flag. The animals' `floorHere` builds its own unsorted list, and the coast, reflections and painted looks don't look at it.
 
 **Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`. With no map picture, a 1×1 deep-water colour stands in.
 

@@ -47,6 +47,7 @@ The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow str
 | Field | Choices | What it does |
 |---|---|---|
 | **Animater floor** | From the name, or a floor | What's walked on inside. |
+| **Stands over water** | Tick | *New in 3.3.3, not released yet:* for a dock, bridge or raft. Moving water runs under it and its floor is walked on. See [[Water]]. |
 | **Never freezes** | Tick | Stays open in a hard frost. |
 | **This is the sea** | Tick | Waves, tide and crabs. See [[Water]]. |
 | **This is a tavern** | Tick | Murmur of a crowd, on any floor. |
