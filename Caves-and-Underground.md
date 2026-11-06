@@ -61,7 +61,7 @@ A [region step](Region-Steps-and-Painted-Floors) can also switch most of these o
 
 **Energy blast** is also in the Animater controls. Pick a kind (fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind), scroll to size it and click. You get a flash, a shockwave, the energy and a mark left behind.
 
-**Fire melts snow.** *New in 3.3.0, and not tested live.* An Energy blast of fire melts the lying snow where it lands, with an uneven edge. It's only a look and nothing is saved. The snow clears in about a second. In 3.3.0 it creeps back on a real-time timer. *New in 3.3.1, which isn't released yet:* it fills back in by the game clock, and only while snow is falling. See [[Snow and Wet Ground]].
+**Fire melts snow.** *New in 3.3.0, and not tested live.* An Energy blast of fire melts the lying snow where it lands, with an uneven edge. It's only a look and nothing is saved. The snow clears in about a second, then fills back in by the game clock, and only while snow is falling. See [[Snow and Wet Ground]].
 
 Both are **a show only: no one is hurt**. Energy blasts are heavy on the graphics card for the few seconds they play.
 

@@ -71,7 +71,7 @@ The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow str
 | **Cavern** | None, Mist, Glowing fungus (3), Crystals (3), Lava, Cobwebs, Wet walls, Steam vents, Bad air | See [[Caves and Underground]]. |
 | **Open to the sky** | Tick | Weather and daylight reach the floor here. |
 | **Opens to the outside** | Tick | The air flows toward it. |
-| **Keep out** | Ticks for each kind of animal. *New in 3.3.1, not released yet:* **All animals** and a box per animal. See [[Wildlife and Town Life]] | Those never come in. High fliers go round, and gulls only stop fishing there. |
+| **Keep out** | Ticks for each kind of animal. *New in 3.3.1:* **All animals** and a box per animal. See [[Wildlife and Town Life]] | Those never come in. High fliers go round, and gulls only stop fishing there. |
 | **Cave-in** | Buttons, GM | Bring the ceiling down, or clear all rubble. |
 
 ### Creatures inside

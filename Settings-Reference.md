@@ -1,6 +1,6 @@
 # Settings reference
 
-Every setting in **Configure Settings → Animater → Animater settings**, tab by tab and in the window's own order. Names and defaults were read from the module's code at version 3.3.0, and the descriptions are the module's own text. For how the switches work, see [[How Settings Work]].
+Every setting in **Configure Settings → Animater → Animater settings**, tab by tab and in the window's own order. Names and defaults were read from the module's code at version 3.3.1, and the descriptions are the module's own text. For how the switches work, see [[How Settings Work]].
 
 **How to read the columns**
 
