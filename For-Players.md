@@ -37,6 +37,7 @@ Press **Alt+Shift+A**, or the wand in the Token controls, to open your own Studi
 If your character is within reach, you can click a window's control on the map, as with a door. See [[Windows and Doors]].
 
 <img width="523" height="535" alt="open-window" src="https://github.com/user-attachments/assets/8f0fa154-cdb7-4861-9a92-5cee2fa2501b" />
+
 *Clicking the window icon with cycle the open-state.*
 
 ## What you see can differ from your GM
