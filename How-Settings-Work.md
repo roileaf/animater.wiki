@@ -60,6 +60,11 @@ The Hit sounds window has its own **Save** button.
 
 With **Big Bad Module Manager (BBMM)** active, each player's own Animater options are also listed in Configure Settings under the same tabs, so a GM can lock them or push a default using BBMM's lock icons. Without BBMM there is no lock, and each player's own switches stay theirs.
 
+<img width="539" height="568" alt="Animater settings showing BBMM settings locks" src="https://github.com/user-attachments/assets/494a369f-fed8-41fd-8f59-75c6d301a590" />
+
+*Animater settings showing BBMM settings locks.*
+
+
 ## See also
 
 - [[Settings Reference]] lists every setting with its default.
