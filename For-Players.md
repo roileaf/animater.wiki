@@ -24,6 +24,10 @@ If your browser asks sites for reduced motion, camera shake, the damage lens, da
 
 **Floor & world → Show and choose** opens a window of the features your GM has on. Click one to see it on the open scene, and untick what you don't want. It only changes what you see and hear. You can always open it here. *From 3.4.0, not yet on the Foundry listing,* it only opens by itself for you if your GM has turned on **Ask players to choose their immersion**.
 
+<img width="489" height="702" alt="immersion-chooser" src="https://github.com/user-attachments/assets/05b3c428-e97a-40bd-9dd5-3d4b9e1302a8" />
+
+*Select your degree of immersion.*
+
 ## Your own animations
 
 Press **Alt+Shift+A**, or the wand in the Token controls, to open your own Studio. You can build animations under **My animations** and browse **Assets**. Your GM reviews the animations you make: they appear on the GM's Recipes page for approval.
@@ -31,6 +35,9 @@ Press **Alt+Shift+A**, or the wand in the Token controls, to open your own Studi
 ## Windows
 
 If your character is within reach, you can click a window's control on the map, as with a door. See [[Windows and Doors]].
+
+<img width="523" height="535" alt="open-window" src="https://github.com/user-attachments/assets/8f0fa154-cdb7-4861-9a92-5cee2fa2501b" />
+*Clicking the window icon with cycle the open-state.*
 
 ## What you see can differ from your GM
 
