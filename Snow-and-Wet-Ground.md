@@ -21,11 +21,17 @@ Falling snow whitens the open ground within minutes of game time, first in patch
 
 **Snow on roofs and trees** follows the ground: a roof under a blanket, a tree's leaves caught white on top, less in a wind. A roof fading for a creature inside takes its snow with it.
 
+**Snow on decorations.** *Not yet released (in the changelog's Unreleased section).* Painted rocks, trees, stalls and the rest from a region's **Decorations** take the ground's snow too: a dusting on top at first, capped white once it lies deep, melting as the ground's does. A brazier's or lamp's fire keeps its own clear. Rain darkens their wood, cloth and stone until they dry. See [[Decorations]].
+
+**Lamps on the snow.** *Not yet released (in the changelog's Unreleased section).* Out of doors, a lamp or torch lights the snow only as much as it shows against the daylight: not at all at noon, more from dusk, fully at night. See [[Sun Moon and Shadows]].
+
 ## Wet ground and puddles
 
 Rain darkens the open ground and gathers real puddles, spreading and joining as it gets wetter. They hold a pale sheen of the sky and mirror nearby lamps and torches in their colour, only where the light reaches past the walls. An opening in a roof always gathers a pool.
 
 The ground dries over a few hours of game time, faster in sun and heat.
+
+**Puddle size** and **Splash size** in the [[Weather Panel]] set how big this map's puddles and the splashes where drops land are, down to none. *New in 3.7.0.* Smaller puddles stay apart, for a town map where a big one could run across painted roofs.
 
 **Ground gets wet in (game minutes)** is how long the hardest rain takes to soak the ground. Ordinary rain takes about half as long again, a drizzle about four times as long.
 
@@ -38,7 +44,7 @@ In a hard frost water freezes over, the ice creeping in from the banks.
 - It freezes from −3 °C, faster the colder, and thaws above freezing.
 - With no temperature known, deep snow lying for long freezes it.
 - Each scene takes its own time between **Water freezes in at least** and **Water freezes in at most**. Set them the same and every scene takes exactly that long.
-- Region configuration → **Never freezes** keeps a hot spring or a fast river open.
+- Turning off **Freezes in the cold** in the region's right-click panel (Water) keeps a hot spring or a fast river open.
 - Ducks, herons, frogs and fish leave water that has frozen over and come back when it thaws.
 - Freezing weather stills moving water.
 
@@ -51,7 +57,8 @@ Use the **Temperature** slider in the [[Weather Panel]]. It works in any weather
 The season comes from **Calendaria** or **Simple Calendar Reborn**. Without one, the seasonal features have no season to go by. *Exactly what shows with no calendar wasn't confirmed.*
 
 - **The ground through the seasons** colours the open ground, most on grass, and lays fallen leaves under the trees in autumn. A grassy region can opt out with **Affected by season**. See [[Region Steps and Painted Floors]].
-- **Falling leaves** drift from tree tiles: a few in summer, many in autumn, pale blossom in spring, none in winter.
+- **Season colours on the ground** in Scene configuration → Animater turns it off for one scene. *New in 3.8.5.* **Off (the map keeps its own colours)** suits a scene whose floor is set to Grass, where the season's colour would otherwise cover the whole map, its painted paths and trees too.
+- **Falling leaves** drift from tree tiles: a few in summer, many in autumn, pale blossom in spring, none in winter. A **Blossom or fruit tree** drops pink and white petals instead (*not yet released*, in the changelog's Unreleased section). See [[Sun Moon and Shadows]].
 - **Trees in the wind** sway the tree tiles.
 
 ## Settings
@@ -63,7 +70,7 @@ The season comes from **Calendaria** or **Simple Calendar Reborn**. Without one,
 | **Wet ground after rain** | On | On | — | Rain darkens the open ground and leaves puddles that catch the sky; it dries over a few hours of game time, faster in sun and heat. Kept on each screen per scene. Drawn at Balanced quality or better. |
 | **Ground gets wet in (game minutes)** | 5 | — | 1 to 60 | How long the hardest rain takes to soak the ground, by the game clock. Lighter rain takes longer: ordinary rain about half as long again, a drizzle about four times as long. |
 | **Rain on water** | On | On | — | While it rains (Calendaria's weather or the scene's), rings spread where the drops land on water and on the puddles of wet ground, more the harder it rains. Drawn at Balanced quality or better. |
-| **Water freezes** | On | On | — | In a hard frost the water freezes over, the ice creeping in from the banks: pale and matte with fine cracks, sparkling, snow lying on it, and ice underfoot. It freezes from −3 °C over some hours (faster the colder) and thaws above freezing; with no temperature known, deep snow lying for long freezes it. Region configuration → Never freezes keeps a hot spring open. Kept on each screen per scene. Drawn at Balanced quality or better. |
+| **Water freezes** | On | On | — | In a hard frost the water freezes over, the ice creeping in from the banks: pale and matte with fine cracks, sparkling, snow lying on it, and ice underfoot. It freezes from −3 °C over some hours (faster the colder) and thaws above freezing; with no temperature known, deep snow lying for long freezes it. Turning off Freezes in the cold (the region's right-click panel → Water) keeps a hot spring open. Kept on each screen per scene. Drawn at Balanced quality or better. |
 | **Water freezes in at least (game hours)** | 24 | — | 1 to 240 | How long water takes to freeze over, and to thaw, the whole way. Each scene takes its own time between this and the most below, by the game clock. |
 | **Water freezes in at most (game hours)** | 48 | — | 1 to 240 | See above. The same as the least: every scene takes just that long. |
 | **The ground through the seasons** | On | On | — | The open ground takes the season's colour, most on grass: fresh green in spring, sun-bleached in summer, brown in autumn, dull and grey in winter; and fallen leaves lie under the trees in autumn, blown off in a wind. The season from Calendaria or Simple Calendar Reborn. Drawn at Balanced quality or better. |
@@ -74,7 +81,7 @@ The season comes from **Calendaria** or **Simple Calendar Reborn**. Without one,
 
 ## Limits
 
-- Roofs (regions that suppress weather) keep all of this out, unless a region is marked **Open to the sky**.
+- Roofs (regions that suppress weather) keep all of this out, unless a region is marked **Open to the sky**. Since 3.7.0 the edge of a roof fades in over about half a square rather than a hard line; each region's **Weather edge** sets it. See [[Region Steps and Painted Floors]].
 - **No weather on this scene** clears what lay on the ground.
 
 ## See also

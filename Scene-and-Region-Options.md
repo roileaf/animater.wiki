@@ -1,22 +1,29 @@
 # Scene and region options
 
-Every Animater field on Foundry's own configuration windows.
+Every Animater field on Foundry's own configuration windows, and where a region's settings went.
 
 ## Scene configuration → Animater
+
+The Animater tab has three parts: **This place**, the **Sun**, and **Creatures**.
 
 ### This place
 
 | Field | Choices | Default | What it does |
 |---|---|---|---|
-| **Underground** | Tick | Off | A ceiling overhead everywhere. Cave or hall acoustics count too. |
+| **Underground** | Tick | Off | A ceiling overhead everywhere. Cave or hall acoustics count too. Each level can say otherwise. See [[Caves and Underground]]. |
 | **Acoustics** | From the walls, Open air, Hall or temple, Cave or dungeon | From the walls | How Animater's sounds ring here. |
 | **Climate** | From the weather and floor, Cold, Warm | From the weather and floor | Whether creatures' breath shows. |
+| **Breakable props** | Tick | Off | *Not yet released (in the changelog's Unreleased section).* Prop tiles break and leave wreckage. See [Breakable Props](Breakable-Props). |
+| **Chance a miss breaks a prop (%)** | 0 to 100 | 25 | *Not yet released (in the changelog's Unreleased section).* For a plain miss beside a prop. |
+| **Doors and windows break** | Tick | **On** | *Not yet released (in the changelog's Unreleased section).* With Breakable props on, doors and marked windows can be smashed. See [Breakable Props](Breakable-Props). |
+| **Rubble is difficult terrain** | Tick | Off | *Not yet released (in the changelog's Unreleased section).* A toppled statue's rubble costs double to cross. Each tile can override it. |
+| **Repair** | **Repair broken props** button | | *Not yet released (in the changelog's Unreleased section).* GM only. Asks first, then puts every broken prop, door and window back. |
 | **Wind** | How hard: From the weather, Sheltered, Calm, Breeze, Windy, Gale. Where from: From the weather's direction, or a compass point | From the weather | Sheltered is half the weather's. North is up the map. |
 | **No weather on this scene** | Tick | Off | Whatever the calendar says, no weather here. |
 | **Storms leave the darkness alone** | Tick | Off | With real storm darkness on, storms here are only a look. |
 | **Rain and snow fall down the map** | As the module's setting, Yes here, No here, Seen from straight above | As the module's setting | Which way they fall. |
 | **Sunrise and sunset colour** | As the module's setting, Off here, Subtle here, Strong here | As the module's setting | This scene's say over the setting. |
-| **Floor** | From the scene (auto), or a floor | From the scene | What tokens walk on. See [[Movement Effects]]. |
+| **Floor** | From the scene (auto), or a floor | From the scene (auto) | What tokens walk on. See [[Movement Effects]]. |
 
 ![Scene configuration, part of the This place section](images/scene-weather-options.png)
 
@@ -24,97 +31,126 @@ Every Animater field on Foundry's own configuration windows.
 
 The sun dial, with World default, Time of day, Fixed or No sun, and **Shadow strength**. See [[Sun Moon and Shadows]].
 
+| Field | Choices | Default | What it does |
+|---|---|---|---|
+| **No shadows on this map** | Tick | Off | *New in 3.7.0.* The sun and moon still light the map, but walls, roofs, trees, creatures and animals cast no shadow from them. For a map that paints its own shadows. Shadows from lamps and a raised floor's own stay. **No sun** takes the light away as well. |
+
 ### Creatures
 
 | Field | Choices | Default | What it does |
 |---|---|---|---|
-| **All animals on this map** | 10% to 300% | 100% | *New in 3.4.1, not yet on the Foundry listing.* Multiplies every size below, for a map drawn at a different scale. See [[Wildlife and Town Life]]. |
-| **Rats, Bats, Moths, Crawlers, Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects, Owls** | How many: None, Few, Usual number, More, Many. How big: 10% to 300% | Usual number, 100% | See [[Wildlife and Town Life]]. |
-| **Wolves** | How many: None, Few, Usual number, More, Many. How big: 10% to 300% | **None**, 100% | *New in 3.3.0.* See [[Wildlife and Town Life]]. |
-| **Squirrels, Snakes** | How many: None, Few, Usual number, More, Many. How big: 10% to 300% | Usual number, 100% | *New in 3.3.0.* See [[Wildlife and Town Life]]. |
+| **Animals** | A note | | How many of each animal and how big are set in the Animals panel (the paw button in the scene controls). See [[Wildlife and Town Life]]. |
 | **Eyes in the dark** | Now and then, Often, Never | Now and then | Underground. |
 | **Night sounds** | On, Off | On | The crickets out of doors after dark. |
 | **Reflections on still water** | On, Off | On | For a map that paints its own water. |
-| **Moving water** | Off, On | **Off** | Waves on this map's water regions. See [[Water]]. |
-| **Region floor textures** | Off, On | **Off** | Regions paint their floors, for a bare map. |
-| **Outdoor life** | Off, On | **Off** | Animals, their calls, crickets and the dawn chorus. |
-| **Town life** | Off, Quiet, Busy | **Off** | Pigeons, chickens, a cat, a stray dog. |
+| **Season colours on the ground** | On, Off | On | *New in 3.8.5.* The season's colour over the map's grass, and fallen leaves in autumn. Off keeps the map as painted, which matters when the scene's floor is Grass and the colour would cover its paths and trees too. |
+| **Region floor textures** | Off, On | **Off** | Regions paint their floors, for a bare map. See [[Region Steps and Painted Floors]]. |
 | **Old tracks** | Off, The GM sees them, Everyone sees them, plus game hours and a Clear button | **Off** | Prints that age by the clock. |
+
+**Gone from Scene configuration:**
+
+- **Moving water** (3.8.0). All water regions move now. See [[Water]].
+- **Outdoor life** and **Town life** (3.8.6). The Animals panel switches each scene's animals.
+- **The animal rows** (3.8.11): how many of each kind and how big, and **All animals on this map**. They're in the Animals panel only.
+
+## Level configuration
+
+| Field | Choices | Default | What it does |
+|---|---|---|---|
+| **Underground (Animater)** | As the scene, Underground, Above ground | As the scene | *New in 3.7.0.* This level underground or not, whatever the scene says: a cellar under a farmyard, or an upper floor over a dungeon. **As the scene** names what the scene is. See [[Caves and Underground]]. |
 
 ## Region configuration → Animater
 
-### Floor and water
+*Changed in 3.8.0.* A region's Animater settings are now in the [[region panel|Region Steps and Painted Floors]]: as GM, quickly right-click the region on the map, on the Tokens or Regions layer.
 
-| Field | Choices | What it does |
-|---|---|---|
-| **Animater floor** | From the name, or a floor | What's walked on inside. |
-| **Stands over water** | Tick | *New in 3.3.3, not yet on the Foundry listing:* for a dock, bridge or raft. Moving water runs under it and its floor is walked on. See [[Water]]. |
-| **Casts a shadow** | Tick | *New in 3.4.0, not yet on the Foundry listing.* For a region with a floor other than water. On by default with **Stands over water**. See [[Region Steps and Painted Floors]]. |
-| **Its shadow** | The floor's shadows | *New in 3.4.0, not yet on the Foundry listing.* Which shadow it throws. |
-| **Built as** | Plain, Old boards, Railed pier | *New in 3.4.0, not yet on the Foundry listing.* Wood, stone and metal floors. See [[Region Steps and Painted Floors]]. |
-| **Posts** | Tick | *New in 3.4.0, not yet on the Foundry listing.* Old boards and Railed pier. On unless you untick it. |
-| **Never freezes** | Tick | Stays open in a hard frost. |
-| **This is the sea** | Tick | Waves, tide and crabs. See [[Water]]. |
-| **This is a tavern** | Tick | Murmur of a crowd, on any floor. |
-| **This is a waterfall** | Tick | Falls the way **Flows toward** points. |
-| **Flows toward** | Still, Follows the wind, a compass point; Very slow, Slow, Gentle, Swift | Direction and speed. |
-| **Reflections** | On, Off | For this region. |
+The **Animater** tab in Foundry's region window only says so. For a GM, on the scene being viewed, it has an **Open its panel** button, which closes the window and opens the panel at the region's centre.
 
-![Region configuration, Floor and water section](images/region-floor-and-water.png)
+**Where the old fields went:**
 
-### Dripping water
-
-| Field | Choices |
+| Old field | In the panel now |
 |---|---|
-| **Drips from the ceiling** | Tick. Shows the next two. |
-| **Drip pace** | Slow, Steady (default), Fast, Very fast |
-| **Pool depth** | A puddle (default), A pool, Deep water |
+| **Animater floor** | The kind row, then **Floor** in the Ground section |
+| **Stands over water** | **Over water** in the Ground section |
+| **Casts a shadow**, **Its shadow**, **Built as**, **Posts** | The Ground section. See [[Region Steps and Painted Floors]]. |
+| **Never freezes**, **Reflections**, **Flows toward**, **This is the sea**, **This is a waterfall** | The Water section. See [[Water]]. |
+| **This is a tavern** | **Tavern murmur** in the Air section |
+| **Drips from the ceiling**, **Drip pace**, **Pool depth** | The Drips section, or the Water section's **More** line |
+| **Cavern** | The Cavern section of a Cave region, or **Room dressing** in the Air section. See [[Caves and Underground]]. |
+| **Open to the sky**, **Opens to the outside** | The Air section |
+| **Window in it** (3.7.0) | **Window** and **Pane size** in the Air section, shown with Open to the sky. See [[Windows and Doors]]. |
+| **Edge softness** (3.7.0) | **Weather edge** in the Air section |
+| **Weather and climate** (3.7.0) | **Weather** and **Climate** in the Air section |
+| **Keep out** | The Animals section. See [[Wildlife and Town Life]]. |
+| **Animater look** | **Creatures inside** in the Look section |
+| **Edit steps…** | The Steps section |
+| **Cave-in** | Gone from the region. **Cave-in** and **Clear rubble** are in the Animater controls. |
 
-### Underground
-
-| Field | Choices | What it does |
-|---|---|---|
-| **Cavern** | None, Mist, Glowing fungus (3), Crystals (3), Lava, Cobwebs, Wet walls, Steam vents, Bad air | See [[Caves and Underground]]. |
-| **Open to the sky** | Tick | Weather and daylight reach the floor here. |
-| **Opens to the outside** | Tick | The air flows toward it. |
-| **Keep out** | Ticks for each kind of animal. *New in 3.3.1:* **All animals** and a box per animal. See [[Wildlife and Town Life]] | Those never come in. High fliers go round, and gulls only stop fishing there. |
-| **Cave-in** | Buttons, GM | Bring the ceiling down, or clear all rubble. |
-
-### Creatures inside
-
-**Animater look:** a Tokenshade look on every creature inside.
-
-### Steps
-
-**Edit steps…** See [[Region Steps and Painted Floors]].
-
-![Region configuration, lower part](images/region-keep-out-and-steps.png)
-
-## Region right-click menu
-
-As GM with tokens selectable, a quick right-click on a region with a floor. *New in 3.3.3, not yet on the Foundry listing:* a tab for each region with a floor at that spot. See [[Region Steps and Painted Floors]] and [[Water]].
+New since 3.5.0, and only in the panel: **Roof** in the Air section and **Texture opacity** (both *not yet released*), the region's animals with their counts and size, and **Decorations**.
 
 ## Wall configuration
 
 | Section | Field | Choices |
 |---|---|---|
-| Animater window | **Window** | Auto, Wooden window, Wooden shutters, Glass, Empty frame, Curtained |
-| Animater door | **Bursting through** | What, when and how many. See [[Windows and Doors]]. |
 | Animater shadow | **Casts no shadow** | Tick |
 | Animater shadow | **Shadow top**, **Shadow bottom** | Numbers. Hidden with the Wall Height module. |
 | Animater wildlife | **Wildlife passes through** | Tick |
+| Animater door | **Bursting through** | What, when and how many. See [[Windows and Doors]]. |
+| Breakable | **Breakable door**, **Material**, **Can be forced open**, **Force open DC** | On a door. *Not yet released (in the changelog's Unreleased section).* See [Breakable Props](Breakable-Props). |
+| Breakable | **Window**, **Material** | On a wall that isn't a door. *Not yet released (in the changelog's Unreleased section).* Makes it glass that can break. See [Breakable Props](Breakable-Props). |
+| Animater window | **Window** | Auto, then windows that open and close: Wooden window, Wooden shutters, Glass, Curtains, Mosaic or stained glass, Leaded diamonds, Rose window, Frosted glass or oiled paper. Then ones always open: Empty frame, Curtained, Wooden lattice, Iron bars, Arrow slit. See [Windows and Doors](Windows-and-Doors). |
+| Animater window | **Pattern size** | 0.5 to 2. How big the panes, diamonds, squares or bars are in its light. |
+| Animater window | **Can be climbed through when open** | Tick. Only for a window that opens and closes. |
+
+*New in 3.7.0:* Curtains, Mosaic or stained glass, Leaded diamonds, Rose window, Frosted glass or oiled paper, Wooden lattice, Iron bars, Arrow slit, **Pattern size** and **Can be climbed through when open**.
+
+The Breakable box shows its door fields while **Door Type** is Door or Secret, and its window fields otherwise.
 
 ![Wall configuration, Animater sections](images/wall-window-setting.png)
 
-## Light configuration → Light Animation
+## Ambient Light configuration → Light Animation
 
-**Flame, Fire, Flame size, Moths, Soot, Smoke, Heat haze, Chimney smoke.** See [[Fire and Lights]].
+An **Animater** section of button rows. *Changed in 3.8.7:* buttons in place of drop-downs, and the light's preview follows each click.
 
-![Animater section of Light configuration](images/light-config-animater.png)
+| Row | Buttons |
+|---|---|
+| **Flame** | Auto, On, Off |
+| **Fire** | Auto, Torch, Lantern, Brazier, Campfire, Cooking pot. *Cooking pot is new in 3.8.9.* |
+| **Flame size** | 40%, 60%, 80%, 100%, 125%, 150%, 200% |
+| **Moths**, **Soot**, **Smoke**, **Heat haze** | Auto, On, Off |
+| **Sparks** | Auto, On, Off. *New in 3.8.7:* sparks and embers apart from the heat haze. |
+| **Sound** | Auto, On, Off. *New in 3.8.9:* the fire heard close by, by its Fire kind. |
+| **Chimney smoke** | Auto, On, Off |
+
+Each row is its own switch. See [[Fire and Lights]].
 
 ## Tile configuration
 
-**Sunlight, Leaves, Height.** See [[Sun Moon and Shadows]].
+**Appearance tab:**
+
+| Field | Choices | What it does |
+|---|---|---|
+| **Animater: waves break on it** | Tick | *Not yet released (in the changelog's Unreleased section).* The sea's waves break along this tile's picture on the side they come from. For a ship or a rock in moving sea. See [[Water]]. |
+
+**Overhead tab, Animater:**
+
+| Field | Choices | What it does |
+|---|---|---|
+| **Sunlight** | Auto, Tree, Roof, None | How the sun passes the tile. See [[Sun Moon and Shadows]]. |
+| **Leaves** | Auto, Sparse, Medium, Dense | How thick a tree's crown is. |
+| **Tree type** | Auto (by its name), Broadleaf (oak, maple, elm), Pine, Spruce, fir or cypress, Palm, Birch, aspen or olive, Blossom or fruit tree, Bare or winter tree, Willow | *New in 3.7.0.* The pattern of its shade. Auto goes by the name, else a broadleaf. Spruce and Blossom are *not yet released (in the changelog's Unreleased section)*. |
+| **Height** | A number, or Auto | How tall it stands, so how far its shade reaches. |
+
+**Overhead tab, Breakable prop:** *Not yet released (in the changelog's Unreleased section).* See [Breakable Props](Breakable-Props).
+
+| Field | Choices |
+|---|---|
+| **Material** | Automatic (by the file name), Wood, Glass, Clay, Metal, Stone, Plant, Won't break |
+| **Breaks as** | Automatic, Shatter, Collapse, Topple, Burn away |
+| **Rubble is difficult terrain** | Scene default, Yes, No. Only while it breaks as Topple. |
+| **Contents** | Automatic, Nothing, Water, Wine, Oil, Grain, Loose goods, Books, Potions, Lamp oil, Black powder |
+| **Burst (squares)** | 1 to 4, usually 2. Only with Black powder. |
+| **Light prop** | Automatic, Yes, No |
+| **Tips over instead of breaking** | Automatic, Yes, No |
 
 ![Animater section of Tile configuration](images/tile-config-animater.png)
 

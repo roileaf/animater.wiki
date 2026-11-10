@@ -23,7 +23,7 @@ Another animation module is also playing it. Use the takeover settings in [[Inte
 
 Work through these in order:
 
-1. **Is it on for the scene?** Moving water, Outdoor life, Town life, Old tracks and painted floors are off until you turn them on per scene.
+1. **Is it on for the scene?** Outdoor life (in the **Animals** panel), Old tracks, painted floors and breakable props are off until you turn them on per scene. Town and farm animals need a count in the Animals panel.
 2. **Everyone and My screen:** both must be on. See [[How Settings Work]].
 3. **Animation quality:** the row says if your level never draws it. See [[Performance and Quality]].
 4. **Is the scene right for it?** Many are outdoors or underground only. A region that suppresses weather counts as a roof.
@@ -47,27 +47,27 @@ Work through these in order:
 
 ## Water
 
-**No waves.** Scene configuration → **Moving water** must be On, and Animation quality must be above Low.
+**No waves.** Every water region moves now, but only with **Moving water** and **Moving water on my screen** on, and with Animation quality above Low. A sea's breakers also need some wind.
 
-**The right-click menu doesn't open.** It needs a GM, tokens selectable (the Token or Animater controls), a *quick* click, and a region with a floor or a water name. **Region steps** must be on. A click on a token opens the token's own menu.
+**The region panel doesn't open.** It needs a GM, the Tokens or Regions layer active, a *quick* right-click, and a region under the pointer. A right-click on a token, an animal or a window's or door's icon opens that one's own menu instead. See [[Region Steps and Painted Floors]].
 
-**No gulls.** They live only over water marked as sea, with **Outdoor life** on.
+**No gulls.** They live only over water marked as sea, with **Outdoor life on this scene** on in the Animals panel, or with a count set there.
 
 **Water won't freeze.** It needs −3 °C or below (or deep snow lying with no temperature known) and takes 24 to 48 game hours by default. The region may have **Never freezes** ticked.
 
 ## Windows
 
-**I set a window but nothing opens.** Only Wooden window, Wooden shutters and Glass open. Empty frame and Curtained don't.
+**I set a window but nothing opens.** Not every kind of window opens. [[Windows and Doors]] lists which do.
 
 **A player can't use a window.** They need door permission, the game not paused, and a creature within 1.5 squares past its edge. The window may also be locked.
 
-**Creatures walk through.** Windows never change movement. Check the wall's own movement setting.
+**Creatures walk through.** A window only lets creatures through if it's set to when fully open. Otherwise check the wall's own movement setting. A broken window still blocks movement.
 
 ## Animals and creatures
 
-**No animals.** Scene configuration → **Outdoor life** must be On. They need open ground out of doors: grass, dirt, sand, mud or snow, and water.
+**No animals.** Open the **Animals** panel: with Outdoor life on and nothing showing, it says why, such as the screen's quality, a scene floor animals don't live on, or a map all under roofs. They need open ground out of doors: grass, dirt, sand, mud or snow, and water. Animals you place or give orders show even with Outdoor life off.
 
-**Animals in a place they shouldn't be.** Draw a region with **Keep out**.
+**Animals in a place they shouldn't be.** Draw a region and use its **Keep out**, in the region panel. See [[Wildlife and Town Life]].
 
 **A creature has no voice.** Animated objects and elementals stay silent. On PF2e with PF2e Creature Sounds, that module voices them. See [[Sounds and Voices]].
 
@@ -90,7 +90,7 @@ If a token jitters, check **Animater's token motions come first**.
 ## FAQ
 
 **Does it change my scenes or tokens?**
-Most of what it draws is on each screen and never saved. Things that are saved include your scene, region and wall settings, region steps, Old tracks, baked blood tiles, a finisher's real token move, and, if you turn it on, the scene's Darkness Level.
+Most of what it draws is on each screen and never saved. Things that are saved include your scene, region, tile and wall settings, region steps, decorations, broken props and their repair state, placed animals and their orders, Tokenshade looks put on tokens, Old tracks, baked blood tiles, a finisher's real token move, and, if you turn them on, the scene's Darkness Level and real pushes from force and sonic blasts.
 
 **Can players turn things on that I turned off?**
 No. **My screen** can only turn things off.
@@ -104,8 +104,8 @@ No. Calendaria adds the weather, temperature, season and moon. Simple Calendar R
 **Do the storm effects affect the rules?**
 Only with **Storms change the scene's darkness** on. Otherwise it's only a look. See [[Storm Darkness]].
 
-**Do cave-ins and energy blasts hurt anyone?**
-No, they're a show only.
+**Do cave-ins, energy blasts and breaking props hurt anyone?**
+No, they're a show only. Force and sonic blasts can really move tokens if **Force and sonic blasts really push** is on. A powder keg or a falling statue only whispers the GM the names of whoever stood there.
 
 **What about reduced motion?**
 If your browser asks for it, camera shake, the damage lens, damage type effects and tunnel vision start off, and lightning gets a gentler flash.

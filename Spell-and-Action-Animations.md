@@ -24,11 +24,13 @@ You can also preview any entry, adjust its token motion, sounds and volume from 
 
 **Catalogs play on their own switch** (Plug & play). **Play my own recipes automatically** covers only your own recipes, not the catalogs.
 
+Every catalog works the same way. The PF2e NPC abilities page also has three switches, the same as the NPC settings below, and **Leave out** skips one ability. The numbers on these pages are from one PF2e test world, so yours may differ.
+
+**When catalogs load.** *New in 3.8.12.* Catalog data no longer loads with the module. See [[Performance and Quality]].
+
 ![PF2e spell catalog with filters and the Fireball entry](images/workspace-spells.png)
 
-*The PF2e spell catalog. No animation is playing in this picture.*
-
-The other catalogs work the same way. The numbers on these pages are from one PF2e test world, so yours may differ.
+*The PF2e spell catalog. No animation is playing in this picture. It was taken before 3.8.7, so its header has no **Reset catalog…** button.*
 
 ![PF2e active feat catalog](images/workspace-feats.png)
 
@@ -37,6 +39,19 @@ The other catalogs work the same way. The numbers on these pages are from one PF
 ![PF2e NPC ability catalog with its three switches](images/workspace-npc-abilities.png)
 
 *NPC abilities. The three switches here are the same as the settings below, and **Leave out** skips one ability.*
+
+### Resetting a catalog
+
+*New in 3.8.7. Read from the code, not tested live.*
+
+A GM sees **↺ Reset catalog…** in the header of each catalog page. It puts that one catalog back to the stock catalog:
+
+- Entries you picked, left out or customized are cleared, and its motion, sound, volume, visibility and lasting look choices go back to their defaults.
+- The recipes **Customize** made from its entries are deleted. The question it asks first names them (up to ten) and marks the ones you've edited since.
+- Your own recipes, the starters, other catalogs' recipes and players' recipes are kept.
+- The catalog stays on or paused as it was, unless you tick **Also switch this catalog back to its fresh-install state (off)**.
+
+Before it changes anything, it keeps a copy of what it removes in the world and downloads the same copy as a file. **↶ Restore last reset…** then appears beside the button and puts the catalog back as it was, including whether it was on, and brings the deleted recipes back. Only the latest reset of each catalog is kept. The downloaded file can be brought back with **Import** on the Recipes page.
 
 ## Systems
 
@@ -55,6 +70,12 @@ The other catalogs work the same way. The numbers on these pages are from one PF
 - **Casting with nobody targeted.** A spell with no roll to wait for, such as Dragon's Breath, now plays on the caster. What would fall on the target falls on the caster, and what flies or strikes at a target is left out. A spell with an attack, damage or healing roll to come, or a save that deals damage, still waits for that roll, when its targets are known.
 - **Breath.** Catalog breath weapons and exhales now draw breath first, but only with a sound pack that has an inhale.
 
+## Areas
+
+- **At a raised creature's height.** *New in 3.5.1.* An area's art from a flying or elevated caster, such as a dragon's breath, is drawn as high as the highest of the caster and those caught in it, instead of on the ground under them. On a scene with levels it stays within the caster's level.
+- **With nobody in the area.** *New in 3.5.2, from the changelog; the code path wasn't traced.* An NPC breath or other area ability whose template catches no one still plays, with the creature lunging toward the area.
+- **Fewer false alarms in Activity.** *New in 3.5.2.* Using something that places an area no longer also logs "No animation is set" when the area's own animation plays.
+
 ## Teleports
 
 Teleport spells let whoever cast them click a spot, and the token jumps there. Turn off **Teleport tokens** if another module already moves tokens for these spells: they then only play their animation.
@@ -66,10 +87,6 @@ Glowing effects light the scene around them while they play. See [[Fire and Ligh
 ## Scene weather from spells
 
 With FXMaster active, weather-like catalog spells add brief scene effects such as rain, fog or embers. Skipped automatically when the module is missing.
-
-![Animater settings, Automation and catalogs tab](images/settings-automation.png)
-
-*A test world's window: values shown may differ from the defaults.*
 
 ## Settings
 

@@ -39,6 +39,8 @@ Gives Animater the time, sunrise, sunset, moon phase, season, weather, wind and 
 - **Weather on the map** on: FXMaster's effects for Calendaria's weather are hidden on your screen. FXMaster's settings aren't changed.
 - **Weather light** on: the GM's client turns off Calendaria's **Sync Scene Ambience with Weather**, and says so in a notification.
 - **Sunrise and sunset colour** on: the GM's client turns off Calendaria's **Sync Scene Ambience with Time of Day**, and says so in a notification.
+- **Color the scene as the time of day** off: *new in 3.7.0.* Animater leaves Calendaria's Sync Scene Ambience settings as you set them and steps aside, for tables that prefer Calendaria's colouring.
+- **Darkness follows the sun** on: *new in 3.7.1.* Calendaria's darkness by the time of day is turned off while it's on, and a scene where Calendaria was told to leave the darkness alone is left alone. See [[Sun Moon and Shadows]].
 - **Weather sounds** on: Calendaria's own weather sound stands down on this screen for the weathers sounded here. Its fantasy weathers keep theirs.
 
 **Animater changes those two Calendaria settings for real, and doesn't change them back.** It turns them off again at each start while its own setting is on. If you turn Animater's setting off and want Calendaria's colouring back, turn it on in Calendaria's settings yourself. Calendaria's darkness by the hour and the weather stays, because that's game rules.
@@ -47,7 +49,7 @@ Gives Animater the time, sunrise, sunset, moon phase, season, weather, wind and 
 
 ### Simple Calendar Reborn
 
-Gives the time, sunrise, sunset, moon phase and season. Weather comes from elsewhere.
+Gives the time, sunrise, sunset, moon phase and season. It has no weather of its own, so *from 3.7.6* the Weather panel can make weather from the date, with a climate you pick, and shows the coming week with the calendar's day names. See [[Weather Panel]].
 
 ### FXMaster
 
@@ -94,8 +96,10 @@ Its tracker has the flash screen menus.
 | **Dice So Nice** | Attack and damage animations wait for the 3D dice. |
 | **Wall Height** | Its top and bottom give wall shadows their height, and Animater's own fields hide. |
 | **Token Magic FX** | Optional. Your world's presets are listed and drawn by Tokenshade. |
-| **Big Bad Module Manager** | Lock players' Animater options. See [[How Settings Work]]. |
-| **GGG, PSFX, SoundFx Library** | Sound packs. Whichever are active get used. |
+| **Big Bad Module Manager** | Lock players' Animater options. See [[How Settings Work]]. Features you hard-lock for players are left out when they're asked to choose their immersion. |
+| **Arms Reach** | *New in 3.7.0.* Windows use its rule for how far a creature reaches, as doors do. See [Windows and Doors](Windows-and-Doors). |
+| **Image Hover** | *New in 3.7.0.* With **Blood on portraits** on, its hover picture shows the creature's blood too. See [Blood and Aftermath](Blood-and-Aftermath). |
+| **GGG, PSFX, SoundFx Library** | Sound packs. Whichever are active get used, including for Energy blasts from 3.7.0. |
 
 ![Animater settings, Integrations tab with one row](images/settings-integrations.png)
 

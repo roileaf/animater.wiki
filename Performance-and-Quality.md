@@ -16,10 +16,6 @@ Each player chooses for themselves, so one slow computer doesn't change what any
 
 The player who starts an animation only sends optional layers to viewers whose level allows them, so slower computers never load footage they won't show.
 
-![Animater settings with Animation quality at the top](images/settings-look-and-light.png)
-
-*A test world's window: values shown may differ from the defaults.*
-
 ### What each level draws in the world
 
 | Feature | Full | Light | Balanced | Low |
@@ -56,6 +52,23 @@ await game.modules.get("animater").api.sequencerSpeedups.profile(10)
 
 Single patches can be switched too, for example `game.modules.get("animater").api.sequencerSpeedups.set("sound", false)`.
 
+## Faster first load
+
+*New in 3.8.12. Read from the code, not tested live.*
+
+The animation catalogs no longer download and load with the module. The changelog puts their data at about 58 MB in a PF2e world. Instead:
+
+- A moment after the scene has drawn (or a few seconds after joining with no scene), each catalog that is turned on loads.
+- A catalog that is off never loads for players, and the other system's catalogs (SF2e in a PF2e world, or PF2e in an SF2e one) load only with **Also use the … catalogs** on.
+- Turning a catalog on mid-session loads it then.
+- Opening the Animater workspace loads every catalog of the world, on or off, because the workspace lists them all.
+
+For the first second or two after joining, catalog animations don't play until their data is in.
+
+## Macs
+
+*New in 3.7.6.* On a Mac whose browser draws WebGL through Metal (Apple Silicon, and Intel Macs in Chrome or Safari), Animater gives each of the canvas's drawing batches its own vertex buffer, which avoids stalls and lifts the frame rate. It happens by itself, with no setting, and the browser console notes it when it's on. Thanks to camrun91 for the fix.
+
 ## If it's still slow
 
 Work down this list on the slow computer:
@@ -65,7 +78,7 @@ Work down this list on the slow computer:
 3. Lower **Smoke amount on my screen**.
 4. As GM, consider **Aura style** set to Tokenshade (its own description calls it lighter on slower computers), or **Auras outside combat** set to hide them until combat.
 
-**Energy blasts** are heavy on the graphics card for the few seconds they play, whatever the quality.
+**Energy blasts** are drawn at Balanced quality or better, and are heavy on the graphics card for the few seconds they play.
 
 The weather on the map is drawn in one pass on the graphics card, so a blizzard costs what a drizzle does.
 
@@ -151,6 +164,14 @@ In-memory patches on Sequencer for every effect in the world. A missing internal
 ### Shader warm-up
 
 `scene-shaders.mjs` lists floor, water, wake, coast, ripple, mirror, waterfall, sky, lamp and canopy programs. They warm on the first `canvasInit` with `parallel: 4, tick: 20`. The code's claim, in a comment, not measured here: a compile on the main thread "can hold the frame for a few hundred milliseconds" on Windows.
+
+### Catalog data (3.8.12)
+
+`loadWorldCatalogs` in `main.mjs`. Catalog data loads on demand: once, 1 s after the first `canvasReady` after `ready` (or 8 s on with no scene), for the systems in `catalogSystemsHere` (this one, plus the borrowed one when crossover is on), and only the files `catalogDataWanted` lists for catalogs that are on (PF2e's NPC actions while NPC abilities is on). Any Animater `updateSetting` loads again, so a catalog turned on mid-session loads. Opening the workspace calls it with `all: true`. The API has `loadCatalogs()` and `catalogLoaded(system, name)`.
+
+### Metal GPUs (3.7.6)
+
+`scripts/core/apple-gpu.mjs`, `separateBatchBuffers(PIXI, gl)`. Where WebGL runs on Metal (an Apple GPU, or ANGLE's Metal renderer), each batch of PIXI's batch renderer gets its own vertex buffer, because Metal stalls when a buffer a frame is still drawing from is overwritten. It logs `Animater | Metal GPU (...)` to the console when applied. No setting.
 
 ### Rendering not found
 

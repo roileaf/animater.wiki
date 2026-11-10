@@ -4,7 +4,7 @@ Animater brings a Foundry VTT game to life. It plays automatic animations and so
 
 It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has catalogs for **Pathfinder 2e, Starfinder 2e, D&D 5e, Daggerheart and Draw Steel**. PF2e has had the most live table testing.
 
-> **About this wiki.** It covers Animater **3.5.0**. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
+> **About this wiki.** It covers Animater **3.8.12**, plus features marked as not yet released, which are in the changelog's Unreleased section. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
 >
 > **About the pictures.** They are real captures from a PF2e test scene, limited to what could be reached without changing the world. So they mostly show windows, forms and workspace pages, plus a few on-screen examples. Many features aren't pictured in action, and some pages have no picture yet.
 
@@ -34,10 +34,13 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Snow and Wet Ground]]: lying snow, puddles, ice and the seasons
 - [[Sun Moon and Shadows]]: time of day, shadows, light through windows and trees
 - [[Water]]: still pools, rivers, rapids, waterfalls and the sea
-- [[Region Steps and Painted Floors]]: change the ground during play
+- [[Region Steps and Painted Floors]]: the region panel, painted floors, steps and cast shadows
+- [[Decorations]]: painted trees, rocks, town and indoor pieces over a region, scattered or brushed on
+- [[Floor Regions]]: make floor and water regions from the map's picture
 - [[Windows and Doors]]: windows that open, shutters and things behind doors
+- [[Breakable Props]]: barrels, furniture, doors, windows and statues that break
 - [[Fire and Lights]]: flames, smoke, sparks and held torches
-- [[Wildlife and Town Life]]: animals, birds, town life and old tracks
+- [[Wildlife and Town Life]]: animals, birds, town and farm animals, orders and old tracks
 - [[Caves and Underground]]: drafts, rats, fungus, cave-ins and more
 
 ## Creatures and sound

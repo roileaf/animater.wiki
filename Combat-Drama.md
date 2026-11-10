@@ -10,8 +10,23 @@ Blood on the lens, on **players' screens only**. Preview all of it on the worksp
 - When your own creature is hit, the view closes in (**Tunnel vision when hurt**) and its own blood splashes the screen. A few heavy heartbeats go with it (**Heartbeat when hurt**).
 - **Wounded view** keeps your creature's state on screen: the edges darken red from half its HP, and at 0 HP the view closes to a dim blurred window while the world goes nearly silent.
 - **Damage type effects** adds a mark for each energy type: fire scorches the edges, cold frosts them, lightning arcs across, force cracks the lens, and so on.
+- **A friend's blow** (below) shows an ally's hit crossing the screen before the enemy's blood lands.
 
 Bloodless creatures, creatures that screen can't see and hidden tokens never bleed on it. The **Blood** choice in the Hit sounds window also affects it: Off turns it off, Subtle makes it subtle. With Splatter active, it uses Splatter's blood colours and bloodless creatures.
+
+### A friend's blow
+
+*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+
+When a friend strikes the enemy standing next to your creature, the blow itself sweeps across your screen first, much larger than on the map and coming from the friend's side. As it connects, the view flinches, a flash in the damage's colour goes off, and then the enemy's blood lands on the lens.
+
+- **Who counts as a friend:** a creature you own, or one with the same disposition as yours (friendly or neutral, never hostile).
+- **What it shows:** a sword, axe, spear or mace swing, an arrow, or a fire, cold, lightning or force bolt. Animater picks it from the weapon's or spell's name and the damage type. Bows and crossbows always show an arrow, even where the system calls them melee.
+- **It needs JB2A** (the free or Patreon module), since it plays JB2A's own weapon and spell clips. Without it only the blood plays.
+
+Turn it off for your screen with **Show a friend's blow**, under the damage lens row. It's on by default.
+
+On the **Damage showcase** page, **A friend hits** plays it on the GM's screen. Its **Strikes with** list picks the weapon or spell, or **By damage type**. The nearest other player creature to the enemy is used as the friend.
 
 ## The view
 
@@ -23,6 +38,8 @@ Bloodless creatures, creatures that screen can't see and hidden tokens never ble
 | **Map distortion** | Blasts ripple the map, lasting fire shimmers, teleports warp the air. | Full |
 | **Screen tint** | An elemental spell washes the view in its colour as it lands. Weapon Strikes never tint. | Any |
 
+**Kill-cam length.** *New in 3.8.4.* **Kill-cam length** (GM) sets how long the slow motion lasts, from 1 to 5 seconds, including the pan back. The default is 2.5 seconds; before 3.8.4 it was 1.2. A longer kill-cam also slows the effects further. Finishers and Finish Him! screens wait this long. The row's **Preview** button plays a kill-cam on your own screen at the length set, on your selected token, else the first token you can see, else the middle of your view.
+
 ## Hits and kills
 
 - **Momentum:** hits in a row by the same attacker on the same target land harder. In PF2e and SF2e, a third Strike in a turn that misses looks strained.
@@ -30,20 +47,55 @@ Bloodless creatures, creatures that screen can't see and hidden tokens never ble
 - **Damage-typed knockouts:** a creature dropping to 0 HP goes down in the look of what dropped it.
 - **Dispels shatter lasting effects:** a successful counteract or dispel breaks lasting areas and auras like glass.
 - **Hide the result of private GM rolls:** a GM's private attack animates without showing whether it hit. **Off by default.**
-- **Hero Point, Mythic Point and Heroic Inspiration glows:** a character awarded one glows, in the systems that have them. *New in 3.3.0, and not tested live:* **Hope glow** in Daggerheart and **Victory glow** in Draw Steel. A recipe can play in place of any of them. See [[Recipe Studio and Finishers]].
+- **Hero Point, Mythic Point and Heroic Inspiration glows:** a character awarded one glows, in the systems that have them. *New in 3.3.0, and not tested live:* **Hope glow** in Daggerheart and **Victory glow** in Draw Steel. A recipe can play in place of any of them, and since 3.7.6 each glow comes as a ready starter recipe you can change. See [[Recipe Studio and Finishers]].
 - **Wait for Dice So Nice:** attack and damage animations start when the 3D dice have landed.
 
 Finishers are on [[Recipe Studio and Finishers]].
+
+## Energy blasts
+
+The **Energy blast** button in the Animater controls (GM) sets off a blast where you click. Pick a kind (Fire, Cold, Lightning, Acid, Force, Void, Radiant, Sonic, Poison or Psychic), scroll to size it, hold Shift to double it, and click. Escape or a right-click cancels. It's **a show only: no one is hurt.** It's drawn at Balanced quality or better. Fire also melts lying snow; see [[Snow and Wet Ground]].
+
+### Your own blasts
+
+*New in 3.7.6, changed in 3.8.0. Read from the code, not tested live.*
+
+After the ten kinds, the picker lists the world's own blasts. A GM makes one with **New blast** and changes or deletes them with **Edit mine**. Each has:
+
+| Field | What it sets |
+|---|---|
+| **Name** | Its button in the picker. |
+| **Based on** | The kind it's built on: what it leaves on the floor, and what "As …" means in the fields below. |
+| **Look** | Animater's own blast of that kind, or **An animation from the asset browser**. *New in 3.8.0:* **Choose…** opens Animater's asset browser on its impacts, and the chosen animation plays at the blast's size, with the kind's mark left under it. A screen without Sequencer or that animation sees Animater's own blast instead. |
+| **Size** | In squares from its middle. Scrolling still changes it while you aim. |
+| **On creatures** | As its kind, Nothing, Burn, Frost, Shock, Shove, Tremble, or **A Tokenshade preset**, picked under **Tokenshade preset**. |
+| **Sound** | As its kind, as any other kind, **A file…** (Foundry's file picker, starting in Animater's own sounds) or Silent. |
+| **Shake** | As its kind, None, Light or Heavy. |
+| **Melts snow** | On by default for fire-based blasts. |
+
+They're kept for the world. A fired blast carries its whole description, so every screen draws it the same way.
+
+*Code and changelog differ:* the 3.7.6 changelog says a blast of your own has its own main and highlight colours. The editor in the current code has no colour fields, so your blasts use their kind's colours.
+
+### Blasts touch the creatures
+
+*New in 3.7.0. Read from the code, not tested live.*
+
+With **Blasts touch the creatures** on (the default), creatures caught in a blast react for **Blast reactions last** seconds (5 by default, 2 to 12): fire sets them alight, cold rimes them in frost, lightning crackles round them, force and sonic throw them back, and void and psychic make them tremble. Acid, radiant and poison have no reaction. A creature is caught when its middle is inside the ring, or a big one's body reaches into it.
+
+Since 3.7.6 the flames, frost and dark haze are sized by the creature's squares, not by its art, so a one-square token with oversized art no longer burns several squares high.
+
+**Force and sonic blasts really push** (off by default, GM) moves the caught creatures' tokens half a square away from the blast instead of only throwing them back for show. A wall stops the push, but a breakable prop or door in the way is smashed (see [[Breakable Props]]). This one does change where tokens stand.
+
+### Blast sounds and frost
+
+*New in 3.7.0.* With a sound pack installed (GGG, PSFX or Sound FX Library), each kind layers a matching spell hit from the pack over its own sound, for example a thunder crash for lightning or ice cracking for cold. Without a pack, blasts keep Animater's own sounds. A cold blast leaves hoarfrost on the floor, with a glazed, cracked sheet of ice at its middle.
 
 ## Flash screens
 
 Full-screen cards for moments in combat, built on the workspace's **Flash screens** page.
 
 The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current combat: a screen, Random or None, plus ▶ to preview. PF2e HUD's tracker has the same menus. A combat that picks nothing uses the world default. Screens such as Last One Standing, Enemy Defeated and Party Member Down wait for a kill finisher to end.
-
-![Animater settings, Combat drama tab](images/settings-combat-drama.png)
-
-*A test world's window: values shown may differ from the defaults.*
 
 ![Flash screens page with title card previews and on-off switches](images/workspace-flash-screens.png)
 
@@ -64,10 +116,11 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 | **Tunnel vision when hurt** | — | On (off at first if the browser asks for reduced motion) | — | When your creature is hit, the view closes in from the edges for a few seconds, harder hits closer. Off at first when this browser asks for reduced motion. |
 | **Heartbeat when hurt** | — | On | — | When your creature is hit, a few heavy heartbeats under the tunnel vision, harder hits louder and faster; while it stays at or under a quarter of its HP in combat, a quiet heartbeat that quickens the lower it gets. Played at the Hit sounds volume. |
 | **Wounded view** | — | On | — | With the damage lens on, your own creature's state stays on your screen: from half its HP the edges darken red, deeper as it falls (beating with the heartbeat at a quarter HP in combat, much fainter out of combat), each hit taken leaves a stain or two on the edges that stay until it is healed, and under a quarter HP in combat the music and ambience close in. At 0 HP, dying or unconscious, the view closes to a dim blurred window, the world goes nearly silent and a faint heartbeat goes on; waking up gasps back to the light. Damage lens amount Subtle halves it; Low animation quality keeps only the edges. |
+| **Show a friend's blow** | — | On | — | With the damage lens on, when a friend hits the enemy next to your creature, their blow crosses your screen first, big and from their side: the weapon's swing or shot, or the spell's bolt, then a flinch and a hit flash before the enemy's blood lands. Needs JB2A. |
 | **Damage type effects** | On | On (off at first if the browser asks for reduced motion) | — | On players' screens only, with the same rule as the damage lens: each energy damage type their creature takes, or a creature next to it takes, leaves its own short mark on the screen beside the blood. Fire scorches the edges and throws embers, cold frosts them over, lightning arcs across, acid drops and bubbles, poison sways the view, sonic ripples it, force cracks the lens, void drains its colour, vitality flares, mental damage doubles the view, spirit sends pale wisps; Daggerheart's magic shimmers. Stronger for more damage, clearly stronger for critical hits. Damage lens amount Subtle and Subtle gore tone it down; Low animation quality keeps only the marks. |
 | **Enemy blood reaches** | Adjacent creatures | — | Adjacent creatures / Within one square (reach) / The attacker, wherever it is | Whose screens a hurt creature's blood splashes: players whose creature is adjacent to it, also those one square away (reach), whoever struck it; or only the player whose creature struck it, wherever it stands (a ranged shot too). With adjacent or reach, a ranged attacker far off sees none. |
 | **Damage lens shows** | Hits taken and creatures hurt nearby | As the GM set | Hits taken and creatures hurt nearby / Only hits taken / Only creatures hurt nearby | Which blows reach a player's screen: hits their creature takes and blood from creatures hurt next to it, only hits it takes, or only creatures hurt next to it. Covers the blood, tunnel vision, the heartbeat on a hit and the damage type effects. The wounded view of a hurt creature stays with its own switch. |
-| **Damage lens duration (seconds)** | 4.5 | 0 | 2 to 20 | How long a big hit's blood stays on players' screens, in seconds (4.5 by default). Smaller hits stay proportionally shorter, drying and fading stretch with it, and damage type effects hold longer or shorter to match. |
+| **Damage lens duration (seconds)** | 4.5 | 0 | 2 to 20 | How long a big hit's blood stays on players' screens, in seconds (4.5 by default). Smaller hits stay proportionally shorter, drying and fading stretch with it, and damage type effects hold longer or shorter to match. The Wounded view's stains on the edges are apart: they stay until the creature is healed (turn off Wounded view to drop them). |
 | **Show flash screen menus in the Combat Tracker** | — | On | — | The ⚡ Opening and Ending menus in the Encounter tab, its popout and PF2e HUD's tracker. Hidden, combats still play the default flash screens. *(GMs only.)* |
 | **Hide the result of private GM rolls** | Off | — | — | A GM's private attack or save animates without showing whether it hit or missed: the shot flies at the target and nothing lands. Off: private rolls animate their real result, like public ones (the numbers stay private either way). |
 | **Wait for Dice So Nice** | — | On | — | Attack and damage animations start when the 3D dice for that roll have landed, so a hit or miss plays after you see the result. *(Only with Dice So Nice active.)* |
@@ -76,6 +129,7 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 | **Camera shake strength** | — | 1 | 0.25 to 4 | How hard blasts shake the view on this screen, as a multiple of the usual jolt. Above 1 it also lasts longer (4 shakes about twice as long). |
 | **Giant footfalls shake the view** | On | — | — | Every footfall of a Huge or Gargantuan creature gives a small tremor to screens that hear it nearby, stronger the heavier it is (a stone golem or a dragon more than a giant). Needs Camera shake on. |
 | **Slow-motion kill-cam** | Off | On | — | When a killing blow lands on an NPC, every screen that can see it eases the view towards it with a gentle zoom, slows Animater's effects on it and fades the colour for a moment, then pans back. The finisher and Finish Him! wait for it. Drawn only on screens at Full or Light animation quality. |
+| **Kill-cam length** | 2.5 | — | 1 to 5 | How long the slow motion lasts, in seconds, pan back included. Longer also plays the effects slower. The finisher and Finish Him! wait this long. |
 | **Map distortion** | On | On | — | Big blasts ripple across the map, lasting fire shimmers with heat and teleports warp the air. Drawn only on screens at Full animation quality. |
 | **Shockwave reach (× blast size)** | 1.5 | — | 1 to 4 | How far a blast's shockwave ripples across the map, as a multiple of the blast's size. It always clears the blast by at least a square, and its ripple keeps the same width at any reach. |
 | **Screen tint** | On | On | — | An elemental spell washes the view in its element's colour for a moment as it lands: a Fireball glows orange, lightning strobes blue-white, cold blinks icy blue, void dims the screen. Bigger areas tint more, and a far-off blast less. Weapon Strikes never tint. |
@@ -84,10 +138,14 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 | **Damage reactions** | On | — | — | A token that takes energy damage (fire, cold, lightning, acid, poison and so on) flashes in that damage's look. Physical damage keeps its weapon animation only. |
 | **Damage-typed knockouts** | On | — | — | A creature dropping to 0 HP goes down in the look of the damage that dropped it: burned to ash, frozen and shattered, fried by lightning. Off: a plain collapse. |
 | **Dispels shatter lasting effects** | On | On | — | After a successful counteract check (PF2e, SF2e) or Dispel Magic or Counterspell (D&D 5e), Animater's lasting areas and auras that end in the next few seconds break apart like glass. A failed one makes the lasting animations on its targets flicker, then hold. |
+| **Energy blasts** | On | On | — | The GM can set off a blast of fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind (the Energy blast button in the Animater controls; scroll to size it): a flash, a shockwave bending the floor, the energy, and a mark left behind. A show only: no one is hurt. Heavy on the graphics card for the few seconds it plays. Drawn at Balanced quality or better. |
+| **Blasts touch the creatures** | On | — | — | Creatures caught in an energy blast react: fire sets them alight a while, cold rimes them with frost, lightning crackles round them, force and sound throw them back, the void and the mind make them tremble. A show only. |
+| **Blast reactions last** | undefined | — | undefined to undefined | How many seconds a caught creature burns, stays rimed, crackles or trembles. |
+| **Force and sonic blasts really push** | Off | — | — | The creatures they catch are really moved half a square away from the blast (never through a wall), instead of only being thrown back and settling. It changes where their tokens stand. |
 
 ## See also
 
-[[Blood and Aftermath]] · [[Performance and Quality]] · [[For Players]]
+[[Blood and Aftermath]] · [[Performance and Quality]] · [[For Players]] · [[Caves and Underground]] · [[Breakable Props]]
 
 ## Technical details
 
@@ -129,7 +187,7 @@ A `position:fixed` div right after the canvas view, `pointer-events:none`. The b
 
 ### Kill-cam
 
-No PIXI pass. It uses `canvas.animatePan` for the camera, `effect.mediaPlaybackRate` at 0.3× on Animater's own effects only, and a DOM div with a radial gradient and `backdrop-filter:saturate(0.4)`. One at a time. It arrives by socket `kill-cam`.
+No PIXI pass. It uses `canvas.animatePan` for the camera, a slowed `effect.mediaPlaybackRate` on Animater's own effects only (slower the longer the kill-cam), and a DOM div with a radial gradient and `backdrop-filter:saturate(0.4)`. One at a time. It arrives by socket `kill-cam`. Its length is `killCamSeconds`, `KILL_CAM_LENGTH` in `kill-cam.mjs`: 1 to 5 s in 0.25 s steps, default 2.5. The settings window's Preview calls `killCam.preview` locally. The slow rate is `killCamRate(ms)`: 0.3 × 1200 / length, capped at 0.3 and never under 0.08, so about 0.14× at the 2.5 s default.
 
 ### Damage lens
 
@@ -145,6 +203,8 @@ DOM canvases, not PIXI, and players only.
 **Board effects.** Poison sway, sonic and double vision are a short CSS `filter` and `transform` on the board, including an SVG filter.
 
 **Caps.** `maxAlive 20`, `maxDroplets 1100`, `cooldownMs 600` per source. Effects have `maxAlive 4`, `maxEnergy 2`.
+
+**A friend's blow (not yet released).** `lens-friend-hit.mjs` adds a `#animater-lens-friend-hit` DOM layer over the board and under the lens blood, playing a JB2A clip (`jb2a_patreon` first, then `JB2A_DnD5e`) as a CSS-transformed video. `FRIEND_HIT_CLIPS` holds nine clips, each with measured `from`, `hit` and `end` fractions, an impact point and the art's span; melee art is sized to about 0.95 of the screen height. `isFriendlyHit` accepts an attacker the player owns or one of the same non-negative disposition. The blood's `lensShow` runs as `onHit`, or at once if the clip can't play.
 
 **Quality.** Off draws none. Low forces the amount to Subtle and draws static marks only. Balanced, Light and Full are the same. "Every screen decides for itself", from the HP changes and messages it observed.
 

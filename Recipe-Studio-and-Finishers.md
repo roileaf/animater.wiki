@@ -51,7 +51,9 @@ In a recipe's **When it plays** section, set **Trigger** to **Heroic resource ga
 | Daggerheart | Hope gained, Hope spent |
 | Draw Steel | Victory gained |
 
-Things to know, read from the code and not tested:
+**Ready-made heroic recipes.** *New in 3.7.6. Read from the code, not tested live.* Each system's heroic looks come as starter recipes in the **Heroic** category, named for the moment, such as **Hero Point gained**, **Mythic Point spent**, **Heroic Inspiration spent**, **Hope gained** or **Victory gained**. Left as they come, they are the usual glow itself, and each player's **My screen** switch still hides it. Change one (see what counts as edited, above) and your version plays in place of the glow. Worlds made before 3.7.6 get them once, the next time a GM loads the world.
+
+Things to know about a changed recipe, read from the code and not tested:
 
 - **The glow's setting still counts.** With that resource's glow off for everyone, neither the glow nor the recipe plays.
 - **A player's own switch doesn't stop it.** The glow's **My screen** switch hides only the glow.
@@ -95,7 +97,7 @@ The **Finishers** page holds your finishing moves. Design one in the studio or c
 
 **Players' finishers:** the GM gives finishers to players with **Available to**. Each player picks one per item, in PF2e Combater or through the API. That option shows only with PF2e Combater.
 
-**Slow-motion kill-cam**, if on, plays first, and the finisher waits for it. See [[Combat Drama]].
+**Slow-motion kill-cam**, if on, plays first, and the finisher waits for it, for as long as **Kill-cam length** says. See [[Combat Drama]].
 
 ## For developers
 
@@ -108,6 +110,7 @@ animater.handles(item);             // true when Animater would animate this ite
 await animater.stop();
 animater.clearGroundMarks();
 await animater.importRecipes(code); // GM only
+await animater.loadCatalogs();      // load every catalog's data now (new in 3.8.12)
 ```
 
 Hooks: `animater.preDispatch(event, recipe)` runs before automatic playback, and returning `false` claims the event. `animater.played(event, recipe)` runs afterwards.
@@ -158,6 +161,10 @@ They copy the mesh's `elevation`, `sortLayer` and `sort`, and use `zIndex + 1`. 
 `GLOW_RESOURCES` in `scripts/systems/hero-points.mjs` lists each resource, and `heroicChoices` builds the choices from each one's `gained` and `spent` looks, so Hero Point and Victory have no spent choice. `validateRecipe` in `scripts/core/model.mjs` keeps `heroic` only in the form `name:gained` or `name:spent`.
 
 In the `updateActor` hook, `heroicRecipe` finds the first enabled, non-finisher recipe with that choice. A recipe with no valid choice for this system answers to the system's first. If one matches, the active GM calls `runtime.play` for each of the actor's active tokens, and the glow doesn't apply. One update plays one look, a spend over a gain.
+
+### Heroic starter recipes (3.7.6)
+
+`heroicStarters(systemId)` in `hero-points.mjs` builds one recipe per look, id `heroic-<resource>-<gained|spent>`, category `Heroic`, with a single `tokenfx` stage holding the glow's own layers. They join `starterRecipes()` in `presets.mjs`. The `updateActor` hook filters out `untouchedStarterRecipe` before `heroicRecipe`, so an unedited starter falls through to the glow (and its `heroPointGlowLocal` check). A world with saved recipes from before gets them once from the active GM, recorded by the hidden world setting `heroicStartersAdded`.
 
 ### Starter recipes and catalogs (new in 3.3.0)
 

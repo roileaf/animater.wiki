@@ -1,17 +1,51 @@
 # Looks and Tokenshade
 
-**Tokenshade** is Animater's built-in shader engine for effects on the token's own artwork: flames off the outline, frost creeping in, auras, force fields, material changes and bindings. It needs no other module, and it's drawn on each screen, so nothing is written to tokens or scenes. Hidden tokens pause their effects.
+**Tokenshade** is Animater's built-in shader engine for effects on the token's own artwork: flames off the outline, frost creeping in, auras, force fields, material changes and bindings. It needs no other module, and it's drawn on each screen. Most of it writes nothing to tokens or scenes. The exception is a look you apply to a token for everyone (below), which is kept in that token's data. Hidden tokens pause their effects.
 
 In a PF2e test world at 3.2.2, its page listed 263 token presets and 45 region presets. Every Token Magic FX preset name works, so older recipes keep playing. With Token Magic FX active, your world's own presets are listed too and drawn by Tokenshade.
 
 ## Where to find it
 
 - **Tokenshade page** in the workspace (Tools): browse, build and save your own. *New in 3.3.0.* Its search stays as you move between Token, Region and Mine.
+- **The token HUD:** a quick picker on the right-click menu of a token. See below.
 - **Recipe Studio:** open *Customize effect* on a token filter stage to change every layer's settings. GMs can save the result to **My presets**.
+
+**Token art from another site.** *New in 3.8.6.* The Tokenshade page's preview works with token pictures hosted elsewhere, such as on The Forge or given as an https:// link. It asks that site for leave to use the picture. Where the site refuses, the preview shows its stand-in figure instead. Effects on tokens on the map weren't affected.
 
 ![Tokenshade page with a preset list, preview and layer controls](images/workspace-tokenshade.png)
 
-*The Tokenshade page, with the Bevel preset open.*
+*The Tokenshade page, with the Bevel preset open. It was taken before the **Apply to selected tokens** button was added to the Use it card.*
+
+## Putting a look on a token
+
+*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+
+A look you put on a token stays there for everyone until it's taken off, through reloads and scene changes. It's kept in the token's own data, so every screen draws it. Each screen still needs **Animation quality** at Full to draw it, as with any Tokenshade filter.
+
+### From the token HUD
+
+Right-click a token and click the **Tokenshade** button (a wand with sparkles) on the left of the HUD. A small picker opens beside it.
+
+| In the picker | What it does |
+|---|---|
+| **On this token** | The looks already applied, each with **×** to take it off. |
+| Search box | Looks through every section at once. |
+| Section tabs | **Recent** (your last eight, on this browser only), the Tokenshade page's own sections, then **Mine** (the presets saved to **My presets**). |
+| Hover a look | Tries it on the token, on your screen only, until the pointer leaves it. |
+| Click a look | Applies it for everyone. |
+
+Transitions and looks that follow the game's values aren't offered, because they play once or need those values to make sense. Applying the same look again replaces the older copy. A token holds at most eight applied looks; the oldest goes first.
+
+**Who can use it:** the GM on any token, a player on tokens they own.
+
+### From the Tokenshade page
+
+The **Use it** card has two buttons beside **Preview on the canvas**:
+
+- **Apply to selected tokens** puts the look you're viewing, with any changes you've made to its layers, on each selected token you own.
+- **Remove** takes applied looks off the selected tokens. It clears all of them on each token, including those added from the HUD.
+
+To take off just one look among several, use the HUD's **×** instead. The Tokenshade page itself is GM only.
 
 ## Conditions and effects
 
@@ -27,7 +61,7 @@ Each conditions and effects catalog has a **Lasting animation** choice: Stay whi
 
 ![PF2e condition catalog with Condition look and Lasting animation](images/workspace-conditions.png)
 
-*Conditions.*
+*Conditions. Taken before 3.8.7, so there's no **Reset catalog…** button.*
 
 ![PF2e effect catalog with Lasting animation](images/workspace-effects.png)
 
@@ -44,6 +78,8 @@ Each conditions and effects catalog has a **Lasting animation** choice: Stay whi
 
 **Auras outside combat** can show them, make them subtle, or hide them until initiative is rolled.
 
+**Customizing a Tokenshade aura.** *New in 3.6.0.* With **Aura style** set to Tokenshade, **Customize** on an aura opens it as a Tokenshade ground look, with its pattern and colour ready to change, rather than as its JB2A clip. A customized aura's stage has an **Area look** choice: **JB2A animation** or **Tokenshade ground (round areas)**. Auras you customized before keep their JB2A look until you switch them.
+
 ## Other looks on creatures
 
 | Feature | What it does |
@@ -59,10 +95,6 @@ Each conditions and effects catalog has a **Lasting animation** choice: Stay whi
 
 Several of these **need Tokenshade token filters on**, meaning **Animation quality** at Full on that screen. See [[Performance and Quality]].
 
-![Animater settings, Look and light tab](images/settings-look-and-light.png)
-
-*A test world's window: values shown may differ from the defaults.*
-
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -76,7 +108,7 @@ Several of these **need Tokenshade token filters on**, meaning **Animation quali
 | **Tokenshade reacts to light and weather** | On | — | — | Effects that follow the game can also follow how dark it is where the creature stands (a glow brighter in the dark, dimmer in torchlight) and rain, snow or a storm over it (none under a roof). |
 | **Weather on creatures** | Off | — | — | In rain every creature on the scene is soaked (darker, bluer, wet), in snow dusted with snow, from Foundry’s scene weather or FXMaster’s rain and snow. A creature under a roof (a Suppress Weather region) stays dry. Needs Tokenshade token filters on. |
 | **Condition looks grow with their value** | On | — | — | A valued condition (Frightened, Drained, Doomed, Dying…) shows a stronger Tokenshade look at each value. Off: one look for every value, only stronger. |
-| **Region looks** | On | On | — | A region given an Animater look (Region configuration) shows it on every creature inside, fading in and out as they come and go. Needs Tokenshade token filters on. |
+| **Region looks** | On | On | — | A region given an Animater look (its right-click panel → Look) shows it on every creature inside, fading in and out as they come and go. Needs Tokenshade token filters on. |
 | **Heat and cold around creatures** | On | On | — | A fire creature’s air shimmers with heat; a cold one breathes a faint mist. From its traits, else its name. Needs Tokenshade token filters on. |
 | **Creatures lit by their surroundings** | On | On | — | A creature near a light (a torch, a brazier, a glowing spell) takes on its colour and catches a rim of it on the side facing it. Strongest in the dark. Needs Tokenshade token filters on. |
 | **Sustained spells show who holds them** | On | On | — | While a creature sustains a spell on another (PF2e and SF2e sustained spells; D&D concentration, its summoned creatures included), a faint shimmering thread runs from the caster to it, motes flowing along it, so everyone sees who holds what. It goes when the spell ends. Drawn at Balanced quality or better. |
@@ -138,7 +170,9 @@ The code's claim, in a comment, not measured here: on Windows (ANGLE to Direct3D
 
 ### Who sees what
 
-The engine does no networking, and its header says nothing is synced. That's true of the shader state, but a recipe's one-shot `tokenfx` stage is broadcast by the playback layer as a socket message, validated by each receiver and dropped if `allowsTokenFx` is false. Lasting condition filters use no socket: each client derives them.
+The engine does no networking, and its header says nothing is synced. That's true of the shader state, but looks applied to a token (below) are kept in its flags, and a recipe's one-shot `tokenfx` stage is broadcast by the playback layer as a socket message, validated by each receiver and dropped if `allowsTokenFx` is false. Lasting condition filters use no socket: each client derives them.
+
+**Applied looks (not yet released).** `scripts/engines/playback/applied-looks.mjs`. The token HUD picker (`scripts/ui/tokenshade-hud.mjs`) and the studio's **Apply to selected tokens** write `flags.animater.appliedLooks`: a list of `{ id, name, stage }`, each a `tokenfx` stage, at most `MAX = 8`, the oldest dropped. A stage with the same signature (library, preset, layers, speed, tint, strength) replaces the older entry. Each client's `AppliedLooks.sync` keeps its drawn filters in step with the flag on `createToken`, `updateToken`, `deleteToken` and 1.5 s after `canvasReady`, through `optionalFx.retain`, and only where `allowsTokenFx` holds, so Full only. The HUD's hover preview is `startTokenFxPreview` on this client for up to 30 s. Recents are `localStorage` key `animater.tokenshadeHudRecent`, at most 8. The picker leaves out the `Transitions` and `Follows the game` groups.
 
 `tokenFx.engine.enabled` follows `allowsTokenFx`, so filters run on Full only. The exception is `fxEssential` condition looks, which keep playing at Light, Balanced and Low even though the choice labels say token filters are skipped.
 

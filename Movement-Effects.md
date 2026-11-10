@@ -21,6 +21,8 @@ A [region step](Region-Steps-and-Painted-Floors) can change what a floor walks a
 
 - **Dust and scuffs:** dust on dirt, grass, sand and snow, ripples on water, a faint scuff on stone and wood.
 - **Footprints:** fade by floor. Each floor has its own lifetime setting, where 0 keeps the natural time (sand 6 seconds, mud 12, snow 20).
+- **What the prints look like.** *New in 3.6.0.* Each kind of creature has its own print, drawn after real tracks: long-toed talons, heavy clawed dragon feet, slender lizard feet, dog and cat paws, round and cloven hooves, soled boots and more. Cats and cloven-hoofed animals are recognised by name. Each step turns, lands and presses in a little differently, left and right feet are mirrored, and every player sees the same tracks. Prints in sand are pressed in as they are in snow and mud.
+- **Big creatures and tails.** *Changed in 3.5.1, 3.6.0 and 3.7.0.* A large creature such as a dragon leaves one clear print at a time, left then right, spaced for its size. On snow, mud and sand a tail drags a smooth line as broad as the creature is big, and slithering and oozing creatures leave trails rather than prints.
 - **Carried prints:** a creature that walked through water, mud or snow leaves wet, muddy or snowy prints on the next floor for a few strides.
 - **Rain and snow:** in rain every step splashes and dirt turns to mud. In snow every step kicks up a dusting.
 - **Fliers:** a soft shadow on the ground, and dust blown out when they take off and land.
@@ -28,13 +30,16 @@ A [region step](Region-Steps-and-Painted-Floors) can change what a floor walks a
 ## Swimming and burrowing
 
 - **Submerged creatures** fade to a blue silhouette. This changes the artwork only, not Foundry's visibility or detection.
+- **No shadow from below.** *New in 3.8.11.* A creature swimming under the surface, or burrowing, no longer casts a ground shadow as if it stood on top.
+- **Diving and surfacing** each play a splash as the creature crosses the surface. *New in 3.8.11.*
+- **Swimmers walk out of the water.** *New in 3.8.11. Read from the code, not tested live.* A creature set to Swim whose move leaves the water, onto land, a bridge or ice, swims to the edge and walks from there, and one under the surface comes up at the edge first. A move made some other way that ends off the water switches it to walking once it stops. Turn this off with **Swimmers walk out of the water** (GM, on by default): the creature's movement action and elevation then stay as you leave them.
 - **Dripping:** a creature climbing out of deep water drips as it walks.
 - **Burrowing** leaves a hole where the creature goes under and a wider one where it comes up.
 - **Sinking out of sight:** a creature below the floor vanishes for players who don't own it. They still see the ground churn and hear it dig. Its owner and the GM see a faint ghost.
 
 ## Idle life
 
-Living creatures breathe and fliers bob. Constructs, undead, objects and creatures that are down stay still. In the cold, breath shows as a faint white cloud.
+Living creatures breathe, fliers bob in the air, and creatures set to swim ride a gentle swell (new in 3.7.0). *Changed in 3.7.4:* only a creature set to swim bobs; one standing or wading in water holds still. **Fliers hover and swimmers bob** switches both. Constructs, undead, objects and creatures that are down stay still. In the cold, breath shows as a faint white cloud.
 
 Scene configuration → **Climate** can force this: From the weather and floor (default), Cold, or Warm. Token configuration → **Animater breath from** sets where the breath leaves a token's art, for one whose head isn't in the middle.
 
@@ -58,10 +63,6 @@ Token configuration → Appearance → **Animater movement sounds** offers per-t
 
 Foundry highlights every square a token moves through, which hides what it leaves behind. **Walked path highlight** fades the squares already walked. Set it to *As Foundry draws it* to leave Foundry's highlight alone.
 
-![Animater settings, Floor and world tab, showing Movement effects](images/settings-floor-and-world.png)
-
-*A test world's window: values shown may differ from the defaults.*
-
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -80,6 +81,7 @@ Foundry highlights every square a token moves through, which hides what it leave
 | **Underwater bubble lifetime (seconds)** | 0 | — | 0 to 3600 | Time until fully faded. 0 keeps natural fading (1.8 seconds). Applies to existing and new effects. Burrow holes keep their own lifetime. |
 | **Submerged token appearance** | On | — | — | Below the water surface, visible swimmers fade to a blue, translucent silhouette. Surfacing restores their original appearance. This changes artwork only, not Foundry visibility or detection. |
 | **Submerged token opacity** | 0.35 | — | 0.1 to 1 | How clearly a submerged creature’s artwork is drawn (0.35 = 35%). Applies equally to GM and player artwork, while Foundry still decides who can see the creature. |
+| **Swimmers walk out of the water** | On | — | — | A creature set to swim that ends its move off the water (on land, a bridge or ice) walks again, and one still under the surface comes up first. Off: its movement action and elevation stay as you leave them. |
 | **Burrow path lifetime (seconds)** | 0 | — | 0 to 3600 | Time until fully faded. 0 keeps natural fading (8 seconds). Applies to existing and new effects. Burrow holes keep their own lifetime. |
 | **Hide burrow paths at relative elevation** | -10 | — | -1000 to 0 | Burrowing at or below this elevation relative to the viewed level’s floor leaves no visible path. -10 hides paths 10 scene units below that floor; 0 hides every underground path. Entrance and exit holes still appear when the creature crosses the surface. Existing shallow trails fade normally. |
 | **Burrow holes** | On | — | — | A burrowing creature leaves a hole where it goes under and a wider one where it comes up, with earth thrown out, lingering about 20 seconds. |
@@ -96,7 +98,7 @@ Foundry highlights every square a token moves through, which hides what it leave
 | **Idle life** | On | On | — | Creatures on screen idle subtly: living creatures breathe and fliers bob in the air. Constructs, undead, objects and creatures that are down or defeated stay still, and any condition's movement takes over. Drawn on each screen at Balanced quality or better. |
 | **Idle life strength** | — | 1 | 0.5 to 2 | How much creatures breathe and fliers bob on this screen: 1 is a visible but calm breath, 2 twice as much, 0.5 half. |
 | **Idle breathing** | On | On | — | Living creatures on screen breathe, a slow rise and fall. Off: they stand still (fliers can still hover). |
-| **Fliers hover** | On | On | — | Flying creatures bob gently in the air, so they stand out from those on the ground. Off: they hold still (others can still breathe). |
+| **Fliers hover and swimmers bob** | On | On | — | Flying creatures bob gently in the air, so they stand out from those on the ground, and creatures set to swim ride a gentle swell. Off: they hold still (others can still breathe). |
 | **Breath shows in the cold** | On | — | — | In the cold (snow falling, a snow or ice floor underfoot, or a scene flagged cold), breathing creatures on screen puff a faint white cloud with each breath out. Constructs and undead do not. Drawn on each screen at Balanced quality or better, and not where idle life is off on that screen. |
 
 ## See also
@@ -176,6 +178,8 @@ Neither is a draw pass. Both multiply alpha and scale into the token's own mesh 
 - **Underwater:** alpha from `underwaterOpacity`, clamped to at least 0.1, over 450 ms. The tint multiplies red by up to `1 - 0.42` and green by `1 - 0.2`.
 
 Both are worked out on each client and aren't saved.
+
+**Since 3.8.11:** the ground shadow is skipped while a token is below the floor or submerged (`movement-feel.mjs`). Going under and coming up play `dive` and `surface` splash sounds. **Swimmers walk out of the water** wraps the token document's `_preUpdate` so a swim move that leaves the water is rewritten to swim to the edge and walk on; an `updateToken` hook switches a plain position update that ends off the water, run only by the user who made it. *Read from the code, not tested.*
 
 ### Ripples
 

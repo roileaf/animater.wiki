@@ -1,6 +1,6 @@
 # Sun, moon and shadows
 
-Animater works out where the sun and moon are and casts shadows from them. All of it is drawn separately on each screen.
+Animater works out where the sun and moon are and casts shadows from them. Almost all of it is drawn separately on each screen. **Darkness follows the sun** is the exception: it changes the scene itself.
 
 ## Setting the sun
 
@@ -20,6 +20,10 @@ Animater works out where the sun and moon are and casts shadows from them. All o
 
 *The world's Sun window, set to Time of day in a test world. A scene's own version adds a World default button.*
 
+### No shadows on a map
+
+*New in 3.7.0.* Scene configuration → Animater → **No shadows on this map**. The sun and moon still light the map, but walls, roofs, trees, creatures and animals cast no shadow from them. It's for a map that paints its own shadows. **No sun** takes the light away as well. Shadows from lamps, and a raised floor's own shadow, stay.
+
 ### Which calendar tells the time
 
 The **Sun and time of day** window chooses the clock: **Automatic** (Calendaria, else Simple Calendar Reborn, else Foundry's clock), Calendaria, Simple Calendar Reborn, or Foundry's own clock. With no clock, sunrise is 06:00 and sunset 18:00.
@@ -32,18 +36,63 @@ The **Sun and time of day** window chooses the clock: **Automatic** (Calendaria,
 
 *To see shadows on your own scene, click **Sun and shadows** in Choose your immersion. This picture shows only the window, not the shadows.*
 
-## Colour at dawn and dusk
+## Darkness follows the sun
+
+*New in 3.7.1, changed in 3.7.2.* Off by default. It sits under **Sunrise and sunset colour** in the settings.
+
+With it on, the active scene's real **Darkness Level** follows how far the sun is below the horizon, as twilight does. The dark begins while the sun is still a few degrees up, is about half by half an hour after sunset, and is full about an hour and a half after sunset. It stays full until dawn's first light, then lifts the same way. Foundry's lighting and vision, and the game's light rules, follow it.
+
+- **Only a full moon lightens the night.** With **Moonlight** on, a full moon (within about a day of it) high in a clear sky keeps the night from going fully dark, lightening it by a fifth at most. Any other night goes fully dark. *Changed in 3.7.2:* before, any moon lightened it by how much of it was lit.
+- **Calendaria:** its darkness by the time of day only reached full dark around the middle of the night. It's turned off while this is on.
+- **Left alone:** scenes under the ground, scenes whose darkness is locked in Foundry, and scenes where Calendaria was told to leave the darkness alone.
+- **Storms** still darken it further. See [[Storm Darkness]].
+- A GM has to be connected, because the lead GM's screen writes the change.
+
+## Colour through the day
+
+### Sunlight's colour
+
+*New in 3.7.0.* The sun's light warms gradually as it goes down: near white high up, soft yellow in the afternoon, golden lower, deep orange-red at sunset, and a fading crimson as it slips under. A winter sun, never climbing as high, stays a little yellow even at noon. Under cloud the colour greys toward a plain warm white. Windows, roof openings and the open ground share it, and the open ground takes it with a fixed sun too, not only one following the clock.
+
+### Sunrise and sunset colour
 
 **Sunrise and sunset colour** turns everything outdoors golden, then deep orange at the horizon, with a rose afterglow. The scene's lighting and darkness aren't changed. Roofs and tokens take the colour, and a room seen under a faded roof keeps its own.
 
-It only shows where the sun follows the time of day. With it on, Calendaria's own **Sync Scene Ambience with Time of Day** is turned off so the map isn't coloured twice. A scene can choose its own (as the module's setting, off, subtle or strong) in Scene configuration.
+It only shows where the sun follows the time of day. A scene can choose its own (as the module's setting, off, subtle or strong) in Scene configuration.
+
+### Color the scene as the time of day
+
+*New in 3.7.0.* On by default. While it's on, Animater colours the scene through the day and turns off Calendaria's "Sync Scene Ambience" settings, so the map isn't coloured twice. That also happens if one of them is turned back on mid-session.
+
+Turn it off if you prefer a calendar module's own scene colouring, such as Calendaria's. Animater then leaves those settings as you set them, and its own sunrise and sunset colour steps aside where Calendaria colours the scene. *Read from the code, not tested live.*
+
+## Lights against the sun
+
+*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+
+A torch, a lantern or a Light spell is tiny next to daylight, and Animater now weighs it that way. Each light counts by how strong it really is beside the sky's light at that spot, worked out from the scene's darkness there:
+
+| Time | What a light does |
+|---|---|
+| **Full day** | Next to nothing. It throws no second shadow from a creature, and doesn't light up the floor, the water or the snow round it. |
+| **Dusk** | It begins to show, and grows as the darkness rises: about a sixth of its strength at half darkness, about two thirds at two thirds darkness, and nearly all of it from four fifths. |
+| **Night** | It's all the light there is, at its full strength. |
+| **Under a roof** | Daylight doesn't reach, so a light keeps its full strength at any hour. |
+
+This covers what Animater draws from lights: creatures' shadows, the light on floors, water and lying snow, the snow on roofs and trees, the shadows decorations throw and the light on animals. Foundry's own lighting and vision aren't changed.
+
+For the floors, water and snow, the darkness is read where each light stands, so a darkness region brings a light out there too. Anything that raises the scene's real darkness, such as **Darkness follows the sun** or a storm with **Storms change the scene's darkness** on, brings lights out everywhere. A storm that's only a look doesn't.
 
 ## Shadows from creatures
 
 - **Shadows under every token** is **off by default**. Without it, only fliers cast shadows.
 - **Shadows in creatures' shapes** uses each creature's outline. Art with no outline of its own, like an opaque square portrait, always casts a round shadow.
-- **A shadow for each light** lets a creature lit by both the sun and a lamp cast one from each.
+- **A shadow for each light** lets a creature lit by both the sun and a lamp cast one from each, each as dark as that light's share: in full day the torch's doesn't show, at dusk both do, at night only the torch's.
 - **Flier shadows fall on creatures** also darkens the creatures a flier passes over.
+
+**How dark.** *Changed in 3.7.0.* A standing creature's shadow in full sun is a little over half dark, about as dark as a real one on a painted map. It keeps that darkness however long it gets in the evening, and softens only a little as it lengthens. Clouds, dusk and wall shade still lighten it.
+
+**Which way the art lies.** *New in 3.7.6, changed since.* A standing creature's shadow in sunlight, moonlight, lamplight or window light lies with its head away from the light. Thrown down or across the map, its sides stay where they are on the map, as a reflection in water does. *Not yet released (in the changelog's Unreleased section):* a shadow thrown up the map now shows the creature as its token does, right side on the right, instead of mirrored. A flipped token's shadow follows the token's flip. Fliers keep the art as drawn from above.
 
 A token can opt out with Token configuration → **Animater casts no shadow**, for a ghost, a marker or art with its own shadow drawn in.
 
@@ -60,12 +109,22 @@ A token can opt out with Token configuration → **Animater casts no shadow**, f
 
 A wall can also tick **Casts no shadow**, for one round the map's edge or one that only stops movement.
 
-## Light through windows and trees
+## Light through windows and roofs
 
-- **Light through windows** shines through windows and open doors onto the floor inside. It shows only under a roof, a region that keeps the weather out. Shutters with their slats open give bands of light. See [[Windows and Doors]].
-- **Warm light from windows** spills a lit room's light outside at night, in the light's colour. A room is a region that keeps the weather out.
-- **Light through trees** casts shade from overhead tree tiles, broken by sun flecks.
+- **Light through windows** shines through windows and open doors onto the floor inside, and **Warm light from windows** spills a lit room's light outside at night. The kinds of window and the patterns their light prints are on [[Windows and Doors]].
 - **Roof shadows** casts a building's shadow from overhead roof tiles, and lets the sun in through their holes.
+- **Sunlight through holes in roofs.** *New in 3.7.0.* A region marked **Open to the sky** inside a room lets the sun in: the floor under it is lit and warm, creatures there cast sun shadows, and a passing cloud darkens it. As the sun gets low the pool of light slides away from the opening, but stops at the room's wall. Its edge fades as far as the region's **Weather edge** says. See [[Region Steps and Painted Floors]].
+
+## Light through trees
+
+**Light through trees** casts shade from overhead tree tiles, broken by sunlight coming through.
+
+- **Tree shade by kind.** *New in 3.7.0.* Each tree tile throws the shade of its kind: a broadleaf's heavy clumps with branches in the gaps, a pine's whorls of needles, a palm's combed fronds, a birch's light lace, a bare tree's branches, a willow's trailing strands. It's darker than before 3.7.0, up to 80% under a pine.
+- **Sunlight through the leaves.** *New in 3.8.0.* The light coming through is soft dappled patches of varied shape, brighter where the leaves are thin, moving with the wind and shaped to the kind of tree, in place of round pale spots. A passing cloud takes them away.
+- **Two more kinds.** *Not yet released (in the changelog's Unreleased section).* **Spruce, fir or cypress** casts a narrow star, and **Blossom or fruit tree** small clusters. Blossom trees drop pink and white petals instead of leaves.
+- **Bushy tiles.** *New in 3.7.1.* A tile holding a few thick bushes with open ground between them is judged by the bushes, not the open ground, so its shade comes out full instead of about half as dark.
+
+Painted trees from [[Decorations]] join the same shade.
 
 ### Which tiles count
 
@@ -75,11 +134,13 @@ Tile configuration → Animater decides for one tile.
 |---|---|---|
 | **Sunlight** | Auto, Tree, Roof, None | A tile named as a tree (tree, oak, pine, canopy, foliage…) is a tree. One named as a building (roof, house, tower, tent…) or drawn solid is a roof. A tile that restricts light or weather is a roof. Anything else lets the sun be. |
 | **Leaves** | Auto, Sparse, Medium, Dense | By its name (a birch, willow or palm is sparse; an oak, pine or fir dense), else by the gaps in its picture. |
+| **Tree type** | Auto, Broadleaf (oak, maple, elm), Pine, Spruce, fir or cypress, Palm, Birch, aspen or olive, Blossom or fruit tree, Bare or winter tree, Willow | By the tile's file name: palm, spruce or fir, cherry or apple, pine or cedar, willow, dead or bare, birch or olive and so on. Anything else is a broadleaf. |
 | **Height** | A number, or Auto | A roof is as tall as its level's storey. A tree goes by its name: an oak or pine 30 ft, a bush or hedge 6 ft, other trees 25 ft. |
+
 
 ![Animater section of Tile configuration: Sunlight, Leaves and Height](images/tile-config-animater.png)
 
-*The Animater section of Tile configuration, on a tile set to Roof.*
+*The Animater section of Tile configuration, on a tile set to Roof. It was taken before 3.7.0 added the **Tree type** row.*
 
 ## Settings
 
@@ -87,6 +148,8 @@ Tile configuration → Animater decides for one tile.
 |---|---|---|---|---|
 | **Sunrise and sunset colour** | On | On | — | In scenes whose sun follows the time of day, the low sun turns everything outdoors golden, then deep orange at the horizon, with a rose afterglow just after sunset and before sunrise (and moonlight by night, below). Roofs and tokens take it too; a room seen under a faded roof keeps its own colour. Drawn on each screen: the scene's own lighting and darkness are not changed. A scene can say otherwise in its configuration. On, it turns off Calendaria's own “Sync Scene Ambience with Time of Day”, so the map is not coloured twice. |
 | **Colour strength** | 0.6 | — | 0.1 to 1 | How strongly dawn and dusk colour the map. |
+| **Color the scene as the time of day** | On | — | — | On (the usual), Animater colours the scene through the day and turns off a calendar module's own scene ambience (such as Calendaria's “Sync Scene Ambience” settings), so the map is never coloured twice. Off, for those who prefer that module's: Animater leaves its settings as you set them, and steps aside while it colours the scene. |
+| **Darkness follows the sun** | Off | — | — | The active scene's Darkness Level follows how far the sun is under the horizon, as real twilight does: a little dark at sunset, half dark half an hour later, fully dark about an hour and a half after sunset until dawn's first light, then lightening the same way; a full moon high in a clear sky keeps the night a little lighter (with Moonlight on). Foundry's lighting and vision and the game's light rules follow it. It takes over from Calendaria's darkness by the time of day (turned off while this is on). Not in scenes under the ground, scenes with their darkness locked, or scenes where Calendaria was told to leave the darkness alone; a storm still darkens it further. |
 | **Moonlight** | On | — | — | By night the moon tints the map silver-blue and casts faint shadows from creatures and walls, by how much of it is lit: bright at full moon, nothing at new moon. Needs Calendaria or Simple Calendar Reborn for the moon's phase. |
 | **Shadows under every token** | Off | On | — | Every creature standing on the ground casts its shadows too, not only fliers, so tokens sit on the map instead of floating over it, and taking off reads at a glance. Needs Movement effects on. |
 | **Flier shadows fall on creatures** | On | On | — | A flying creature’s shadow darkens the creatures it passes over, not only the floor between them; so does a large or bigger creature’s standing between a light and smaller creatures. |
@@ -104,11 +167,11 @@ Tile configuration → Animater decides for one tile.
 ## Limits
 
 - Most of these are drawn at Balanced quality or better. See [[Performance and Quality]].
-- They only change what's drawn. Vision and the rules aren't affected.
+- They only change what's drawn, except **Darkness follows the sun**. Vision and the rules aren't otherwise affected.
 
 ## See also
 
-[[Windows and Doors]] · [[Fire and Lights]] · [[Storm Darkness]]
+[[Windows and Doors]] · [[Fire and Lights]] · [[Storm Darkness]] · [[Decorations]]
 
 ## Technical details
 
@@ -122,7 +185,25 @@ Tile configuration → Animater decides for one tile.
 
 `sun.mjs` is pure maths and draws nothing. It outputs `{ angle, height, strength, moon? }`. Noon height is `NOON = 60` degrees, and strength is `height / 8`, clamped. The moon uses `MOON_NOON = 45` and `MOON_SHADOW = 0.35`, and needs at least 0.1 of it lit. `sunReach` is `up / tan(height)`, with height clamped to 3 to 89 degrees.
 
-The result is cached per client and refreshed on hooks, not per frame. Saved data is the scene's `flags.animater.sun` and two hidden world settings.
+The result is cached per client and refreshed on hooks, not per frame. Saved data is the scene's `flags.animater.sun` and two hidden world settings. The scene flag `noShadows` (3.7.0) keeps the sun's light but drops the shadows it throws.
+
+### Darkness by the sun (new in 3.7.1, changed in 3.7.2)
+
+*Read from the code after 3.8.12, not tested live.*
+
+`darknessBySun(elevation, lift)` in `sun.mjs` is a smoothstep of `(LIGHT_ABOVE - e) / (LIGHT_ABOVE + DARK_UNDER)`, with `LIGHT_ABOVE = 4` and `DARK_UNDER = 16` degrees, capped at `1 - lift`. `moonLift` is non-zero only for a full moon (`FULL_MOON = 0.97` lit) above the horizon at night: `MOON_LIFT = 0.2` times its height over 20 degrees and the clear sky. Only the lead GM writes it, 400 ms after a change, with `animateDarkness: 2000`, skipping changes under 0.01. It compares with `stormDark.base` while a storm holds the darkness. It skips the scene when `darknessLock` is set, the scene is underground, or the scene's `calendaria.darknessSync` flag is off, and it waits for `calendaria.ready` when Calendaria is active.
+
+### Lights against the sky (not yet released)
+
+*Read from the code, not tested live.*
+
+`movement-feel.mjs` exports `LIGHT_LUX = { noon: 100000, lamp: 20, moon: 0.25 }` and `skyLux(darkness) = 10^(5 - 6 * darkness)`. In `main.mjs`, `floorLightSources` gives each active light (not the global light, not darkness sources) a `strength`: 1 when `underCeiling` at its centre, else `lampAgainstSky`, which is `20 / (20 + skyLux(d))`, with `d` from `canvas.effects.getDarknessLevel` at the light. That list feeds water, floor looks, floor textures, lying snow, tile snow, decorations' lamp shadows and the animals' light. Decorations skip a light under 0.03.
+
+For creature shadows, `shadowFalls` weighs the sky (`skyLux(darkness)`, or `LIGHT_LUX.moon` by moonlight, times the sun's strength) against each lamp (`LIGHT_LUX.lamp` times its strength there). A light whose share of the total is under a tenth casts no shadow.
+
+### Which way a shadow's art lies (3.7.6, changed since)
+
+`laidArt` in `flier-silhouette.mjs`: for a standing creature with the light to one side (`laid`), it rotates the art a quarter turn. When the shadow falls with a positive `sin(along)` (down the map), it mirrors the art (`mirror: -1`), as a reflection does. Thrown up the map it turns the art without mirroring it (not yet released). A flier's art keeps `rotation - along`, unmirrored.
 
 ### Wall shadows
 
@@ -161,6 +242,8 @@ It sits on `canvas.primary` at `sortLayer` 645, clipped to what's in sight by `k
 `createCanopyLight` bakes seven masks: `uTrees`, `uTreesAt`, `uRoofCast`, `uRoofs`, `uRoofArea`, `uIndoor`, `uWater`, at `RESOLUTION = 0.25` and `MAX_TEXTURE = 2048`. Three `PIXI.Mesh` quads share one shader, chosen by `uMode`: 0 shade (Normal), 1 flecks and light through roof holes (ADD), 2 falling leaves. They sit on `canvas.primary` at `sortLayer` 642.
 
 Flecks scan 3×3 cells and leaves 5×5. The cloud check is the same `CLOUD_DECK` GLSL as the sky, so shade and flecks agree. Each tile's shade offset is baked into the mask, so a rebuild follows when the sun moves one rounded degree in angle or half a degree in height. Reach is capped at 6 squares.
+
+**Tree kinds.** *New in 3.7.0, two more not yet released.* `tree-kinds.mjs` lists the Tree type choices (`flags.animater.sunTree`) and each kind's darkest shade, `TREE_DARK`, from 0.55 for a birch to 0.8 for a pine. `treeKindOf` takes the tile's own choice, else matches its file name, else a broadleaf. Each kind's pattern is drawn once and laid over the tile's picture when the shade is baked. The falling-leaves pass reads a `uKinds` texture, so a blossom tree's leaves are drawn as petals.
 
 **Which tile counts:** own `sunlight` flag first, then non-overhead tiles are ignored, then a tree name unless the picture is at least 0.95 solid, then a roof if it restricts light or weather, has a building name or is at least 0.85 solid. `solidShare` reads the picture once at 32×32 and caches it.
 

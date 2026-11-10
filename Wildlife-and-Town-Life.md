@@ -1,18 +1,31 @@
 # Wildlife and town life
 
-Animals live on your scenes, react to your creatures, and go quiet when they should. **Both are off on every scene until you turn them on for that scene**, because not every map wants them. Everything is drawn on each screen and never saved.
+Animals live on your scenes, react to your creatures, and go quiet when they should. **None come on a scene until you ask for them there**, because not every map wants them. You do it all in the **Animals** panel. Everything moves on each screen and nothing about where they are is saved, except the animals you put down by hand and the orders you give them.
+
+Since 3.8.0 every animal is drawn in the battlemaps' painted look, with inked outlines, a few steps of shading and coats that stay put as it moves. Each is shaded by the light really on it: the sun from where it stands in the sky, the moon at night, and lamps and torches nearby from their own side. Its shadow stretches from its feet away from the light, longer as the sun gets low. *New in 3.8.0.*
+
+## Turning them on
+
+Open the **Animals** button in the Animater controls and set **Outdoor life on this scene** to **On**. *Since 3.8.6 this switch lives only in the panel. It left Scene configuration.*
+
+- **Outdoor life** brings the wild animals that come by themselves: birds, rabbits, deer, foxes, squirrels, snakes, fish, water birds, frogs, insects and owls.
+- **Town animals** (pigeons, hens, cats and dogs) come when you give them a number under **Town** in the panel. They don't need Outdoor life. See **Town animals** below.
+- **Farm animals** come when you give them a number under **Farm**. *Read from the code, not tested live:* the scene's own herds also need Outdoor life on.
+- **Animals you put down by hand, or give orders to,** show even with Outdoor life off. See **Placing animals by hand** below.
+
+Each screen needs **Birds, rabbits and fish** on in its own settings, and Animater's quality at Balanced or better.
+
+**When nothing shows.** With Outdoor life on and no animal in sight, the panel says why at the top: **Birds, rabbits and fish** is off on your screen, your quality is Low or Off, the scene's floor isn't one animals live on, or the whole map is under roofs or walled in. Animals live on grass, dirt, snow, mud or sand, so set Floor in Scene configuration → Animater, or paint ground regions with one of those floors. *New in 3.8.3.*
 
 ## Outdoor life
 
-**Turn it on:** Scene configuration → Animater → **Outdoor life** → On. The world settings below must also be on, as they are by default.
-
 | Who | Where and when | What they do |
 |---|---|---|
-| Hawk, crows, songbirds, rabbits | Open ground by day | The hawk circles and stoops on rabbits. Songbirds peck and burst into the air. Rabbits bolt from anyone near. |
+| Hawk, crows, songbirds, rabbits | Open ground by day | The hawk circles and stoops on rabbits. Songbirds peck, hop about and burst into the air. Rabbits bolt from anyone near. |
 | Deer, foxes | Open ground by day | Deer graze and bound away. A fox stalks the rabbits. |
 | Butterflies, dragonflies | By day | Fly by. |
 | Fish | In water | Drift and dart away. Can leave and return where water reaches the map's edge. |
-| Ducks, heron, frogs on lily pads | Fresh water | Ducks paddle and clatter up, a heron stands in the shallows, frogs croak and leap in. |
+| Ducks, heron, frogs on lily pads | Fresh water | Ducks paddle, tip up to feed and clatter up, a heron stands in the shallows, frogs croak and leap in. |
 | **Gulls** | **Only over water marked as sea** | Glide, hang on the wind and dive for fish. Never on rivers or ponds, however wide. |
 | Crabs | The shore of water with **This is the sea** ticked | Walk along the shore. Comes with **The coast** setting. |
 | Fireflies, owl, bats | At night | Fireflies blink, an owl glides over, bats hunt round the lamps. |
@@ -27,28 +40,58 @@ They react to the world:
 - Water birds and fish leave water that freezes, and come back when it thaws.
 - Nothing lives on rapids or waterfalls.
 
-**Sounds:** **Wildlife sounds** plays their calls, a few at a time and only near enough to hear. **Dawn chorus and night shift** has birds sing at first light and go quiet at sunset, then crickets after a hush. Scene configuration → **Night sounds** → Off leaves one map's nights quiet.
+What they do, beyond the table:
+
+- **Birds between trees and roofs.** Besides the flocks, single crows, songbirds and pigeons fly off alone, land on a roof's ridge or eaves, sit and peck, then go on to another roof or back to the trees. The trees have to be tiles. *New in 3.8.0.*
+- **Sparrows hop.** A songbird on the ground hops to its next spot, sometimes two or three hops in a row. *New in 3.8.0.*
+- **Ducks tip up to feed.** A feeding duck shows its head under water, its tail up and its feet kicking, with rings spreading round it. *Not yet released (in the changelog's Unreleased section).*
+- **Ducks and frogs keep to fresh water.** On a map with both sea and a river or pond, they stay on the fresh water. Only on a map with no fresh water do ducks settle on the sea. *Not yet released (in the changelog's Unreleased section).*
+- **A duck in the air clears walls** instead of sticking against one. *New in 3.7.0.*
+- **Rivers keep their fish.** A fish that swims off the map's edge is replaced within 5 to 20 seconds, and one a heron catches within 20 to 45 seconds. *New in 3.8.12.*
+- **The fox looks round.** With no rabbit about, a fox now and then stops, ears up, and looks about before trotting on. *New in 3.8.11.*
+- **Frogs leap from further off.** A frog on a pad with no water close by leaps for the nearest water up to two and a half squares away, away from whoever came near. *New in 3.8.11.*
+- **High birds' shadows.** The hawk, crows, gulls and herons throw a soft shadow as dark as the light allows, landing further off the higher they fly. *New in 3.8.5.* **Bird height** in the Animals panel sets how high birds fly over the map. See below.
+
+**Sounds:** **Wildlife sounds** plays their calls, a few at a time and only near enough to hear. Deer, squirrels, snakes, herons and crabs have calls too (*new in 3.8.0*), and so do the town and farm animals. **Dawn chorus and night shift** has birds sing at first light and go quiet at sunset, then crickets after a hush. Scene configuration → Animater → **Night sounds** → Off leaves one map's nights quiet.
 
 ### How many, and how big
 
-Scene configuration → Animater → **Creatures** has a row for each kind, with two choices:
+*Since 3.8.11, counts and sizes are set only in the Animals panel.* Scene configuration → Animater → **Creatures** now just points to the panel. Its old drop-downs (None, Few, Usual, More, Many) couldn't show an exact count, and saving the form could write None over one.
 
-- **How many:** None, Few (half the usual), Usual number, More (twice), Many (three times)
-- **How big:** a slider from 10% to 300% of the usual size, in 5% steps. *New in 3.4.1, not yet on the Foundry listing.* It replaces Small, Big and Huge, and a scene that chose those keeps them as 70%, 140% and 180%.
+Each kind has a row in the panel, with two controls:
 
-The rows are Rabbits, Birds, Fish, Water birds, Frogs, Deer, Foxes, Insects and Owls, plus Rats, Bats, Moths and Crawlers for underground. *New in 3.3.0:* **Squirrels** and **Snakes** rows, a **Wolves** row, which starts at None, and open ground has a limit however high these are set. See below. Bats round lamps out of doors go by **Bats**, for how many and how big.
+- **How many:** a number with **−** and **+**, from 0 to 40. Left on **Auto**, the number shows how many the scene has right now, worked out from the map as before. Press **Auto** to go back to that. *New in 3.8.0.*
+- **How big:** a slider from 10% to 300% of the usual size, in 5% steps. A scene saved with the older Small, Big and Huge keeps them as 70%, 140% and 180%.
 
-**All animals on this map** is a slider above the rows, with the same range, for a map drawn at a different scale. *New in 3.4.1, not yet on the Foundry listing.* It multiplies every size, and the combined size is limited to 5% to 400%.
+The rows are grouped:
+
+| Group | Rows |
+|---|---|
+| Open ground | Rabbits, Birds, Crows, Hawks, Deer, Foxes, Wolves, Squirrels, Snakes, Insects, Owls |
+| Water | Fish, Ducks, Herons, Gulls, Frogs |
+| Town | Pigeons, Hens, Cats, Dogs |
+| Farm | Cows, Goats, Sheep, Pigs, Horses |
+| Dark places | Rats, Bats, Moths, Crawlers |
+
+Things to know:
+
+- **Crows, Hawks, Herons and Gulls** have had their own rows since 3.8.0. Left on Auto they come as they always did, with the birds and the water birds. **Ducks** was called Water birds before 3.8.0.
+- **Hawks** go up to 4. Left alone a scene has one.
+- **Wolves, town and farm animals** start at 0 and have no Auto.
+- **The panel only offers what can live there.** An underground scene shows only Dark places. Elsewhere Dark places is hidden, and Water only shows on a map with water. *New in 3.7.0.* Bats round lamps out of doors go by the **Bats** row, so the panel can't change them on a scene above ground. *Read from the code.*
+- **Some size sliders do nothing yet.** *Read from the code, not tested live:* the sizes of Crows and Hawks come from the **Birds** slider, and Herons and Gulls from the **Ducks** slider. Their own sliders, and those of the Town and Farm rows, aren't read for the scene's animals. Town animals have no size, and the scene's farm animals follow only **All animals on this map**.
+
+**All animals on this map** is a slider above the rows, with the same range, for a map drawn at a different scale. *New in 3.4.1.* It multiplies every size, and the combined size is limited to 5% to 400%.
 
 - **Size only.** Speed and behaviour don't change. Frogs' lily pads scale with the frogs.
 - **Placed animals** follow the same sizes, and wolves have their own slider.
-- **No slider:** pigeons, hens, cats, dogs and crabs have no size, so **All animals on this map** doesn't change them.
+- **No size:** pigeons, hens, cats, dogs and crabs.
 
 ### Keeping them out of one place
 
-Draw a region over it and use Region configuration → Animater → **Keep out**. It has a box per animal, plus **All animals**, which counts as every one of them. *This full set is new in 3.3.1.*
+Right-click the region and open its **Animals** section in the region panel. The **Keep out** line folds open into a button per animal, plus **All animals**, which counts as every one of them. Before 3.8.0 these were ticks on Region configuration's Animater tab, which the region panel replaced. See [[Region Steps and Painted Floors]].
 
-| Group | Boxes |
+| Group | Buttons |
 |---|---|
 | Underground | Rats, Bats, Moths, Crawlers, Eyes |
 | On the ground | Rabbits, Deer, Foxes, Wolves, Squirrels, Snakes |
@@ -57,20 +100,21 @@ Draw a region over it and use Region configuration → Animater → **Keep out**
 | Insects | Butterflies, Dragonflies, Fireflies |
 | Town | Pigeons, Hens, Cats, Dogs |
 
+There's no button for farm animals.
+
 Things to know:
 
-- **If you used Foxes or Rabbits to hold these back, tick the new boxes.** In 3.3.0 wolves went by Foxes, and squirrels and snakes by Rabbits. Those boxes no longer hold them.
-- **Old boxes are gone but still work.** Water birds became Ducks, Herons and Gulls. Insects became Butterflies, Dragonflies and Fireflies. Town animals became Pigeons, Hens, Cats and Dogs. A region with an old box saved keeps working, and shows those animals ticked.
+- **If you used Foxes or Rabbits to hold these back, turn on the newer buttons.** In 3.3.0 wolves went by Foxes, and squirrels and snakes by Rabbits. Those no longer hold them.
+- **Old boxes are gone but still work.** Water birds became Ducks, Herons and Gulls. Insects became Butterflies, Dragonflies and Fireflies. Town animals became Pigeons, Hens, Cats and Dogs. A region with an old box saved keeps working, and shows those animals turned on.
 - **Fliers can't all be stopped at the edge.** Crows and the owl choose a line that misses the region, or skip that pass. The hawk moves its circle away and won't dive at prey inside. Gulls only stop fishing there, and may still glide over.
 - **Bats** out of doors skip lamps in a kept-out region.
-- **An animal already inside** can't come back once it leaves, but rabbits, deer, foxes, wolves, squirrels and snakes aren't sent out when you tick a box, so one that's resting may stay a while. *Read from the code, not tested.*
-- The picture below predates these boxes.
+- **An animal already inside** can't come back once it leaves, but rabbits, deer, foxes, wolves, squirrels and snakes aren't sent out when you turn a button on, so one that's resting may stay a while. *Read from the code, not tested.*
 
-A wall can also tick **Wildlife passes through**, for a thicket animals can cross but characters can't. A region's right-click menu has **Animal sounds** to silence those inside it.
+The same **Animals** section has **Animal sounds**, to silence the animals inside the region, and the region's own animals. A wall can also tick **Wildlife passes through** in Wall configuration, for a thicket animals can cross but characters can't.
 
-![Region configuration with the Keep out ticks](images/region-keep-out-and-steps.png)
+### A region's own animals
 
-*The Keep out ticks in Region configuration. The animals themselves aren't pictured.*
+A region can have animals of its own, on top of the scene's, that live inside it and keep to it. In the region panel's **Animals** section each kind is a card with its count: click for one more, right-click for one fewer. **Their size** sets them from half to twice the usual. *Counts and the size slider are new in 3.8.0.* They show even with the scene's Outdoor life off. The panel itself is described on [[Region Steps and Painted Floors]].
 
 ## Wolves, balance and newcomers
 
@@ -80,43 +124,47 @@ A wall can also tick **Wildlife passes through**, for a thicket animals can cros
 
 ### Wolves
 
-**None until you choose an amount for the scene,** in the Animals panel or Scene configuration → Animater → **Wolves**. Quiet, Usual and Lively leave them alone.
+**None until you give them a number** in the Animals panel's **Wolves** row. **Quiet**, **Usual** and **Lively** leave them alone.
 
-- **Out by day and by night.** They need the same Outdoor life switch as the other animals, and room on the map.
+- **Out by day and by night.** They need Outdoor life on like the other animals, and room on the map.
 - **A pack walks in** from the edge of the map and keeps together behind its leader. It trots about and lies up now and then.
 - **They hunt deer.** A hungry pack ranges toward the nearest deer, in no hurry. When the leader is ready and a deer is within 10 squares, the pack gives chase for up to 6 seconds. Each wolf gets one try, with about a 2 in 5 chance of bringing the deer down. Deer are only out by day, so that's when hunts happen. They don't hunt while 3 carcasses lie on the map.
 - **Stragglers:** a wolf more than 6 squares behind crosses water to catch up, and any left behind follow the pack off the map.
-- **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill walks up to the deer and hauls it off the nearest map edge with a clear line, holding it by its mouth at any animal size, and the rest follow. If it can't reach the deer within 12 seconds, it leaves it lying and goes on alone. *That walk is new in 3.5.0 and not yet on the Foundry listing.* It goes round walls, and if it's still at it after 25 seconds it forces a straight way out, even through a wall. That's only the animal's path: nothing about the wall changes. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
+- **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill walks up to the deer and hauls it off the nearest map edge with a clear line, holding it by its mouth at any animal size, and the rest follow. If it can't reach the deer within 12 seconds, it leaves it lying and goes on alone. *That walk is new in 3.5.0.* It goes round walls, and if it's still at it after 25 seconds it forces a straight way out, even through a wall. That's only the animal's path: nothing about the wall changes. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
 - **If the pack is driven off a carcass,** it comes back for it once things are calm and the leader is trotting again, and then hauls it away. If it can't get there after two tries, it forces a way. So a carcass doesn't lie for good while the pack is on the map, although nothing removes one on a timer.
 - **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view. A wolf keeps running only while someone is still close. **Wolves, deer and foxes** all stop after a few seconds, even if they've ended up on ground they'd normally avoid.
 - **Howling.** *New in 3.3.1.* The pack's leader howls on coming in from the edge, and otherwise now and then when at ease, more at night, and a pack may join in. They don't howl while hunting, hauling or running. You can hear a howl from up to 45 squares away, and at least 60 to 150 real seconds pass between calls of a kind, so a new scene can stay quiet for over a minute, even when a pack walks in. It follows **Wildlife sounds**. A placed wolf doesn't walk in, so it doesn't howl on arrival.
 - **Growling.** *New in 3.3.1.* A wolf growls at a token coming within 5 squares, once, until nobody is within 7 squares of it. It doesn't growl while hunting, walking in or off the map, but nothing stops it while hauling or running. A growl is heard up to 12 squares away and follows **Wildlife sounds**. At least a second or more passes between growls, and one that's cut off isn't tried again, so a pack won't growl all together. There's one recording, credited under CC BY 3.0 in `assets/sounds/wildlife/wolf/License.txt`.
-- **Keeping them out:** they have their own **Wolves** box, new in 3.3.1. On a haul, heading to a carcass or wading after the pack, they go round a kept-out region, but one stuck for 25 seconds on a haul forces its way straight out, through the region if need be. After two failed tries at reaching a carcass it forces a way there too.
+- **Keeping them out:** they have their own **Wolves** button, new in 3.3.1. On a haul, heading to a carcass or wading after the pack, they go round a kept-out region, but one stuck for 25 seconds on a haul forces its way straight out, through the region if need be. After two failed tries at reaching a carcass it forces a way there too.
 
 ### Squirrels and snakes
 
-*Both have been seen present and without errors on one scene. A squirrel racing under a tree hasn't been seen live. Neither has any sound.*
+*Both have been seen present and without errors on one scene. A squirrel racing under a tree hasn't been seen live.*
 
-Unlike wolves, **both start at the usual amount**, so any scene with Outdoor life on has about 3 squirrels and 1 snake unless you change it. Set them to None in the Animals panel or Scene configuration → Animater → **Creatures**, where each has an amount and a size. Quiet, Usual and Lively do change them. You can also place both by hand.
+Unlike wolves, **both start on Auto**, so any scene with Outdoor life on has about 3 squirrels and 1 snake unless you change it. Set their rows to 0 in the Animals panel to have none. **Quiet**, **Usual** and **Lively** do change them. You can also place both by hand. Since 3.8.0 a squirrel chatters and a snake hisses, under **Wildlife sounds**.
 
 **Squirrels** forage in quick bursts near a tree, and are out by day. When a token comes within 3 squares, or on a noise, one races to the nearest tree and hides under it for 8 to 25 seconds. It comes back out on a side with nobody within 3 squares, and won't bolt back from a token on the way out, though a noise still sends it racing.
 
 - **Trees have to be tiles.** Only trees drawn as tiles count. On a map whose trees are painted into the picture, a squirrel can't hide, so it bolts about 6 squares away instead.
+- **Walls round a trunk** don't stop a frightened squirrel going up its tree. *New in 3.7.0.*
 - A tree inside a region with the **Squirrels** Keep out doesn't count as cover. In 3.3.0 that was the **Rabbits** box.
 
 **Snakes** lie still for long stretches and slide slowly on a little, by day. When a token comes within 2 squares, or on a noise, one goes off quickly the other way.
 
 - **They aren't shown when it's wet or wintry:** while snow lies on the ground, or rain is falling. This goes by the weather and the ground, not the temperature.
 
-**Keeping them out:** each has its own box, new in 3.3.1. **Rabbits** no longer holds them.
+**Both stay on the map.** A squirrel with no tree to run to, or a fleeing snake, stops at the map's edge instead of running off into the padding. *New in 3.7.5.*
+
+**Keeping them out:** each has its own button, new in 3.3.1. **Rabbits** no longer holds them.
 
 ### A balanced wild
 
-A map only gets what its open ground has room for, however high the amounts are set. So asking for Many on a small map won't crowd it.
+On **Auto**, a map only gets what its open ground has room for, however busy you make it. So **Lively** on a small map won't crowd it.
 
 - Room is one animal per 20 open squares, at least 6 and at most 24, shared by rabbits, deer, foxes and wolves.
 - Hunters come first: at most 5 wolves and 2 foxes. Rabbits and deer share what's left, with at least one of each you asked for, and at most 8 deer.
 - Birds have their own limits: 12 songbirds and 8 crows.
+- **A number you set yourself** is used as it is and skips these limits. *Read from the code.*
 - **Animals you place by hand are extra,** and don't count.
 - Squirrels and snakes don't share that room. They have their own limits: 6 squirrels and 3 snakes.
 - Fish, water birds, frogs and insects aren't part of this.
@@ -131,39 +179,89 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 
 **Where:** the **Animals** button in the Animater controls, right after Weather, GM only.
 
-**It isn't a separate set of values.** The panel edits the same scene settings as Scene configuration → Animater → **Creatures** and **Outdoor life**, so changing either place changes both. Changes save to the scene as you click.
+**It's the only place for these settings.** Since 3.8.6 Outdoor life and since 3.8.11 the counts and sizes are set here and nowhere else. Changes save to the scene as you click, for everyone.
 
 | Control | What it does |
 |---|---|
+| **Changes apply to** | In a scene with levels: **This level** or **Whole scene**. **Use the scene's** clears this level's own settings. *New in 3.7.0.* |
+| Count at the top | How many animals are on the map now, the scene's and every region's together, and how many of those are in regions. *Not yet released (in the changelog's Unreleased section).* |
 | **Outdoor life on this scene** | Off or On, with a count of how many are about on your screen. |
-| **Quiet**, **Usual**, **Lively** | Sets every outdoor kind at once: Few, Usual or Many. That's the open ground and water groups. **Dark places** and **Wolves** are left alone, and sizes aren't changed. |
+| **Quiet**, **Usual**, **Lively** | Sets every outdoor kind at once to few, usual or many, and puts their rows back on Auto. **Dark places**, **Wolves**, **Town** and **Farm** are left alone, and sizes aren't changed. |
 | **Reshuffle** | Scatters the animals afresh, on your own screen only. Each screen scatters its own. |
-| **All animals on this map** | *New in 3.4.1, not yet on the Foundry listing.* Multiplies every size below. |
-| **Open ground**, **Water**, **Dark places** | A row per kind. How many: None, Few, Usual, More or Many. How big: a slider from 10% to 300%. Letting go of a slider saves it for everyone, and the animals scatter afresh. |
+| **Place by hand** | See below. |
+| **All animals on this map** | *New in 3.4.1.* Multiplies every size below. |
+| **Bird height** | How high birds fly over this map, from 25% to 300%. Higher, they look bigger and their shadows land further off, wider, softer and fainter. *New in 3.7.0.* |
+| **Open ground**, **Water**, **Town**, **Farm**, **Dark places** | A row per kind, as above. Letting go of a slider saves it, and the animals scatter afresh. |
+
+**Region animals beside each row.** A kind that also lives in regions shows **+N in regions** next to its name. The row's own number is only the scene's. *Not yet released (in the changelog's Unreleased section).*
+
+**The numbers stay current.** While the panel is open, the count at the top, the rows on Auto and the region notes update every two seconds as animals come and go. *New in 3.8.12.*
+
+On an underground scene, only the level choice, the count, **All animals on this map** and **Dark places** show.
 
 ### Placing animals by hand
 
-Under **Place by hand**, pick a **Rabbit**, **Bird**, **Deer**, **Fox**, **Wolf**, **Squirrel** or **Snake**, then click the map as many times as you like. Escape or a right click stops. A click outside the scene does nothing.
+Under **Place by hand**, pick a kind, then click the map as many times as you like. **Escape** or a right click stops. A click outside the scene does nothing. The kinds are **Rabbit**, **Bird**, **Deer**, **Fox**, **Wolf**, **Squirrel**, **Snake**, **Hawk**, **Crow**, **Duck**, **Heron**, **Gull**, **Frog**, **Pigeon**, **Hen**, **Dog**, **Cow**, **Goat**, **Sheep**, **Pig** and **Horse**. *Every kind after Snake is not yet released (in the changelog's Unreleased section).*
 
 - **Saved with the scene:** up to 40. Past that, the oldest goes.
 - **A placed wolf** joins any pack on the map, and leads if it's the first.
-- **Same start, different paths:** each one starts at that spot on every screen, then wanders separately on each screen, because each screen simulates its own animals.
+- **Same start, different paths:** each one starts at that spot on every screen, then wanders separately on each screen, because each screen simulates its own animals. To have one move the same way everywhere, give it an order (below).
 - **Taking one away:** the **−** button removes the last one of that kind. The number beside it shows how many there are.
-- **Only with Outdoor life on:** with it off for the scene, or **Birds, rabbits and fish** off, they don't show, though the list stays saved.
+- **With Outdoor life off:** placed animals still show. *Not yet released (in the changelog's Unreleased section).* Each screen still needs **Birds, rabbits and fish** on. *Text and code differ:* with Outdoor life off, the panel's line under the switch still reads "Off: only placed by you once it is on", but the code shows placed animals with it off.
 
-To keep animals out of an area, use the region's **Keep out**, as below.
+To keep animals out of an area, use the region's **Keep out**, as above.
 
-## Town life
+## Giving an animal orders
 
-**Turn it on:** Scene configuration → Animater → **Town life**.
+*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
 
-| Choice | What you get |
+As GM, right-click an animal on the map for a small HUD beside it, like a token's. It shows the animal's name and what it's doing (**Wandering**, **Going to a spot**, **Following** or **Circling** and the token's name). The animal stands still while the HUD is open. A left click elsewhere on the map closes it.
+
+| Button | What it does |
 |---|---|
-| **Off** | Default. |
-| **Quiet** | A village or back street: pigeons and chickens by day, and a cat on the walls. |
-| **Busy** | A market town: the same, plus a stray dog day and night. A big map has several flocks. |
+| **Go here** | Click where it should go. |
+| **Follow token** | Click a token. The animal keeps about a square from it, on its own side, and catches up when the token moves on. |
+| **Circle token** | Click a token. The animal goes round and round it. |
+| **Let it go** | Shown when it has an order. It goes back to wandering. |
+| **Remove** | Shown for an animal put down by hand. It takes it away. |
 
-They run from noise and from your creatures. Nothing shows in a scene marked underground or with cave or hall acoustics, because town life needs open ground.
+While it waits for your click, **Escape** or a right click cancels. Clicking anything but a token for **Follow token** or **Circle token** says "Click a token."
+
+**Which animals.** Rabbits, songbirds, crows, hawks, deer, foxes, wolves, squirrels, snakes, ducks, herons, gulls, frogs, pigeons, hens, dogs, cows, goats, sheep, pigs and horses, the animals a region asks for among them. Not cats, owls, fish, insects, rats or bats. Crows, songbirds and pigeons sitting on a roof or in a tree take orders too, and so do crows flying over.
+
+**How each one goes:**
+
+- Deer and wolves walk, a fox trots, a rabbit hops, a squirrel dashes and a snake slides.
+- A songbird flies there. A bird sitting on a roof or in a tree hops down to its mark, sits there, and hops after it when it moves.
+- A **hawk** or a **gull** circles close over its mark, about a square out, whichever order you give it. A hawk on an order doesn't hunt, and a gull doesn't fish.
+- A duck paddles to a mark close by and flies to one further off. A heron flies there and stands. A frog swims there in a hurry and climbs out.
+- A pigeon walks to a mark close by and glides to one further off. A hen walks, or sprints when it's more than 2 squares away. A dog trots.
+- Cows, goats, sheep, pigs and horses walk, and run when it's more than 3 squares away.
+
+**Things to know:**
+
+- **An ordered animal doesn't run** from people or from noise.
+- **Orders are kept with the scene,** so every screen moves the animal the same way. A wild animal you give an order to becomes one put down by hand, where it stands, so it counts toward the 40 and gets a **Remove** button.
+- **Let it go** keeps it on the scene as a placed animal. From then on each screen moves it its own way again.
+- **Placed by hand or ordered, it shows with Outdoor life off,** like a region's animals.
+- **A hidden token** is only known to the GM's screen, so on players' screens an animal following or circling it goes about on its own.
+- **A right-drag that starts on an animal** still pans the map. Only a right click without a drag opens the HUD. A right click on a token opens the token's HUD, not the animal's.
+
+## Town animals
+
+*Since 3.8.6, town animals come from the Animals panel, not Scene configuration's old Town life choice.*
+
+Give **Pigeons**, **Hens**, **Cats** or **Dogs** a number under **Town** in the Animals panel. They come without Outdoor life on. Pigeons and hens are about by day, and a cat keeps to the wall tops.
+
+They run from noise and from your creatures. Nothing shows in a scene marked underground or with cave or hall acoustics, because they need open ground. Their streets can be any open ground, stone too, but not water or inside a room. The world setting **Town life** must be on, as it is by default.
+
+**A scene set up before 3.8.6** with Town life on Quiet or Busy turns that into counts the first time the GM opens it: Quiet as 5 pigeons, 3 hens and 1 cat, and Busy as 8 pigeons, 5 hens, 1 cat and 1 dog. Counts you'd already set stay as they were.
+
+## Farm animals
+
+*New in 3.8.0. Read from the code, not tested live.*
+
+Give **Cows**, **Goats**, **Sheep**, **Pigs** or **Horses** a number under **Farm** in the Animals panel. Each kind comes as a herd on the scene's open dry ground. A herd grazes, walks a little, grazes again and keeps loosely together. Anyone too close, or a loud noise, sends them running away for two to four seconds (*since 3.8.11*), and then they settle. Each kind has its own call under **Wildlife sounds**. They need Outdoor life on for the scene.
 
 ## Old tracks
 
@@ -181,13 +279,15 @@ The field beside it sets how many game hours they last, and **Clear** wipes this
 
 ## Settings
 
+Since 3.8.4, **Birds, rabbits and fish**, **Fireflies**, **Dawn chorus and night shift** and **Bodies draw flies and crows** have no switch for the whole table. Each scene's Outdoor life and Animals panel decide, and each keeps a switch for your own screen.
+
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Birds, rabbits and fish** | On | On | — | Only in scenes with Outdoor life on (Scene configuration → Animater). On open ground by day, a hawk circles overhead and now and then stoops on a rabbit, crows pass, songbirds peck about and burst into the air, and rabbits sit, hop and bolt from anyone who comes near; fish drift in the water and dart away; ducks paddle and clatter up, a heron stands in the shallows, gulls wheel over the sea, frogs on lily pads croak and leap in, deer graze and bound away, a fox stalks the rabbits, and butterflies and dragonflies fly by day. At night, fireflies blink, an owl glides over and bats hunt round the lamps. Only out of doors, on grass, dirt, sand, mud or snow, and in water. Each scene sets how many (Scene configuration → Animater → Creatures), and regions can keep them out. Drawn at Balanced quality or better. |
+| **Birds, rabbits and fish** | — | On | — | Hawks, crows, songbirds, rabbits, fish, ducks, herons, gulls, frogs, deer, foxes, butterflies and dragonflies, and at night an owl and bats. Only on scenes with Outdoor life on, out of doors on grass, dirt, sand, mud or snow, and in water. Each scene sets how many in its Animals panel, and regions can keep them out. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
 | **Wildlife sounds** | On | On | — | The hawk's cry, crows passing, songbirds chirping and their wings as they burst up, a rabbit's thump when it bolts, a fish's splash as it darts, ducks quacking, gulls crying, frogs croaking and plopping in, a fox's bark, dragonflies, and by night an owl and a constant bed of crickets. A few at a time, only near enough to be heard. With Birds, rabbits and fish on. |
-| **Fireflies** | On | On | — | On warm summer evenings fireflies glow over the grass and by the water from sunset into the first hours of the night (none in winter, autumn or under 15 °C). Drawn at Balanced quality or better. |
-| **Dawn chorus and night shift** | On | On | — | Birds sing all around at first light and go quiet as the sun sets; a hush falls, and the crickets take over once it is dark. Needs Wildlife sounds on. Drawn at Balanced quality or better. |
-| **Town life** | On | On | — | Where a scene asks for it (Scene configuration → Animater → Town life; off otherwise): pigeons, chickens, a cat on the walls and a stray dog, who run from noise and from your creatures. Drawn at Balanced quality or better. |
+| **Fireflies** | — | On | — | On warm summer evenings on scenes with Outdoor life on, fireflies glow over the grass and by the water from sunset into the first hours of the night (none in winter, autumn or under 15 °C). Drawn at Balanced quality or better. Turn off to never show them on this screen. |
+| **Dawn chorus and night shift** | — | On | — | Birds sing all around at first light and go quiet as the sun sets; a hush falls, and the crickets take over once it is dark. Needs Wildlife sounds on. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
+| **Town life** | On | On | — | Where a scene asks for them (Animals panel → Town; none otherwise): pigeons, chickens, a cat on the walls and a stray dog, who run from noise and from your creatures. Drawn at Balanced quality or better. |
 | **Old tracks** | On | On | — | Where a scene asks for it (Scene configuration → Animater → Old tracks; off otherwise), prints stay and age by the game's clock, softer and fainter the older they are, so you can read who passed and how long ago. Mud and dirt keep them longest, stone hardly at all. The GM chooses for each scene whether only the GM or everyone sees them, and how long they last. Drawn at Balanced quality or better. |
 | **Show the Animals button** | — | On | — | In the Animater controls: choose how many of each animal a scene has, and put them down by hand. |
 
@@ -198,23 +298,25 @@ The field beside it sets how many game hours they last, and **Clear** wipes this
 
 ## See also
 
-[[Water]] · [[Caves and Underground]] · [[Scene and Region Options]]
+[[Water]] · [[Caves and Underground]] · [[Scene and Region Options]] · [[Region Steps and Painted Floors]]
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0 and 3.3.1 changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with changes up to 3.8.12 and the Unreleased animal orders added, and not run or measured.*
 
-**Source:** `scripts/engines/motion/` `wildlife.mjs`, `field-life.mjs`, `pond-life.mjs`, `town-life.mjs` and `old-tracks.mjs`. Wiring is in `scripts/main.mjs`.
+**Source:** `scripts/engines/motion/` `wildlife.mjs`, `field-life.mjs`, `pond-life.mjs`, `town-life.mjs`, `farm-life.mjs`, `perch-hops.mjs`, `region-animals.mjs`, `animal-art.mjs`, `animal-orders.mjs` and `old-tracks.mjs`, with `scripts/ui/animals-panel.mjs` and `scripts/ui/animal-hud.mjs`. Wiring is in `scripts/main.mjs`.
 
 ### How they're drawn
 
-None of these uses a custom shader. They are CPU-moved sprites whose pictures are painted once to a canvas, and the files say "nothing here is saved or shared": every screen has its own animals. A shadow is the same texture tinted black on a floor layer. Visibility is asked every 0.2 s. Outdoor wildlife takes 0.05 s substeps, for up to 0.25 s a frame.
+They are CPU-moved sprites, and the files say "nothing here is saved or shared": every screen has its own animals. A shadow is the same texture tinted black on a floor layer.
+
+**Painted and lit (3.8.0).** Each engine still paints its own frames, but `restyle` in `animal-art.mjs` swaps every frame that has a baked picture for one cut from a sheet per group, `assets/animals/<group>.webp` (groups `town`, `wildlife`, `field`, `pond`, `farm`, `vermin`, `aftermath`), fitted to the engine's frame so scales and layers don't change. A frame with no baked picture, or any frame before the sheets load, stays as the engine drew it. A baked frame also carries a normal map (`animaterNormal`). `litPIXI` gives the sprites a shader that shades by it: one key light from the sun or moon (`keyLightOf`) and up to 6 nearby lamps. Shadows and frames without a normal map draw as plain sprites, and so does everything if the shader fails to build. Visibility is asked every 0.2 s. Outdoor wildlife takes 0.05 s substeps, for up to 0.25 s a frame.
 
 | `sortLayer` | What |
 |---|---|
 | 659 | Town life on the ground |
 | 660 | Deer, foxes |
-| 661 | Rabbits, songbirds, fish |
+| 661 | Rabbits, songbirds, fish, farm animals |
 | 662 | Ducks, herons, frogs |
 | 663 | High fliers' shadows |
 | 750 | Low birds, butterflies, dragonflies |
@@ -237,11 +339,13 @@ Fireflies are ADD sprites on the glow layer in `canvas.effects`.
 | Ducks, frogs | at most 10, 9 |
 | Gulls | 3, over the sea only |
 
-The per-scene choice scales these from 0 to 3 times, and size by `creatureSize` in `vermin.mjs`: `sizePercent` of the kind times `sizePercent` of the scene's `animalScale`, held to 0.05 to 4. `sizePercent` turns the old names into 70, 140 and 180 and clamps a number to 10 to 300. From 3.4.1 the numbers only reach the drawing code and ripple sizes, not the step functions. Since 3.5.0 outdoor bats are drawn with `batSize`, from `many.batsSize`. `town-life.mjs` has no size. Town life, when busy, is 7 to 9 pigeons and 4 to 5 hens per group; when quiet, 4 to 5 and 2 to 3.
+Left on Auto, the per-scene amount scales these from 0 to 3 times. Since 3.8.0 a row can hold an exact number instead (`exactCountOf` in `region-animals.mjs`: a whole number, at most `MOST_COUNT = 40`, hawks at most `MOST_HAWKS = 4`). `exactOr` in `main.mjs` then uses it in place of the worked-out number, after `balancedLife`, so an exact count skips the caps. Sizes go by `creatureSize` in `vermin.mjs`: `sizePercent` of the kind times `sizePercent` of the scene's `animalScale`, held to 0.05 to 4. `sizePercent` turns the old names into 70, 140 and 180 and clamps a number to 10 to 300. From 3.4.1 the numbers only reach the drawing code and ripple sizes, not the step functions. Since 3.5.0 outdoor bats are drawn with `batSize`, from `many.batsSize`. Only some `…Size` flags are read: crows and the hawk take `wildBirdsSize`, herons and gulls `waterBirdsSize`, and the panel's `crowsSize`, `hawksSize`, `heronsSize`, `gullsSize`, town and farm sizes aren't read for the scene's animals (`cowsSize` only goes into the farm's rebuild key). `town-life.mjs` has no size, and the scene's farm takes `size` from `animalScale` alone.
 
 ### Gates
 
-Wildlife, pond and field life need `outdoorOn("wildlife")` and the scene's `outdoorLife === "on"`. Town life needs `townLife` set to `quiet` or `busy`. `outdoorOn` means world and `...Local` switches on, rank at least 2, and not underground. So Full, Light and Balanced are the same, and Low and Off draw none.
+Wildlife, pond and field life need `wildHere()`: `outdoorOn("wildlife")` and the scene's (or level's) `outdoorLife === "on"`. `outdoorOn` is `bothSettingsOn` and not underground. `bothSettingsOn` wants the world switch on, the `...Local` switch on and quality rank at least 2. Since 3.8.4, `SCREEN_ONLY` (`wildlife`, `fireflies`, `dawnChorus`, `carrion`) skips the world half, as those world settings are gone. So Full, Light and Balanced are the same, and Low and Off draw none.
+
+The scene's town animals (`sceneTownWant`) need `outdoorOn("townLife")` and a count for pigeons, hens, cats or dogs, read through `regionAnimalCounts`. Outdoor life isn't needed. `townLevelOf` runs the town busy once any count is over its region usual (6 pigeons, 3 hens, 1 cat, 1 dog). The old `townLife` scene flag is turned into counts by `oldTownCounts` on `canvasReady`, by the active GM only, then unset. The scene's farm (`rebuildSceneFarm`) needs `wildHere()` and a farm count. Placed animals need only `bothSettingsOn("wildlife")`. With Outdoor life off they walk on `placedGround`, worked out from `wildGround`.
 
 A rebuild happens only when the ground changes enough. Otherwise animals run off or resettle.
 
@@ -257,21 +361,23 @@ Drawing is one `PIXI.Graphics` on `sortLayer` 644, redrawn whole with two filled
 
 ### The Animals panel (new in 3.3.0)
 
-*Checked against the 3.3.0 code. The map click path wasn't exercised live.*
+*Checked against the 3.3.0 code, with later changes read from the 3.8.12 code. The map click path wasn't exercised live.*
 
-**Source:** `scripts/ui/animals-panel.mjs`, with `add` and `removeAdded` in `wildlife.mjs` and `field-life.mjs`.
+**Source:** `scripts/ui/animals-panel.mjs`, with `add` and `removeAdded` in each layer: `wildlife.mjs`, `field-life.mjs`, `pond-life.mjs`, `town-life.mjs` and the scene's farm.
 
-No new rendering: a placed animal is pushed into the same arrays as the others, as a sprite and shadow pair, tagged with `placed`. Rabbits and birds go to `wildlife.mjs`, deer and foxes to `field-life.mjs`.
+No new rendering: a placed animal is pushed into the same arrays as the others, as a sprite and shadow pair, tagged with `placed`. `placedLayers()` tries each layer's `add` until one takes the kind. A placed crow starts as a perched bird on its own ground perch. `replacePlaced` puts the town, farm and pond ones back when that layer rebuilds.
 
-**Data.** `flags.animater.placedAnimals` holds `{ id, kind, x, y }`. `placedList` tidies it and keeps the last `MOST_PLACED = 40`. `withoutPlaced` removes the last of a kind. Writes use `scene.update`, and placing is GM only.
+**Data.** `flags.animater.placedAnimals` holds `{ id, kind, x, y, order? }`, on the level when it has its own list, else on the scene. `placedList` tidies it and keeps the last `MOST_PLACED = 40`. `withoutPlaced` removes the last of a kind. Writes use `scene.update`, and placing is GM only.
 
-**Each screen.** `placedChanges` compares the ids this screen has added against the list, and `syncPlacedAnimals` adds or removes the difference. It treats the list as empty unless `wildHere()` holds. From there each client's own `Math.random` drives it, so screens diverge.
+**Each screen.** `placedChanges` compares the ids this screen has added against the list, and `syncPlacedAnimals` adds or removes the difference. It treats the list as empty unless `bothSettingsOn("wildlife")` holds. Before the Unreleased change it needed `wildHere()`. From there each client's own `Math.random` drives it, so screens diverge.
 
 **Reshuffle** sets `wildKey` to null and calls `lifeSoon`, so only this client rebuilds. A rebuild clears the engines and `placedShown`, so placed animals go back to their saved spots.
 
-**Presets.** `animalPreset` writes every kind outside `Dark places` at one amount, except `wolves`, and no `Size` flags.
+**Presets.** `animalPreset` writes every kind outside `Dark places` at one amount word, except those in `ASKED_FOR` (wolves, town and farm), and no `Size` flags. A word isn't an exact count, so the rows go back to Auto.
 
-*Text and code differ:* the panel's warning calls the setting "Animals in the wild", but the setting's name is **Birds, rabbits and fish**.
+**Counts.** `live()` is `animalTally` over the scene's layers, and `regionLive()` the regions'. `_refreshCounts` runs every 2 s while the panel is open and only rewrites the Auto outputs, the region notes and the totals, so a slider being dragged isn't re-rendered.
+
+*Text and code differ:* with Outdoor life off, the panel's line reads "Off: only placed by you once it is on", but `syncPlacedAnimals` no longer needs Outdoor life.
 
 ### Wolves, balance and newcomers (new in 3.3.0)
 
@@ -305,7 +411,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Rendering.** Nothing new: CPU-moved sprite and shadow pairs from canvas art painted once, on the same floor layer as deer and foxes in `field-life.mjs`. Squirrels have 2 coats, snakes 2. A hiding squirrel or an unshown snake is hidden, but keeps stepping.
 
-**`squirrelStep`** is pure, with modes `forage`, `dash`, `race` and `hide`. Danger is a heard noise or anyone within 3 squares, though `emerging` ignores a nearby token until it's out. On leaving `hide` it picks a random side, and tries again after 1.5 to 4 s if anyone is within 3 squares of that spot. `trees` comes from `sunlitTiles().tree` in `main.mjs`, each `{ x, y, r }`, without those kept out by the Rabbits tick. With no trees, the target is 6 squares away from the danger. A placed squirrel takes the nearest tree.
+**`squirrelStep`** is pure, with modes `forage`, `dash`, `race` and `hide`. Danger is a heard noise or anyone within 3 squares, though `emerging` ignores a nearby token until it's out. On leaving `hide` it picks a random side, and tries again after 1.5 to 4 s if anyone is within 3 squares of that spot. `trees` comes from `sunlitTiles().tree` in `main.mjs`, each `{ x, y, r }`, without those kept out by the Squirrels box (the Rabbits box in 3.3.0). With no trees, the target is 6 squares away from the danger. A placed squirrel takes the nearest tree.
 
 **`snakeStep`** is pure, with modes `lie`, `slide` and `flee`. Danger is a heard noise or anyone within 2 squares. It flees for at least 2.5 s.
 
@@ -319,7 +425,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 *Read from the 3.3.1 code, and not run.*
 
-`KEEP_OUT` in `main.mjs` lists the kinds. `keepsOut` in `wildlife.mjs` is true for `own.all`, the kind's own box, or its old group through `KEEP_GROUPS`, which is how an old saved box keeps working and shows ticked. `fieldHomes` gives wolves, squirrels and snakes their own open spots, and `wildTrees` filters by the squirrels' box.
+`KEEP_OUT` in `main.mjs` lists the kinds. Since 3.8.0 the buttons are in the region panel's Animals section (`region-panel-sections.mjs`), saved as before in the region's `keepOut` flag. `keepsOut` in `wildlife.mjs` is true for `own.all`, the kind's own box, or its old group through `KEEP_GROUPS`, which is how an old saved box keeps working and shows ticked. `fieldHomes` gives wolves, squirrels and snakes their own open spots, and `wildTrees` filters by the squirrels' box.
 
 **Wolf routes.** `wolfStep` takes `kept`, which has no water in it. `walk` and `wades` refuse a step into a kept-out region unless the wolf is already in one, so `round` steers past it. On a haul, `open` is true within `grid * 1.8` of the target or once `forcing`, and that skips the check. Heading to a carcass, `clear: left.tries > 2 ? Infinity : 0` skips it too.
 
@@ -327,7 +433,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Noticing a change.** The `regions` part of `wildKeyOf` lists the outdoor kinds, so ticking one of their boxes refreshes `homes` at once, and `ok` and `kept` read the region straight away.
 
-*In `wildlife.mjs` and `field-life.mjs`, `runOff` only moves an animal where `bad` holds, and that's `flooded`: bad floors, not kept-out regions. So one already inside isn't sent out directly. It isn't held in, because `free` lets it move when its own spot isn't `ok`, and it can't step back in. The form no longer says one inside runs out. Read from the code, not tested.*
+*In `wildlife.mjs` and `field-life.mjs`, `runOff` only moves an animal where `bad` holds, and that's `flooded`: bad floors, not kept-out regions. So one already inside isn't sent out directly. It isn't held in, because `free` lets it move when its own spot isn't `ok`, and it can't step back in. The Keep out tip no longer says one inside runs out. Read from the code, not tested.*
 
 ### Wolf howls and growls (new in 3.3.1)
 
@@ -340,3 +446,15 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 **Growls.** `wolfGrowlNow` in `field-life.mjs` is pure and runs for every wolf, each remembering `warned`. It's true from a growl until no one in `near` is within 7 squares. Only `hunt`, `arrive` and `away` block a growl, so `drag` and `flee` don't. `near` is `creaturesNow`, the tokens with an actor visible on that screen, with no wall test.
 
 The call is `sound('wolfGrowl', w, true)`. `WILD_GAPS` gives `wolfGrowl` 4 to 10 s, and `urgent` lets it through up to 3 s early, so 1 to 7 s pass between growls. `warned` is set either way, so a dropped growl isn't retried. `WILD_SOUND` gives `reach: 12`. The one file, `growl-260776-0.ogg`, is cut from a recording titled as a dog's snarl, and `License.txt` credits it under CC BY 3.0. The rest of that folder is CC0.
+
+### Animal orders (not yet released)
+
+*Read from the code, and not run.*
+
+**Source:** `scripts/ui/animal-hud.mjs` draws the HUD, `scripts/engines/motion/animal-orders.mjs` holds the pure steps, and `main.mjs` wires the right-click.
+
+**Picking.** A capturing `pointerdown` on the canvas view, GM only, with no placing or pick under way. A right button over a token is left to Foundry. Otherwise `animalAt` asks every layer's `pick`, the scene's and every region's, within 0.45 of a square, and takes the nearest. Moving more than 5 px before the button comes up pans with `canvas.pan` instead. The HUD follows the animal each frame through `where`, and `hold` keeps it still while open.
+
+**Saving.** `normalizeOrder` keeps `{ type: 'go', x, y }` or `{ type: 'follow' | 'circle', token }`. A placed animal gets its order through `withOrder`, and **Remove** uses `withoutId`. A wild one is taken off this screen with `takeAway` and saved as a new placed animal at its spot with the order, through `withPlaced`, so the 40 limit applies. `ORDERABLE` lists 21 kinds. Its comment says "nor the crows", but the list includes `crow`.
+
+**Steering.** Each layer's `orders` copies the order onto its animal. Each tick `orderAim` gives the mark: the spot (settle within 0.5 square, set off past 1.3), a square short of a followed token on the animal's side (settle 0.5, set off past 1.1), or a point running round a circled token at 1.7 squares (settle 0.35, set off past 0.6). `orderPrep` puts the animal in its own mode toward it before the layer's normal step, which then runs with no `near` creatures and no noise. Hawks and gulls use `ORBIT` instead: 1.05 squares round a token, 0.85 round a spot. Perched crows, songbirds and pigeons use `perchOrderPrep` and a ground perch keyed `order`. `tokenAt` returns null for a hidden token on a player's screen, so there the animal has no mark.

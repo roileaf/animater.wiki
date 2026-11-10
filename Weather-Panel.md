@@ -8,11 +8,27 @@ The Weather panel builds a scene's weather. Start from any weather, or from your
 
 If the panel shows a warning at the top, the weather won't appear yet. It warns when **Weather on the map** is off, or when the scene is underground with no region marked **Open to the sky**.
 
-Calendaria isn't required. Without a calendar weather, the panel starts from clear skies and you choose from there.
+Calendaria isn't required. Without a calendar weather, the panel starts from clear skies, or from the weather made from the date (see below), and you choose from there.
+
+## Weather across all scenes
+
+*New in 3.7.0.*
+
+A second button beside it, a globe (**Weather for all scenes**), opens the same panel titled **Weather: all scenes**. What you set there applies to every scene at once. It shows whenever the Weather button does.
+
+A scene keeps the last word: its own weather, its own sliders, its own direction or **No weather** on the scene's panel all come first. So one map can stay out of a world-wide storm. Presets are shared between the two panels.
+
+## On a scene with levels
+
+*New in 3.7.0.*
+
+In a scene with more than one level, a row at the top says **Changes apply to**, with **This level** (and the level's name) or **Whole scene**. It starts on this level. A level takes what it sets over the scene's, and whatever it leaves alone it takes from the scene. **Use the scene's** clears everything the level set for itself.
+
+A level can have its own weather, sliders, **No weather**, fall direction and wind direction. The Animals panel has the same row. See [[Wildlife and Town Life]].
 
 ## What's active on this scene
 
-*New in 3.3.0.* The picture further down predates this list. The list has been seen working in Foundry on PF2e.
+*New in 3.3.0.* The list has been seen working in Foundry on PF2e.
 
 The top of the panel lists what's at work on this scene and where it comes from. It keeps up as things change, except while you're dragging a slider.
 
@@ -20,15 +36,13 @@ The top of the panel lists what's at work on this scene and where it comes from.
 |---|---|---|
 | **No weather on this scene** | Animater | Yes |
 | The scene's own weather | Animater, or Foundry if it isn't one of Animater's | Yes |
-| The calendar's weather | Calendaria | No, change it in Calendaria |
-| What you set falling, and any **Cloud cover**, **Storm darkness**, **Fog**, **Lightning**, wind **Strength** or **Temperature** you set | Animater | Yes |
+| The calendar's weather | Calendaria, or Animater when it's made from the date | No, change it in Calendaria or at **Weather from the date** |
+| What you set falling, and any **Cloud cover**, **Cloud height**, **Cloud transparency**, **Storm darkness**, **Fog**, **Lightning**, wind **Strength** or **Temperature** you set | Animater | Yes |
 | Any effect you turned on | Animater | Yes |
 | **Storm darkness**, while a storm is raising the scene's real darkness | Animater | No, this row has no off button. See [[Storm Darkness]] |
 | FXMaster's effects and filters | FXMaster | No, turn them off in FXMaster |
 
 With nothing active it says "No weather or effects on this scene."
-
-![Weather panel: Start from, Precipitation, Direction and Sky](images/weather-panel-top.png)
 
 ## Start from
 
@@ -48,7 +62,20 @@ The top row sets the base weather.
 
 ![Weather panel with the Storms family open](images/weather-panel-storms.png)
 
-*Choosing a family shows its weathers.*
+*Choosing a family shows its weathers. This picture predates 3.6.0, so newer rows are missing from it.*
+
+### Weather from the date
+
+*New in 3.7.6. Read from the code, not tested live.*
+
+Simple Calendar Reborn and Foundry's own clock have no weather of their own. When Calendaria isn't active, the scene's panel shows **Weather from the date** under Start from, with a climate to pick: **Off** (the default), **Temperate**, **Cold**, **Dry (desert)** or **Tropical**.
+
+- Animater then makes the weather from the date, the season and the climate. It changes every six hours and drifts from clear to cloudy to rain and back, rather than jumping about.
+- Every screen works out the same weather from the same date, so nothing is saved or sent. Each world rolls its own.
+- The temperature comes with it, from the climate and season, a little colder in rain or fog and hotter in a heat wave. Snow always comes cold enough to lie.
+- **The coming week** shows under it as a table: a row a day, with its night, morning, afternoon and evening. The part of today it is now is marked. With Simple Calendar Reborn the rows carry the calendar's own day names, and with Foundry's clock they read Today, Tomorrow, In 2 days and so on.
+
+The climate is one choice for the whole world. A scene's own weather still comes first. With Calendaria active, its weather is used as before and this row doesn't show.
 
 ## Precipitation
 
@@ -74,27 +101,55 @@ The top row sets the base weather.
 
 Choosing snow means it's cold enough to lie, whatever the calendar's temperature says.
 
+### Puddles and splashes
+
+*New in 3.7.0.* These two sliders show only while rain is falling, chosen here or the weather's own.
+
+| Control | Range | What it does |
+|---|---|---|
+| **Puddle size** | 0% to 150% | How big the rain's puddles are on this map. Smaller ones stay apart, which suits a town map with painted buildings, where a big puddle can run across the roofs. At 0% none lie, though the ground still darkens when wet. |
+| **Splash size** | 0% to 150% | How big the spray and rings are where drops land on the ground. At 0% there are none. Water regions keep their rings. |
+
+Both belong to the map. A saved preset doesn't carry them, and applying a preset keeps the map's own.
+
 ## Sky
 
 | Control | Range | What it does |
 |---|---|---|
 | **Temperature** | −30 °C to 45 °C | How cold or hot it is here. Snow lies or melts by it and water freezes or thaws, by the game clock. Breath shows in the cold, and the air shimmers in great heat. Works in any weather, so you can have a cold, sunny day. |
 | **Cloud cover** | 0% to 100% | How much of the sky is cloud. Less sun reaches the ground under more. At full, the sky shuts and [[Storm Darkness]] applies. |
+| **Cloud height** | Low, Medium, High | *New in 3.7.6.* How high the clouds stand over this map. See below. |
 | **Storm darkness** | 0% to 100% | This scene's own value. See [[Storm Darkness]]. |
 | **Fog** | 0% to 100% | How thick the fog is, in any weather. |
 | **Fog colour** | Any | The fog, where there is some. |
 | **Lightning** | 0% to 100% | How fierce the storm is: how often lightning strikes and lands on the map, with its thunder. At full, a bolt every few seconds. |
 
+**Cloud height** starts at Low, as clouds were before 3.7.6. Higher clouds are bigger and fewer, and their shadows fall a little further off. Low suits fields and wilds. On a town map at 5 ft squares, a higher setting gives clouds over whole blocks instead of puffs over each roof. It changes only the drawn clouds and their shadows.
+
+## Clouds
+
+*New in 3.6.0, changed in 3.6.1, 3.6.2 and 3.7.0.*
+
+Without drawn clouds, only the clouds' shadows cross the ground. **Drawn clouds**, the first button under Effects, puts the clouds themselves over the map as well, above the rain and the roofs. It's off unless you turn it on for a scene.
+
+- **One sky.** The drawn clouds and their shadows come from the same clouds. Turning drawn clouds on fades the clouds in right over the shadows already showing, so nothing jumps.
+- **How many.** As many as the weather has. A clear sky has none, and partly cloudy only a few, unless **Cloud cover** asks for more. Overcast becomes a closed, rolling sheet.
+- **Cloud transparency** (0% to 95%, starting at 40%) shows once drawn clouds are on. It sets how much of the map shows through, however many clouds overlap.
+- **Lit by the sun.** Each cloud has a bright side toward the sun and a shaded side away from it. Moving the sun moves the light across the clouds; it doesn't turn them. Through the day they go white at noon, gold when the sun is low, glowing at sunset and blue under the moon, and they dim with the scene's darkness.
+- **Kept to the map.** Clouds drift across the map itself, in numbers that suit its size, and stop at its edge rather than drawing over the padding.
+- **Not indoors.** Clouds don't show over a room. Their shadows, and high birds' shadows, still fall through a region marked **Open to the sky**, underground too.
+
+Cloud shadows look like the shadows of separate clouds, and since 3.7.0 they're darker, closer to real ones under a bright sun. They carry on drifting from where they are as the game clock ticks, instead of jumping back to where they started.
+
 ## Effects
 
 Each is a button you turn on and off, and an effect that's on gets a strength slider. An effect your weather already has starts on.
 
-Low mist, Rain sheets, Spiral clouds, Tornado, Dust devil, Smoke, Heat haze, Frost, Ice glaze, Sun rays, Glow, Rainbow, Aurora, Sparks, Wisps, Meteors, Static.
+Drawn clouds, Low mist, Rain sheets, Spiral clouds, Tornado, Dust devil, Smoke, Heat haze, Frost, Ice glaze, Sun rays, Glow, Rainbow, Aurora, Sparks, Wisps, Meteors, Static.
 
+- **Drawn clouds** has no strength slider. It has **Cloud transparency** instead.
 - **Glow, Aurora, Sparks and Wisps** also have a colour.
 - **Rainbow** also has **Rotation** (0° is up the map, turning clockwise; Auto is away from the sun) and **Size**. It comes and goes over some seconds.
-
-![Weather panel: Sky, Effects, Wind and My presets](images/weather-panel-effects.png)
 
 ## Wind
 
@@ -106,13 +161,28 @@ Name the weather and press **Save**. Presets belong to the world, so you can pic
 
 **Clear all** puts everything back to Auto, the calendar's weather and the weather's own direction. Your presets stay.
 
+## When the weather changes
+
+*New in 3.7.0.*
+
+Rain coming on, or a storm breaking, eases in over a set time instead of switching at once. What falls, the clouds, the fog and the light all move across together. **Weather changes take** sets how many seconds, from 0 (at once) to 120, and it's 10 by default. A slider you're dragging in the panel always shows at once.
+
 ## Where weather comes from
 
 Without the panel, weather comes from these sources:
 
 - **Calendaria:** its weather, wind and temperature, which Animater draws itself. FXMaster's effects for Calendaria's weather are hidden on your screen while **Weather on the map** is on, and FXMaster's settings are never changed. See [[Integrations]] for what happens to Calendaria's own colouring.
+- **Weather from the date:** with no Calendaria, the climate you picked above.
 - **Scene configuration → Weather Effect:** Animater adds its weathers to Foundry's list, as *Animater: Rain* and so on. The panel's Start from buttons set this same field.
 - **Foundry's scene weather** or **FXMaster's rain and snow:** several features read these too, such as **Weather on the ground** and **Weather on creatures**.
+
+**A region's own weather.** *New in 3.7.0.* A region can have weather of its own, drawn only inside it, such as mist in a hollow or snow on one peak, and its own climate. Only the look changes: the ground, the sounds and the footsteps follow the scene's. At most six such regions are drawn on a scene. It's set in the region's right-click panel. See [[Region Steps and Painted Floors]].
+
+## Soft edges at rooms
+
+*New in 3.7.0.*
+
+Rain, snow, clouds, cloud shadows and the sun's light and shade fade in over about half a square at the edge of a room, instead of stopping on a hard line that looked like a dark box over the floor. An opening marked **Open to the sky** fades the same way. Each region sets its own: **Weather edge**, from 0 (the old hard line) to 3 squares. See [[Region Steps and Painted Floors]].
 
 ## Lightning and thunder
 
@@ -122,13 +192,17 @@ Without the panel, weather comes from these sources:
 
 **Thunder from the side it struck** pans thunder left or right of your selected token, or of the middle of your view with none selected. Volume always follows distance. **Lightning flash strength** lets each player turn the flashes down.
 
+## Weather sounds
+
+Rain, wind, hail and thunder are heard with **Weather sounds** on. *New in 3.8.0:* each player sets **Weather volume** for their own screen, from 0 (silent) to 100% (as recorded). See [[Sounds and Voices]].
+
 ## Fog
 
 Fog and mist creep indoors through open doors and walls that let light through, as far as the room's walls allow. They go further with the wind blowing in and hardly at all against it, and linger after the door shuts. An open window lets fog through too. See [[Windows and Doors]].
 
 ## What it looks like
 
-These are on-screen previews on a small test map, from one GM's screen. They show what's falling and the colour of the light, and nothing more: no lightning strike, lying snow, wet ground, puddles or storm darkness is in these pictures.
+These are on-screen previews on a small test map, from one GM's screen, taken before drawn clouds existed. They show what's falling and the colour of the light, and nothing more: no lightning strike, lying snow, wet ground, puddles or storm darkness is in these pictures.
 
 ![A hut seen from above in falling rain](images/weather-rain.jpg)
 
@@ -148,10 +222,12 @@ These are on-screen previews on a small test map, from one GM's screen. They sho
 |---|---|---|---|---|
 | **Weather on the map** | On | On | — | Animater draws Calendaria’s weather itself: clouds seen from above with their shadows where the sun throws them, rain, drizzle, hail, snow and sleet blowing with the wind, fog, sand, ash, embers, petals and leaves, and the fantasy weathers (blood and acid rain, aurora, ley sparks, divine light, a black sun, static, spectral wisps, meteors, a tornado). All in one pass on the graphics card, whatever the weather. FXMaster’s effects for Calendaria’s weather are hidden on your screen while this is on (its settings are never changed). Drawn at Balanced quality or better. |
 | **Rain and snow fall down the map** | Off | — | — | They always come down the map, the wind only leaning them over a little, so they never go sideways or upward. Off: the wind takes them whichever way it blows, and a strong one can. Each scene can say otherwise in its own configuration. |
+| **Weather changes take** | 10 | — | 0 to 120 | How many seconds the weather on the map takes to change, from no rain to rain, or rain to a storm: what falls, the clouds, the fog and the light ease across. 0 changes at once. A slider being dragged in the Weather panel always shows at once. |
 | **Clouds over the map** | On | On | — | The clouds' shade moving over the map with the wind, and how they dull the day. They show on the ground, with the sun out, not as shapes in the air (only smoke and ash do). Turn off for the weather without them; what falls, the fog and the rest stay. Drawn at Balanced quality or better. |
 | **Cloud shadows** | On | On | — | On a cloudy day, the clouds' shadows drift over the open ground with the wind: a few under scattered clouds, more as it clouds over. From Calendaria's weather, else the scene's. Drawn at Balanced quality or better. |
 | **Weather light** | On | On | — | The weather lights the outdoors its own way: a grey sky's flat, cool light, rain's grey-blue, a thunderstorm's dark green-grey (deeper the fiercer), falling snow's pale cold, a sandstorm's dusty amber; over the roofs too, while a room you look into keeps its own light. Stands in for Calendaria's “Sync Scene Ambience with Weather”, which colours the whole scene one hue (turned off while this is on). Drawn at Balanced quality or better. |
 | **Weather sounds** | On | On | — | Rain, wind and hail you can hear, growing and fading with the weather and the scene's wind and muffled under a roof, and thunder after each lightning flash. Calendaria's own weather sound stands down on this screen for the weathers sounded here; its fantasy weathers keep theirs. |
+| **Weather volume** | — | 100 | 0 to 100 | How loud rain, wind, hail and thunder are for you, in percent: 0 silent, 100 as recorded. Only on your screen; everyone sets their own. |
 | **Thunder from the side it struck** | — | On | — | Thunder plays to the left or right of your selected token, or of the middle of your view with none selected, as it struck. Off: in both ears alike. Either way, how far off it struck says how loud it is. |
 | **Lightning flashes** | On | On | — | In a thunderstorm (Calendaria's weather, the scene's storm, or FXMaster's lightning), lightning flashes over the map now and then, throwing the creatures' shadows hard for a moment. Drawn at Balanced quality or better. |
 | **Lightning flash strength** | — | 1 | 0 to 1 | How bright lightning flashes are on your screen: 0 none, 1 as they come. A repeating bright flash can be hard on the eyes: this is yours to turn down. |
@@ -162,9 +238,10 @@ These are on-screen previews on a small test map, from one GM's screen. They sho
 
 ## Limits
 
-- Falling rain and snow, fog and cloud don't show inside rooms. A region that suppresses weather acts as a roof, and a region marked **Open to the sky** lets the weather reach the floor there as wet ground, puddles and snow. See [[Scene and Region Options]].
+- Falling rain and snow, fog and clouds don't show inside rooms. A region that suppresses weather acts as a roof, and a region marked **Open to the sky** lets the weather reach the floor there as wet ground, puddles and snow. See [[Scene and Region Options]].
 - On an underground scene, weather only shows in regions marked **Open to the sky**.
 - Moving a slider doesn't write to the scene until you let go, so players won't see a drag in progress.
+- **Weather from the date** isn't offered on the all-scenes panel; the climate is set from a scene's panel.
 
 ## See also
 
@@ -174,7 +251,7 @@ These are on-screen previews on a small test map, from one GM's screen. They sho
 
 *For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
 
-**Source:** `scripts/engines/motion/sky-light.mjs`, with the weather data in `sky-weather.mjs`, `weather-tune.mjs` and `cloud-deck.mjs`, the bolts in `lightning-bolt.mjs` and the indoor fog in `air-seep.mjs`. Wiring is in `scripts/main.mjs`.
+**Source:** `scripts/engines/motion/sky-light.mjs`, with the weather data in `sky-weather.mjs`, `weather-tune.mjs` and `cloud-deck.mjs`, the drawn clouds in `drawn-clouds.mjs`, the date's weather in `weather-forecast.mjs`, the bolts in `lightning-bolt.mjs` and the indoor fog in `air-seep.mjs`. The panel is `scripts/ui/weather-panel.mjs`. Wiring is in `scripts/main.mjs`.
 
 ### The surface light engine
 
@@ -194,7 +271,11 @@ These are on-screen previews on a small test map, from one GM's screen. They sho
 
 **What's baked and what's live.** `build()` bakes the masks. `look()` only sets uniforms and mesh visibility, and `tick()` advances `uTime` and `uFallTime`. Meshes start hidden and show only when a pass has work. A changed scene weather needs no rebuild, because `skyNeedsBuilding` ignores `weather`, `darknessLevel` and the look-only flags.
 
-**Rebuilds.** `rebuildSky` is debounced by 250 ms and runs on `canvasReady`, region changes, setting changes, `updateWorldTime` and Calendaria or Simple Calendar time and weather hooks. It runs on world time, so the masks are rebaked as the clock moves. A rebuild also resets `uTime` and `uFallTime`.
+**Rebuilds.** `rebuildSky` is debounced by 250 ms and runs on `canvasReady`, region changes, setting changes, `updateWorldTime` and Calendaria or Simple Calendar time and weather hooks. *Changed in 3.6.0 and 3.6.2:* it builds `surfaceLight` again only when `skyBuildKey` of what it's built from has changed, so a clock tick only looks at the sky. When it does rebuild, `drop()` keeps `uTime`, `uCloudRun` and `uFallTime` in `clocks`, so clouds and what falls carry on. The hooks that rebuild the canopy and lamp glows skip the `core.time` setting save (`isClockSave`), so tree light and lamps no longer rebuild each game minute.
+
+**Easing between weathers.** *New in 3.7.0.* `look()` takes `fade`, the `weatherFade` setting in seconds (default 10, 0 to 120). It's 0 while a slider is dragged or a preview runs.
+
+**Region weather.** *New in 3.7.0.* Up to 6 regions whose `regionWeather` is one of Animater's weathers are built as their own passes over the map.
 
 **Samplers.** The shader uses 16, and a comment calls that the number "a card takes for sure". To stay within it, some masks pack several meanings into their channels.
 
@@ -218,6 +299,14 @@ These are on-screen previews on a small test map, from one GM's screen. They sho
 ### Weather panel data
 
 Everything but a slider being dragged is saved with `scene.update`: `weather`, plus `flags.animater` `weatherTune`, `weatherOff`, `fallsDown` and `windFrom`. `cleanTune` sanitises the tune and always writes every key. While dragging, the tune is held in `tuneDragged` on that GM's screen only.
+
+*Added since 3.5.0, read from the code after 3.8.12:*
+
+- **Levels.** `WEATHER_KEYS` (`weather`, `weatherTune`, `weatherOff`, `fallsDown`, `windFrom`) can live on the level's own flags. `overLevel` in `ui/level-scope.mjs` lays a level's non-null keys over the scene's. The panel's scope starts at `"level"` in a scene with several levels.
+- **All scenes.** The globe button writes the world setting `globalWeather` (an object of the same shape, `config: false`). A scene's and a level's own values are laid over it.
+- **Puddles and splashes.** `puddleSize` and `splashSize` are tune keys (0 to 1.5, a multiple of 1). `saveLook` strips them from a preset and `applyLook` keeps the scene's own.
+- **Cloud height and transparency.** `cloudHeight` runs 1 to 5 (labelled Low below 1.75, Medium below 3.75, else High). `drawn-clouds.mjs` `cloudHeight` makes each cloud that many times bigger and pushes its shadow out by the square root. `cloudClear` runs 0 to 0.95, default 0.4.
+- **Weather from the date.** `weather-forecast.mjs` is pure. The day is cut into `BLOCK_HOURS = 6` blocks. Each block's weather comes from a seeded slow wave (two value-noise waves, 5 and 2 blocks apart) read against the climate's weighted table for the season, laid mildest first. The seed is a hash of `game.world.id`. The climate is the hidden world setting `dateWeather` (default `"off"`). `calendarWeather` uses Calendaria's `getCurrentWeather` first and falls back to this.
 
 ### Lightning
 

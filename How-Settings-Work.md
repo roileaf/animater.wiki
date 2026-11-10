@@ -8,9 +8,7 @@ Look & light · Motion · Floor & world · Sound · Combat drama · Automation &
 
 Changes apply as soon as you make them. There is no Save button in this window.
 
-![Animater settings window, Motion tab, with Everyone and My screen switches](images/settings-motion.png)
-
-*A test world's window: values shown may differ from the defaults.*
+Configure Settings itself keeps **Animation quality (this device)** and the buttons that open Animater's windows. A few settings that have no row in the Animater settings window are still listed there too, such as **Blood on portraits**.
 
 **Searching.** *New in 3.3.0.* Clicking a tab during a search keeps your words and shows that tab's matches. Typing again looks through every tab.
 
@@ -30,6 +28,26 @@ Players see only the settings for their own screen, so their window is much shor
 ## Extra choices
 
 Under some rows you'll find extra settings such as lifetime, strength or reach. Those marked *(this screen)* belong to each player. The rest are the GM's.
+
+A few rows also have a **Preview** button that plays the feature on your own screen as it's set now. *New in 3.8.4:* the kill-cam's row has one. See [[Combat Drama]].
+
+## Putting settings back to their defaults
+
+*New in 3.8.7. Read from the code, not tested live.*
+
+- **Reset this tab**, beside each tab's heading, resets that tab's settings.
+- **Reset to defaults…**, at the foot of the window, resets every tab.
+
+Both ask first. A GM chooses **World settings (everyone)**, **This screen's settings**, or both; a player can only reset their own screen's. Before anything changes, a backup file of the values about to change downloads, named `animater-settings-backup-` plus the date and time. Settings already at their default are left alone, and if any reset setting needs a reload, it asks for one.
+
+What a reset leaves alone:
+
+- The buttons that open other windows (Hit sounds, Blood colours and so on) and everything inside them.
+- Catalogs and their choices, and recipes. To reset one catalog, use **Reset catalog…** on its page; see [[Spell and Action Animations]].
+- **Play my own recipes automatically** and **Also use the … catalogs**, so a reset never silently stops recipes or borrowed catalogs from playing.
+- Settings for a system or module that isn't active here, GM-only rows when a player resets, and settings that aren't in the window.
+
+A GM's world reset is applied on every connected screen as it goes, so players may see a short burst of redraws mid-session.
 
 ## Settings that only appear sometimes
 

@@ -5,7 +5,7 @@
 Any of these work:
 
 - **Alt+Shift+A** (you can rebind it under Configure Controls)
-- The wand button: GMs find it in Animater's own group in the left-hand scene controls, players in the Token controls
+- The **A** button: GMs find it as Animater's own group in the left-hand scene controls, players in the Token controls
 - **Game Settings → Configure Settings → Animater → Open Animater** (GM)
 
 A GM whose table plays nothing automatically yet starts on the **Setup** page, where the catalogs are turned on.
@@ -40,7 +40,7 @@ Animater does a lot, and not every table wants all of it. Open **Animater settin
 - The GM chooses for the whole table.
 - Each player chooses for their own screen, from what the GM left on.
 
-The window also opens by itself once after an update that brings a new feature. *From 3.4.0, not yet on the Foundry listing,* that's only for the GM. **Ask players to choose their immersion**, in the same tab and off by default, brings it back for players, and skips features whose player settings are all hard-locked with BBMM. A soft lock still asks.
+The window also opens by itself once after an update that brings a new feature. *From 3.4.0,* that's only for the GM. **Ask players to choose their immersion**, in the same tab and off by default, brings it back for players, and skips features whose player settings are all hard-locked with BBMM. A soft lock still asks.
 
 ![Choose your immersion window with a ticked list of features](images/immersion-window.png)
 
@@ -48,16 +48,17 @@ The window also opens by itself once after an update that brings a new feature. 
 
 ## 5. Make the scene yours
 
-Some features are per scene or per region, and several are **off until you turn them on**:
+Some features are per scene or per region, and several are **off until you turn them on**. Water always moves now, so it has no switch per scene.
 
 | Feature | Where | Default |
 |---|---|---|
-| Moving water | Scene configuration → Animater → Moving water | Off |
-| Outdoor life (animals) | Scene configuration → Animater → Outdoor life | Off |
-| Town life | Scene configuration → Animater → Town life | Off |
+| Outdoor life (animals) | The **Animals** panel → **Outdoor life on this scene** | Off |
+| Town and farm animals | The **Animals** panel, by giving them a count | None |
 | Old tracks | Scene configuration → Animater → Old tracks | Off |
 | Painted floors | Scene configuration → Animater → Region floor textures | Off |
-| Sea, waterfall, river | Region configuration → Animater, or right-click the region | Not set |
+| Sea, waterfall, river, floors | Right-click the region for its panel. See [Region Steps and Painted Floors](Region-Steps-and-Painted-Floors) | Not set |
+| Decorations | A region's panel, or the **Decorations** button. See [Decorations](Decorations) | None |
+| Breakable props | Scene configuration → Animater. See [Breakable Props](Breakable-Props) | Off |
 | Windows | Wall configuration → Animater window | Auto |
 
 The full list is in [[Scene and Region Options]].

@@ -6,6 +6,8 @@ Animater can make a dungeon feel lived in, with moving air, vermin, dripping wat
 
 A scene is underground when you tick Scene configuration → Animater → **Underground**, or when its **Acoustics** is set to hall or cave. Rooms under a roof region count as under a ceiling too, so dust can fall there.
 
+**Underground per level.** *New in 3.7.0.* In a scene with levels, each level can say for itself, in its own level settings: **Underground (Animater)** is **As the scene** (the default, which names what the scene is), **Underground** or **Above ground**. That gives a cellar under a farmyard, or an upper floor over a dungeon.
+
 Underground, the sun and moon don't reach the floor except through a region marked **Open to the sky**.
 
 ## Features that work on the whole scene
@@ -27,37 +29,62 @@ Moths can also come to one light on any map. See [[Fire and Lights]].
 
 ## Features you place with a region
 
-Region configuration → Animater → **Underground** → **Cavern** holds one of these per region:
+Cave effects are set in the [[region panel|Region Steps and Painted Floors]]: as GM, quickly right-click the region on the map. Choose **Cave** as the kind and its **Cavern** section comes first.
 
-| Cavern choice | What it does |
+### The Cavern section
+
+*New in 3.7.0, moved into the region panel in 3.8.0.* A cave region can be adjusted much as a floor is:
+
+| Setting | What it does |
 |---|---|
-| **Mist on the floor** | Low mist hugs the floor and parts as you walk through it. |
-| **Glowing fungus** (green, blue, violet) | Clusters that breathe brighter and dimmer. Brushing past dims them for a few seconds. |
+| **Holds** | **Fungus**, **Crystals**, **Lava** or **Mist**. Shown on a Cave region with no floor of its own, unless a step has switched the effect on. |
+| **Colour** or **Stone** | Fungus: Green, Blue or Violet. Crystals: Amethyst, Quartz or Rose. |
+| **Stage** | Fungus: Dormant, Growing, In bloom. Crystals: Dim, Awake, Blazing. Mist: Thin, Low, Thick. A region with no stage saved shows the last. |
+| **Size** | 40% to 300%. Fungus stops at 200%. |
+| **How many** | 20% to 400%. For mist, how thick it is. |
+| **More: cobwebs, steam, bad air…** | **Cavern**, a list of every cavern effect, below. |
+
+Regions made before 3.7.0 look as they did.
+
+| Cavern effect | What it does |
+|---|---|
+| **Mist on the floor** | Low mist hugs the floor and parts as you walk through it. *New in 3.7.0:* it's there as soon as the map opens, after a change of scene or level, instead of slowly gathering again. |
+| **Glowing fungus** (green, blue, violet) | Clusters that breathe brighter and dimmer. Brushing past dims them for a few seconds. *New in 3.7.0:* the glow never shows over a creature standing on it. It stays dim, without flashing, while they stand there, and brightens once they've gone. |
 | **Crystals** (amethyst, clear quartz, rose) | Grow from the region's walls, lit as they turn toward a nearby light. |
-| **Lava** | A black crust over molten rock. Lights the rock around it orange. |
-| **Cobwebs** | Hang in the corners and stir in the draft. Now and then a spider lowers itself. |
+| **Lava** | A black crust over molten rock. Lights the rock around it orange. See [Lava floors](#lava-floors). |
+| **Cobwebs** | Hang in the corners and stir in the draft. Now and then a spider lowers itself. *New in 3.7.0:* about one spider to every three webs, up to eight. |
 | **Wet walls** | Water seeps down the walls and glistens. |
 | **Steam vents** | Steam breathes up from cracks and drifts off on the draft. |
 | **Bad air** | A sickly haze. Fires in it burn low, and their light reaches less far on every screen. |
 
-Other region fields:
+Cobwebs, wet walls, steam vents and bad air can dress any room, not only a cave: on another kind of region they are **Room dressing** in the panel's **Air** section.
 
-| Field | What it does |
-|---|---|
-| **Drips from the ceiling** | Water drips into a pool filling the region. **Drip pace:** Slow, Steady, Fast or Very fast. **Pool depth:** a puddle, a pool or deep water. A pool or deep water counts as a water floor for creatures walking through. |
-| **Open to the sky** | A hole in the ceiling, a shaft or a cave mouth. Weather reaches the floor as wet ground, puddles and snow, with daylight or moonlight falling in. Lightning can come down through it. Falling rain and snow, fog and cloud stay out of the room. |
-| **Opens to the outside** | A way out: stairs up, a cave mouth, an air shaft. The air flows toward it. Doors on the scene's edge standing open, and regions that lead elsewhere (teleport, change level), count without this. |
-| **Keep out** | Creatures that never come in. See [[Wildlife and Town Life]]. |
+### Lava floors
+
+*New in 3.7.0. Read from the code, not tested live.*
+
+Lava is a floor of its own. Choose **Lava** as the region's kind, or **Lava** under **Holds** in a cave. Regions already set to lava became lava floors.
+
+- **It walks as a floor,** with embers kicked up underfoot. It uses stone's footstep sounds for now.
+- **Its steps** are **Crust**, **Cracking** and **Molten**, so a chamber can fill or cool. Crust walks as stone. See [[Region Steps and Painted Floors]].
+
+In code and in older notes this floor is called **Cavern**. The floor list's label reads "Cavern (lava; right-click it for fungus, crystals or mist)", but in the panel it shows as Lava.
+
+### Other region settings
+
+| Setting | Where in the panel | What it does |
+|---|---|---|
+| **Drips from the ceiling** | **Drips** | Water drips into a pool filling the region. **Pace:** Slow, Steady, Fast or Trickle. **Pool:** Puddle, Pool or Deep. A pool or deep water counts as a water floor for creatures walking through. **Dripping sound** turns its sound off. |
+| **Open to the sky** | **Air** | A hole in the ceiling, a shaft or a cave mouth. Weather reaches the floor as wet ground, puddles and snow, with daylight or moonlight falling in. Lightning can come down through it. Falling rain and snow, fog and cloud stay out of the room. It can hold a window, such as a glass skylight or an iron grate. |
+| **Opens to the outside** | **Air** | A way out: stairs up, a cave mouth, an air shaft. The air flows toward it. Doors on the scene's edge standing open, and regions that lead elsewhere (teleport, change level), count without this. |
+| **Climate** | **Air** | *New in 3.7.0.* **Cold** makes breath show only in this region, such as a cold cave. |
+| **Keep out** | **Animals** | Creatures that never come in. See [[Wildlife and Town Life]]. |
 
 A [region step](Region-Steps-and-Painted-Floors) can also switch most of these on during play.
 
-![Region configuration with Opens to the outside, Keep out and Cave-in](images/region-keep-out-and-steps.png)
-
-*Part of Region configuration. The cave effects themselves aren't pictured.*
-
 ## Cave-ins and blasts (GM)
 
-**Cave-in** is a button in the Animater controls. Click where the ceiling comes down, and scroll to size it. Or use Region configuration → **Cave-in** → **Bring the ceiling down**. The view shakes, rocks fall, dust rolls out, and the rubble stays. **Clear rubble** takes it away, after asking you.
+**Cave-in** is a button in the Animater controls. Click where the ceiling comes down, and scroll to size it. The view shakes, rocks fall, dust rolls out, and the rubble stays. **Clear rubble**, the button beside it, takes it away, after asking you. Since 3.8.0 these are only in the controls: Region configuration no longer has them.
 
 **Energy blast** is also in the Animater controls. Pick a kind (fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind), scroll to size it and click. You get a flash, a shockwave, the energy and a mark left behind.
 
@@ -82,30 +109,30 @@ Bats or rats can burst through a door as it opens. See [[Windows and Doors]].
 | **Soot over torches** | On | On | — | In an underground scene, the wall behind each fire light standing against a wall is blackened with soot, spreading along it. Drawn at Balanced quality or better. |
 | **Pebbles underfoot** | On | On | — | In an underground scene, now and then a step on stone or earth kicks a pebble skittering ahead, bouncing and rolling to a stop. Drawn at Balanced quality or better. |
 | **Dust from the ceiling** | On | On | — | Under a ceiling (an underground scene, or a room under a roof), a heavy creature's step shakes grit and dust down around it, settling on the floor: more and wider the bigger it is. Drawn at Balanced quality or better. |
-| **Dripping water** | On | On | — | Where a region is marked as dripping (Region configuration → Drips from the ceiling), water drips into dark, glistening puddles, each drop sending out a ring. Drawn at Balanced quality or better. |
-| **Cavern mist** | On | On | — | Where a region is marked as mist (Region configuration → Cavern), low mist hugs the floor and drifts; walking through parts it, the trail closing slowly behind. Drawn at Balanced quality or better. |
-| **Glowing fungus** | On | On | — | Where a region is marked as glowing fungus (Region configuration → Cavern), clusters of small glowing caps grow on a faint web of threads, breathing slowly brighter and dimmer; brushing past dims them for a few seconds. Green, blue or violet. Drawn at Balanced quality or better. |
-| **Crystals** | On | On | — | Where a region is marked as crystals (Region configuration → Cavern), clusters of crystal grow out of its walls: dull in the dark, each face lit as it turns toward a nearby light, flashing when one lines up. Amethyst, clear quartz or rose. Drawn at Balanced quality or better. |
-| **Lava** | On | On | — | Where a region is marked as lava (Region configuration → Cavern), a black crust drifts in plates over molten rock glowing up through the cracks; bubbles burst, the rock around is lit orange, and the air shimmers over it (with Heat shimmer). Drawn at Balanced quality or better. |
-| **Cobwebs** | On | On | — | Where a region is marked as cobwebs (Region configuration → Cavern), dusty, torn webs hang in the corners of its walls and stir in the draft; now and then a spider lowers itself on a thread and climbs back. Drawn at Balanced quality or better. |
-| **Wet walls** | On | On | — | Where a region is marked as wet walls (Region configuration → Cavern), water seeps down the walls: a dark wet band at their foot, with runs out from it, glistening where the light catches it. Drawn at Balanced quality or better. |
-| **Steam vents** | On | On | — | Where a region is marked as steam vents (Region configuration → Cavern), steam breathes up from cracks in the floor, warm-lit, now and then puffing out in a burst, and drifts off on the draft. Drawn at Balanced quality or better. |
-| **Bad air** | On | On | — | Where a region is marked as bad air (Region configuration → Cavern), a sickly haze hangs, swelling and thinning, leaning down the draft; the fires in it burn low, their light reaching less far. Drawn at Balanced quality or better. |
-| **Light through openings to the sky** | On | On | — | In an underground scene, where a region is marked as open to the sky (Region configuration → Animater → Open to the sky: a hole in the ceiling, a shaft, a cave mouth), daylight falls in as a pool on the floor with a faint shaft of light and dust turning in it, away from the sun and longer when it is low; golden at dawn and dusk, silver moonlight at night. Nowhere else underground does the sun or moon reach. Drawn at Balanced quality or better. |
-| **Cave-ins** | On | On | — | The GM can bring a ceiling down (the Cave-in button in the Animater controls, scroll to size it; or Region configuration → Animater → Cave-in): the view shakes, rocks fall and bounce, dust rolls out on the air, and the rubble stays where it fell. Drawn at Balanced quality or better. |
+| **Dripping water** | On | On | — | Where a region is marked as dripping (the region's right-click panel → Drips), water drips into dark, glistening puddles, each drop sending out a ring. Drawn at Balanced quality or better. |
+| **Cavern mist** | On | On | — | Where a region is marked as mist (the region's right-click panel → Cave), low mist hugs the floor and drifts; walking through parts it, the trail closing slowly behind. Drawn at Balanced quality or better. |
+| **Glowing fungus** | On | On | — | Where a region is marked as glowing fungus (the region's right-click panel → Cave), clusters of small glowing caps grow on a faint web of threads, breathing slowly brighter and dimmer; brushing past dims them for a few seconds. Green, blue or violet. Drawn at Balanced quality or better. |
+| **Crystals** | On | On | — | Where a region is marked as crystals (the region's right-click panel → Cave), clusters of crystal grow out of its walls: dull in the dark, each face lit as it turns toward a nearby light, flashing when one lines up. Amethyst, clear quartz or rose. Drawn at Balanced quality or better. |
+| **Lava** | On | On | — | Where a region is marked as lava (the region's right-click panel → Lava), a black crust drifts in plates over molten rock glowing up through the cracks; bubbles burst, the rock around is lit orange, and the air shimmers over it (with Heat shimmer). Drawn at Balanced quality or better. |
+| **Cobwebs** | On | On | — | Where a region is marked as cobwebs (the region's right-click panel → Cave, or Air → Room dressing for any other region), dusty, torn webs hang in the corners of its walls and stir in the draft; now and then a spider lowers itself on a thread and climbs back. Drawn at Balanced quality or better. |
+| **Wet walls** | On | On | — | Where a region is marked as wet walls (the region's right-click panel → Cave, or Air → Room dressing), water seeps down the walls: a dark wet band at their foot, with runs out from it, glistening where the light catches it. Drawn at Balanced quality or better. |
+| **Steam vents** | On | On | — | Where a region is marked as steam vents (the region's right-click panel → Cave, or Air → Room dressing), steam breathes up from cracks in the floor, warm-lit, now and then puffing out in a burst, and drifts off on the draft. Drawn at Balanced quality or better. |
+| **Bad air** | On | On | — | Where a region is marked as bad air (the region's right-click panel → Cave, or Air → Room dressing), a sickly haze hangs, swelling and thinning, leaning down the draft; the fires in it burn low, their light reaching less far. Drawn at Balanced quality or better. |
+| **Light through openings to the sky** | On | On | — | In an underground scene, where a region is marked as open to the sky (the region's right-click panel → Air → Open to the sky: a hole in the ceiling, a shaft, a cave mouth), daylight falls in as a pool on the floor with a faint shaft of light and dust turning in it, away from the sun and longer when it is low; golden at dawn and dusk, silver moonlight at night. Nowhere else underground does the sun or moon reach. Drawn at Balanced quality or better. |
+| **Cave-ins** | On | On | — | The GM can bring a ceiling down (the Cave-in button in the Animater controls, scroll to size it): the view shakes, rocks fall and bounce, dust rolls out on the air, and the rubble stays where it fell. Drawn at Balanced quality or better. |
 | **Energy blasts** | On | On | — | The GM can set off a blast of fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind (the Energy blast button in the Animater controls; scroll to size it): a flash, a shockwave bending the floor, the energy, and a mark left behind. A show only: no one is hurt. Heavy on the graphics card for the few seconds it plays. Drawn at Balanced quality or better. |
 
-The numbers of rats, bats, moths and crawlers are set per scene. See [[Wildlife and Town Life]].
+How many rats, bats, moths and crawlers a scene has is set in the Animals panel. A region can ask for its own rats and bats in its panel's **Animals** section. See [[Wildlife and Town Life]].
 
 ## See also
 
-[[Fire and Lights]] · [[Sounds and Voices]] · [[Scene and Region Options]]
+[[Fire and Lights]] · [[Sounds and Voices]] · [[Region Steps and Painted Floors]] · [[Scene and Region Options]]
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added and the 3.7.0 to 3.8.0 changes checked against the code after 3.8.12, and not run or measured.*
 
-**Source:** `scripts/engines/motion/` `cavern.mjs`, `indoor-air.mjs`, `underground-life.mjs`, `vermin.mjs`, `ceiling-dust.mjs`, `energy-blast.mjs` and `webs.mjs`. Wiring is in `scripts/main.mjs`.
+**Source:** `scripts/core/underground.mjs` (whether a scene or level is underground), `scripts/engines/motion/` `cavern.mjs`, `indoor-air.mjs`, `underground-life.mjs`, `vermin.mjs`, `ceiling-dust.mjs`, `energy-blast.mjs` and `webs.mjs`. Wiring is in `scripts/main.mjs`.
 
 **Quality.** All go through `bothSettingsOn`: world and `...Local` switches on and rank at least 2. Full, Light and Balanced draw the same, and Low and Off draw none.
 
@@ -126,6 +153,12 @@ One module holding fungus, crystals, lava, mist and skylights. Layout is seeded 
 **Uniforms.** `uTouch[12]` holds where creatures were lately. `uLights[8]` and `uLightCol[8]` feed the crystals, from the 8 lights nearest the view's middle. Lava uses a Worley-style cell pattern and a 5-stop colour ramp.
 
 **Masks.** `RenderTexture`s at `min(0.25, 1024 / longest side)`.
+
+**Cave stages (new in 3.7.0).** `CAVE_DECOR` in `region-steps.mjs` holds each kind's stages, and `caveLook` multiplies the region's `caveSize` and `caveAmount` by the stage's own scale and amount. Saved as `cavern` (kind and tone, such as `fungus-blue`), `caveStep`, `caveSize` and `caveAmount`. An unset stage is the last one, so older regions keep their look. Lava is a floor (`floor: lava`) with ordinary steps whose effects are `lava-crust`, `lava-cracking` and `lava`, and `LAVA_HEAT` sets crust 0.05, cracking 0.3, else 0.6.
+
+**Fungus under creatures (new in 3.7.0).** The glow pass reads `uCover`, a quarter-resolution picture of what stands over the floor, and never shows through it. Touches are kept fresh for as long as a creature stands in place, so the caps stay steadily dim and brighten only after it leaves.
+
+**Mist on a new scene (new in 3.7.0).** The mist shader has no gathering ramp: its thickness doesn't depend on time, so a bank shows at full strength on the first frame. *Inferred from the shader, not tested.* `restart` on `canvasTearDown` only zeroes the clock.
 
 **Mist parting.** A CPU `Float32Array` trail at a quarter square per cell, uploaded at most every 0.08 s and only while dirty.
 
@@ -153,13 +186,13 @@ Mostly sprites, one layer of each: floor 649, above 765, plus the glow layer.
 
 ### Rats and bats
 
-Rats are a sprite, a `PIXI.Graphics` tail redrawn per frame and a shadow sprite, and bats a sprite and shadow. Pictures are painted once: rat 96×48 in 4 frames, bat 128×96 in 6. Bats ask about walls every third frame, in turn. Counts are `min(14, max(4, spots/20))` rats and 3 bats, each times the scene's 0 to 3 scale.
+Rats are a sprite, a `PIXI.Graphics` tail redrawn per frame and a shadow sprite, and bats a sprite and shadow. Pictures are painted once: rat 96×48 in 4 frames, bat 128×96 in 6. Bats ask about walls every third frame, in turn. Counts are an exact number set in the Animals panel when there is one (`exactOr`), else `min(14, max(4, spots/20))` rats and 3 bats, each times the scene's scale.
 
 *Comment and code differ:* the header says "a dozen at most", but the wiring allows up to 42 rats at the top scale.
 
 ### Webs
 
-Per web, a container with a gauze sprite painted once, a fixed-strand `Graphics` drawn once and a loose-strand `Graphics` redrawn per frame, on `sortLayer` 690. Webs out of view are set invisible.
+Per web, a container with a gauze sprite painted once, a fixed-strand `Graphics` drawn once and a loose-strand `Graphics` redrawn per frame, on `sortLayer` 690. Webs out of view are set invisible. *New in 3.7.0:* `spiderHomes` gives one spider to every three webs, rounded up, spread through the list, with `MOST_SPIDERS = 8`.
 
 ### Ceiling dust
 
