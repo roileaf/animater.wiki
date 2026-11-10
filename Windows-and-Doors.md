@@ -104,21 +104,29 @@ See [[Sun Moon and Shadows]]. Sunlight shines in by day and a lit room's glow sp
 
 ### Windows that break
 
-*Not yet released (in the changelog's Unreleased section).* With **Breakable props** on for the scene, a wall with no door can be made a glass window that breaks: Wall configuration → **Breakable** → **Window**. It's a separate tick from the **Animater window** type above. A broken window lets sight, light and sound through but still blocks movement. See [[Breakable Props]].
+*Not yet released (in the changelog's Unreleased section).* With **Breakable props** on for the scene, a wall with no door can be a window that breaks: Wall configuration → **Breakable** → **Window**. **Automatic**, the default, makes it one when its **Animater window** type above is glass, leaded, mosaic, rose or frosted. **Yes** makes any wall a breakable window, **No** never.
+
+Any Strike made through the glass breaks it, hit or miss, thrown weapons included. A missed shot breaks the window it flies into past its target, and a melee miss can break one beside its target by the scene's chance. Blows, spells and creatures shoved into it break it too.
+
+A broken window opens: a glass window becomes an open one, letting light, sight and sound through, and shutters stand open. It still blocks movement. **Repair** puts it back as it was. Scene configuration → Animater → **This place** → **Make all doors and windows breakable** or **Make none breakable** sets every door and window on the scene at once. See [[Breakable Props]].
 
 ## Doors
 
 ### Doors that break
 
-*Not yet released (in the changelog's Unreleased section).* With **Breakable props** on for the scene, doors break from heavy blows, creatures forced through them and exploding powder kegs, and locked doors break too. Each door's **Breakable** section in Wall configuration sets its material, whether it can be forced open, and its DC. A broken door becomes an open gap. See [[Breakable Props]] for what breaks each material and the DC in each game system.
+*Not yet released (in the changelog's Unreleased section).* With **Breakable props** on for the scene, doors break from heavy blows, creatures forced through them and exploding powder kegs, and locked doors break too. Each door's **Breakable** section in Wall configuration sets its material (Wood, Reinforced wood, Metal or Stone), whether it can be forced open, its DC, and in PF2e its AC, Hardness, HP and Broken Threshold. A broken door becomes an open gap. See [[Breakable Props]] for what breaks each material and the DC in each game system.
 
 On a door's control:
 
 | Who | Click | What it does |
 |---|---|---|
-| **GM** | **Shift+right-click** | Smashes the door, whatever its material. |
-| **GM** | **Alt+right-click**, with a token selected beside the door | Rolls to force it open for that token. |
-| **Player** | Right-click a closed or locked door | Rolls to force it open, for their token within a square of the door. In PF2e, SF2e, D&D 5e, Daggerheart and Draw Steel. |
+| **GM** | **Shift+right-click** | Smashes the door, whatever its material, in any game system. |
+| **GM** | **Alt+right-click**, with a token selected beside the door | Rolls to force it open for that token. In PF2e, asks Force it open or Attack the door. |
+| **Player** | Right-click a closed or locked door | Rolls to force it open, for their token within a square of the door. In PF2e, SF2e, D&D 5e, Daggerheart and Draw Steel. In PF2e it asks first: **Force it open** or **Attack the door**. |
+
+**Attacking a door (PF2e):** pick one of your token's Strikes that reaches the door. It rolls against the door's AC, and on a hit you roll damage. The damage less the door's Hardness comes off its HP. At its Broken Threshold the door shows cracks, and at 0 HP it smashes open. **Repair** gives it full HP again.
+
+**Walls can break too.** A plain wall marked **Breakable wall: Yes** can be breached by a powder keg, the right spell or a huge creature slammed into it, and the GM can breach one with **Breach wall** in the Animater controls. Windows never breach as walls. See [[Breakable Props]].
 
 The GM's plain right-click still locks and unlocks a door as usual.
 
@@ -148,7 +156,7 @@ Once a door's creatures have gone, set it to Nothing and back, or to Every time,
 | **Casts no shadow** | Animater shadow | No shadow in sunlight. |
 | **Shadow top**, **Shadow bottom** | Animater shadow | The wall's height for shadows. Hidden when the Wall Height module is on. |
 | **Wildlife passes through** | Animater wildlife | Animals treat this wall as if it weren't there: a thicket a character can't get through, say. Creatures, sight and light aren't changed. |
-| **Breakable** | Breakable | Whether a door or window breaks. *Not yet released.* See [[Breakable Props]]. |
+| **Breakable** | Breakable | Whether a door or window breaks, or a plain wall can be breached. *Not yet released.* See [[Breakable Props]]. |
 
 ## Settings
 
@@ -211,9 +219,9 @@ Every client derives its edge from the synced flags, and the edge change itself 
 
 ### Breaking
 
-A breakable window is opt-in (`flags.animater.breakWall.window`, door type 0). Breaking writes `sight`, `light` and `sound` 0 on the wall document and keeps the old values in the note. *Because `applyWindowEdge` still runs on that wall's edge, a wall that is also an opening window keeps its window state's restrictions while shut. That comes from reading the code and wasn't tested.*
+A breakable window is `flags.animater.breakWall.window` (`"yes"`, `"no"`, or blank for Automatic: on when `flags.animater.window` is glass, leaded, mosaic, rose or frosted), door type 0. Breaking writes `sight`, `light` and `sound` 0 on the wall document and keeps the old values in the note. On a window kind that closes, it also sets `flags.animater.windowOpen` to true and keeps the old value in the note's `restore.windowOpen`, so the window's own state lets everything through too. Repair writes both back (`wall-break.mjs`).
 
-The door control's `_onRightDown` is wrapped for Shift+right-click (smash) and right-click or Alt+right-click (Force open). Window controls aren't door controls, so neither applies to them.
+The door control's `_onRightDown` is wrapped for Shift+right-click (smash) and right-click or Alt+right-click (Force open, and in PF2e Attack the door). Window controls aren't door controls, so neither applies to them.
 
 ### Wall shadows and windows
 

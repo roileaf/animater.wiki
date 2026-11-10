@@ -54,7 +54,8 @@ The buttons, in the order they appear:
 | **Decorations** (a tree) | Opens a brush for painting rocks, trees, bushes and more onto the map, into the region you start in or a new one. Click again to stop. See [Decorations](Decorations). *Not yet released (in the changelog's Unreleased section).* | Show the Decorations button |
 | **Cave-in** | Click where the ceiling comes down | Show the Cave-in button |
 | **Clear rubble** | Takes away every cave-in's rubble, after asking | Show the Clear rubble button |
-| **Repair broken props** (a hammer) | Puts every broken prop, door and window in this scene back, after asking. See [Breakable Props](Breakable-Props). *Not yet released (in the changelog's Unreleased section).* | Show the Repair broken props button |
+| **Repair broken props** (a hammer) | Puts every broken prop, door, window, breached wall and decoration in this scene back, after asking. See [Breakable Props](Breakable-Props). *Not yet released (in the changelog's Unreleased section).* | Show the Repair broken props button |
+| **Breach wall** (a brick wall) | Click on a wall marked **Breakable wall: Yes** to breach it there at once; it lights up under the pointer. Escape or a right-click cancels. See [Breakable Props](Breakable-Props#breakable-walls). *Not yet released (in the changelog's Unreleased section).* | Show the Breach wall button |
 | **Clear blood** | Wipes the blood off the floor, on every screen | Show the Clear blood button |
 | **Splat blood** | Blood on the ground around the selected tokens, kept with the scene | Show the Splat blood button |
 | **Bake blood** | Turns the blood on the floor into a tile | Show the Bake blood button |
@@ -70,7 +71,7 @@ The order is read from the code, not checked on screen.
 
 **Flames** is in the lighting controls instead, because it works on selected lights. See [[Fire and Lights]]. It's hidden with **Show the Flames button**.
 
-Hiding a button doesn't turn off its feature. **Clouds over the map** still works from the settings, a Region can still bring a ceiling down, a region's own Decorations section still has its **Brush**, and the scene configuration still has its own Repair button.
+Hiding a button doesn't turn off its feature. **Clouds over the map** still works from the settings, a Region can still bring a ceiling down, a region's own Decorations section still has its **Brush**, the scene configuration still has its own Repair button, and a region's Decorations section its own **Repair decorations**. A hidden **Breach wall** has no other button: walls still breach from kegs, spells and slams.
 
 ## Hover to explain
 
@@ -96,7 +97,8 @@ Right-clicking a token also gives a **Tokenshade** button on its HUD, for puttin
 | **Show the Cave-in button** | — | On | — | In the Animater controls. Hidden, a Region can still bring a ceiling down. |
 | **Show the Energy Blast button** | — | On | — | In the Animater controls. |
 | **Show the Clear rubble button** | — | On | — | In the Animater controls. |
-| **Show the Repair broken props button** | — | On | — | In the Animater controls, for the GM: unhides every broken prop in the scene and puts its walls, doors and windows back, as the scene configuration's Repair button does. *(GMs only.)* |
+| **Show the Repair broken props button** | — | On | — | In the Animater controls, for the GM: unhides every broken prop in the scene and puts its walls, doors, windows, breached walls and decorations back, as the scene configuration's Repair button does. *(GMs only.)* |
+| **Show the Breach wall button** | — | On | — | In the Animater controls, for the GM: click on a wall marked Breakable wall: Yes to breach it there at once. *(GMs only.)* |
 | **Show the Clear blood button** | — | On | — | In the Animater controls. Blood still fades by itself. |
 | **Show the Splat blood button** | — | On | — | In the Animater controls, for the GM: old blood on the ground around the selected tokens, kept with the scene until Clear blood. *(GMs only.)* |
 | **Show the Bake blood button** | — | On | — | In the Animater controls, for the GM: the blood on the floor becomes one tile the scene keeps, saved in the world's files. *(GMs only.)* |

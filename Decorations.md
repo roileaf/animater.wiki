@@ -25,6 +25,9 @@ Open the region's right-click panel (see [[Region Steps and Painted Floors]]). A
 | **Reshuffle** | Scatters them again in another layout. |
 | **Brush** | Opens the brush for this region only. See [Painting by hand](#painting-by-hand). |
 | **Clear by hand** | Removes what was painted by hand, and lets the scatter fill the rubbed-out places again. |
+| **Decorations can break** | Off by default, for each region. With the scene's **Breakable props** on, this region's breakable decorations break like props. The panel says so when the scene's switch is off. See [Breaking decorations](#breaking-decorations). |
+| **Material**, **Breaks as**, **Contents**, **Burst (squares)**, **Light prop**, **Tips over instead of breaking** | Show under **Decorations can break** while it's on, each on **Automatic (by kind)**. Burst shows only while Contents is Black powder. See [Their options](#their-options). |
+| **Repair decorations** | GM. After asking, puts back every broken decoration in this region and removes their rubble. |
 
 Below the buttons is a list of kinds with three columns: **Kind**, **Size** and **How many**. Tick a kind to use it. Its **Size** (0.3 to 3) and **How many** (0 to 3) both start at 1. An unticked kind keeps its two values for when you tick it again.
 
@@ -69,6 +72,7 @@ A bar along the bottom of the map holds the brush's choices. They are kept betwe
 - **Density:** how many decorations each dab lays, 0.2 to 2, usually 0.8.
 - **Decoration size:** how big they are against each kind's usual size, 0.3 to 3, usually 1.
 - **Rotation:** ⟲ and ⟳ turn the brush 15° at a time, and the angle shows in degrees. **Random** (the default) lets each decoration lie its own way again.
+- **Break options:** under the chips, for a kind that can break, the same options a prop tile has, only those that apply to it: **Material**, **Breaks as**, **Contents** (for the things that hold something), **Burst (squares)** (for Black powder), **Light prop** and **Tips over instead of breaking** (for braziers and street lamps). Each **Automatic** names the kind's own default, such as "Automatic (water)" for a barrel. Each decoration you paint keeps the choices it was painted with, and the bar remembers them for each kind. See [Their options](#their-options).
 
 The mouse wheel over a slider moves it one step.
 
@@ -259,6 +263,77 @@ In a region set to **Underground**, four kinds are drawn by Animater's cave effe
 
 See [[Caves and Underground]].
 
+## Breaking decorations
+
+A region's painted decorations can break, the same way prop tiles do (see [[Breakable Props]]).
+
+**Turning it on:**
+
+1. Scene configuration → Animater → **This place** → tick **Breakable props**.
+2. Right-click the region → **Decorations** → tick **Decorations can break**. It's off by default, for each region.
+
+They break from the same things as props: an area spell when its animation lands (with animations off, when its damage is rolled), a melee strike that misses beside its target (never on the attacker's side), a creature shoved, blasted or charging into one, and a powder keg's burst. An Energy blast only shoves creatures into them while **Force and sonic blasts really push** is on. A missed ranged Strike never breaks a decoration. On a scene with levels, only a decoration on the cause's level breaks.
+
+### Which kinds break
+
+| Kind | Made of | Breaks from, and how |
+|---|---|---|
+| Crates, Barrels | Wood | Bludgeoning, slashing, fire, electricity or force, or any creature shoved into it. Shatters into pieces where it stands. A crate spills loose goods, a barrel water. |
+| Coffins, Produce crates, Water troughs, Cages, Planters, Chests | Wood | As crates, breaking like boxes. Washtubs break round. Produce spills its goods, troughs and washtubs their water. |
+| Fences, Benches, Market stalls, Stake fences | Wood | As crates, collapsing into their boards. |
+| Tables | Wood | As crates, collapsing into their boards with the leg stubs left standing. |
+| Bookshelves, Beds, Desks, Kitchen counters | Wood | As crates, collapsing into their boards. A bed or desk keeps its leg stubs, and a bookshelf scatters its books. |
+| Rowboats | Wood | As crates, bursting into thrown planks. |
+| Crystals | Glass | Almost any damage, or any shove. Shatters. |
+| Urns, Potted plants | Clay | Almost any damage, or any shove. Urns spill their grain. |
+| Bushes, Ferns, Spiky plants, Reeds | Plant | Fire only: burns away. A creature shoved through a bush leaves it standing. |
+| Hay bales, Tents, Bedrolls, Straw beds, Rugs, Cattails | Plant | Fire only: burns away. |
+| Cobwebs | Plant (web) | Fire burns them, and a slashing hit cuts them apart. |
+| Sacks | Cloth | A slashing or piercing hit tears them open and spills their grain. Fire burns them. A club or a shove only thumps them. |
+| Stalagmites, Rock columns, Gravestones, Statues | Stone | Force, or a Large or bigger creature slammed into one, topples it along the hit. |
+| Sarcophagi, Altars | Stone | Too heavy to shove over: only force breaks one. |
+| Braziers | Metal | Any shove tips one over, spilling its coals. Bludgeoning, force or acid breaks it. |
+| Street lamps | Metal | Force, or a Large or bigger creature slammed into one, topples it. A club or a small shove does not. |
+| Mooring posts | As painted | Topple. A log post from anything that breaks wood, an iron bollard only from force or a Large or bigger creature. |
+| Thrones, Bathtubs | As painted | A wooden throne collapses and a wooden tub breaks like a barrel; a stone one needs force. A bathtub spills its water. |
+
+A toppled stalagmite, rock column, gravestone or statue leaves rubble. With the scene's **Rubble is difficult terrain** on, the fallen strip is difficult terrain, and the GM is whispered the names of any tokens under it. A broken or tipped brazier and a fallen street lamp put their light out until they're repaired.
+
+Every other kind never breaks: rocks, boulders, trees, stumps, logs, mushrooms, bones, bones in rubble, broken pillars, mine timbers, wells, paving, anvils, treasure, hearths, dock sections, broken furniture, lily pads, stepping stones, stream rocks, floating debris and the rest.
+
+**Underground**, cobwebs and crystals are drawn by the cave's own webs and crystals. A cobweb breaks only where the cave hangs a web (in a corner against walls, on floor the scene's placed lights reach). Crystals break only while the world's **Cave crystals** setting is on. Every screen agrees on this: a player's own Quality and their own cave and lamp switches never change what can break. A screen that doesn't draw a web or crystal shows no wreck for it either.
+
+### Their options
+
+Breakable decorations take every option a prop tile has: **Material**, **Breaks as** (Shatter, Collapse, Topple, Burn away), **Contents** (Nothing, Water, Wine, Oil, Grain, Loose goods, Books, Potions, Lamp oil, Black powder), **Burst (squares)** (for Black powder), **Light prop** and **Tips over instead of breaking**. They mean what they mean on a tile (see [[Breakable Props]]). You set them in two places:
+
+- **For the whole region:** right-click the region → **Decorations**. With **Decorations can break** on, the six options show under it, each on **Automatic (by kind)**. A choice here applies to every breakable decoration in the region whose own choice is Automatic: set Contents to **Wine** and the region's barrels spill wine, set Breaks as to **Burn away** and its crates burn from fire. Contents only reaches the things that hold something (barrels, crates, produce, sacks, urns, chests, troughs, washtubs, bathtubs, bookshelves, coffins, cages, planters, carts, sarcophagi, counters, desks, market stalls). Tips over only reaches braziers, street lamps and candles.
+- **For what you paint:** the **Decorations** brush bar shows the options for the kind picked (see [The brush bar](#the-brush-bar)). Each decoration keeps the choices it was painted with.
+
+**Which wins:** a painted decoration's own choice, then the region's, then the kind's default. Automatic never guesses from a name.
+
+| Kind | Default |
+|---|---|
+| Barrels, Water troughs, Washtubs, Bathtubs | Contents: Water |
+| Crates, Produce crates | Contents: Loose goods |
+| Urns, Sacks | Contents: Grain |
+| Bookshelves | Contents: Books |
+| Everything else | Contents: Nothing |
+| Street lamps, Braziers | Light prop: Yes |
+| Braziers | Tips over: Yes |
+
+The tile rules hold: Topple needs force or a heavy slam, Burn away needs fire, and a plant only burns. A decoration set to another material breaks by that material's rules, so a wooden street lamp breaks like wood. A decoration set as a light prop puts out its own light and the lights standing on it when it breaks. One set to No keeps its light.
+
+The contents behave exactly as on tiles: they spill, books and potions scatter, and lamp oil catches fire. **Black powder** explodes from fire, electricity or a blast, breaking everything in its burst and setting off the powder next to it, decoration or keg. An axe or a club spills it instead, and a later fire area over the spill sets it off once.
+
+Changing an option never moves a decoration and never brings a broken one back. The GM works every option out from the region's saved settings and painted decorations, never from a player's screen.
+
+### Wrecks and repair
+
+The wreck is cut from the decoration's own painting, and every screen sees the same one. After a reload it lies there settled and silent. Breaks are stored on the region.
+
+Turning **Decorations can break** off stops new breaks, but the ones already made stay. **Repair decorations** in the region's panel (GM) puts back every broken decoration in that region and removes their rubble. **Repair broken props**, in the scene configuration or the hammer in the Animater controls, puts back every region's decorations along with everything else. **Repair** lights the lights that went out again.
+
 ## When the region changes
 
 - **Moving a region** carries what was painted into it by hand, and the rubbed-out spots, along with it. This only happens when the region is moved without being resized or reshaped. Otherwise the hand-painted decorations stay where they were.
@@ -266,6 +341,8 @@ See [[Caves and Underground]].
 - **Unticking a kind** hides what was painted of it by hand. Ticking it again brings it back.
 - **Reshuffle** only changes the scatter. Hand-painted decorations stay put.
 - **Clear by hand** removes the hand-painted decorations.
+
+**Broken decorations.** A scattered decoration is known by where it stands. Editing the region so its decorations move (its shape, **How dense**, **Size**, a kind's size or how many, ticking kinds, **Reshuffle**, or rubbing out with the brush) brings them back whole, and a toppled one's rubble goes with it. Undoing that edit brings the other breaks back. Decorations painted by hand keep their breaks for as long as they stay, and dragging the region carries them and their breaks with it. A toppled one with rubble stands up again.
 
 ## Settings
 

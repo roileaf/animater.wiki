@@ -76,6 +76,10 @@ Out of doors, a torch or lantern is weighed against the daylight round it. At no
 
 Fire, lightning and other glowing effects light the scene around them while they play, blocked by walls like any light. Each player can turn that off on their own screen, or see it as a steady glow without flicker. See [[Spell and Action Animations]].
 
+## Broken lights
+
+*Not yet released (in the changelog's Unreleased section).* With the scene's **Breakable props** on, breaking a lantern, lamp, candle, torch, chandelier or brazier tile puts out the lights standing on it, and a painted brazier or street lamp decoration puts its light out when it breaks or is knocked over. A lantern's **Lamp oil** spills and burns for about a minute as a real light when the cause was fire or the lamp was lit, then leaves a scorch. A brazier tips over from any shove, scattering coals that glow for a few seconds. **Repair** lights them all again. See [[Breakable Props]] and [[Decorations]].
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
@@ -107,7 +111,7 @@ Fire, lightning and other glowing effects light the scene around them while they
 
 ## See also
 
-[[Sun Moon and Shadows]] · [[Caves and Underground]] · [[Scene and Region Options]] · [[Sounds and Voices]]
+[[Sun Moon and Shadows]] · [[Caves and Underground]] · [[Breakable Props]] · [[Scene and Region Options]] · [[Sounds and Voices]]
 
 ## Technical details
 

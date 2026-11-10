@@ -38,7 +38,7 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Decorations]]: painted trees, rocks, town and indoor pieces over a region, scattered or brushed on
 - [[Floor Regions]]: make floor and water regions from the map's picture
 - [[Windows and Doors]]: windows that open, shutters and things behind doors
-- [[Breakable Props]]: barrels, furniture, doors, windows and statues that break
+- [[Breakable Props]]: barrels, furniture, doors, windows, walls and statues that break, and painted decorations too
 - [[Fire and Lights]]: flames, smoke, sparks and held torches
 - [[Wildlife and Town Life]]: animals, birds, town and farm animals, orders and old tracks
 - [[Caves and Underground]]: drafts, rats, fungus, cave-ins and more

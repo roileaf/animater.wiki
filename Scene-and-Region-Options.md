@@ -13,11 +13,12 @@ The Animater tab has three parts: **This place**, the **Sun**, and **Creatures**
 | **Underground** | Tick | Off | A ceiling overhead everywhere. Cave or hall acoustics count too. Each level can say otherwise. See [[Caves and Underground]]. |
 | **Acoustics** | From the walls, Open air, Hall or temple, Cave or dungeon | From the walls | How Animater's sounds ring here. |
 | **Climate** | From the weather and floor, Cold, Warm | From the weather and floor | Whether creatures' breath shows. |
-| **Breakable props** | Tick | Off | *Not yet released (in the changelog's Unreleased section).* Prop tiles break and leave wreckage. See [Breakable Props](Breakable-Props). |
-| **Chance a miss breaks a prop (%)** | 0 to 100 | 25 | *Not yet released (in the changelog's Unreleased section).* For a plain miss beside a prop. |
-| **Doors and windows break** | Tick | **On** | *Not yet released (in the changelog's Unreleased section).* With Breakable props on, doors and marked windows can be smashed. See [Breakable Props](Breakable-Props). |
+| **Breakable props** | Tick | Off | *Not yet released (in the changelog's Unreleased section).* Prop tiles break and leave wreckage, and so can doors, windows, marked walls and decorations. See [Breakable Props](Breakable-Props). |
+| **Chance a miss breaks a prop (%)** | 0 to 100 | 25 | *Not yet released (in the changelog's Unreleased section).* For a plain miss beside a prop or window. A critical failure always breaks it. |
+| **Doors and windows break** | Tick | **On** | *Not yet released (in the changelog's Unreleased section).* With Breakable props on, doors and breakable windows can be smashed, and walls marked breakable can be breached. See [Breakable Props](Breakable-Props). |
 | **Rubble is difficult terrain** | Tick | Off | *Not yet released (in the changelog's Unreleased section).* A toppled statue's rubble costs double to cross. Each tile can override it. |
-| **Repair** | **Repair broken props** button | | *Not yet released (in the changelog's Unreleased section).* GM only. Asks first, then puts every broken prop, door and window back. |
+| **Repair** | **Repair broken props** button | | *Not yet released (in the changelog's Unreleased section).* GM only. Asks first, then puts every broken prop, door, window, breached wall, light and decoration back, and removes rubble. |
+| **Doors and windows** | **Make all doors and windows breakable**, **Make none breakable** buttons | | *Not yet released (in the changelog's Unreleased section).* GM only. Asks first, naming the counts, then sets every door to Automatic or Never and every window (Foundry's own and Animater's) to Yes or No. Plain walls and broken doors or windows are left alone. |
 | **Wind** | How hard: From the weather, Sheltered, Calm, Breeze, Windy, Gale. Where from: From the weather's direction, or a compass point | From the weather | Sheltered is half the weather's. North is up the map. |
 | **No weather on this scene** | Tick | Off | Whatever the calendar says, no weather here. |
 | **Storms leave the darkness alone** | Tick | Off | With real storm darkness on, storms here are only a look. |
@@ -85,7 +86,7 @@ The **Animater** tab in Foundry's region window only says so. For a GM, on the s
 | **Edit steps…** | The Steps section |
 | **Cave-in** | Gone from the region. **Cave-in** and **Clear rubble** are in the Animater controls. |
 
-New since 3.5.0, and only in the panel: **Roof** in the Air section and **Texture opacity** (both *not yet released*), the region's animals with their counts and size, and **Decorations**.
+New since 3.5.0, and only in the panel: **Roof** in the Air section and **Texture opacity** (both *not yet released*), the region's animals with their counts and size, and **Decorations**, with **Decorations can break**, its six break options and **Repair decorations**. See [[Decorations]].
 
 ## Wall configuration
 
@@ -95,15 +96,16 @@ New since 3.5.0, and only in the panel: **Roof** in the Air section and **Textur
 | Animater shadow | **Shadow top**, **Shadow bottom** | Numbers. Hidden with the Wall Height module. |
 | Animater wildlife | **Wildlife passes through** | Tick |
 | Animater door | **Bursting through** | What, when and how many. See [[Windows and Doors]]. |
-| Breakable | **Breakable door**, **Material**, **Can be forced open**, **Force open DC** | On a door. *Not yet released (in the changelog's Unreleased section).* See [Breakable Props](Breakable-Props). |
-| Breakable | **Window**, **Material** | On a wall that isn't a door. *Not yet released (in the changelog's Unreleased section).* Makes it glass that can break. See [Breakable Props](Breakable-Props). |
+| Breakable | **Breakable door**, **Material** (Wood, Reinforced wood, Metal, Stone), **Can be forced open**, **Force open DC**, and in PF2e **AC**, **Hardness**, **HP**, **Broken Threshold** | On a door. *Not yet released (in the changelog's Unreleased section).* See [Breakable Props](Breakable-Props). |
+| Breakable | **Window** (Automatic, Yes, No), **Material** (Glass, Won't break) | On a wall that isn't a door. *Not yet released (in the changelog's Unreleased section).* Whether it's a window that can break. Automatic: yes when its Animater window is glass, leaded, mosaic, rose or frosted. See [Breakable Props](Breakable-Props). |
+| Breakable | **Breakable wall** (No, Yes), **Material** (Wood, Brick, Stone, Metal) | On a plain wall that isn't a window. *Not yet released (in the changelog's Unreleased section).* Lets it be breached. See [Breakable Props](Breakable-Props#breakable-walls). |
 | Animater window | **Window** | Auto, then windows that open and close: Wooden window, Wooden shutters, Glass, Curtains, Mosaic or stained glass, Leaded diamonds, Rose window, Frosted glass or oiled paper. Then ones always open: Empty frame, Curtained, Wooden lattice, Iron bars, Arrow slit. See [Windows and Doors](Windows-and-Doors). |
 | Animater window | **Pattern size** | 0.5 to 2. How big the panes, diamonds, squares or bars are in its light. |
 | Animater window | **Can be climbed through when open** | Tick. Only for a window that opens and closes. |
 
 *New in 3.7.0:* Curtains, Mosaic or stained glass, Leaded diamonds, Rose window, Frosted glass or oiled paper, Wooden lattice, Iron bars, Arrow slit, **Pattern size** and **Can be climbed through when open**.
 
-The Breakable box shows its door fields while **Door Type** is Door or Secret, and its window fields otherwise.
+The Breakable box shows its door fields while **Door Type** is Door or Secret, and its window fields otherwise. The breakable wall fields show only on a plain wall that isn't a window of any kind.
 
 ![Wall configuration, Animater sections](images/wall-window-setting.png)
 
