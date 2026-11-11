@@ -16,6 +16,7 @@ Every Animater setting of a region lives in one place: the **region panel**.
 - **Its heading drags it** about the screen. It stays where you put it until it closes.
 - **It closes** with its × button, Esc, a click outside it, or when the map is panned.
 - **The cog** by the close button closes the panel and opens Foundry's own region window.
+- **The trash can** beside the cog closes the panel and deletes the region, after Foundry's own "Delete Region?" question. *Not yet released.*
 - **Every change saves at once,** and reaches every screen. There is no Save button.
 
 ### What the region is
