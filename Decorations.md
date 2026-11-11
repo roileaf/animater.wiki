@@ -2,7 +2,7 @@
 
 *Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
 
-Decorations are painted rocks, trees, bushes, puddles, furniture and the like, drawn over a region in an inked, painted style. Nothing is added to the scene as tiles or drawings. Each region keeps its decorations in its own flags, and every screen works out the same layout from them.
+Decorations are painted rocks, trees, bushes, puddles, furniture and the like, drawn over a region in an inked, painted style. They are procedurally generated: Animater's own code draws each one, leaf by leaf and stone by stone, from a seed as the scene loads. There are no image files behind them and no AI art. Nothing is added to the scene as tiles or drawings. Each region keeps its decorations in its own flags, and every screen works out the same layout from them.
 
 You can add them in two ways. Both are for the GM.
 
