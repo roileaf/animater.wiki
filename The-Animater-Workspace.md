@@ -51,7 +51,7 @@ The buttons, in the order they appear:
 |---|---|---|
 | **Select Tokens** | The usual token selection, so you can pick tokens without leaving the group | Can't be hidden |
 | **Open Animater** (the **A**) | Opens the workspace | Show Animater scene control button |
-| **Decorations** (a tree) | Opens a brush for painting rocks, trees, bushes and more onto the map, into the region you start in or a new one. Click again to stop. See [Decorations](Decorations). *Not yet released (in the changelog's Unreleased section).* | Show the Decorations button |
+| **Map painting** (a paintbrush) | Opens a brush with two tabs: **Floors** paints floor regions onto the map (see [Floor Regions](Floor-Regions)), **Decorations** paints rocks, trees, crates and more (see [Decorations](Decorations)). Click again to stop. *Not yet released (in the changelog's Unreleased section).* |
 | **Cave-in** | Click where the ceiling comes down | Show the Cave-in button |
 | **Clear rubble** | Takes away every cave-in's rubble, after asking | Show the Clear rubble button |
 | **Repair broken props** (a hammer) | Puts every broken prop, door, window, breached wall and decoration in this scene back, after asking. See [Breakable Props](Breakable-Props). *Not yet released (in the changelog's Unreleased section).* | Show the Repair broken props button |
@@ -93,7 +93,7 @@ Right-clicking a token also gives a **Tokenshade** button on its HUD, for puttin
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
 | **Show Animater scene control button** | — | On | — | Shows the Animater button in the Animater controls (for players, in the Token controls). Turn off to hide it; Alt+Shift+A still opens Animater. |
-| **Show the Decorations button** | — | On | — | In the Animater controls: a brush for painting rocks, trees, bushes and more onto the map. It is the only way to lay decorations. |
+| **Show the Map painting button** | — | On | — | In the Animater controls: a brush for painting floors (water, grass, stone…) and decorations (rocks, trees, crates…) onto the map. A region's Decorations section can still scatter decorations. |
 | **Show the Cave-in button** | — | On | — | In the Animater controls. Hidden, a Region can still bring a ceiling down. |
 | **Show the Energy Blast button** | — | On | — | In the Animater controls. |
 | **Show the Clear rubble button** | — | On | — | In the Animater controls. |

@@ -35,8 +35,8 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Sun Moon and Shadows]]: time of day, shadows, light through windows and trees
 - [[Water]]: still pools, rivers, rapids, waterfalls and the sea
 - [[Region Steps and Painted Floors]]: the region panel, painted floors, steps and cast shadows
-- [[Decorations]]: painted trees, rocks, town and indoor pieces, brushed onto the map
-- [[Floor Regions]]: make floor and water regions from the map's picture
+- [[Decorations]]: painted trees, rocks, town and indoor pieces, brushed on or scattered over a region
+- [[Floor Regions]]: make floor and water regions from the map's picture, or paint them with Map painting
 - [[Windows and Doors]]: windows that open, shutters and things behind doors
 - [[Breakable Props]]: barrels, furniture, doors, windows, walls and statues that break, and painted decorations too
 - [[Fire and Lights]]: flames, smoke, sparks and held torches

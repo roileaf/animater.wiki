@@ -10,6 +10,25 @@ It's experimental and off until you turn it on. Nothing is written to the scene 
 
 The regions it makes are ordinary Animater floor regions. What they do in play is covered in [[Water]] and [[Region Steps and Painted Floors]].
 
+## Painting floors by hand (Map painting)
+
+*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+
+For a quick floor or a touch-up, the **Map painting** button in Animater's controls (a paintbrush) has a **Floors** tab (press **1**). It needs no switch: it reads the level's map picture once and paints straight onto it. The level's floor regions show tinted in their floor's colour while the brush is out.
+
+- **Pick a floor** from the swatches (water, stone, pebbles, wood, dirt, grass, sand, snow, ice, mud, glass, metal, lava) and drag.
+- **Edges** decides where a dab stops:
+  - **Colour** (the default): only what matches the colour where your stroke began, reached from the middle of the ring, so water stops at the riverbank and grass leaves the rocks out.
+  - **Model**: only inside the outline the smart model sees under the pointer, the same model as Smart selection here (SAM 2.1). It traces by shape, so a stone bridge is not the pool under it and a shadowed bank is still grass. The first time it asks before downloading (about 456 MB, kept by the browser; one agreement covers both tools), then reads the map once (about 2 seconds with WebGPU, much longer without). It works in the background, so Foundry keeps running meanwhile; the outline just arrives a moment later. A stroke asks the model about the place it starts, and again wherever it wanders outside the outlines found so far. If the model can't load, or you decline, Edges goes back to Colour.
+  - **Off**: the whole ring.
+- **Hovering** shows exactly what the next dab would take, and the stroke shows as you paint: in the floor's colour, or in its own texture, as the scene will draw it, when the floor will be painted (Texture **Paint it**, or **As the scene says** on a scene that paints floors). With Model, it shows once the pointer rests a moment.
+- **A stroke grows the region of its floor it touches**, and folds in any others of that floor it bridges. On open ground it makes a new region, named after its floor and numbered on ("Grass 3"). Painting keeps off other floors' regions.
+- **Shift-drag rubs out** any floor. A region rubbed out entirely is removed.
+- **More ▾**: **How alike** (how close a colour must be to count, also Alt+wheel), **Texture** (as the scene says, paint it, or don't), **Soft edge** (how far a new region's painted texture fades out past its line, 0 to 3 squares, usually 1; 0 is a hard edge), **Over water** for a floor standing over water (a deck, a jetty, a bridge), and **Read the whole map…**, which opens the Floor regions window when it is turned on.
+- Every stroke is saved as it ends. **Ctrl+Z** and **Ctrl+Shift+Z** take it back and put it back, in one history with the Decorations tab's strokes. Ctrl+wheel or [ ] sets the brush size, Esc stops.
+
+Regions painted this way are ordinary floor regions: the Floor regions window lists them, and the region's right-click panel changes them. The level's map must sit where the scene puts it (not moved, scaled or rotated in its configuration).
+
 ## Turning it on
 
 1. As GM, open Animater settings → **Floor & world** and turn on **Experimental: floor regions from the map**. This is for the whole world.
@@ -77,7 +96,7 @@ The first time you switch to Smart, it asks before downloading about 456 MB. The
 
 Your yes is remembered in this browser, and a model already in the cache isn't asked about again.
 
-The map is read on your computer and isn't sent anywhere. Smart reads the map once when you switch to it, then answers each click in a moment. Without WebGPU it runs on the CPU, which is much slower, and it tells you so.
+The map is read on your computer and isn't sent anywhere. Smart reads the map once when you switch to it, then answers each click in a moment. Without WebGPU it runs on the CPU, which is much slower, and it tells you so. *Not yet released:* the model works in a background worker, so Foundry keeps drawing while it reads and answers; Map painting's Edges: Model shares the same worker and download.
 
 ## Things both tools do
 
@@ -242,7 +261,7 @@ On a tile, the solid parts of its image are proposed as areas. They start untick
 
 **Colour clicks** take the median hue and lower-quartile saturation near the click and grow four-connected. **Wide** widens the hue band.
 
-**Smart.** SAM 2.1 large (`onnx-community/sam2.1-hiera-large-ONNX`, fp16) through transformers.js 3.8.1. With WebGPU, the image encoder runs on the GPU and the prompt decoder on the CPU (WASM); without it, both run on the CPU. The map is encoded once per picture. A click asks the model at a few nearby points and keeps their consensus. A box is sent as box points. Each mark gives three masks, which are the 1–3 sizes. **Same colours** trims the mask to the colours around the seed. A right-click cut tries, in order: the model's part if it's under a quarter of the area, then the part in the clicked colours (up to nine tenths of the area), then a larger model part that clearly differs in colour.
+**Smart.** The model runs in a dedicated module worker (scripts/workers/smart-model-worker.mjs, one per page, shared with Map painting); the map is transferred to it as a copy and the masks come back transferred. SAM 2.1 large (`onnx-community/sam2.1-hiera-large-ONNX`, fp16) through transformers.js 3.8.1. With WebGPU, the image encoder runs on the GPU and the prompt decoder on the CPU (WASM); without it, both run on the CPU. The map is encoded once per picture. A click asks the model at a few nearby points and keeps their consensus. A box is sent as box points. Each mark gives three masks, which are the 1–3 sizes. **Same colours** trims the mask to the colours around the seed. A right-click cut tries, in order: the model's part if it's under a quarter of the area, then the part in the clicked colours (up to nine tenths of the area), then a larger model part that clearly differs in colour.
 
 **Consent and cache.** The yes is kept in `localStorage` under `animater.floorRegions` (`smartAgreed`, set to the model's repo name), together with the last floor, tool and the **Same colours** tick. The model counts as cached when transformers.js's `transformers-cache` holds an `.onnx` file from that repo.
 
