@@ -71,7 +71,7 @@ The order is read from the code, not checked on screen.
 
 **Flames** is in the lighting controls instead, because it works on selected lights. See [[Fire and Lights]]. It's hidden with **Show the Flames button**.
 
-Hiding a button doesn't turn off its feature. **Clouds over the map** still works from the settings, a Region can still bring a ceiling down, a region's own Decorations section still has its **Brush**, the scene configuration still has its own Repair button, and a region's Decorations section its own **Repair decorations**. A hidden **Breach wall** has no other button: walls still breach from kegs, spells and slams.
+Hiding a button doesn't turn off its feature. **Clouds over the map** still works from the settings, a Region can still bring a ceiling down, the scene configuration still has its own Repair button, and a region's Decorations section its own **Repair decorations**. A hidden **Breach wall** has no other button: walls still breach from kegs, spells and slams.
 
 ## Hover to explain
 
@@ -93,7 +93,7 @@ Right-clicking a token also gives a **Tokenshade** button on its HUD, for puttin
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
 | **Show Animater scene control button** | — | On | — | Shows the Animater button in the Animater controls (for players, in the Token controls). Turn off to hide it; Alt+Shift+A still opens Animater. |
-| **Show the Decorations button** | — | On | — | In the Animater controls: a brush for painting rocks, trees, bushes and more onto the map. Hidden, a region's Decorations section still has its own Brush. |
+| **Show the Decorations button** | — | On | — | In the Animater controls: a brush for painting rocks, trees, bushes and more onto the map. It is the only way to lay decorations. |
 | **Show the Cave-in button** | — | On | — | In the Animater controls. Hidden, a Region can still bring a ceiling down. |
 | **Show the Energy Blast button** | — | On | — | In the Animater controls. |
 | **Show the Clear rubble button** | — | On | — | In the Animater controls. |

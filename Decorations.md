@@ -4,73 +4,40 @@
 
 Decorations are painted rocks, trees, bushes, puddles, furniture and the like, drawn over a region in an inked, painted style. They are procedurally generated: Animater's own code draws each one, leaf by leaf and stone by stone, from a seed as the scene loads. There are no image files behind them and no AI art. Nothing is added to the scene as tiles or drawings. Each region keeps its decorations in its own flags, and every screen works out the same layout from them.
 
-You can add them in two ways. Both are for the GM.
+You lay them with the **Decorations** brush (GM). It is the only way to add them: the region panel has no scatter of its own.
 
-- **Scatter** them over a region from the region's **Decorations** section.
-- **Paint** them by hand with the **Decorations** brush.
+## The region's Decorations section
 
-You can use both on the same region. The scatter keeps clear of what you painted by hand.
-
-## Scattering over a region
-
-Open the region's right-click panel (see [[Region Steps and Painted Floors]]). A region of the **Ground** or **Cave** kind has a **Decorations** section. Any region that already has decorations shows it too. Its heading sums it up, for example "Outdoors, 13 kinds, 40 by hand".
+Open the region's right-click panel (see [[Region Steps and Painted Floors]]). A region that holds decorations has a **Decorations** section. Its heading says how many were painted, for example "40 painted". A region with none doesn't show the section, and **More sections** doesn't offer it: paint into the map and the brush makes it.
 
 | Control | What it does |
 |---|---|
-| **Decorations** | Turns them on. The first time, it ticks the usual kinds for the place (below), each at its usual size and amount. |
-| **Where** | **Outdoors** or **Underground**. This decides which kinds the list offers. Switching ticks the other place's usual kinds as well. |
-| **How dense** | How many decorations the region holds, all kinds together. 0 to 2, usually 0.6. |
-| **Size** | Every decoration larger or smaller. 0.3 to 3, usually 1. |
-| **Trunks block movement, sight and light** | Puts a small ring of walls round each tree trunk and stump. Off by default. See below. |
-| **Reshuffle** | Scatters them again in another layout. |
-| **Brush** | Opens the brush for this region only. See [Painting by hand](#painting-by-hand). |
-| **Clear by hand** | Removes what was painted by hand, and lets the scatter fill the rubbed-out places again. |
+| **Height** | How tall every decoration here stands against its size, 30% to 300%, usually 100%. It multiplies each one's own **Decoration height** from the brush. Taller ones throw longer shadows. It never moves them or changes their breaks. |
 | **Decorations can break** | Off by default, for each region. With the scene's **Breakable props** on, this region's breakable decorations break like props. The panel says so when the scene's switch is off. See [Breaking decorations](#breaking-decorations). |
 | **Material**, **Breaks as**, **Contents**, **Burst (squares)**, **Light prop**, **Tips over instead of breaking** | Show under **Decorations can break** while it's on, each on **Automatic (by kind)**. Burst shows only while Contents is Black powder. See [Their options](#their-options). |
 | **Repair decorations** | GM. After asking, puts back every broken decoration in this region and removes their rubble. |
 
-Below the buttons is a list of kinds with three columns: **Kind**, **Size** and **How many**. Tick a kind to use it. Its **Size** (0.3 to 3) and **How many** (0 to 3) both start at 1. An unticked kind keeps its two values for when you tick it again.
+**Same on every screen.** Every screen draws the same decorations from the region's saved strokes. Nothing is random per player.
 
-The usual kinds when you turn decorations on:
+**Limit.** A region holds at most 600 decorations.
 
-- **Outdoors:** Rocks, Boulders, Bushes, Oaks, Birches, Stumps, Fallen logs, Mushrooms, Ferns, Spiky plants, Grass tufts, Wildflowers, Leaf litter.
-- **Underground:** Rocks, Boulders, Pebbles, Stalagmites, Rubble, Cave pools, Glowing mushrooms, Lichen, Fissures, Bones.
-
-Some things go together when scattered, if the second kind is also ticked:
-
-- Reeds and moss gather at the edge of puddles.
-- Trees (not palms) drop leaf litter and roots round them.
-- Spiky plants and ferns grow by boulders.
-
-Large kinds are placed first, and smaller ones fill in round them. Standing things keep a little apart. Flat things such as moss and rugs can lie under anything.
-
-**Same on every screen.** The layout comes from the region and a number that **Reshuffle** changes. It is never random per player.
-
-**Limit.** A region holds at most 600 decorations, scatter and hand-painted together. Hand-painted ones come first, and the scatter fills what is left.
-
-### Trunks block movement, sight and light
-
-This puts a ring of 8 real walls round each tree's trunk and each stump. The crown is never walled. The ring is as wide as the drawn trunk, with a radius of at least a tenth of a square. The walls block movement, sight and light, but not sound.
-
-The walls change as the trees do: after a reshuffle, a brush stroke, rubbing out, or turning the option off. They are removed with their region. The GM who changed the region builds them, and the lead GM checks them when a scene opens. Each wall is marked as belonging to its region, so no other wall is touched. They are real walls, so a dense forest adds a lot of them.
+**Older regions.** Animater 4.0.0's panel could scatter a set of decorations over a region, and earlier test builds could wall tree trunks. A region made that way keeps its scatter and its trunk walls; the brush can paint into it and rub its scatter out.
 
 ## Painting by hand
 
-There are two ways to open the brush:
-
-- **The Decorations button** in Animater's controls (a tree icon). Click it again to put the brush away. **Show the Decorations button** hides it on your screen. A region's own **Brush** still works when it's hidden.
-- **Brush** in a region's Decorations section. This paints only into that region, using only its ticked kinds (or all its place's kinds if none are ticked).
+Open the brush with the **Decorations** button in Animater's controls (a tree icon). Click it again to put the brush away. **Show the Decorations button** hides it on your screen.
 
 ### The brush bar
 
 A bar along the bottom of the map holds the brush's choices. They are kept between uses until the page reloads.
 
-- **Tabs:** **Outdoors**, **Town**, **Indoors**, **Water** and **Underground**. Each offers its own kinds (see [the kinds](#the-kinds)). A region's own brush has no tabs.
+- **Tabs:** **Outdoors**, **Town**, **Indoors**, **Water** and **Underground**. Each offers its own kinds (see [the kinds](#the-kinds)).
 - **Kind chips:** the brush paints **one kind at a time**. Picking a chip puts out the one that was lit.
 - **Search kinds…:** typing hides the chips that don't match. It looks at the name and also at what sort of thing a kind is, so "tree" finds every tree, and "water", "glow", "cave" or "underground" find theirs. Enter picks the first chip left. Esc clears the search.
 - **Brush:** the brush's width, 0.5 to 6 squares, usually 1.5.
 - **Density:** how many decorations each dab lays, 0.2 to 2, usually 0.8.
-- **Decoration size:** how big they are against each kind's usual size, 0.3 to 3, usually 1.
+- **Decoration size:** how big they are against each kind's usual size, 0.3 to 3, usually 1. A bigger decoration also stands taller, so its shadows reach further.
+- **Decoration height:** how tall they stand against their size, 0.3 to 3, usually 1, for squat crates or tall pillars. Each decoration keeps the height it was painted with, and its shadows reach as far as it stands tall.
 - **Rotation:** ⟲ and ⟳ turn the brush 15° at a time, and the angle shows in degrees. **Random** (the default) lets each decoration lie its own way again.
 - **Break options:** under the chips, for a kind that can break, the same options a prop tile has, only those that apply to it: **Material**, **Breaks as**, **Contents** (for the things that hold something), **Burst (squares)** (for Black powder), **Light prop** and **Tips over instead of breaking** (for braziers and street lamps). Each **Automatic** names the kind's own default, such as "Automatic (water)" for a barrel. Each decoration you paint keeps the choices it was painted with, and the bar remembers them for each kind. See [Their options](#their-options).
 
@@ -86,15 +53,14 @@ Each dab lays a few decorations within the ring, kept off standing things alread
 
 Where a stroke paints:
 
-1. With a region's own **Brush**: into that region.
-2. Otherwise, into the region the stroke starts in, if that region has decorations on.
-3. Otherwise, on open ground, a new region is drawn round the stroke as you paint. It is named "Decorations", has no scatter, and has the kind you painted ticked. The **Underground** tab makes it an underground region. The other tabs make it outdoors.
+1. Into the region the stroke starts in, if that region has decorations.
+2. Otherwise, on open ground, a new region is drawn round the stroke as you paint, named "Decorations". The **Underground** tab makes it an underground region. The other tabs make it outdoors.
 
 Painting into a region stops at its edge. What a stroke paints shows at once and is saved when you let go.
 
 ### Rubbing out, undo and redo
 
-**Shift-drag** rubs out. The ring turns red. It removes hand-painted decorations inside the ring. In a region it also marks the spot, so the scatter leaves it bare until **Clear by hand**.
+**Shift-drag** rubs out. The ring turns red. It removes hand-painted decorations inside the ring. In an older region with a scatter, it also leaves the scatter bare there.
 
 **Ctrl+Z** takes back the last stroke. **Ctrl+Shift+Z** or **Ctrl+Y** puts it back. Taking back a stroke that made a new region deletes that region, and putting it back makes it again. The brush remembers the last 30 strokes on your screen in this scene, and forgets them when the scene changes. While the brush is out, Foundry's own undo waits.
 
@@ -118,7 +84,7 @@ A right-click that moves more than a few pixels counts as a pan and doesn't stop
 
 ## The kinds
 
-These are the names as they appear on the chips and in the region's list. A region set to **Outdoors** lists the outdoor kinds and those found both above and below ground. One set to **Underground** lists the underground kinds and the shared ones.
+These are the names as they appear on the brush bar's chips. Each tab offers its own kinds.
 
 Notes in the tables:
 
@@ -336,17 +302,13 @@ Turning **Decorations can break** off stops new breaks, but the ones already mad
 
 ## When the region changes
 
-- **Moving a region** carries what was painted into it by hand, and the rubbed-out spots, along with it. This only happens when the region is moved without being resized or reshaped. Otherwise the hand-painted decorations stay where they were.
-- **Size** and each kind's **Size** scale the hand-painted decorations too, not only the scatter.
-- **Unticking a kind** hides what was painted of it by hand. Ticking it again brings it back.
-- **Reshuffle** only changes the scatter. Hand-painted decorations stay put.
-- **Clear by hand** removes the hand-painted decorations.
+- **Moving a region** carries what was painted into it, and the rubbed-out spots, along with it. This only happens when the region is moved without being resized or reshaped. Otherwise the painted decorations stay where they were.
 
-**Broken decorations.** A scattered decoration is known by where it stands. Editing the region so its decorations move (its shape, **How dense**, **Size**, a kind's size or how many, ticking kinds, **Reshuffle**, or rubbing out with the brush) brings them back whole, and a toppled one's rubble goes with it. Undoing that edit brings the other breaks back. Decorations painted by hand keep their breaks for as long as they stay, and dragging the region carries them and their breaks with it. A toppled one with rubble stands up again.
+**Broken decorations.** Painted decorations keep their breaks for as long as they stay, and dragging the region carries them and their breaks with it. A toppled one with rubble stands up again. In an older region with a scatter, reshaping the region or rubbing out with the brush brings its scattered decorations back whole, with their rubble gone.
 
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Show the Decorations button** | — | On | — | In the Animater controls: a brush for painting rocks, trees, bushes and more onto the map. Hidden, a region's Decorations section still has its own Brush. |
+| **Show the Decorations button** | — | On | — | In the Animater controls: a brush for painting rocks, trees, bushes and more onto the map. It is the only way to lay decorations. |
 | **Light through trees** | On | On | — | Overhead tree tiles cast their shade on the ground away from the sun, broken by sun flecks that drift and wink as the leaves move: short at noon, long and golden at dawn and dusk, silver under a bright moon, faint under clouds. A tile counts as a tree when its file name says so (tree, oak, pine, canopy, foliage…); Tile configuration → Animater → Sunlight decides for one tile. Drawn at Balanced quality or better. |

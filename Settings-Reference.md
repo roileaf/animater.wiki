@@ -326,7 +326,7 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 | **Show Animater scene control button** | — | On | — | Shows the Animater button in the Animater controls (for players, in the Token controls). Turn off to hide it; Alt+Shift+A still opens Animater. |
 | **Show the Cave-in button** | — | On | — | In the Animater controls. Hidden, a Region can still bring a ceiling down. |
 | **Show the Energy Blast button** | — | On | — | In the Animater controls. |
-| **Show the Decorations button** | — | On | — | In the Animater controls: a brush for painting rocks, trees, bushes and more onto the map. Hidden, a region's Decorations section still has its own Brush. |
+| **Show the Decorations button** | — | On | — | In the Animater controls: a brush for painting rocks, trees, bushes and more onto the map. It is the only way to lay decorations. |
 | **Show the Clear rubble button** | — | On | — | In the Animater controls. |
 | **Show the Repair broken props button** | — | On | — | In the Animater controls, for the GM: unhides every broken prop in the scene and puts its walls, doors, windows, breached walls and decorations back, as the scene configuration's Repair button does. *(GMs only.)* |
 | **Show the Breach wall button** | — | On | — | In the Animater controls, for the GM: click on a wall marked Breakable wall: Yes to breach it there at once. *(GMs only.)* |
