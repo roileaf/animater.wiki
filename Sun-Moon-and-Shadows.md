@@ -10,7 +10,7 @@ Animater works out where the sun and moon are and casts shadows from them. Almos
 | Mode | What it does |
 |---|---|
 | **World default** | Scenes only: uses the world's sun. |
-| **Time of day** | Follows the clock: long shadows at dawn and dusk, short at noon, none at night. Drag the dial to set where east lies on this map. The sun rises there, crosses the south at noon and sets in the west. Scrub the day ruler to preview an hour, which doesn't change the game's clock. |
+| **Time of day** | Follows the clock: long shadows at dawn and dusk, short at noon, none at night. Drag the dial to set where east lies on this map. The sun crosses the south at noon. *Not yet released:* it follows the season as in the sky (see [Darkness follows the sun](#darkness-follows-the-sun) for how the day's length sets it): a summer sun rises in the north-east, stands high at noon (about 67° on a 15½-hour day) and sets in the north-west; a winter one rises in the south-east and stays low (about 20° on an 8½-hour day). Before, it always rose due east and climbed to 60°. Scrub the day ruler to preview an hour, which doesn't change the game's clock. |
 | **Fixed** | Stays where you put it. Drag the sun round the dial for its direction, and toward the middle for a higher sun. By night, the moon shines from the same spot if a calendar gives its phase. The world's default is Fixed. |
 | **No sun** | Only lights cast shadows here. For caves, dungeons and some overcast scenes. |
 
@@ -40,7 +40,21 @@ The **Sun and time of day** window chooses the clock: **Automatic** (Calendaria,
 
 *New in 3.7.1, changed in 3.7.2.* Off by default. It sits under **Sunrise and sunset colour** in the settings.
 
-With it on, the active scene's real **Darkness Level** follows how far the sun is below the horizon, as twilight does. The dark begins while the sun is still a few degrees up, is about half by half an hour after sunset, and is full about an hour and a half after sunset. It stays full until dawn's first light, then lifts the same way. Foundry's lighting and vision, and the game's light rules, follow it.
+With it on, the active scene's real **Darkness Level** follows how far the sun is below the horizon, as twilight does. Foundry's lighting and vision, and the game's light rules, follow it.
+
+*Not yet released (in the changelog's Unreleased section):* the sun sinks as it really does. A calendar gives only the day's length (its sunrise and sunset, which it counts, as real calendars do, from the sun's top edge with refraction, its centre 0.833° under). The world is taken as mid-latitude, 45°, and the season read from the day's length, so a long summer day has a long, lingering dusk and a winter one a shorter. A day longer than 45° ever gets (over about 15½ hours) is read as further north at midsummer: its night may never get fully dark.
+
+The darkness follows the light outdoors under a clear sky, on the eye's (logarithmic) scale: about 2000 lux a few degrees up is full day, about 400 at sunset is a tenth dark, about 3 lux at the end of civil twilight (6° under) is nearly half, about 0.03 at the end of nautical twilight (12°) is three quarters, and starlight at the end of astronomical twilight (18°) is full dark.
+
+| A 15½-hour midsummer day (sunset 19:43) | Sun | Darkness |
+|---|---|---|
+| Sunset | −0.8° | 0.16 |
+| 20:20, civil twilight ends | −6° | 0.45 |
+| 21:15, nautical twilight ends | −12° | 0.79 |
+| 22:15, astronomical twilight ends | −18° | 1 |
+| Midnight | −22.6° | 1 |
+
+That is close to a real midsummer evening at 45°N (Montreal: civil twilight 39 minutes, nautical ending 87 and astronomical 153 minutes after sunset). Dawn lifts it the same way.
 
 - **Only a full moon lightens the night.** With **Moonlight** on, a full moon (within about a day of it) high in a clear sky keeps the night from going fully dark, lightening it by a fifth at most. Any other night goes fully dark. *Changed in 3.7.2:* before, any moon lightened it by how much of it was lit.
 - **Calendaria:** its darkness by the time of day only reached full dark around the middle of the night. It's turned off while this is on.
@@ -56,7 +70,7 @@ With it on, the active scene's real **Darkness Level** follows how far the sun i
 
 ### Sunrise and sunset colour
 
-**Sunrise and sunset colour** turns everything outdoors golden, then deep orange at the horizon, with a rose afterglow. The scene's lighting and darkness aren't changed. Roofs and tokens take the colour, and a room seen under a faded roof keeps its own.
+**Sunrise and sunset colour** turns everything outdoors golden, then deep orange at the horizon. *Not yet released:* once the sun is down the colour carries on from the sunset's red at full strength, then cools as the sun sinks: crimson, the pink afterglow, then the blue hour, gone by 8° under (and the other way before sunrise), with no jump at the moment it sets. The scene's lighting and darkness aren't changed. Roofs and tokens take the colour, and a room seen under a faded roof keeps its own.
 
 It only shows where the sun follows the time of day. A scene can choose its own (as the module's setting, off, subtle or strong) in Scene configuration.
 
@@ -183,7 +197,7 @@ Tile configuration → Animater decides for one tile.
 
 ### The sun and moon
 
-`sun.mjs` is pure maths and draws nothing. It outputs `{ angle, height, strength, moon? }`. Noon height is `NOON = 60` degrees, and strength is `height / 8`, clamped. The moon uses `MOON_NOON = 45` and `MOON_SHADOW = 0.35`, and needs at least 0.1 of it lit. `sunReach` is `up / tan(height)`, with height clamped to 3 to 89 degrees.
+`sun.mjs` is pure maths and draws nothing. It outputs `{ angle, height, strength, moon? }`. *Not yet released:* the sun's height and bearing come from spherical astronomy (`solarGeometry`, `sunElevation`): the calendar's sunrise and sunset (taken as the sun's centre 0.833° under, as calendars count them) give the day's length; latitude 45° unless the day is longer or shorter than 45° ever gets, then declination ±23.44° and the latitude solved instead. Strength is `height / 8`, clamped. (Before: a fixed `NOON = 60`.) The moon uses `MOON_NOON = 45` and `MOON_SHADOW = 0.35`, and needs at least 0.1 of it lit. `sunReach` is `up / tan(height)`, with height clamped to 3 to 89 degrees.
 
 The result is cached per client and refreshed on hooks, not per frame. Saved data is the scene's `flags.animater.sun` and two hidden world settings. The scene flag `noShadows` (3.7.0) keeps the sun's light but drops the shadows it throws.
 
