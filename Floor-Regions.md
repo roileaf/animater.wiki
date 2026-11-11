@@ -23,7 +23,7 @@ For a quick floor or a touch-up, the **Map painting** button in Animater's contr
   - **Off**: the whole ring.
 - **Hovering** shows exactly what the next dab would take, and the stroke shows as you paint: in the floor's colour, or in its own texture, as the scene will draw it, when the floor will be painted (Texture **Paint it**, or **As the scene says** on a scene that paints floors). With Model, it shows once the pointer rests a moment.
 - **A stroke grows the region of its floor it touches**, and folds in any others of that floor it bridges. On open ground it makes a new region, named after its floor and numbered on ("Grass 3"). Painting keeps off other floors' regions.
-- **Shift-drag rubs out** any floor. A region rubbed out entirely is removed.
+- **Shift-drag rubs out** the floor picked on the bar, and only that floor: other floors under the stroke stay. A region rubbed out entirely is removed. *Not yet released: before, it rubbed out any floor.*
 - **More ▾**: **How alike** (how close a colour must be to count, also Alt+wheel), **Texture** (as the scene says, paint it, or don't), **Soft edge** (how far a new region's painted texture fades out past its line, 0 to 3 squares, usually 1; 0 is a hard edge), **Over water** for a floor standing over water (a deck, a jetty, a bridge), and **Read the whole map…**, which opens the Floor regions window when it is turned on.
 - Every stroke is saved as it ends. **Ctrl+Z** and **Ctrl+Shift+Z** take it back and put it back, in one history with the Decorations tab's strokes. Ctrl+wheel or [ ] sets the brush size, Esc stops.
 
