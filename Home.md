@@ -4,7 +4,7 @@ Animater brings a Foundry VTT game to life. It plays automatic animations and so
 
 It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has catalogs for **Pathfinder 2e, Starfinder 2e, D&D 5e, Daggerheart and Draw Steel**. PF2e has had the most live table testing.
 
-> **About this wiki.** It covers Animater **3.8.12**, plus features marked as not yet released, which are in the changelog's Unreleased section. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
+> **About this wiki.** It covers Animater **4.4.3**, plus features marked as not yet released, which are in the changelog's Unreleased section. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
 >
 > **About the pictures.** They are real captures from a PF2e test scene, limited to what could be reached without changing the world. So they mostly show windows, forms and workspace pages, plus a few on-screen examples. Many features aren't pictured in action, and some pages have no picture yet.
 
@@ -26,6 +26,7 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Recipe Studio and Finishers]]: build your own animations and finishing moves
 - [[Looks and Tokenshade]]: conditions, auras and effects on the token's artwork
 - [[Combat Drama]]: damage lens, camera shake, kill-cam, flash screens
+- [[Moments]]: the same effects called by hand, from a GM dashboard
 
 ## The world
 

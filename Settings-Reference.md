@@ -55,6 +55,18 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 | **Damage-typed knockouts** | On | — | — | A creature dropping to 0 HP goes down in the look of the damage that dropped it: burned to ash, frozen and shattered, fried by lightning. Off: a plain collapse. |
 
 
+## Moments and arrivals
+
+*New in 4.4.3.*
+
+| Setting | Everyone (GM) | My screen | Choices or range | What it does |
+|---|---|---|---|---|
+| **Show the Moments button** | On | — | — | The Moments button in the Animater controls, which opens the GM's dashboard of effects called by hand. GM only either way. See [[Moments]]. |
+| **Arriving on a scene** | Off | — | Off / Settle / Sweep / Dawn / Tremor / Storm / Wide | What the party sees in the first seconds on a map they have just been pulled to, for scenes that have not chosen for themselves. Each scene can say for itself on its own Animater tab. |
+| **Scene arrivals on my screen** | — | On | — | Turn off to be taken straight to every map, however the scene is set. A click or a key ends one early in any case. |
+| **Wet ground dries in (game hours)** | 3 | — | 0.5 to 48 | How long a soaking takes to dry on a sunny, warm day. See [[Snow and Wet Ground]]. |
+| **Snow clears in (game hours)** | 34 | — | 2 to 240 | How long a full cover takes to go in a thaw at three degrees with no sun. |
+
 ## Motion
 
 ![Animater settings, Motion tab](images/settings-motion.png)

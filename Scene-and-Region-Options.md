@@ -25,6 +25,9 @@ The Animater tab has three parts: **This place**, the **Sun**, and **Creatures**
 | **Rain and snow fall down the map** | As the module's setting, Yes here, No here, Seen from straight above | As the module's setting | Which way they fall. |
 | **Sunrise and sunset colour** | As the module's setting, Off here, Subtle here, Strong here | As the module's setting | This scene's say over the setting. |
 | **Floor** | From the scene (auto), or a floor | From the scene (auto) | What tokens walk on. See [[Movement Effects]]. |
+| **Arriving on this scene** | From the module, Off, Settle, Sweep, Dawn, Tremor, Storm, Wide | From the module | *New in 4.4.3.* What the party sees in the first seconds when you pull them here. **Settle**: a breath of dark, then the map eases into place. **Sweep**: in close and off to one side, drifting out. **Dawn**: barely moves, and the light comes up instead. **Tremor**: the ground is still shaking as they get there. **Storm**: a flash of lightning shows them where they are. **Wide**: starts back from the map and pushes in on it. A beat that suits a reveal is tiresome on a corridor the party crosses four times a session, so most maps are best left alone. A click or a key ends one early. |
+| **Name the place** | Name it as they arrive, Say nothing | Name it as they arrive | *New in 4.4.3.* The scene's name as the map arrives, with the hour from the calendar and the weather Animater is drawing under it. |
+| **Say instead** | Any line | Empty | *New in 4.4.3.* Your own line under the name, on this map only. Left empty, the hour and the weather are used. |
 
 ![Scene configuration, part of the This place section](images/scene-weather-options.png)
 

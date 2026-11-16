@@ -6,7 +6,9 @@ All of this follows the **game clock**, so nothing changes while the clock stand
 
 ## Lying snow
 
-Falling snow whitens the open ground within minutes of game time, first in patches, and melts within minutes once it's above freezing.
+Falling snow whitens the open ground within minutes of game time, first in patches.
+
+*Changed in 4.4.3:* it then goes at a thaw's pace, which is days rather than hours. Snowmelt has a standard measure — the degree-day factor, millimetres of water melted per degree above freezing per day, which runs about 3.5 in the open — and against that a thaw at three degrees takes the better part of two days, while a warm day with sun clears a cover in several hours. Below freezing it does not go at all. **Snow clears in (game hours)** sets the pace. (With the GM's own time for water set, snow still comes and goes in minutes: that setting wins.)
 
 - Each scene gets its own drifts and small mounds, with torn edges where the snow thins out.
 - Slopes are lit from where the sun or moon is now, every rise throws a shadow, and snow sparkles on the slopes facing the light.
@@ -29,7 +31,9 @@ Falling snow whitens the open ground within minutes of game time, first in patch
 
 Rain darkens the open ground and gathers real puddles, spreading and joining as it gets wetter. They hold a pale sheen of the sky and mirror nearby lamps and torches in their colour, only where the light reaches past the walls. An opening in a roof always gathers a pool.
 
-The ground dries over a few hours of game time, faster in sun and heat.
+The ground dries at the pace the sky allows. *Changed in 4.4.3:* sunlight does nearly all of the work, so a soaking goes in about three hours on a sunny, warm day, while the same ground under cloud at ten degrees holds its water for most of a day. Nothing dries at all while rain or snow is still falling — the air above the ground is saturated — or within a couple of degrees of freezing, where what is there turns to ice instead.
+
+These are the real figures rather than invented ones: pan evaporation runs about six times higher in July than in January, and the energy says a millimetre of water over a square metre needs about 2.45 MJ, which is roughly an hour of full sun. **Wet ground dries in (game hours)** sets the pace against that, and everything else keeps its proportion to it.
 
 **Puddle size** and **Splash size** in the [[Weather Panel]] set how big this map's puddles and the splashes where drops land are, down to none. *New in 3.7.0.* Smaller puddles stay apart, for a town map where a big one could run across painted roofs.
 
@@ -67,6 +71,8 @@ The season comes from **Calendaria** or **Simple Calendar Reborn**. Without one,
 |---|---|---|---|---|
 | **Snow cover** | On | On | — | Falling snow whitens the open ground within minutes of game time, first in patches, and melts within minutes once it is above freezing. Kept per scene. Drawn at Balanced quality or better. |
 | **Snow on roofs and trees** | On | On | — | Snow lying on the ground lies on the roofs and in the trees too (the roof and tree tiles): a roof under a blanket, a tree's leaves caught white on top, less in a wind. It melts with the ground's. A roof fading for a creature inside takes its snow with it. Drawn at Balanced quality or better. |
+| **Wet ground dries in (game hours)** | 3 | — | 0.5 to 48 | *New in 4.4.3.* How long a soaking takes to dry on a sunny, warm day. Everything else keeps its proportion: no sun and ten degrees holds its water for most of a day, and under rain or near freezing it does not dry at all. Three hours is roughly life. |
+| **Snow clears in (game hours)** | 34 | — | 2 to 240 | *New in 4.4.3.* How long a full cover takes to go in a thaw at three degrees with no sun. Warmth and sun quicken it; below freezing it does not go. Thirty-four hours is roughly life. |
 | **Wet ground after rain** | On | On | — | Rain darkens the open ground and leaves puddles that catch the sky; it dries over a few hours of game time, faster in sun and heat. Kept on each screen per scene. Drawn at Balanced quality or better. |
 | **Ground gets wet in (game minutes)** | 5 | — | 1 to 60 | How long the hardest rain takes to soak the ground, by the game clock. Lighter rain takes longer: ordinary rain about half as long again, a drizzle about four times as long. |
 | **Rain on water** | On | On | — | While it rains (Calendaria's weather or the scene's), rings spread where the drops land on water and on the puddles of wet ground, more the harder it rains. Drawn at Balanced quality or better. |

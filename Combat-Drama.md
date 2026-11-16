@@ -219,3 +219,7 @@ Entirely DOM and CSS, driven by the Web Animations API, with no PIXI. Animations
 ### Dispel shatter
 
 One `PIXI.Graphics` per shatter, cleared and redrawn every frame, on `sortLayer` 800. `SHATTER_MS = 700`, `MAX_SHARDS = 40`, at most 12 at once. It's seeded from the effect id, so shard geometry is the same everywhere.
+
+## Calling these by hand
+
+Everything on this page happens because Animater read the game. For the moments it cannot read — the floor shuddering because something moved in the dark — see [[Moments]], the GM's dashboard of the same effects called by hand.
