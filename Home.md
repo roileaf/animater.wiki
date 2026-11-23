@@ -4,9 +4,9 @@ Animater brings a Foundry VTT game to life. It plays automatic animations and so
 
 It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has catalogs for **Pathfinder 2e, Starfinder 2e, D&D 5e, Daggerheart and Draw Steel**. PF2e has had the most live table testing.
 
-> **About this wiki.** It covers Animater **4.4.3**, plus features marked as not yet released, which are in the changelog's Unreleased section. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
+> **About this wiki.** It covers Animater **4.9.0**. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
 >
-> **About the pictures.** They are real captures from a PF2e test scene, limited to what could be reached without changing the world. So they mostly show windows, forms and workspace pages, plus a few on-screen examples. Many features aren't pictured in action, and some pages have no picture yet.
+> **About the pictures.** They are real captures from a PF2e test world, limited to what could be reached without changing it. So they mostly show windows, bars, forms and workspace pages, plus a few on-screen examples. Each caption says when a picture is older than the version it sits beside. Many features aren't pictured in action, and some pages have no picture yet.
 
 ## Start here
 
@@ -27,6 +27,7 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Looks and Tokenshade]]: conditions, auras and effects on the token's artwork
 - [[Combat Drama]]: damage lens, camera shake, kill-cam, flash screens
 - [[Moments]]: the same effects called by hand, from a GM dashboard
+- [[Handouts and Arrivals]]: pages handed to the table, and scenes that arrive rather than appear
 
 ## The world
 
@@ -35,18 +36,22 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Snow and Wet Ground]]: lying snow, puddles, ice and the seasons
 - [[Sun Moon and Shadows]]: time of day, shadows, light through windows and trees
 - [[Water]]: still pools, rivers, rapids, waterfalls and the sea
+- [[Map Painting]]: paint floors, decorations, raised ground and paths onto the map, lift things out of it, and use your own art
+- [[Buildings]]: draw walls, doors, windows and roofs that are real walls, or build a whole map
 - [[Region Steps and Painted Floors]]: the region panel, painted floors, steps and cast shadows
 - [[Decorations]]: painted trees, rocks, town and indoor pieces, brushed on or scattered over a region
 - [[Floor Regions]]: make floor and water regions from the map's picture, or paint them with Map painting
 - [[Windows and Doors]]: windows that open, shutters and things behind doors
 - [[Breakable Props]]: barrels, furniture, doors, windows, walls and statues that break, and painted decorations too
 - [[Fire and Lights]]: flames, smoke, sparks and held torches
+- [[Fire and Smoke]]: fire that spreads from thing to thing and through grass, and smoke that fills rooms
 - [[Wildlife and Town Life]]: animals, birds, town and farm animals, orders and old tracks
 - [[Caves and Underground]]: drafts, rats, fungus, cave-ins and more
 
 ## Creatures and sound
 
-- [[Movement Effects]]: dust, prints, wakes, burrowing and idle breathing
+- [[Movement Effects]]: dust, prints, wakes, burrowing, climbing and idle breathing
+- [[Carriers]]: wagons, carts, boats, sleds and mounts that tokens ride
 - [[Blood and Aftermath]]: blood on the floor, stuck arrows, flies and crows
 - [[Sounds and Voices]]: hit sounds, footsteps, acoustics and creature voices
 

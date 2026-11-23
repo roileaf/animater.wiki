@@ -40,11 +40,13 @@ Animater does a lot, and not every table wants all of it. Open **Animater settin
 - The GM chooses for the whole table.
 - Each player chooses for their own screen, from what the GM left on.
 
+*New in 4.6.0.* A new world opens the window on four starts: **Animations**, **Combat drama**, **Map making** and **Everything**. Each ticks a set of features, and you can press more than one; pressing a pressed start takes its set back out. A start saves nothing by itself: the list below shows what you'd get, and **Save** saves it. On Save, the buttons left in the Animater controls are the ones your starts bring. Each is still its own switch per screen, under Animater settings → Interface & performance.
+
 The window also opens by itself once after an update that brings a new feature. *From 3.4.0,* that's only for the GM. **Ask players to choose their immersion**, in the same tab and off by default, brings it back for players, and skips features whose player settings are all hard-locked with BBMM. A soft lock still asks.
 
 ![Choose your immersion window with a ticked list of features](images/immersion-window.png)
 
-*The window as a GM sees it. The list scrolls: there are more features below these.*
+*The window as a GM sees it, with the four starts at the top. The list scrolls on below these. Taken on Animater 4.9.0.*
 
 ## 5. Make the scene yours
 
@@ -57,7 +59,11 @@ Some features are per scene or per region, and several are **off until you turn 
 | Old tracks | Scene configuration → Animater → Old tracks | Off |
 | Painted floors | Scene configuration → Animater → Region floor textures | Off |
 | Sea, waterfall, river, floors | Right-click the region for its panel. See [Region Steps and Painted Floors](Region-Steps-and-Painted-Floors) | Not set |
-| Decorations | A region's panel, or the **Decorations** button. See [Decorations](Decorations) | None |
+| Map painting: floors, decorations, raised ground, paths, buildings | The **Map painting** button. It needs the world's **Map making tools** switch. See [Map Painting](Map-Painting) | Not used |
+| A whole map from an empty scene | **Build a map**, beside Map painting. See [Buildings](Buildings) | Not used |
+| Decorations scattered over a region | The region's panel. See [Decorations](Decorations) | None |
+| Fire spreading and room smoke | Scene configuration → Animater → **This place**. See [Fire and Smoke](Fire-and-Smoke) | Off |
+| Handouts and scene arrivals | Animater settings. See [Handouts and Arrivals](Handouts-and-Arrivals) | Off |
 | Breakable props | Scene configuration → Animater. See [Breakable Props](Breakable-Props) | Off |
 | Windows | Wall configuration → Animater window | Auto |
 

@@ -8,9 +8,30 @@ Look & light · Motion · Floor & world · Sound · Combat drama · Automation &
 
 Changes apply as soon as you make them. There is no Save button in this window.
 
-Configure Settings itself keeps **Animation quality (this device)** and the buttons that open Animater's windows. A few settings that have no row in the Animater settings window are still listed there too, such as **Blood on portraits**.
+Configure Settings itself keeps **Animation quality (this device)** and the buttons that open Animater's windows.
+
+**Every setting in one window.** *New in 4.6.0.* Twenty-three settings that used to be listed only in Configure Settings now have a row in the Animater settings window, beside the feature they belong to: among them the interface bleed family, handout and scene arrivals, how long wet ground and snow last, **Blood on portraits**, **Window icons** and the carrier's volume. *Read from the 4.9.0 code:* five are still listed only in Configure Settings, because the window has no row for them: **Show the Breach wall button**, **Show the Animals button**, **Show the Weather button**, **Painted walls** (with its **on my screen** twin) and **Carrier sounds** (with its twin).
 
 **Searching.** *New in 3.3.0.* Clicking a tab during a search keeps your words and shows that tab's matches. Typing again looks through every tab.
+
+## Floor & world's headings
+
+*New in 4.6.0.* **Floor & world** is the longest tab, so its rows sit under eight headings. Each heading stays at the top of the panel while its rows scroll under it:
+
+| Heading | What's in it |
+|---|---|
+| **Ground & movement** | Choose your immersion, ground marks, movement effects (with footprints, burrowing, swimming and the floor's blood under it), region steps, floor regions |
+| **Shadows & sunlight** | Token, wall, light and cloud shadows, window and canopy light, glints, the sun's colour and time of day |
+| **Weather & seasons** | Lightning, leaves, mist, wet ground, snow, ice, trees in the wind, the season, the weather on the map and its sounds |
+| **Water & shore** | Coasts, waterfalls, reflections, moving water, rocking ships, river sounds |
+| **Caves** | Everything an underground scene adds |
+| **Indoors & air** | Sparks, dust, drips, drafts, smoke, fire sounds |
+| **Life around the map** | Rats and bats, wildlife, fireflies, the dawn chorus, flies and crows, town life, the tavern murmur |
+| **Impacts & breakage** | Energy blasts, doors bursting, projectiles and walls, dispel shatter, shots that stick |
+
+Nothing left the tab, and search works as before. A heading only shows when at least one of its rows does, so a search, a game system or a player's shorter list never leaves an empty heading behind.
+
+**Floor regions in one row.** *Changed in 4.6.3.* The experimental Floor regions button has two switches, and they now sit together in one row under **Ground & movement**: the world's **Experimental: floor regions from the map**, and each screen's **Show the Floor regions button** under it. The row is shown to GMs only. **Map making tools** no longer hides this button; see [[The Animater Workspace]].
 
 ## Everyone and My screen
 

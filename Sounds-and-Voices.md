@@ -76,12 +76,23 @@ Once it keeps any, only those play.
 | **Waterfalls** | Heard while **River sounds** are on. |
 | **The sea** | A region marked as the sea. *New in 3.5.0:* a calm-sea loop in light wind, fading to surf between 0.1 and 0.4 on the wind's scale of 0 to 1. |
 | **Tavern murmur** | The region's right-click panel → Air → **Tavern murmur**, on any floor. Loud inside, faint through its walls, spilling out of an open door. |
-| **Fires** | *New in 3.8.9.* **Fire sounds**: each fire light crackles by its kind, a cooking pot bubbles. The four nearest each play their own loop. See [[Fire and Lights]]. |
+| **Fires** | *New in 3.8.9.* **Fire sounds**: each fire light crackles by its kind, a cooking pot bubbles. The four nearest each play their own loop, and *since 4.0.0* a long-burning fire crossfades into its next recording instead of looping one. Torches and lanterns that creatures hold crackle too, unless you turn off **Held torches crackle** (*new in 4.0.0*) on your screen. See [[Fire and Lights]]. |
 | **Rain, wind, hail, thunder** | **Weather sounds**. Muffled under a roof. Calendaria's own weather sound stands down on this screen for the weathers sounded here, and its fantasy weathers keep theirs. |
 | **Animals** | **Wildlife sounds**. *New in 3.3.1:* wolves howl and growl. *New in 3.8.0:* deer, squirrels, snakes, herons and crabs have calls of their own. See [[Wildlife and Town Life]]. |
 | **Rats and bats** | **Rat and bat sounds**. See [[Caves and Underground]]. |
 
 A region's right-click panel can turn off its **Water sound**, **Dripping sound** or **Animal sounds**. See [[Region Steps and Painted Floors]].
+
+## Sounds of things happening
+
+| Feature | What you hear |
+|---|---|
+| **Carriers** | *New in 4.4.0.* A wagon or cart is heard as its iron rims on whatever it crosses, with the axle creaking when a wheel drops, the load shifting, the harness and chains jingling with the pace and the brake when it stops short; a covered wagon's canvas pulls on its ropes. A wagon also has its team's hooves. A ridden mount is heard at the pace it is going: walk, trot or gallop, working up to a gallop over a few squares. A boat has the wash along its hull, oars and creaking timbers, and water slapping it while it is moored. Loudest beside it, fading within a few squares. All CC0 recordings. **Carrier sounds** turns them on, and **Carrier volume** sets how loud for you. See [[Carriers]]. |
+| **Thin ice** | *New in 4.4.0.* Ice giving way, then a body going into the water just after it, heard up to about 18 squares away and muffled by walls. Seven recordings (three of ice, four of water), and every screen hears the same pair for the same hole. Several squares going at once make one break, not a pile of them. A hole melted by fire is silent, and so is ice already broken when you arrive. Cracking has no sound. See [[Water]]. |
+| **Handouts** | *New in 4.5.0.* A handout shown to players makes a sound as it arrives, by how it arrives: a letter unfolding, a scroll running open, a map pulled apart, a page held up, one blown in, a pin tapped in, a lamp set down. A page laid on the table has none. A pinned page is heard as the pins go in, not as it crosses the screen, and the same handout always picks the same take. See [[Handouts and Arrivals]]. |
+| **Moments** | *New in 4.4.4.* A GM's moment can be heard as well as seen. By default a shockwave and falling dust sound like stone giving way, a pulse like thunder close by and a rumble like thunder far off; the rest are silent. The Moments dashboard's **Heard** row picks another of these, any file of your own, or silence. A moment at a place is heard from there, one on tokens from them, and one over the whole screen from the middle of each person's view. It is louder the stronger it is, and a random take is used where there are several. See [[Moments]]. |
+
+**All Animater sounds** silences all of these too. *Read from the code, not tested live.*
 
 ### Volume on your own screen
 
@@ -90,6 +101,12 @@ Each player sets these for their own screen, on the Floor & world tab of the Ani
 - **River volume** and **Waterfall volume** for running water.
 - **Fire volume**, from silent to twice as loud. *New in 3.8.9.*
 - **Weather volume**, from 0 (silent) to 100% (as recorded), for rain, wind, hail and thunder. *New in 3.8.0.* Moving it changes loops already playing.
+- **Held torches crackle**, under Fire sounds, quiets the torches and lanterns creatures hold. *New in 4.0.0.*
+- **Carrier volume**, from silent to twice as loud, on the Interface & performance tab beside **Carriers**. *New in 4.4.0.*
+
+## Where the sounds come from
+
+Every recording Animater ships is credited, with its source and licence, in the licence files kept with the sounds. The fire, carrier, handout and thin ice recordings are all CC0. *Changed in 4.4.1:* twenty footstep sounds (dirt, sand, water, mud and ice) from sixteen Freesound recordings had no credit line; all sixteen were checked as CC0 and credited.
 
 ### Loops that hold steady
 
@@ -99,7 +116,6 @@ Each player sets these for their own screen, on the Floor & world tab of the Ani
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **All Animater sounds** | On | On | — | Every sound Animater makes: animations, footsteps, voices, weather, water, animals and the rest, for the whole table. Off: Animater is silent and everything else still plays. Your other sound settings stay as they are for when you turn it back on. |
 | **All Animater sounds** | On | On | — | Every sound Animater makes: animations, footsteps, voices, weather, water, animals and the rest, for the whole table. Off: Animater is silent and everything else still plays. Your other sound settings stay as they are for when you turn it back on. |
 | **Room acoustics from walls** | On | On | — | In scenes without an Acoustics choice, Animater's sounds echo to fit the space around them, worked out from the walls: dry outdoors, tight in small rooms, ringing in halls. |
 | **Muffle sounds behind walls** | — | On | — | Animater's sounds from beyond a wall sound muffled, as Foundry's own sounds do. |
@@ -115,6 +131,9 @@ Each player sets these for their own screen, on the Floor & world tab of the Ani
 | **Waterfall volume** | — | 1 | 0 to 2 | How loud waterfalls are for you: 0 silent, 1 as recorded, 2 twice as loud. Heard while River sounds are on; with Waterfalls off, a fall sounds as a river and River volume applies. |
 | **Fire sounds** | On | On | — | Fire lights crackle close by, each by its Fire kind (Light configuration → Animater → Fire): a torch, a quieter lantern, a brazier, a campfire, a cooking pot bubbling over its fire. Torches and lanterns creatures hold crackle too. Loudest beside it, fading within a few squares, quieter through a wall. A light's Sound: Off quiets its own. |
 | **Fire volume** | — | 1 | 0 to 2 | How loud fires are for you: 0 silent, 1 as recorded, 2 twice as loud. |
+| **Held torches crackle** | — | On | — | Torches and lanterns creatures hold crackle for you. Off keeps them quiet while fires on the map still crackle. |
+| **Carrier sounds** | On | On | — | A wagon or a cart you can hear as it rolls: its iron rims on whatever it is crossing, the axle creaking when a wheel drops, the load shifting behind it, the harness and trace chains jingling with the pace, the brake when it stops short, and a covered wagon's canvas pulling on its ropes. Loudest beside it, fading within a few squares. Only for a token set as a carrier (Token configuration → Animater: carrier). Drawn at Balanced quality or better. |
+| **Carrier volume** | — | 1 | 0 to 2 | How loud wagons and carts are for you: 0 silent, 1 as recorded, 2 twice as loud. |
 | **Weather sounds** | On | On | — | Rain, wind and hail you can hear, growing and fading with the weather and the scene's wind and muffled under a roof, and thunder after each lightning flash. Calendaria's own weather sound stands down on this screen for the weathers sounded here; its fantasy weathers keep theirs. |
 | **Weather volume** | — | 100 | 0 to 100 | How loud rain, wind, hail and thunder are for you, in percent: 0 silent, 100 as recorded. Only on your screen; everyone sets their own. |
 | **Thunder from the side it struck** | — | On | — | Thunder plays to the left or right of your selected token, or of the middle of your view with none selected, as it struck. Off: in both ears alike. Either way, how far off it struck says how loud it is. |
@@ -125,4 +144,4 @@ Each player sets these for their own screen, on the Floor & world tab of the Ani
 
 ## See also
 
-[[Movement Effects]] · [[Combat Drama]] · [[Integrations]]
+[[Movement Effects]] · [[Combat Drama]] · [[Integrations]] · [[Fire and Lights]] · [[Carriers]] · [[Handouts and Arrivals]] · [[Moments]]

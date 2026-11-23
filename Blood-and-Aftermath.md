@@ -1,6 +1,8 @@
 # Blood and aftermath
 
-A fight leaves its mark on the floor. Turn most of this off for a gentler game. **Choose your immersion** has a single "Blood and impact" switch for it.
+A fight leaves its mark on the floor. Turn most of this off for a gentler game. **Choose your immersion** has a single "Blood and impact" switch for it, and its **Combat drama** start (*new in 4.6.0*) ticks it along with what a fight leaves behind.
+
+The floor's blood settings sit under **Movement effects** in the settings window (Floor & world → Ground & movement). **Blood on portraits** and **Blood colours** are on the Combat drama tab.
 
 ## Blood on the floor
 
@@ -11,11 +13,11 @@ A hit throws blood on the floor, away from the attacker and shaped by the wound,
 | You want | Use |
 |---|---|
 | Blood to stay on the scene | **Blood stays until cleared** |
-| To wipe it now | The **Clear blood** button |
-| Old blood as set dressing | The **Splat blood** button: blood on the ground around the selected tokens, kept with the scene |
-| To make it permanent | The **Bake blood** button: turns the blood into a tile the scene keeps, saved in the world's files |
+| To wipe it now | **Clear blood** |
+| Blood as set dressing | **Splat blood**: blood on the ground around the selected tokens, kept with the scene |
+| To make it permanent | **Bake into the scene**: turns the blood into a tile the scene keeps, saved in the world's files |
 
-All three buttons are in the Animater controls. Splat and Bake are GM only.
+*Changed in 4.6.0:* all three are now under one **Blood** button (a drop) in the Animater controls, which opens a short list with a line on what each does. Each still has its own **Show the … button** setting, which now decides whether it's offered in that list; the Blood button goes when all three are off. The Animater controls are GM only. See [[The Animater Workspace]].
 
 **Blood stays on its level.** *New in 3.5.1.* On a scene with levels, blood shows only on the level where it fell, and **Bake blood** leaves other levels' blood alone. Blood saved in a scene before 3.5.1 has no level, so it still shows on every level until it's cleared.
 
@@ -40,7 +42,8 @@ All three buttons are in the Animater controls. Splat and Bake are GM only.
 
 **Blood on portraits** (GM, off by default) puts blood on a hurt creature's picture: on its character sheet, on PF2e HUD's portrait of the selected creature, and in the Image Hover module's picture when that module is on. None shows at three quarters of its HP or more, and it builds to full once the creature is down, in its own blood colour. A creature set to bleed nothing shows none. It's drawn over the picture on each screen, so only those who can see the sheet or picture see it, and nothing is saved.
 
-This setting isn't in the Animater settings window: find it in **Configure Settings → Animater**.
+*Changed in 4.6.0:* the setting now has a row in the Animater settings window, on the **Combat drama** tab. Before, it was only in Configure Settings.
+
 ## Blood colours
 
 **Combat drama → Blood colours** (GM) sets what each creature type bleeds on the lens, on the ground and in the damage showcase: its colour, or no blood at all.
@@ -63,7 +66,7 @@ Fire, frost, acid and other elemental hits leave a fading mark on the floor. A n
 
 **Spells change the floor** makes marks change what creatures walk on: frost is ice underfoot, acid a sludge, fire melts snow and burns grass bare.
 
-To wipe them, use the **Clear ground marks** button in the Animater controls (GM). You can also bind **Clear ground marks** under Configure Controls, where it has no key by default, or use this in a macro:
+To wipe them, use **Tidy up → Clear ground marks** in the Animater controls (GM). *Changed in 4.6.0:* it used to be a button of its own. You can also bind **Clear ground marks** under Configure Controls, where it has no key by default, or use this in a macro:
 
 ```js
 game.modules.get("animater").api.clearGroundMarks()
@@ -101,7 +104,7 @@ Neither is saved.
 | **Spells change the floor** | On | — | — | Marks spells leave on the ground change what creatures walk on: frost is ice underfoot, acid a sludge, fire melts snow to water and burns grass bare, a blast leaves cracked stone. Footsteps and footprints follow. Needs Ground marks on. |
 | **Shots stick where they land** | On | On | — | Arrows and bolts that hit a wall stay stuck in it, and those that miss stay in the floor, until the scene changes. Never saved. Drawn at Balanced quality or better. |
 | **Bodies draw flies and crows** | — | On | — | After a while a body on the map draws flies, and out of doors by day crows come down to it (a vulture for a big one). They scatter when anyone comes near. Not for bloodless creatures. Never saved. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
-| **Blood on portraits** | Off | — | — | A hurt creature's picture shows blood, more the more it is hurt and in its own blood colour: on its character sheet, and in the Image Hover module's picture when that is on. Only those who could see the sheet or picture see it, and nothing is saved. |
+| **Blood on portraits** | Off | — | — | A hurt creature's picture shows blood, more the more it is hurt and in its own blood colour: on its character sheet, and in the Image Hover module's picture when that is on. Only those who could see the sheet or picture see it, and nothing is saved. *(On the Combat drama tab since 4.6.0.)* |
 
 ## See also
 
@@ -149,7 +152,11 @@ One sprite per mark from shared canvas art, on `sortLayer` 648, Normal blend. Ma
 
 ### Blood on portraits (3.7.0)
 
-`scripts/ui/portrait-blood.mjs`. A DOM overlay on the sheet's picture (a list of selectors, PF2e HUD's portrait included) and on Image Hover's element on `hoverToken`. `portraitBloodLevel` is 0 at 75% HP or more, rising to 1 when down, in eighths. Colour from the token's blood setting, and none for a token set to bleed nothing. World setting `bloodOnPortraits`, left in Configure Settings because the Animater window has no row for it. Nothing is saved.
+`scripts/ui/portrait-blood.mjs`. A DOM overlay on the sheet's picture (a list of selectors, PF2e HUD's portrait included) and on Image Hover's element on `hoverToken`. `portraitBloodLevel` is 0 at 75% HP or more, rising to 1 when down, in eighths. Colour from the token's blood setting, and none for a token set to bleed nothing. World setting `bloodOnPortraits`, a row on the window's Combat drama tab since 4.6.0. Nothing is saved.
+
+### The Blood button (4.6.0)
+
+`PALETTES.blood` in `main.mjs`: one scene-control tool, `animaterBlood`, visible while any of `toolSplatBlood`, `toolClearBlood` or `toolBakeBlood` is on, opening a `DialogV2` with a button for each one that's on. They call `splatBloodHere`, `clearBloodEverywhere` and `bakeBloodHere`, as the old buttons did. *The list's line for Splat blood says "fresh blood"; the setting's text still says "old blood". It's the same action.*
 
 ### Blood art
 

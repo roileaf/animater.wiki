@@ -17,8 +17,8 @@ These need only an underground scene:
 | Feature | What it does |
 |---|---|
 | **Drafts** | The air flows through every open door toward the way out. Opening a door sends a gust that settles into a steady draft. A sealed room's air stands still. |
-| **Smoke in the air** | The fires' smoke gathers in their rooms, never through a wall or a shut door, and streams out of open doors along the draft. |
-| **Rats and bats** | Rats scurry along the walls, keeping out of the light. A few bats flit overhead. |
+| **Smoke in the air** | The fires' smoke gathers in their rooms, never through a wall or a shut door, and streams out of open doors along the draft. A haze only: it changes nothing in play. |
+| **Rats and bats** | Rats scurry along the walls, keeping out of the light. A few bats flit overhead. A few walls have rat holes (see below). |
 | **Moths and crawlers** | Moths loop round fires. Beetles and a centipede run along the foot of the walls. |
 | **Eyes in the dark** | A pair of eyes glints back from the dark, and is gone when a light or creature comes near. Scene configuration sets how often: Now and then (default), Often or Never. |
 | **Soot over torches** | The wall behind each fire light against a wall is blackened. |
@@ -26,6 +26,23 @@ These need only an underground scene:
 | **Dust from the ceiling** | A heavy creature's step shakes grit down around it. Also in rooms under a roof. |
 
 Moths can also come to one light on any map. See [[Fire and Lights]].
+
+### Real smoke in place of the haze
+
+*New in 4.4.0.* A scene can fill its rooms with smoke that counts: Scene configuration → Animater → **Fires fill rooms with smoke**, which needs **Breakable props** and **Fire spreads** on too. On an underground scene where all three are on, that smoke replaces the **Smoke in the air** haze: you get one smoke, the simulated one, round by round from what is burning and from fire lights ticked **Fills the room with smoke**. Where any of the three is off, the haze rolls as it always has. Smoke is a room's: a fire out of doors fills nothing.
+
+A cave counts as rooms too. A very large open cave, over about 1200 squares, airs out as if it were a room of that size, so an enormous cavern clears a little faster than it strictly should (the changelog's figure). See **Fire and Smoke**.
+
+### Rat holes
+
+*New in 4.6.2.* A rat turns at every wall, so without help the rats in a room stay in it. Now a few of a scene's walls are gnawed through, with a dark arch painted at the foot of the wall:
+
+- **Where:** walls at least a square and a half long, with the dark on at least one side, spaced well apart. A scene has at most three to eight, more on a map with more wall to run along, and none where rats are kept out.
+- **What a rat does:** one that has been in the same room about twelve seconds runs to the nearest hole it can reach without crossing a wall, slips in, and a few seconds later comes up, nose first, out of one of the holes furthest away, on its darker side.
+- **Always the same holes:** they're worked out from the walls themselves, so a map has the same holes each time it opens, and nothing is saved to the scene.
+- **Orders win:** a rat given an order by the GM forgets its errand. *New in 4.4.0:* rats and bats take the same orders as other animals (right-click one: **Go here**, **Follow token**, **Circle token**, **Let it go**), and underground the Animals panel's **Place by hand** offers **Rat** and **Bat**. See [[Wildlife and Town Life]].
+
+*Read from the code, not tested live.*
 
 ## Features you place with a region
 
@@ -84,7 +101,7 @@ A [region step](Region-Steps-and-Painted-Floors) can also switch most of these o
 
 ## Cave-ins and blasts (GM)
 
-**Cave-in** is a button in the Animater controls. Click where the ceiling comes down, and scroll to size it. The view shakes, rocks fall, dust rolls out, and the rubble stays. **Clear rubble**, the button beside it, takes it away, after asking you. Since 3.8.0 these are only in the controls: Region configuration no longer has them.
+**Cave-in** is a button in the Animater controls. Click where the ceiling comes down, and scroll to size it. The view shakes, rocks fall, dust rolls out, and the rubble stays. **Clear rubble** takes it away, with any burrow holes, after asking you. *Changed in 4.6.0:* it's in the **Tidy up** list (the broom button in the Animater controls), beside **Clear ground marks** and **Repair broken props**. Since 3.8.0 these are only in the controls: Region configuration no longer has them.
 
 **Energy blast** is also in the Animater controls. Pick a kind (fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind), scroll to size it and click. You get a flash, a shockwave, the energy and a mark left behind.
 
@@ -102,7 +119,7 @@ Bats or rats can burst through a door as it opens. See [[Windows and Doors]].
 |---|---|---|---|---|
 | **Drafts** | On | On | — | In an underground scene (or one with a region marked as open to the outside), the air flows through every open door toward the way out: dust streams with it, sparks are carried along, smoke drains out. Opening a door sends a gust that settles into a steady draft; a sealed room's air stands still. Drawn at Balanced quality or better. |
 | **Smoke in the air** | On | On | — | In an underground scene, the fires' smoke gathers in their rooms in slow rolling layers, lit by the fires, never through a wall or a shut door, and streams out through the open doors along the draft toward the way out. Drawn at Balanced quality or better. |
-| **Rats and bats** | On | On | — | In an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics), rats scurry along the walls, keeping out of the light and scattering from anyone who comes close, and a few bats flit high overhead. Drawn at Balanced quality or better. |
+| **Rats and bats** | On | On | — | In an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics), rats scurry along the walls, keeping out of the light and scattering from anyone who comes close, and a few bats flit high overhead. A few walls are gnawed through: a rat that has been in one room a while slips into a hole and comes up out of another, somewhere else on the map. Drawn at Balanced quality or better. |
 | **Rat and bat sounds** | On | On | — | The rats' claws and squeaks, sharper when one bolts, and the bats' wings and chirps, quietly and a few at a time, only near enough to be heard, ringing in the room and muffled by walls. With Rats and bats on. |
 | **Moths and crawlers** | On | On | — | In an underground scene, moths loop round the fires, their shadows flicking over the floor, and beetles and a centipede run along the foot of the walls, freezing and darting off, keeping out of the light. On any other map, moths come to a light set to them (Light configuration → Animater → Moths: On). Drawn at Balanced quality or better. |
 | **Eyes in the dark** | On | On | — | In an underground scene, now and then a pair of eyes glints back from the dark at the edge of the view, blinks, and is gone when a light or a creature comes near. Drawn at Balanced quality or better. |
@@ -124,13 +141,15 @@ Bats or rats can burst through a door as it opens. See [[Windows and Doors]].
 
 How many rats, bats, moths and crawlers a scene has is set in the Animals panel. A region can ask for its own rats and bats in its panel's **Animals** section. See [[Wildlife and Town Life]].
 
+**Smoke in the air** stands down on a scene where **Fires fill rooms with smoke** is really running (with Breakable props and Fire spreads on), and comes back when it isn't. See [Real smoke in place of the haze](#real-smoke-in-place-of-the-haze).
+
 ## See also
 
-[[Fire and Lights]] · [[Sounds and Voices]] · [[Region Steps and Painted Floors]] · [[Scene and Region Options]]
+[[Fire and Lights]] · **Fire and Smoke** · [[Wildlife and Town Life]] · [[Sounds and Voices]] · [[Region Steps and Painted Floors]] · [[Scene and Region Options]]
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added and the 3.7.0 to 3.8.0 changes checked against the code after 3.8.12, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, the 3.7.0 to 3.8.0 changes checked against the code after 3.8.12, and rat holes and the smoke handover read from the 4.9.0 code, and not run or measured.*
 
 **Source:** `scripts/core/underground.mjs` (whether a scene or level is underground), `scripts/engines/motion/` `cavern.mjs`, `indoor-air.mjs`, `underground-life.mjs`, `vermin.mjs`, `ceiling-dust.mjs`, `energy-blast.mjs` and `webs.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -189,6 +208,10 @@ Mostly sprites, one layer of each: floor 649, above 765, plus the glow layer.
 Rats are a sprite, a `PIXI.Graphics` tail redrawn per frame and a shadow sprite, and bats a sprite and shadow. Pictures are painted once: rat 96×48 in 4 frames, bat 128×96 in 6. Bats ask about walls every third frame, in turn. Counts are an exact number set in the Animals panel when there is one (`exactOr`), else `min(14, max(4, spots/20))` rats and 3 bats, each times the scene's scale.
 
 *Comment and code differ:* the header says "a dozen at most", but the wiring allows up to 42 rats at the top scale.
+
+**Rat holes (new in 4.6.2).** `ratHolesAt` in `vermin.mjs` (pure) walks the scene's walls and takes one where it is at least 1.5 squares long and a hash of its ends falls under `share` (0.4), at a hashed point 30% to 70% along it. It skips one lit above 0.5 on both sides 0.4 of a square out, and one within 2 squares of a hole already taken, up to `count`: `max(3, min(8, round(spots / 30)))` in the scene wiring, then filtered by the regions' rat keep-out. A rat goes for a hole every `HOLE_EVERY = 12` s, to `holeFor` (the nearest it can reach with no wall in the way, within 14 squares), spends `HOLE_UNDER` 1.5 to 5 s out of sight, and comes up out of one of the four holes furthest away (`holeOut`), on the darker side (`holeMouth`). Nothing is saved. The hole picture is painted once on a 64×44 canvas.
+
+**Smoke handover (new in 4.4.0).** The haze is drawn only while `airHazeShows` holds: the `roomSmoke` pair on, an underground scene, and the room-smoke simulation not running. That last test is `smokeRunsOn` in `engines/props/smoke-round.mjs`, which needs the scene's `smokeFills`, `breakableProps` and `fireSpreads` all on, so a scene with only the smoke switch ticked keeps its haze.
 
 ### Webs
 

@@ -25,9 +25,40 @@ A timeline editor for building your own animation or customizing a catalog entry
 
 FXMaster particles can play in the preview monitor. FXMaster scene filters need **Play at table** to inspect them.
 
+### Stages that stay
+
+*Read from the code, not tested live.*
+
+- **Stay until the effect ends**, on an aura stage, keeps a looping clip on the token for as long as the spell's effect lasts.
+- **Stay while placed**, on an area stage, keeps the area on the map for as long as its template stands: difficult terrain, a drift, a cloud, a wall. **Length** then only sets the preview. Give it a looping clip, or the Tokenshade area look, so it doesn't hold its last frame. *New in 4.4.1.* Before, only Animater's own reading of the spell (a lasting duration, and wording that sounded like standing ground) decided whether an area stayed, so a feat that plainly leaves the ground covered could never leave anything behind.
+
+A stage that follows a catalog entry doesn't show these ticks and keeps the catalog's choice. The world's **Lasting area animations** setting still decides how a staying area shows, so a table that chose **Play once, then fade** sees a ticked area play once. See [[Spell and Action Animations]].
+
+### Areas and the creatures in them
+
+*Changed in 4.8.2. Read from the code, not tested live.*
+
+**Target stages on an area.** A recipe's target stages on a placed area, such as an impact on each creature caught, play for the creatures standing in the area: the ones you targeted among them if you chose some, otherwise all of them. The caster is never one, nor is a hidden creature, and a big creature counts if any of its squares is inside. Before, the stages played for whoever you had targeted at the instant the area went down, which missed systems and modules that target what a template covers a moment later. On tables where nobody targets, area recipes now show their reactions.
+
+**"Item used" recipes that draw on an area.** A recipe triggered by **Item used** whose stages draw on an area used to be blocked, because when the item is used there is no area yet, and the catalog's animation played on the area in its place. Such a recipe now waits, and plays when that item's area is placed. An **Area placed** recipe for the same item still goes first. *From the changelog: the waiting itself wasn't traced in the code.*
+
 ### One animation for a whole strike type
 
 In **Recipe settings**, choose **Attack rolled** or **Damage rolled**, then **Applies to: All melee strikes** or **All ranged strikes**. A recipe's Applies to also lists the system's own categories, such as PF2e weapon groups or D&D 5e weapon types. A recipe for a specific item wins over a category, and a category wins over all melee or all ranged.
+
+### A recipe for one creature's ability
+
+*New in 4.3.0. Read from the code, not tested live.*
+
+A recipe bound to an item on an actor (its **bound item** in Recipe settings) also plays for that item on the actor's unlinked tokens, not only on the actor itself.
+
+**From the Creature showcase.** Each step of a creature's showcase has an edit button:
+
+- **Edit … animation** asks **Who plays your version?**: **This creature only** (that actor's own ability, on every token of the actor) or **Every creature's …** (any NPC Strike or ability with that name). Then **Copy built-in and edit** or **Start blank** opens the recipe editor. Nothing changes until you save, and your saved recipe plays before the built-in.
+- A step you've already edited shows **Edited** and **Edit customization**, which reopens your recipe.
+- A **Movement** step's button is **Edit movement sounds**, which opens that token's Animater movement sounds in Token configuration. See [[Movement Effects]].
+
+The PF2e NPC ability catalog has **Customize** and **Edit customization** too, like the other catalogs.
 
 ### Starter recipes
 
@@ -83,6 +114,20 @@ Right-click it on the Recipes or Finishers page:
 - **Copy share code** gives one line to paste into **Import** in another world. Several codes at once work too.
 - **Copy as macro** gives a script macro that imports it when a GM runs it.
 
+## Players' own animations
+
+**Player animations** (Interface & performance, GM) sets how much players may do in Animater. *New in 4.2.0:* before, players could only submit animations for approval.
+
+| Choice | What players get |
+|---|---|
+| **Off** | No Animater window or buttons. Their saved animations don't play, but they're kept. |
+| **Submit for approval** (the default) | Their own animations, each playing for their own characters once you approve it. |
+| **No approval needed** | The same, but each plays as soon as they save it. You can still turn any one off under **Recipes**. |
+
+Players start from the whole library: every catalog page, read-only, from which **Customize** copies into **My animations**, and the GM's own recipes. Animations waiting for your approval are at the bottom of the **Recipes** page.
+
+**The GM's animations, view only.** *New in 4.3.1.* A player's **GM's animations** page lists the GM's recipes, with a search. Opening one shows it beside the list, read-only: its preview plays on stand-in tokens, so nothing needs selecting or targeting, and its stages are listed. Nothing is copied until the player presses **Copy to mine**, which puts a copy named "… (mine)" in **My animations** and opens it in the studio. With approval on, that copy plays once you approve it.
+
 ## Finishers
 
 The **Finishers** page holds your finishing moves. Design one in the studio or copy a preset such as Launch, Cleave, Burn to ash or Shatter.
@@ -134,6 +179,18 @@ Real plays use `sequence.play({})`, relying on Sequencer's own sync, and preview
 `motion` and optional effect stages aren't Sequencer effects: motions go over Animater's own socket. If the module socket is unavailable, a real play with motion throws.
 
 Which stages reach which client is on [[Performance and Quality]].
+
+### Areas (4.8.2)
+
+`enrich` in `main.mjs`: for a `template` event whose document is a Region with `testPoint`, `areaTargets` in `scripts/engines/playback/area-targets.mjs` replaces `event.targets`. A token is caught if the middle of any of its grid squares is inside (one sample for a 1×1 token or one over 36 squares). The user's targets inside win; otherwise every non-hidden token inside, never the source. For a cast with `castWithoutArea` and no template (`integrations/das-smite.mjs`, 4.8.3), `castAreaFor` builds the area from the spell's size, and a round one adds the tokens within it to the creature hit.
+
+### Stage options
+
+`persist` on an `aura` stage is **Stay until the effect ends**, and on a `template` stage **Stay while placed** (4.4.1); neither tick is drawn on a stage linked to a catalog entry (`ui/workspace.mjs`). `areaLoopMode` (`loop`, `once`, `turn`) still applies to a persisting area.
+
+### Players (4.2.0, 4.3.1)
+
+World setting `playerAccess`: `off`, `approval` or `free`. The GM's decisions are in the hidden world setting `playerApprovals`. A player's workspace (`playerLibrary()`) lists the catalogs except NPC abilities, and `gm-recipes`. `copyGmRecipe` saves a validated copy with a new id, the name "… (mine)", category Custom, enabled.
 
 ### Finishers
 

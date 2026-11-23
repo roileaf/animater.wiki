@@ -12,6 +12,7 @@ Open the **Animals** button in the Animater controls and set **Outdoor life on t
 - **Town animals** (pigeons, hens, cats and dogs) come when you give them a number under **Town** in the panel. They don't need Outdoor life. See **Town animals** below.
 - **Farm animals** come when you give them a number under **Farm**. *Read from the code, not tested live:* the scene's own herds also need Outdoor life on.
 - **Animals you put down by hand, or give orders to,** show even with Outdoor life off. See **Placing animals by hand** below.
+- **Rats and bats** belong to underground scenes and come with the **Rats and bats** setting, not with Outdoor life. See **Rats and bats** below.
 
 Each screen needs **Birds, rabbits and fish** on in its own settings, and Animater's quality at Balanced or better.
 
@@ -39,13 +40,14 @@ They react to the world:
 - They stay off ground a [region step](Region-Steps-and-Painted-Floors) has made dangerous or foul.
 - Water birds and fish leave water that freezes, and come back when it thaws.
 - Nothing lives on rapids or waterfalls.
+- **They know cliffs.** An animal on foot never steps up or down a cliff painted with [[Map Painting]]'s Heights tab, nor onto its rock face, whether or not the scene has cliff walls. Birds and bats fly over. *New in 4.2.0. Read from the code, not tested live:* one boxed in on every side by walls and a cliff together, as on a cliff wall's own line, is let past the cliff so it isn't stuck there for good. Walls still hold it.
 
 What they do, beyond the table:
 
-- **Birds between trees and roofs.** Besides the flocks, single crows, songbirds and pigeons fly off alone, land on a roof's ridge or eaves, sit and peck, then go on to another roof or back to the trees. The trees have to be tiles. *New in 3.8.0.*
+- **Birds between trees and roofs.** Besides the flocks, single crows, songbirds and pigeons fly off alone, land on a roof's ridge or eaves, sit and peck, then go on to another roof or back to the trees. The trees have to be tiles. *New in 3.8.0.* A bush or a tree lifted out of the map with [[Map Painting]]'s **Lift from map**, as **A bush** or **A tree**, becomes a tree tile, so birds perch on it and squirrels run to it. *New in 4.8.5.* Something lifted as "A tree" in 4.8.4 is still an object: set its **Sunlight** to Tree in Tile configuration, or lift it again.
 - **Sparrows hop.** A songbird on the ground hops to its next spot, sometimes two or three hops in a row. *New in 3.8.0.*
-- **Ducks tip up to feed.** A feeding duck shows its head under water, its tail up and its feet kicking, with rings spreading round it. *Not yet released (in the changelog's Unreleased section).*
-- **Ducks and frogs keep to fresh water.** On a map with both sea and a river or pond, they stay on the fresh water. Only on a map with no fresh water do ducks settle on the sea. *Not yet released (in the changelog's Unreleased section).*
+- **Ducks tip up to feed.** A feeding duck shows its head under water, its tail up and its feet kicking, with rings spreading round it. *New in 4.0.0.*
+- **Ducks and frogs keep to fresh water.** On a map with both sea and a river or pond, they stay on the fresh water. Only on a map with no fresh water do ducks settle on the sea. *New in 4.0.0.*
 - **A duck in the air clears walls** instead of sticking against one. *New in 3.7.0.*
 - **Rivers keep their fish.** A fish that swims off the map's edge is replaced within 5 to 20 seconds, and one a heron catches within 20 to 45 seconds. *New in 3.8.12.*
 - **The fox looks round.** With no rabbit about, a fox now and then stops, ears up, and looks about before trotting on. *New in 3.8.11.*
@@ -130,12 +132,12 @@ A region can have animals of its own, on top of the scene's, that live inside it
 - **A pack walks in** from the edge of the map and keeps together behind its leader. It trots about and lies up now and then.
 - **They hunt deer.** A hungry pack ranges toward the nearest deer, in no hurry. When the leader is ready and a deer is within 10 squares, the pack gives chase for up to 6 seconds. Each wolf gets one try, with about a 2 in 5 chance of bringing the deer down. Deer are only out by day, so that's when hunts happen. They don't hunt while 3 carcasses lie on the map.
 - **Stragglers:** a wolf more than 6 squares behind crosses water to catch up, and any left behind follow the pack off the map.
-- **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill walks up to the deer and hauls it off the nearest map edge with a clear line, holding it by its mouth at any animal size, and the rest follow. If it can't reach the deer within 12 seconds, it leaves it lying and goes on alone. *That walk is new in 3.5.0.* It goes round walls, and if it's still at it after 25 seconds it forces a straight way out, even through a wall. That's only the animal's path: nothing about the wall changes. They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
-- **If the pack is driven off a carcass,** it comes back for it once things are calm and the leader is trotting again, and then hauls it away. If it can't get there after two tries, it forces a way. So a carcass doesn't lie for good while the pack is on the map, although nothing removes one on a timer.
+- **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill walks up to the deer and hauls it off the nearest map edge with a clear line, holding it by its mouth at any animal size, and the rest follow. If it can't reach the deer within 12 seconds, it leaves it lying and goes on alone. *That walk is new in 3.5.0.* It goes round walls. If it's still at it after 25 seconds, it slips away where it stands, deer and all, and the pack goes after it. *Changed in 4.2.0:* before, it forced a straight way out, even through a wall or a cliff. *Read from the code, not tested live.* They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
+- **If the pack is driven off a carcass,** it comes back for it once things are calm and the leader is trotting again, and then hauls it away. If it can't get there after two tries, the carcass is left to the crows and taken off the map. *Changed in 4.2.0:* the pack used to force a way to it, walls and all. So a carcass doesn't lie for good while the pack is on the map, although nothing removes one on a timer.
 - **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view. A wolf keeps running only while someone is still close. **Wolves, deer and foxes** all stop after a few seconds, even if they've ended up on ground they'd normally avoid.
 - **Howling.** *New in 3.3.1.* The pack's leader howls on coming in from the edge, and otherwise now and then when at ease, more at night, and a pack may join in. They don't howl while hunting, hauling or running. You can hear a howl from up to 45 squares away, and at least 60 to 150 real seconds pass between calls of a kind, so a new scene can stay quiet for over a minute, even when a pack walks in. It follows **Wildlife sounds**. A placed wolf doesn't walk in, so it doesn't howl on arrival.
 - **Growling.** *New in 3.3.1.* A wolf growls at a token coming within 5 squares, once, until nobody is within 7 squares of it. It doesn't growl while hunting, walking in or off the map, but nothing stops it while hauling or running. A growl is heard up to 12 squares away and follows **Wildlife sounds**. At least a second or more passes between growls, and one that's cut off isn't tried again, so a pack won't growl all together. There's one recording, credited under CC BY 3.0 in `assets/sounds/wildlife/wolf/License.txt`.
-- **Keeping them out:** they have their own **Wolves** button, new in 3.3.1. On a haul, heading to a carcass or wading after the pack, they go round a kept-out region, but one stuck for 25 seconds on a haul forces its way straight out, through the region if need be. After two failed tries at reaching a carcass it forces a way there too.
+- **Keeping them out:** they have their own **Wolves** button, new in 3.3.1. On a haul, heading to a carcass or wading after the pack, they go round a kept-out region. Since 4.2.0 they never force their way through one: a wolf stuck for 25 seconds on a haul slips away where it stands, and a carcass the pack fails to reach twice is taken off the map.
 
 ### Squirrels and snakes
 
@@ -177,6 +179,10 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 
 *New in 3.3.0. Adding and removing were tested on PF2e with in-memory values. Clicking the map to place an animal hasn't been tested live, because that saves to the scene.*
 
+![The Animals panel with Outdoor life, presets, Place by hand and size sliders](images/animals-panel.png)
+
+*The top of the Animals panel on an outdoor test scene. It scrolls on to the rows for each kind. Taken on Animater 4.9.0.*
+
 **Where:** the **Animals** button in the Animater controls, right after Weather, GM only.
 
 **It's the only place for these settings.** Since 3.8.6 Outdoor life and since 3.8.11 the counts and sizes are set here and nowhere else. Changes save to the scene as you click, for everyone.
@@ -184,7 +190,7 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 | Control | What it does |
 |---|---|
 | **Changes apply to** | In a scene with levels: **This level** or **Whole scene**. **Use the scene's** clears this level's own settings. *New in 3.7.0.* |
-| Count at the top | How many animals are on the map now, the scene's and every region's together, and how many of those are in regions. *Not yet released (in the changelog's Unreleased section).* |
+| Count at the top | How many animals are on the map now, the scene's and every region's together, and how many of those are in regions. *New in 4.0.0.* |
 | **Outdoor life on this scene** | Off or On, with a count of how many are about on your screen. |
 | **Quiet**, **Usual**, **Lively** | Sets every outdoor kind at once to few, usual or many, and puts their rows back on Auto. **Dark places**, **Wolves**, **Town** and **Farm** are left alone, and sizes aren't changed. |
 | **Reshuffle** | Scatters the animals afresh, on your own screen only. Each screen scatters its own. |
@@ -193,27 +199,29 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 | **Bird height** | How high birds fly over this map, from 25% to 300%. Higher, they look bigger and their shadows land further off, wider, softer and fainter. *New in 3.7.0.* |
 | **Open ground**, **Water**, **Town**, **Farm**, **Dark places** | A row per kind, as above. Letting go of a slider saves it, and the animals scatter afresh. |
 
-**Region animals beside each row.** A kind that also lives in regions shows **+N in regions** next to its name. The row's own number is only the scene's. *Not yet released (in the changelog's Unreleased section).*
+**Region animals beside each row.** A kind that also lives in regions shows **+N in regions** next to its name. The row's own number is only the scene's. *New in 4.0.0.*
 
 **The numbers stay current.** While the panel is open, the count at the top, the rows on Auto and the region notes update every two seconds as animals come and go. *New in 3.8.12.*
 
-On an underground scene, only the level choice, the count, **All animals on this map** and **Dark places** show.
+On an underground scene, only the level choice, the count, **Place by hand** (with **Rat** and **Bat** only), **All animals on this map** and **Dark places** show.
 
 ### Placing animals by hand
 
-Under **Place by hand**, pick a kind, then click the map as many times as you like. **Escape** or a right click stops. A click outside the scene does nothing. The kinds are **Rabbit**, **Bird**, **Deer**, **Fox**, **Wolf**, **Squirrel**, **Snake**, **Hawk**, **Crow**, **Duck**, **Heron**, **Gull**, **Frog**, **Pigeon**, **Hen**, **Dog**, **Cow**, **Goat**, **Sheep**, **Pig** and **Horse**. *Every kind after Snake is not yet released (in the changelog's Unreleased section).*
+Under **Place by hand**, pick a kind, then click the map as many times as you like. **Escape** or a right click stops. A click outside the scene does nothing. The kinds are **Rabbit**, **Bird**, **Deer**, **Fox**, **Wolf**, **Squirrel**, **Snake**, **Hawk**, **Crow**, **Duck**, **Heron**, **Gull**, **Frog**, **Pigeon**, **Hen**, **Dog**, **Cow**, **Goat**, **Sheep**, **Pig** and **Horse**, and on an underground scene **Rat** and **Bat**. *Hawk to Horse are new in 4.0.0, and Rat and Bat in 4.4.0.*
+
+**Above ground or below.** Underground, **Place by hand** offers only **Rat** and **Bat**. Above ground it offers everything else and not those two.
 
 - **Saved with the scene:** up to 40. Past that, the oldest goes.
 - **A placed wolf** joins any pack on the map, and leads if it's the first.
 - **Same start, different paths:** each one starts at that spot on every screen, then wanders separately on each screen, because each screen simulates its own animals. To have one move the same way everywhere, give it an order (below).
 - **Taking one away:** the **−** button removes the last one of that kind. The number beside it shows how many there are.
-- **With Outdoor life off:** placed animals still show. *Not yet released (in the changelog's Unreleased section).* Each screen still needs **Birds, rabbits and fish** on. *Text and code differ:* with Outdoor life off, the panel's line under the switch still reads "Off: only placed by you once it is on", but the code shows placed animals with it off.
+- **With Outdoor life off:** placed animals still show. *New in 4.0.0.* Each screen still needs **Birds, rabbits and fish** on. A placed rat or bat needs the **Rats and bats** setting instead. *Text and code differ:* with Outdoor life off, the panel's line under the switch still reads "Off: only placed by you once it is on", but the code shows placed animals with it off.
 
 To keep animals out of an area, use the region's **Keep out**, as above.
 
 ## Giving an animal orders
 
-*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+*New in 4.0.0. Rats and bats take orders since 4.4.0. Read from the code, not tested live.*
 
 As GM, right-click an animal on the map for a small HUD beside it, like a token's. It shows the animal's name and what it's doing (**Wandering**, **Going to a spot**, **Following** or **Circling** and the token's name). The animal stands still while the HUD is open. A left click elsewhere on the map closes it.
 
@@ -227,7 +235,7 @@ As GM, right-click an animal on the map for a small HUD beside it, like a token'
 
 While it waits for your click, **Escape** or a right click cancels. Clicking anything but a token for **Follow token** or **Circle token** says "Click a token."
 
-**Which animals.** Rabbits, songbirds, crows, hawks, deer, foxes, wolves, squirrels, snakes, ducks, herons, gulls, frogs, pigeons, hens, dogs, cows, goats, sheep, pigs and horses, the animals a region asks for among them. Not cats, owls, fish, insects, rats or bats. Crows, songbirds and pigeons sitting on a roof or in a tree take orders too, and so do crows flying over.
+**Which animals.** Rabbits, songbirds, crows, hawks, deer, foxes, wolves, squirrels, snakes, ducks, herons, gulls, frogs, pigeons, hens, dogs, cows, goats, sheep, pigs and horses, and underground rats on the floor and bats overhead, the animals a region asks for among them. Not cats, owls, fish or insects. Crows, songbirds and pigeons sitting on a roof or in a tree take orders too, and so do crows flying over.
 
 **How each one goes:**
 
@@ -237,6 +245,8 @@ While it waits for your click, **Escape** or a right click cancels. Clicking any
 - A duck paddles to a mark close by and flies to one further off. A heron flies there and stands. A frog swims there in a hurry and climbs out.
 - A pigeon walks to a mark close by and glides to one further off. A hen walks, or sprints when it's more than 2 squares away. A dog trots.
 - Cows, goats, sheep, pigs and horses walk, and run when it's more than 3 squares away.
+- A **rat** scurries along the floor at its usual dash and takes the nearest open way round a wall in its path. On an order it doesn't stop to sniff, isn't turned back by the light it otherwise keeps out of, and forgets any trip to a rat hole.
+- A **bat** flits as it always does, but every turn it makes is toward its mark. It still turns away from a wall rather than through it.
 
 **Things to know:**
 
@@ -262,6 +272,19 @@ They run from noise and from your creatures. Nothing shows in a scene marked und
 *New in 3.8.0. Read from the code, not tested live.*
 
 Give **Cows**, **Goats**, **Sheep**, **Pigs** or **Horses** a number under **Farm** in the Animals panel. Each kind comes as a herd on the scene's open dry ground. A herd grazes, walks a little, grazes again and keeps loosely together. Anyone too close, or a loud noise, sends them running away for two to four seconds (*since 3.8.11*), and then they settle. Each kind has its own call under **Wildlife sounds**. They need Outdoor life on for the scene.
+
+- **Along edges, not stuck on them.** A farm animal that meets a region's edge, a wall or ground it may not stand on takes the nearest open way round and keeps to it for a moment, so it walks along the edge instead of spinning on the spot. With no way open it stands still, and one standing just over an edge walks back off it. *New in 4.2.2.*
+- **Turning at a beast's pace.** Its body comes round gradually, slowing to turn and stopping to turn right round, instead of flicking between headings in a narrow passage or a corner. *New in 4.2.3.*
+
+## Rats and bats
+
+On an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics), rats run along the walls, keeping out of the light and scattering from anyone close, and a few bats flit high overhead. They come with the **Rats and bats** setting, not with Outdoor life, and the **Rats** and **Bats** rows under **Dark places** in the Animals panel set how many. More about the underground is on [[Caves and Underground]].
+
+- **Rat holes.** A few of the scene's walls are gnawed through near their foot: walls at least a square and a half long, dark on at least one side, between 3 and 8 holes on a map, and none inside a region where **Rats** is kept out. A rat that has gone about 12 seconds without one makes for the nearest hole it can walk to without crossing a wall, slips in, and a few seconds later comes up nose first, on the darker side, out of one of the holes furthest from it. So rats get from room to room. The holes are worked out from the walls, so a map has the same ones each time and nothing is saved on the scene. A rat on an order, or on its way to a hole, doesn't scatter from people. *New in 4.6.2.*
+- **One tail.** A rat used to show a second, too long tail over the painted one. It now keeps the tail it's painted with, at its usual size. *Fixed in 4.5.2.*
+- **Orders and placing by hand.** Right-click a rat or a bat for the animal HUD (see **Giving an animal orders**), and put them down with **Place by hand** on an underground scene. *New in 4.4.0.*
+
+Their claws, squeaks, wings and chirps follow **Rat and bat sounds**.
 
 ## Old tracks
 
@@ -289,6 +312,8 @@ Since 3.8.4, **Birds, rabbits and fish**, **Fireflies**, **Dawn chorus and night
 | **Dawn chorus and night shift** | — | On | — | Birds sing all around at first light and go quiet as the sun sets; a hush falls, and the crickets take over once it is dark. Needs Wildlife sounds on. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
 | **Town life** | On | On | — | Where a scene asks for them (Animals panel → Town; none otherwise): pigeons, chickens, a cat on the walls and a stray dog, who run from noise and from your creatures. Drawn at Balanced quality or better. |
 | **Old tracks** | On | On | — | Where a scene asks for it (Scene configuration → Animater → Old tracks; off otherwise), prints stay and age by the game's clock, softer and fainter the older they are, so you can read who passed and how long ago. Mud and dirt keep them longest, stone hardly at all. The GM chooses for each scene whether only the GM or everyone sees them, and how long they last. Drawn at Balanced quality or better. |
+| **Rats and bats** | On | On | — | In an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics), rats scurry along the walls, keeping out of the light and scattering from anyone who comes close, and a few bats flit high overhead. A few walls are gnawed through: a rat that has been in one room a while slips into a hole and comes up out of another, somewhere else on the map. Drawn at Balanced quality or better. |
+| **Rat and bat sounds** | On | On | — | The rats' claws and squeaks, sharper when one bolts, and the bats' wings and chirps, quietly and a few at a time, only near enough to be heard, ringing in the room and muffled by walls. With Rats and bats on. |
 | **Show the Animals button** | — | On | — | In the Animater controls: choose how many of each animal a scene has, and put them down by hand. |
 
 ## Limits
@@ -298,13 +323,13 @@ Since 3.8.4, **Birds, rabbits and fish**, **Fireflies**, **Dawn chorus and night
 
 ## See also
 
-[[Water]] · [[Caves and Underground]] · [[Scene and Region Options]] · [[Region Steps and Painted Floors]]
+[[Water]] · [[Caves and Underground]] · [[Map Painting]] · [[Scene and Region Options]] · [[Region Steps and Painted Floors]]
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with changes up to 3.8.12 and the Unreleased animal orders added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with changes up to 4.9.0 added, and not run or measured.*
 
-**Source:** `scripts/engines/motion/` `wildlife.mjs`, `field-life.mjs`, `pond-life.mjs`, `town-life.mjs`, `farm-life.mjs`, `perch-hops.mjs`, `region-animals.mjs`, `animal-art.mjs`, `animal-orders.mjs` and `old-tracks.mjs`, with `scripts/ui/animals-panel.mjs` and `scripts/ui/animal-hud.mjs`. Wiring is in `scripts/main.mjs`.
+**Source:** `scripts/engines/motion/` `wildlife.mjs`, `field-life.mjs`, `pond-life.mjs`, `town-life.mjs`, `farm-life.mjs`, `vermin.mjs`, `perch-hops.mjs`, `region-animals.mjs`, `animal-art.mjs`, `animal-orders.mjs` and `old-tracks.mjs`, with `scripts/ui/animals-panel.mjs` and `scripts/ui/animal-hud.mjs`. Wiring is in `scripts/main.mjs`.
 
 ### How they're drawn
 
@@ -369,7 +394,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Data.** `flags.animater.placedAnimals` holds `{ id, kind, x, y, order? }`, on the level when it has its own list, else on the scene. `placedList` tidies it and keeps the last `MOST_PLACED = 40`. `withoutPlaced` removes the last of a kind. Writes use `scene.update`, and placing is GM only.
 
-**Each screen.** `placedChanges` compares the ids this screen has added against the list, and `syncPlacedAnimals` adds or removes the difference. It treats the list as empty unless `bothSettingsOn("wildlife")` holds. Before the Unreleased change it needed `wildHere()`. From there each client's own `Math.random` drives it, so screens diverge.
+**Each screen.** `placedChanges` compares the ids this screen has added against the list, and `syncPlacedAnimals` adds or removes the difference. It drops a placed animal unless `bothSettingsOn("wildlife")` holds, or, for a rat or bat (`PLACED_IN.dark`), `verminOn()`. Before 4.0.0 it needed `wildHere()`. The panel offers `DARK_PLACEABLE` (rat, bat) only on an underground scene, and the rest only above ground. From there each client's own `Math.random` drives it, so screens diverge.
 
 **Reshuffle** sets `wildKey` to null and calls `lifeSoon`, so only this client rebuilds. A rebuild clears the engines and `placedShown`, so placed animals go back to their saved spots.
 
@@ -393,9 +418,9 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Running.** Past 3.2 s of `flee`, a wolf keeps going only while there's danger, and on ground it would avoid for up to 3 more turns, counted by `ranOn`. `deerStep` and `foxStep` use the same count, at 3.8 s and 2.6 s. Followers set `wading` past 6 squares from their place, which skips the ground check but not walls.
 
-**The drag.** `packFeeds` is 12 to 20 s. When it runs out with the leader still resting, `edgeExit` in `wildlife.mjs` looks for a point `grid * 1.2` past the nearest edge with a clear line, trying edges nearest first, else the nearest edge anyway. Every wolf gets `mode: 'drag'`, `pulling` on the first only, and a shared `back` of 90 to 180 s. `round` steers round walls, keeping to one side. Past 25 s, `forcing` ignores `blocked`. The carcass follows the puller each frame, about 0.75 squares ahead of it, and is removed when the puller reaches `away`. If the puller stops dragging, `kill` clears and the carcass stays, with no timer on it. A drag gives up at 120 s. Followers whose leader leaves the drag go back to trotting, and any whose leader is `away` follow it out. Past `back`, `edgeArrival` brings them in again.
+**The drag.** `packFeeds` is 12 to 20 s. When it runs out with the leader still resting, `edgeExit` in `wildlife.mjs` looks for a point `grid * 1.2` past the nearest edge with a clear line, trying edges nearest first, else the nearest edge anyway. Every wolf gets `mode: 'drag'`, `pulling` on the first only, and a shared `back` of 90 to 180 s. `round` steers round walls, keeping to one side. Past 25 s the wolf goes to `away` where it stands (since 4.2.0; `forcing` is now always false), which removes the carcass with it. The carcass follows the puller each frame, about 0.75 squares ahead of it, and is removed when the puller reaches `away`. If the puller stops dragging, `kill` clears and the carcass stays, with no timer on it. A drag gives up at 120 s. Followers whose leader leaves the drag go back to trotting, and any whose leader is `away` follow it out. Past `back`, `edgeArrival` brings them in again.
 
-**Going back for a carcass.** Every 8 to 20 s (`fetchIn`), with no feeding due and the leader in `trot`, it picks a carcass. Within 1.5 squares the pack rests and `packFeeds` is 3 to 6 s, leading to another haul. Otherwise the leader walks there as `arrive`, and `left.tries` above 2 sets `clear: Infinity`, which ignores walls.
+**Going back for a carcass.** Every 8 to 20 s (`fetchIn`), with no feeding due and the leader in `trot`, it picks a carcass. Within 1.5 squares the pack rests and `packFeeds` is 3 to 6 s, leading to another haul. Otherwise the leader walks there as `arrive` with `clear: 0`. Since 4.2.0, `left.tries` above 2 removes the carcass (`gone`, `done`) instead of setting `clear: Infinity`.
 
 **`balancedLife`** in `wildlife.mjs`: `room` is `Math.round(squares / 20)`, clamped to 6 to 24. It caps wolves at 5, foxes at 2, deer at 8, songbirds at 12 and crows at 8. When rabbits and deer exceed what's left, both scale down, keeping at least 1 of each asked for. `left` never goes below 2. Before the caps, `wildNumbers` in `main.mjs` asks for `Math.round(3 * many.wolves)` wolves, with at least 25 open spots. The panel's amounts use `creatureAmount`, whose hint gives few as half, more as twice and many as three times.
 
@@ -427,7 +452,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 `KEEP_OUT` in `main.mjs` lists the kinds. Since 3.8.0 the buttons are in the region panel's Animals section (`region-panel-sections.mjs`), saved as before in the region's `keepOut` flag. `keepsOut` in `wildlife.mjs` is true for `own.all`, the kind's own box, or its old group through `KEEP_GROUPS`, which is how an old saved box keeps working and shows ticked. `fieldHomes` gives wolves, squirrels and snakes their own open spots, and `wildTrees` filters by the squirrels' box.
 
-**Wolf routes.** `wolfStep` takes `kept`, which has no water in it. `walk` and `wades` refuse a step into a kept-out region unless the wolf is already in one, so `round` steers past it. On a haul, `open` is true within `grid * 1.8` of the target or once `forcing`, and that skips the check. Heading to a carcass, `clear: left.tries > 2 ? Infinity : 0` skips it too.
+**Wolf routes.** `wolfStep` takes `kept`, which has no water in it. `walk` and `wades` refuse a step into a kept-out region unless the wolf is already in one, so `round` steers past it. On a haul, `open` is true within `grid * 1.8` of the target, past the map's edge, and that skips the check. Since 4.2.0 nothing else does.
 
 **Fliers.** `crossesKept` samples a path at 24 points, or 16 for the hawk. A crow flock gets 8 tries at a line and the owl 8, and a pass with none is skipped. The hawk checks its ring every 3 s and drifts to a clear one, with 12 tries. `preyFor` skips rabbits inside its region. Gulls lose only the fish inside as prey. `wantBats` filters lamps by the bats' box.
 
@@ -447,7 +472,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 The call is `sound('wolfGrowl', w, true)`. `WILD_GAPS` gives `wolfGrowl` 4 to 10 s, and `urgent` lets it through up to 3 s early, so 1 to 7 s pass between growls. `warned` is set either way, so a dropped growl isn't retried. `WILD_SOUND` gives `reach: 12`. The one file, `growl-260776-0.ogg`, is cut from a recording titled as a dog's snarl, and `License.txt` credits it under CC BY 3.0. The rest of that folder is CC0.
 
-### Animal orders (not yet released)
+### Animal orders (new in 4.0.0)
 
 *Read from the code, and not run.*
 
@@ -455,6 +480,16 @@ The call is `sound('wolfGrowl', w, true)`. `WILD_GAPS` gives `wolfGrowl` 4 to 10
 
 **Picking.** A capturing `pointerdown` on the canvas view, GM only, with no placing or pick under way. A right button over a token is left to Foundry. Otherwise `animalAt` asks every layer's `pick`, the scene's and every region's, within 0.45 of a square, and takes the nearest. Moving more than 5 px before the button comes up pans with `canvas.pan` instead. The HUD follows the animal each frame through `where`, and `hold` keeps it still while open.
 
-**Saving.** `normalizeOrder` keeps `{ type: 'go', x, y }` or `{ type: 'follow' | 'circle', token }`. A placed animal gets its order through `withOrder`, and **Remove** uses `withoutId`. A wild one is taken off this screen with `takeAway` and saved as a new placed animal at its spot with the order, through `withPlaced`, so the 40 limit applies. `ORDERABLE` lists 21 kinds. Its comment says "nor the crows", but the list includes `crow`.
+**Saving.** `normalizeOrder` keeps `{ type: 'go', x, y }` or `{ type: 'follow' | 'circle', token }`. A placed animal gets its order through `withOrder`, and **Remove** uses `withoutId`. A wild one is taken off this screen with `takeAway` and saved as a new placed animal at its spot with the order, through `withPlaced`, so the 40 limit applies. `ORDERABLE` lists 23 kinds, `rat` and `bat` added in 4.4.0.
 
-**Steering.** Each layer's `orders` copies the order onto its animal. Each tick `orderAim` gives the mark: the spot (settle within 0.5 square, set off past 1.3), a square short of a followed token on the animal's side (settle 0.5, set off past 1.1), or a point running round a circled token at 1.7 squares (settle 0.35, set off past 0.6). `orderPrep` puts the animal in its own mode toward it before the layer's normal step, which then runs with no `near` creatures and no noise. Hawks and gulls use `ORBIT` instead: 1.05 squares round a token, 0.85 round a spot. Perched crows, songbirds and pigeons use `perchOrderPrep` and a ground perch keyed `order`. `tokenAt` returns null for a hidden token on a player's screen, so there the animal has no mark.
+**Steering.** Each layer's `orders` copies the order onto its animal. Each tick `orderAim` gives the mark: the spot (settle within 0.5 square, set off past 1.3), a square short of a followed token on the animal's side (settle 0.5, set off past 1.1), or a point running round a circled token at 1.7 squares (settle 0.35, set off past 0.6). `orderPrep` puts the animal in its own mode toward it before the layer's normal step, which then runs with no `near` creatures and no noise. Hawks and gulls use `ORBIT` instead: 1.05 squares round a token, 0.85 round a spot. Perched crows, songbirds and pigeons use `perchOrderPrep` and a ground perch keyed `order`. `tokenAt` returns null for a hidden token on a player's screen, so there the animal has no mark. A rat or bat only takes `tx`, `ty` from `orderPrep`: `vermin.mjs` steers it, the rat through `ratTold` (nine headings tried, nearest the mark first, at `grid * 3` a second) and the bat by aiming `batStep`'s turn at the mark.
+
+### Rats, holes and cliffs
+
+*Read from the code, and not run.*
+
+**Rat holes (4.6.2).** `ratHolesAt` in `vermin.mjs` takes walls at least `grid * 1.5` long, picks some by a hash of their ends (`share` 0.4), puts the hole 30 to 70% along, skips one lit above 0.5 on both sides and one within 2 squares of another. `main.mjs` asks for `max(3, min(8, round(spots / 30)))` and drops those in a region keeping rats out. A rat's `restless` counts to `HOLE_EVERY = 12` s, then `holeFor` picks the nearest hole within 14 squares with no wall between; under the floor for `HOLE_UNDER` 1.5 to 5 s, it comes out of one of the four furthest holes (`holeOut`) at `holeMouth`, on the darker side. An order clears `toHole`.
+
+**Cliffs (4.2.0).** `cliffBlocks` in `main.mjs` asks `cliffStops` over the scene's height field for every step of an animal on foot; bats aren't asked. `boxedSpots` lets the cliff give way at a spot where walls and cliff together leave no way out.
+
+**Farm steering (4.2.2, 4.2.3).** In `farm-life.mjs` a blocked heading tries the nearest open ones, a step and half a body ahead, keeps the way it took for a moment, and turns the body toward it at a limited rate, slowing to turn.

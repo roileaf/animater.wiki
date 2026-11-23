@@ -20,18 +20,44 @@ Animater gives fire lights a body: a real flame, smoke, sparks, heat and sound. 
 | **Sparks** | Auto, On, Off | *New in 3.8.7.* Sparks and embers rising from it. |
 | **Sound** | Auto, On, Off | *New in 3.8.9.* The fire heard close by. On gives any light a sound, Off silences a fire. |
 | **Chimney smoke** | Auto, On, Off | A hearth in a room smokes from the roof above it while the roof is drawn. On always smokes above the roofs, like a forge. Off never. |
+| **Smoke colour** | Grey, White, Black, Brown, Green, Purple, Yellow, Red, Blue | *New in 4.6.1.* What the fire's smoke is made of. See [Smoke colour](#smoke-colour). |
+| **Fills the room with smoke** | A tick | *New in 4.4.0.* With the scene's **Fires fill rooms with smoke** on, this light's fire fills the room it stands in with smoke. Off by default, so a lit hearth or brazier doesn't fog the inn. See [[Fire and Smoke]]. |
 
 Each switch is its own. *Changed in 3.8.7:* before, turning **Heat haze** off also stopped the sparks, and the light stopped counting as a fire for its flame, moths and soot. Now it leaves them alone.
 
 ## The Flames button
 
-**Where:** the lighting controls, GM only. It sets the same options on the selected lights, or on all of them if none are selected, as drop-downs in one window. Each choice can keep what's already there. It includes **Cooking pot**, **Sound** and **Sparks**.
+**Where:** the lighting controls, GM only. It sets the same options on the selected lights, or on all of them if none are selected, as drop-downs in one window. Each choice can keep what's already there. It includes **Cooking pot**, **Sound**, **Sparks** and, *since 4.6.1*, **Smoke colour**. It doesn't set **Fills the room with smoke**, which is ticked on each light. **Show the Flames button** (Animater settings → Interface & performance, per screen) hides it.
+
+## Smoke colour
+
+*New in 4.6.1.* Every fire used to send up the same grey. Each light now picks what its smoke is made of:
+
+| Colour | Suits |
+|---|---|
+| **Grey** (the default) | Wood and oil |
+| **White** | Steam, a cooking pot |
+| **Black** | Pitch, a forge |
+| **Brown** | Damp wood, a smokehouse |
+| **Green** | Poison, a witch's fire |
+| **Purple** | Arcane, a summoning |
+| **Yellow** | Sulphur, alchemy |
+| **Red** | Embers, a blood rite |
+| **Blue** | Cold fire, a spirit flame |
+
+Each colour is four tones, so a plume keeps its variation instead of turning into one flat blob. None is pure black or pure white. The smoke rising in the room uses the darker set, and a chimney's plume above the roofs the paler set, so it reads against the sky and the shingles. A light that was never given a colour smokes grey as before.
+
+## The plume
+
+Smoke rises from a fire as many small soft puffs that run together into one thin column, more for a bigger fire. *Changed in 4.6.2:* the column's sway is a seeded wander, two at once (a long, slow lean and a shorter one over it), drawn fresh from the fire's own key. Before, it followed one sine that came back round every 25 puffs, so a plume traced the same S over and over, and every fire swayed alike. Now it never repeats, and no two fires on a map sway the same way.
+
+**Smoke in the room.** A fire's plume is only a look. Smoke that fills a room and hides what is in it is a separate feature, switched on per scene with **Fires fill rooms with smoke**. See [[Fire and Smoke]].
 
 ## Fire sounds
 
 *New in 3.8.9, changed in 3.8.10.*
 
-Fire lights crackle close by, each by its **Fire** kind. Torches and lanterns that creatures hold crackle too.
+Fire lights crackle close by, each by its **Fire** kind. Torches and lanterns that creatures hold crackle too. *New in 4.0.0:* **Held torches crackle**, a switch for your own screen under Fire sounds, quiets the held ones while fires on the map still crackle.
 
 | Kind | How it sounds | How far it carries |
 |---|---|---|
@@ -44,9 +70,10 @@ Fire lights crackle close by, each by its **Fire** kind. Torches and lanterns th
 - Each is loudest beside it and fades with distance. It's quieter through a wall.
 - **Each fire is its own.** The four fires nearest you each play their own loop. Each keeps its own recording of its kind and its own pitch, a few percent higher or lower, and starts its loop at its own place. A hall of torches sounds like several torches crackling out of step, not one.
 - A fire that's no longer among the nearest fades out.
-- There are fourteen CC0 recordings, three or four for each kind.
+- **No loop heard over and over.** *Changed in 4.0.0:* a fire burning a long while crossfades into the next recording of its kind over about three seconds, instead of repeating one loop. The nine-second torch loop that was noticeable on a held torch is gone.
+- There are thirteen CC0 recordings: two torch loops (a lantern uses them, quieter), three for a brazier, and four each for a campfire and a cooking pot.
 
-**Fire sounds** turns them on for the world, with a switch for your own screen, and **Fire volume** sets how loud they are for you, from silent to twice as loud. They're on the Floor & world tab of the Animater settings. See [[Sounds and Voices]].
+**Fire sounds** turns them on for the world, with a switch for your own screen, and **Fire volume** sets how loud they are for you, from silent to twice as loud. They're on the Floor & world tab of the Animater settings, under Indoors & air. See [[Sounds and Voices]].
 
 ## Fire on creatures
 
@@ -63,7 +90,7 @@ Token configuration has two fields for this:
 
 ## Lights by day
 
-*Not yet released (in the changelog's Unreleased section).*
+*New in 4.0.0.*
 
 Out of doors, a torch or lantern is weighed against the daylight round it. At noon it throws no second shadow from a creature and doesn't light the floor, water or snow. It begins to show from dusk and is the only light at night. Under a roof it keeps its full strength at any hour. See [[Sun Moon and Shadows]].
 
@@ -78,7 +105,9 @@ Fire, lightning and other glowing effects light the scene around them while they
 
 ## Broken lights
 
-*Not yet released (in the changelog's Unreleased section).* With the scene's **Breakable props** on, breaking a lantern, lamp, candle, torch, chandelier or brazier tile puts out the lights standing on it, and a painted brazier or street lamp decoration puts its light out when it breaks or is knocked over. A lantern's **Lamp oil** spills and burns for about a minute as a real light when the cause was fire or the lamp was lit, then leaves a scorch. A brazier tips over from any shove, scattering coals that glow for a few seconds. **Repair** lights them all again. See [[Breakable Props]] and [[Decorations]].
+*New in 4.0.0.* With the scene's **Breakable props** on, breaking a lantern, lamp, candle, torch, chandelier or brazier tile puts out the lights standing on it, and a painted brazier or street lamp decoration puts its light out when it breaks or is knocked over. A lantern's **Lamp oil** spills and burns for about a minute as a real light when the cause was fire or the lamp was lit, then leaves a scorch. A brazier tips over from any shove, scattering coals that glow for a few seconds. **Repair** lights them all again. See [[Breakable Props]] and [[Decorations]].
+
+Fire that spreads from prop to prop and through grass, rain damping it, and the smoke a fire fills a room with are on [[Fire and Smoke]].
 
 ## Settings
 
@@ -92,6 +121,7 @@ Fire, lightning and other glowing effects light the scene around them while they
 | **Heat haze over fires** | On | On | — | The air above every fire light (a light animated as a torch or flame: braziers, campfires, a carried torch) shimmers with heat. Uses map distortion, so it shows at Full quality with Map distortion on. |
 | **Fire sounds** | On | On | — | Fire lights crackle close by, each by its Fire kind (Light configuration → Animater → Fire): a torch, a quieter lantern, a brazier, a campfire, a cooking pot bubbling over its fire. Torches and lanterns creatures hold crackle too. Loudest beside it, fading within a few squares, quieter through a wall. A light's Sound: Off quiets its own. |
 | **Fire volume** | — | 1 | 0 to 2 | How loud fires are for you: 0 silent, 1 as recorded, 2 twice as loud. |
+| **Held torches crackle** | — | On | — | Torches and lanterns creatures hold crackle for you. Off keeps them quiet while fires on the map still crackle. |
 | **Creatures hold their torches and lanterns** | On | On | — | A creature whose own light burns (a light animated as a torch or flame) holds a small burning torch in its square: a flickering flame that leans back as it walks, its smoke rising from the flame. One holding a lantern carries it hanging from its hand instead, swaying. Either way its light comes from what it holds, not its middle. Drawn at Balanced quality or better. |
 | **Light spells float as orbs** | On | On | — | A creature lit by a Light spell (PF2e’s Light or Everlight, D&D’s Light) has its light float at its shoulder as a small glowing orb, bobbing gently in the light’s own colour, the light coming from the orb. Drawn at Balanced quality or better. |
 | **Hide light icons on tokens** | On | — | — | A creature drawn holding its torch or lantern, or with a Light spell orb at its shoulder, leaves that light’s status icon off its token (the lit torch, Spell Effect: Light): what it holds already shows it. Off: the icons stay. Only while held lights or light orbs are drawn. |
@@ -111,7 +141,7 @@ Fire, lightning and other glowing effects light the scene around them while they
 
 ## See also
 
-[[Sun Moon and Shadows]] · [[Caves and Underground]] · [[Breakable Props]] · [[Scene and Region Options]] · [[Sounds and Voices]]
+[[Sun Moon and Shadows]] · [[Fire and Smoke]] · [[Caves and Underground]] · [[Breakable Props]] · [[Scene and Region Options]] · [[Sounds and Voices]]
 
 ## Technical details
 
@@ -145,6 +175,8 @@ A second mesh sharing that geometry, Normal blend, premultiplied, on `sortLayer`
 - **Limits:** `SMOKE_CAP = 320` per engine, `SMOKE_FIRES = 24`, at most 3 puffs per fire per tick.
 - **Rate:** `10 * sqrt(size)` puffs a second, with time scaled by `fireSmokeAmount`.
 - **Layers:** `vaporRoot` at `sortLayer` 900, and chimneys on `chimneyRoot` at 1099, just above the highest tile.
+- **Colour (4.6.1, read from the 4.9.0 code):** `SMOKE_COLOURS` holds nine colours, each with a `dark` and a `pale` ramp of four tones. `smokeRamp(which, pale)` picks one, falling back to grey for a missing or unknown key. The light's `flags.animater.smokeColor` travels with each fire, and a chimney plume uses the pale ramp.
+- **Sway (4.6.2):** `smokeWander(key, n, span)` eases between seeded random values every `span` puffs. `smokeLean` adds two, at spans 9.3 and 3.1, weighted 0.17 and 0.07. It replaced a single sine of the puff number.
 
 ### Held torches and lanterns
 
@@ -184,8 +216,8 @@ No Animater shader here: each is a Foundry light source from `CONFIG.Canvas.ligh
 
 *Read from the code after 3.8.12, not tested live.*
 
-`scripts/engines/sound/fire-sound.mjs` is pure. `firesHeard` gives each fire a level of `(1 - distance / reach)²` from the nearest listener, with `FIRE_REACH` of 4, 2.5, 6, 9 and 5 squares for torch, lantern, brazier, campfire and pot, and keeps the `FIRES_HEARD = 4` loudest by level times `FIRE_VOLUME`. A pot is heard twice: its bubbling, and a brazier at `POT_FIRE = 0.5`. `fireVoiceFor` hashes the light's or token's key to pick the recording and a rate within `FIRE_PITCH = ±0.07`. `fireStart` picks a random start in the loop.
+`scripts/engines/sound/fire-sound.mjs` is pure. `firesHeard` gives each fire a level of `(1 - distance / reach)²` from the nearest listener, with `FIRE_REACH` of 4, 2.5, 6, 9 and 5 squares for torch, lantern, brazier, campfire and pot, and keeps the `FIRES_HEARD = 4` loudest by level times `FIRE_VOLUME`. A pot is heard twice: its bubbling, and a brazier at `POT_FIRE = 0.5`. `fireVoiceFor` hashes the light's or token's key to pick the recording and a rate within `FIRE_PITCH = ±0.07`. `fireStart` picks a random start in the loop. *Since 4.0.0:* `fireVoiceFor` takes a `turn`, moving on to the kind's next recording each time, and `fireNextIn` says when to start the next one so it has faded in over `FIRE_CROSSFADE = 3` seconds by the end of the current one. The torch list is two recordings.
 
-In `main.mjs`, `readFires` lists placed lights that sound (`soundsLight`: the `fireSound` flag, else whether it burns) on the current level, plus tokens whose held light is a torch or lantern. It's listed at most once a second and voiced every 500 ms. A wall between, by Foundry's sound backend, scales a fire to 0.35. The per-client `fireVolume` (0 to 2) multiplies it. Voices share the river loops' `voiceAt`, which fades rather than restarts and stops a loop only after a quiet hold.
+In `main.mjs`, `readFires` lists placed lights that sound (`soundsLight`: the `fireSound` flag, else whether it burns) on the current level, plus tokens whose held light is a torch or lantern, unless that screen's `heldFireSounds` is off. It's listed at most once a second and voiced every 500 ms. A wall between, by Foundry's sound backend, scales a fire to 0.35. The per-client `fireVolume` (0 to 2) multiplies it. Voices share the river loops' `voiceAt`, which fades rather than restarts and stops a loop only after a quiet hold.
 
 **Sparks.** *New in 3.8.7.* The light's `sparks` flag decides sparks and embers on its own, apart from `heatHaze`.

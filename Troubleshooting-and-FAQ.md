@@ -29,6 +29,14 @@ Work through these in order:
 4. **Is the scene right for it?** Many are outdoors or underground only. A region that suppresses weather counts as a roof.
 5. **Does it depend on something else?** Hints say so, such as *Needs Tokenshade token filters on* or *Needs Ground marks on*.
 
+## Map painting and Floor regions
+
+**There's no Map painting button.** The world's **Map making tools** switch hides it, along with this screen's **Show the Map painting button**. *From 4.6.0* a world that never painted a map with it starts with the tools off.
+
+**There's no Floor regions button.** Turn on **Experimental: floor regions from the map** (world) and **Show the Floor regions button** (your screen). *From 4.6.3* those two decide it on their own, whatever **Map making tools** says.
+
+**The smart model falls back to Colour.** *From 4.1.4* it runs on the processor when the graphics card can't, which is slower but works. See [[Map Painting]] and [[Floor Regions]].
+
 ## Weather
 
 **The Weather panel shows a warning.** It says why: **Weather on the map** is off, or the scene is underground with no region marked **Open to the sky**.
@@ -49,13 +57,15 @@ Work through these in order:
 
 **No waves.** Every water region moves now, but only with **Moving water** and **Moving water on my screen** on, and with Animation quality above Low. A sea's breakers also need some wind.
 
-**The region panel doesn't open.** It needs a GM, the Tokens or Regions layer active, a *quick* right-click, and a region under the pointer. A right-click on a token, an animal or a window's or door's icon opens that one's own menu instead. See [[Region Steps and Painted Floors]].
+**The region panel doesn't open.** It needs a GM, the Tokens or Regions layer active, and a region under the pointer. How it opens is your own **A region's panel opens on** setting: a quick right-click by default, or Shift + right-click, a double right-click, or only from the region's own configuration (*from 4.4.2*). A right-click on a token, an animal or a window's or door's icon opens that one's own menu instead. See [[Region Steps and Painted Floors]].
 
 **No gulls.** They live only over water marked as sea, with **Outdoor life on this scene** on in the Animals panel, or with a count set there.
 
 **Water won't freeze.** It needs −3 °C or below (or deep snow lying with no temperature known) and takes 24 to 48 game hours by default. The region may have **Never freezes** ticked.
 
 ## Windows
+
+**Foundry asked to install other modules with Animater.** Before 4.4.0 Animater listed sound packs and FXMaster as recommended. Now only Sequencer is asked for. Uninstall any you don't want: Animater carries on without them.
 
 **I set a window but nothing opens.** Not every kind of window opens. [[Windows and Doors]] lists which do.
 
@@ -73,9 +83,9 @@ Work through these in order:
 
 ## Sun and shadows
 
-**No wall shadows.** **Walls cast shadows in sunlight** is off by default. There are none at night, with no sun, or under a roof.
+**No wall shadows.** **Walls cast shadows in sunlight** has been on by default since 4.1.0, but a world that turned it off keeps it off. There are none at night, with no sun, or under a roof.
 
-**Only fliers cast shadows.** **Shadows under every token** is off by default.
+**Only fliers cast shadows.** **Shadows under every token** has been on by default since 4.1.0, but a world that turned it off keeps it off.
 
 **No moonlight.** It needs Calendaria or Simple Calendar Reborn for the phase.
 

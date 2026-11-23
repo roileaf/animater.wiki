@@ -8,7 +8,7 @@ All of this follows the **game clock**, so nothing changes while the clock stand
 
 Falling snow whitens the open ground within minutes of game time, first in patches.
 
-*Changed in 4.4.3:* it then goes at a thaw's pace, which is days rather than hours. Snowmelt has a standard measure — the degree-day factor, millimetres of water melted per degree above freezing per day, which runs about 3.5 in the open — and against that a thaw at three degrees takes the better part of two days, while a warm day with sun clears a cover in several hours. Below freezing it does not go at all. **Snow clears in (game hours)** sets the pace. (With the GM's own time for water set, snow still comes and goes in minutes: that setting wins.)
+*Changed in 4.4.3:* it then goes at a thaw's pace, which is days rather than hours. Snowmelt has a standard measure — the degree-day factor, millimetres of water melted per degree above freezing per day, which runs about 3.5 in the open — and against that a thaw at three degrees takes the better part of two days, while a warm day with sun clears a cover in several hours. Below freezing it does not go at all. **Snow clears in (game hours)** sets the pace, and in the 4.9.0 code it always applies. (The code notes that an earlier build let a quick twenty-minute thaw take over and never reached this setting.) Snow still settles within about ten game minutes of a fall starting. *Read from the code, not tested live.*
 
 - Each scene gets its own drifts and small mounds, with torn edges where the snow thins out.
 - Slopes are lit from where the sun or moon is now, every rise throws a shadow, and snow sparkles on the slopes facing the light.
@@ -23,9 +23,15 @@ Falling snow whitens the open ground within minutes of game time, first in patch
 
 **Snow on roofs and trees** follows the ground: a roof under a blanket, a tree's leaves caught white on top, less in a wind. A roof fading for a creature inside takes its snow with it.
 
-**Snow on decorations.** *Not yet released (in the changelog's Unreleased section).* Painted rocks, trees, stalls and the rest from a region's **Decorations** take the ground's snow too: a dusting on top at first, capped white once it lies deep, melting as the ground's does. A brazier's or lamp's fire keeps its own clear. Rain darkens their wood, cloth and stone until they dry. See [[Decorations]].
+**Snow and rain on buildings you draw.** *New in 4.7.0.* The painted roofs of the Structures tab take the same ground's snow, building up on them, and rain darkens them. A roof keeps the rain and snow out of the room under it. See [[Buildings]].
 
-**Lamps on the snow.** *Not yet released (in the changelog's Unreleased section).* Out of doors, a lamp or torch lights the snow only as much as it shows against the daylight: not at all at noon, more from dusk, fully at night. See [[Sun Moon and Shadows]].
+**Snow and wet on cliffs and crossings.** *New in 4.2.0.* Raised ground, bridges, ladders and ropes from the Heights tab take the ground's lying snow and wetness: wet rock and wood go darker with runs and a sheen, and snow lies on the rim, ledges, stones, planks, rungs and coils of rope. Not on an underground scene. See [[Map Painting]].
+
+**Snow and rain on tiles.** *New in 4.8.0.* Tiles that stand as objects (a barrel or cart laid as a tile) take the ground's snow and rain too, except one named as a burning fire. See [[Sun Moon and Shadows]].
+
+**Snow on decorations.** *New in 4.0.0.* Painted rocks, trees, stalls and the rest from a region's **Decorations** take the ground's snow too: a dusting on top at first, capped white once it lies deep, melting as the ground's does. A brazier's or lamp's fire keeps its own clear. Rain darkens their wood, cloth and stone until they dry. See [[Decorations]].
+
+**Lamps on the snow.** *New in 4.0.0.* Out of doors, a lamp or torch lights the snow only as much as it shows against the daylight: not at all at noon, more from dusk, fully at night. See [[Sun Moon and Shadows]].
 
 ## Wet ground and puddles
 
@@ -62,14 +68,14 @@ The season comes from **Calendaria** or **Simple Calendar Reborn**. Without one,
 
 - **The ground through the seasons** colours the open ground, most on grass, and lays fallen leaves under the trees in autumn. A grassy region can opt out with **Affected by season**. See [[Region Steps and Painted Floors]].
 - **Season colours on the ground** in Scene configuration → Animater turns it off for one scene. *New in 3.8.5.* **Off (the map keeps its own colours)** suits a scene whose floor is set to Grass, where the season's colour would otherwise cover the whole map, its painted paths and trees too.
-- **Falling leaves** drift from tree tiles: a few in summer, many in autumn, pale blossom in spring, none in winter. A **Blossom or fruit tree** drops pink and white petals instead (*not yet released*, in the changelog's Unreleased section). See [[Sun Moon and Shadows]].
+- **Falling leaves** drift from tree tiles: a few in summer, many in autumn, pale blossom in spring, none in winter. A **Blossom or fruit tree** drops pink and white petals instead (*new in 4.0.0*). See [[Sun Moon and Shadows]].
 - **Trees in the wind** sway the tree tiles.
 
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Snow cover** | On | On | — | Falling snow whitens the open ground within minutes of game time, first in patches, and melts within minutes once it is above freezing. Kept per scene. Drawn at Balanced quality or better. |
+| **Snow cover** | On | On | — | Falling snow whitens the open ground within minutes of game time, first in patches, and melts within minutes once it is above freezing. Kept per scene. Drawn at Balanced quality or better. *The setting's own hint still says minutes; since 4.4.3 it melts at the pace of **Snow clears in**.* |
 | **Snow on roofs and trees** | On | On | — | Snow lying on the ground lies on the roofs and in the trees too (the roof and tree tiles): a roof under a blanket, a tree's leaves caught white on top, less in a wind. It melts with the ground's. A roof fading for a creature inside takes its snow with it. Drawn at Balanced quality or better. |
 | **Wet ground dries in (game hours)** | 3 | — | 0.5 to 48 | *New in 4.4.3.* How long a soaking takes to dry on a sunny, warm day. Everything else keeps its proportion: no sun and ten degrees holds its water for most of a day, and under rain or near freezing it does not dry at all. Three hours is roughly life. |
 | **Snow clears in (game hours)** | 34 | — | 2 to 240 | *New in 4.4.3.* How long a full cover takes to go in a thaw at three degrees with no sun. Warmth and sun quicken it; below freezing it does not go. Thirty-four hours is roughly life. |
@@ -87,12 +93,12 @@ The season comes from **Calendaria** or **Simple Calendar Reborn**. Without one,
 
 ## Limits
 
-- Roofs (regions that suppress weather) keep all of this out, unless a region is marked **Open to the sky**. Since 3.7.0 the edge of a roof fades in over about half a square rather than a hard line; each region's **Weather edge** sets it. See [[Region Steps and Painted Floors]].
+- Roofs (regions that suppress weather, the rooms under painted roofs, and every walled room on a scene with **Buildings here are roofed** on) keep all of this out, unless a region is marked **Open to the sky**. Since 3.7.0 the edge of a roof fades in over about half a square rather than a hard line; each region's **Weather edge** sets it. See [[Region Steps and Painted Floors]].
 - **No weather on this scene** clears what lay on the ground.
 
 ## See also
 
-[[Weather Panel]] · [[Water]] · [[Movement Effects]]
+[[Weather Panel]] · [[Water]] · [[Movement Effects]] · [[Buildings]] · [[Map Painting]]
 
 ## Technical details
 
@@ -106,7 +112,8 @@ The state is `{ wet, snow, ice, at }`, advanced by the game clock on each `lookS
 
 - **Limits:** at most 48 game hours per step, and a jump over 30 days counts as no time.
 - **Wetting:** `rain * 60 / wetMinutes` per hour.
-- **Snow and ice:** snow lies in 10 game minutes and goes in 20. Ice takes the scene's own pace, between `iceHoursLeast` and `iceHoursMost`.
+- **Snow and ice:** snow lies in 10 game minutes. Ice takes the scene's own pace, between `iceHoursLeast` and `iceHoursMost`.
+- **Drying and melting (4.4.3, read from the 4.9.0 code):** `dryingRate` is 0 while rain or snow is above 0.05 or at 2 °C or less, else `0.12 + 2 * sun + 0.6 * warmth`, scaled so a soaking goes in `dryHours` (default 3.1 internally, the setting 3) in full sun. `meltRate` is `0.0097 * temperature * (1 + 0.6 * sun)` per hour, scaled by `34 / thawHours`; with no temperature known, the sun alone melts it. A set `thawHours` now always wins over the old 20-minute thaw (`SNOW_GOES_HOURS`), which was reached only when the setting had no number.
 - **Saved:** the lead GM writes `flags.animater.ground`, batched after 2000 ms and only after a 0.01 change or 900 game seconds. Every client also keeps a `localStorage` copy. On load, the scene flag wins.
 
 *Comment and code differ:* the setting text says water freezes "faster the colder", but with a pace set, which is the default, ice time doesn't depend on temperature. The panel's Amount tooltip says it sets "how fast snow lies", but the timed path doesn't use amount once snow is past 0.05. *That comes from reading the code and wasn't tested.*

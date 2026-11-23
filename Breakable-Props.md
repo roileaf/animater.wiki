@@ -1,10 +1,10 @@
 # Breakable props
 
-*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+*New in 4.0.0. Read from the code, not tested live.*
 
-Prop tiles break in a fight: barrels, crates, pots, bottles, furniture, lanterns, braziers, statues, webs and bushes. Doors and windows can break too, walls you mark can be breached, and a region's painted decorations can break like props (see [[Decorations]]). A broken prop's own picture comes apart into pieces that stay on the floor, with a mark for the damage and whatever it held spilled round it.
+Prop tiles break in a fight: barrels, crates, pots, bottles, furniture, lanterns, braziers, statues, webs and bushes. Doors and windows can break too, locks can be picked, walls you mark can be breached, and a region's painted decorations can break like props (see [[Decorations]]). A broken prop's own picture comes apart into pieces that stay on the floor, with a mark for the damage and whatever it held spilled round it. With **Fire spreads** on, fire moves on from what it lights (see [[Fire and Smoke]]).
 
-Nothing breaks until you turn it on for a scene. Animater never damages a creature: when a keg explodes or a statue falls on someone, the GM is told who was there and decides.
+Nothing breaks until you turn it on for a scene. Animater never damages a creature: when a keg explodes or a statue falls on someone, the GM can see who was there and decides.
 
 ## Turning it on
 
@@ -13,8 +13,12 @@ Nothing breaks until you turn it on for a scene. Animater never damages a creatu
 | Field | Default | What it does |
 |---|---|---|
 | **Breakable props** | Off | Prop tiles on this scene break from spells, shoves and missed swings, and leave wreckage. |
+| **Fire spreads** | Off | A burning prop sets fire to what stands next to it, round by round. *New in 4.4.0.* See [Fire and Smoke](Fire-and-Smoke). |
+| **Fires fill rooms with smoke** | Off | With Fire spreads on, a fire indoors fills its room with smoke. *New in 4.4.0.* See [Fire and Smoke](Fire-and-Smoke). |
 | **Chance a miss breaks a prop (%)** | 25 | The chance a plain miss breaks the prop or window beside its target. A critical failure always breaks it. |
-| **Doors and windows break** | On | With Breakable props on, doors and breakable windows can break, and walls marked **Breakable wall** can be breached. |
+| **Doors and windows break** | On | With Breakable props on, doors and breakable windows can break and locks can be picked, and walls marked **Breakable wall** can be breached. |
+| **Spells wear doors down** | Off | PF2e only. A spell's area takes HP off a door or breakable wall instead of breaking it outright. *New in 4.5.1.* See [Spells wear doors down](#spells-wear-doors-down-pf2e). |
+| **Ask me what a success does** | Off | A won Force Open or lockpicking roll waits for the GM to say what happens. *New in 4.5.1.* See [Ask me what a success does](#ask-me-what-a-success-does). |
 | **Rubble is difficult terrain** | Off | A toppled statue or pillar leaves rubble that costs double to walk through. Each tile can say otherwise. It's read when the statue falls, so changing it later leaves rubble already there as it is. |
 | **Repair** | | The **Repair broken props** button. GM only. See [Repairing](#repairing). |
 | **Doors and windows** | | Two GM buttons, **Make all doors and windows breakable** and **Make none breakable**. See below. |
@@ -80,12 +84,22 @@ Picking a material by hand makes any of these a prop. A hidden tile never breaks
 | **A creature forced into it** | A finisher's knockback, a push, or an Energy blast that shoves. The creature smashes through, and the prop's walls don't stop it. |
 | **A charge** | An animation's charge, roll, dodge or lunge that carries a token through a prop breaks it as the token gets there. A leap goes over. |
 | **A powder keg** | Its blast breaks every prop in its burst, whatever the material. |
+| **An Energy blast** | The GM's **Energy blast** breaks what its own energy breaks, by the same material rules as a spell's area: fire burns a bush and lights lamp oil, force shatters stone, psychic breaks nothing. Nearest first. *New in 4.5.0.* |
+| **The GM's hammer** | The tile's HUD has a button to break it where it stands. *New in 4.5.0.* See [Breaking a prop by hand](#breaking-a-prop-by-hand). |
+
+With **Fire spreads** on, a fire area or a fire blast sets alight what will burn instead of breaking it. See [[Fire and Smoke]].
 
 A creature only breaks a prop ahead of it. One it starts out standing on, or one beside it that it moves away from, stays whole.
 
 A missed ranged Strike never breaks a prop, only a window (see [Windows](#windows)). A spell attack roll breaks nothing on its own: only the spell's area does.
 
-An Animater **Energy blast** of force or sound only shoves creatures into things while the setting **Force and sonic blasts really push** is on. Without it the blast only looks like a push, and nothing breaks from it. See [Settings](#settings).
+An Energy blast breaks what it catches while the world setting **Energy blasts break what they catch** is on, which it is by default. A force or sonic blast only shoves creatures into things while **Force and sonic blasts really push** is on. Without that the push is only a look, and nothing breaks from a creature being thrown. See [Settings](#settings).
+
+### Breaking a prop by hand
+
+*New in 4.5.0.* Right-click a prop tile for its HUD. The GM sees a hammer, **Break it (Animater)**, which breaks the prop at once, as an ordinary blow that breaks its material would: a crate smashed, a stone statue toppled by force, a bush burnt away. On a broken prop the button is an arrow, **Put it back (Animater)**, which shows the tile again and gives back its walls and lights, as unhiding it does.
+
+The button shows only for the GM, only on a scene with **Breakable props** on, and only on a tile that is a prop with a material that breaks (not **Won't break**).
 
 ### When it breaks
 
@@ -135,7 +149,7 @@ Each break has a sound for its material, plus a splash for water, wine or oil, a
 - **Water**, **Wine**, **Oil**, **Grain**, **Loose goods:** spill round the wreck.
 - **Books:** pages and books slide off.
 - **Potions:** coloured glass and stains.
-- **Lamp oil:** spills, and catches when the break was fire or put out a lit light on the prop. It burns for about a minute as a real light, with flames and smoke, then leaves a scorch.
+- **Lamp oil:** spills, and catches when the break was fire or put out a lit light on the prop. It burns for about a minute as a real light, with flames and smoke, then leaves a scorch. With **Fire spreads** on, burning oil sets light to what stands beside it.
 - **Black powder:** see [Powder kegs](#powder-kegs).
 
 ### Lights going out
@@ -152,7 +166,7 @@ A keg holding **Black powder** explodes from fire, electricity or another blast.
 
 Anything else that breaks a keg, an axe say, spills the powder instead. A fire spell whose area later covers the spill sets it off once. That holds for powder spilled from a decoration too. A cold or acid area over a spill does nothing.
 
-Creatures aren't hurt. The GMs are whispered the burst's size and the names of the creatures inside it.
+Creatures aren't hurt. Nothing is whispered: the GM can see the burst and who stands in it. (Before 4.5.0 the GMs were whispered the names.)
 
 ### Statues and rubble
 
@@ -160,7 +174,7 @@ A stone statue, pillar, column or obelisk set to topple falls away from the blow
 
 With **Rubble is difficult terrain** on (the tile's choice, else the scene's), the strip becomes a region where walking costs double. Other kinds of movement keep their cost.
 
-Creatures under it aren't hurt. If any stand under the fall, the GMs are whispered their names.
+Creatures under it aren't hurt, and since 4.5.0 nothing is whispered about who stood there.
 
 ### Plants
 
@@ -169,6 +183,10 @@ A **Plant** burns away from fire, whatever **Breaks as** says, with flames runni
 ## Doors
 
 Doors break once the scene has **Breakable props** and **Doors and windows break** on. Every door and secret door can break unless you say otherwise, locked ones too.
+
+![Wall configuration's Breakable box on a door, with material, Force open, AC, Hardness, HP and Lock](images/wall-breakable.png)
+
+*The Breakable box on a wooden door, in a PF2e world. Taken on Animater 4.9.0.*
 
 **Where:** Wall configuration → **Breakable**. These fields show while the Door Type is a door or a secret door.
 
@@ -179,19 +197,29 @@ Doors break once the scene has **Breakable props** and **Doors and windows break
 | **Can be forced open** | On | Whether a creature can force it open from the door. |
 | **Force open DC** | Blank: by material | Your own DC, 1 to 60. Blank shows the automatic one, such as "Automatic (15)". Daggerheart calls it **Force open Difficulty**. Draw Steel has no DC. |
 | **AC**, **Hardness**, **HP**, **Broken Threshold** | Blank: by material | PF2e only. For [attacking the door](#attacking-a-door-pf2e). A door that has been hit says how much HP it has left here. |
+| **Lock** | Average lock | Poor, Simple, Average, Good or Superior lock. What is picked when the door is locked. See [Picking a lock](#picking-a-lock). *New in 4.5.0.* |
+| **Lock DC** | Blank: by the lock | Your own DC, 1 to 60. Daggerheart calls it **Lock Difficulty**. Draw Steel has no DC. *New in 4.5.0.* |
+| **Successes to pick** | Blank: by the lock | How many successful checks open it, 1 to 20, in any game system. *New in 4.5.1.* |
+
+Below the door's fields, for doors, windows and breakable walls alike:
+
+| Field | Default | What it does |
+|---|---|---|
+| **Spells break it** | Yes | **No** keeps a spell's area from breaking it: a fireball over it leaves it standing. Everything done by hand still breaks it: a shove, a weapon, a Strike through it, a Force Open roll, a powder keg beside it. An Energy blast counts as a spell here. *New in 4.5.1.* |
+| **Repair** | | **Put this one back**. Shows only on a door, window or wall that is broken, breached or has taken damage. See [Repairing](#repairing). *New in 4.5.1.* |
 
 ### What breaks a door
 
 | Cause | Wood | Reinforced wood | Metal or stone |
 |---|---|---|---|
-| An area spell over the door's middle | Bludgeoning, slashing, fire or force | Bludgeoning, slashing, fire or force | Force only |
+| An area spell or Energy blast over the door's middle | Bludgeoning, slashing, fire or force | Bludgeoning, slashing, fire or force | Force only |
 | A creature forced or charging through it | Large or bigger | Huge or bigger | Huge or bigger |
 | A powder keg's burst | Yes | Yes | Yes |
 | The GM's **Shift+right-click** on its door control | Yes | Yes | Yes |
 | Forcing it open | Meeting the DC | Meeting the DC | Meeting the DC |
 | Attacking it (PF2e) | At 0 HP | At 0 HP | At 0 HP |
 
-A Medium creature shoved into a wooden door doesn't break it. The GM's smash works in any game system, and the door bursts from the selected token's side, if one is selected.
+A Medium creature shoved into a wooden door doesn't break it. The GM's smash works in any game system, and the door bursts from the selected token's side, if one is selected. A door set to **Spells break it: No** ignores the first row. With **Spells wear doors down** on (PF2e), a spell takes HP off the door instead of breaking it outright: see [below](#spells-wear-doors-down-pf2e).
 
 A broken door becomes an open gap: creatures, sight, light and sound all pass. A dark, ragged hole is drawn over the painted door, with splintered stubs at both ends and planks thrown through to the far side. A wooden door bursts with a crash, a metal one clatters, and a stone one falls like stone.
 
@@ -209,7 +237,9 @@ Type your own **Force open DC** on the door to change it for that door.
 - **A player** right-clicks a closed or locked door. Their token has to be within one square of the door: the selected one, or with none selected, their only token beside it. Not while the game is paused.
 - **The GM** selects a token beside the door and **Alt+right-clicks** the door.
 
-A box asks, in the system's words, for example "Force it open? Athletics vs DC 15", then rolls the check. The GM's screen judges the roll against the door's own DC, and a roll that meets it breaks the door. In PF2e and SF2e that means a success or a critical success. In Daggerheart a critical always forces the door. Each roll breaks one door at most.
+A box asks, in the system's words, for example "Force it open? Athletics vs DC 15", then rolls the check. The GM's screen judges the roll against the door's own DC, and a roll that meets it breaks the door. In PF2e and SF2e that means a success or a critical success. In Daggerheart a critical always forces the door. Each roll breaks one door at most, and a roll is spent once used, so it can never force the same door twice.
+
+On a locked door that can be picked, the box offers **Force it open** and **Pick the lock** side by side (in PF2e, **Attack the door** as well).
 
 Players see the DC only when the system lets them: PF2e's and SF2e's setting for showing DCs, or D&D 5e's challenge visibility. The GM always sees it.
 
@@ -221,7 +251,7 @@ So far the PF2e roll has been tried at the table. The SF2e, D&D 5e, Daggerheart 
 
 ### Attacking a door (PF2e)
 
-In PF2e, right-clicking a closed or locked breakable door (the GM: **Alt+right-click**) asks **Force it open** or **Attack the door**.
+In PF2e, right-clicking a closed or locked breakable door (the GM: **Alt+right-click**) asks **Force it open** or **Attack the door**, and on a locked door **Pick the lock** too.
 
 1. **Attack the door** uses your selected token, or your only token on the scene, and lists its Strikes that reach the door. A melee Strike reaches within its reach (5 feet reaches a door within one square). A ranged or thrown Strike reaches within its range, with nothing blocking the line to the door. A bow with no arrows is left out.
 2. Pick a Strike and click **Strike**. It rolls against the door's AC.
@@ -240,7 +270,64 @@ These come from the core rules. Type your own in Wall configuration → **Breaka
 
 The GM's screen checks the attack and damage rolls itself (your token, in reach, against the door's own AC) and applies each damage roll once. Only damage rolled at no one counts: if you say No to the damage, or make another Strike first, a later damage roll at a creature never hits the door. Players see the door's AC in the prompt only when they would see a DC (see above).
 
-Spells, shoves, Force Open and the GM's Shift+right-click still break a door at once, whatever its HP. **Repair** gives it its full HP back. Other systems have no Attack the door.
+Shoves, Force Open, a powder keg and the GM's Shift+right-click still break a door at once, whatever its HP, and so do spells unless **Spells wear doors down** is on. **Repair**, or the door's own **Put this one back**, gives it its full HP back. Other systems have no Attack the door.
+
+### Spells wear doors down (PF2e)
+
+*New in 4.5.1.* With the scene's **Spells wear doors down** on, a spell's area no longer blows a door open just because its damage type would. It waits for the damage to be rolled, takes the door's **Hardness** off the total and the rest off its **HP**, and the GM is whispered what is left, as for a Strike. At the Broken Threshold the door cracks. Only at 0 HP does it break.
+
+- **Breakable walls** wear down the same way, on their own Hardness and HP (see [Breakable walls](#breakable-walls)).
+- **Windows** still shatter: they have no HP.
+- Props, decorations, powder and grass still break or catch the moment the spell lands.
+- A spell nobody rolls damage for leaves the door standing.
+
+The switch shows only in PF2e, the one system here whose doors have Hardness and HP. It's off by default, because it changes what a fireball already does to a door.
+
+## Picking a lock
+
+*New in 4.5.0.* A locked door can be picked, and so can a locked Animater window (one the GM has locked shut with a right-click, see [[Windows and Doors]]). It needs **Breakable props** on for the scene, and for a door, **Doors and windows break** on and the door not set to **Never**.
+
+**Who picks it:**
+
+- **A player** right-clicks the locked door or window. Their token has to stand next to it, as for Force open. On a door that can also be forced (or in PF2e, attacked), a box offers the choices, with **Pick the lock** first.
+- **The GM** selects a token beside it and **Alt+right-clicks**. The GM's plain right-click on a window still locks or unlocks it.
+
+A box asks, for example "Pick the lock? Thievery vs DC 25", then rolls the system's own check. A lock that takes more than one success says how far along it is: "(2 of 4 ways in)". Players see the DC only when they would for Force open. The GM's screen judges the roll against the lock it reads from the wall, never the DC in the message. When the lock opens, a door is unlocked and left shut, and a window is unlocked.
+
+| System | The roll | Poor | Simple | Average | Good | Superior |
+|---|---|---|---|---|---|---|
+| PF2e, SF2e | Thievery (the Pick a Lock action where the system has it) | DC 15, 2 successes | DC 20, 3 | DC 25, 4 | DC 30, 5 | DC 40, 6 |
+| D&D 5e | Dexterity with thieves' tools | DC 10 | DC 12 | DC 15 | DC 20 | DC 25 |
+| Daggerheart | A Finesse roll | Difficulty 11 | 13 | 16 | 19 | 22 |
+| Draw Steel | An Agility test | Tier 2 | Tier 2 | Tier 2 | Tier 3 | Tier 3 |
+
+The lock's quality is set in Wall configuration → **Breakable** → **Lock**, Average by default. **Lock DC** and **Successes to pick** override it for one door or window.
+
+**PF2e and SF2e follow their own Pick a Lock rules:**
+
+- A better lock takes several successes, and they add up over separate tries.
+- A critical success counts as two.
+- A critical failure breaks your picks. The GM and the player who rolled are whispered "The lock holds, and the picks break." Animater doesn't take the tools off the sheet: that's the table's to do.
+- Progress is never lost, not even on a critical failure.
+
+**Other systems** take one success to open a lock unless you type a number in **Successes to pick** (*new in 4.5.1*). A failure is only a failure: no picks break. D&D 5e rolls thieves' tools, or Sleight of Hand on a 5e too old to have a tool check.
+
+Nothing is said in chat about a lock that held or gave a little: the roll is in chat, and the next prompt says how far along it is.
+
+So far none of these rolls has been tried at the table. *Read from the code, not tested live.*
+
+## Ask me what a success does
+
+*New in 4.5.1.* With the scene's **Ask me what a success does** on, a won Force Open or lockpicking roll changes nothing until the GM answers a box on their own screen. Leaving the box open is the timing: the door goes when you have finished describing what happens.
+
+| Roll | Choices |
+|---|---|
+| Force Open | **Break it open**; **Open it, unbroken** (only on a critical success); **It holds, and takes damage** (PF2e only: type the damage, which loses the door's Hardness first and comes off its HP, so enough still breaks it); **It does not open** |
+| Picking a lock | **Unlock it**; **It stays locked** |
+
+A Force Open roll is spent whichever you choose. Closing its box without answering leaves the door as it is and doesn't spend the roll. Closing the lock's box keeps it locked. A lock you keep shut is left one success short of opening, so nothing won is taken back. D&D 5e is never offered **Open it, unbroken**, since a 5e ability check has no critical.
+
+With it off, a success does what the rules say at once.
 
 ## Windows
 
@@ -250,19 +337,22 @@ Spells, shoves, Force Open and the GM's Shift+right-click still break a door at 
 |---|---|---|
 | **Window** | Automatic | Whether this wall is a window that can break. **Automatic** makes it one when its **Animater window** type (see [[Windows and Doors]]) is a glass, leaded, mosaic, rose or frosted window, and shows its answer, such as "Automatic (yes: a glass window)". **Yes** makes any wall a breakable window, **No** never. |
 | **Material** | Glass | **Won't break** keeps it whole. |
+| **Lock**, **Lock DC**, **Successes to pick** | Average lock | The lock picked when an Animater window is locked. See [Picking a lock](#picking-a-lock). *New in 4.5.0; Successes to pick in 4.5.1.* |
+
+**Spells break it** and **Repair** are below these, as for a door.
 
 A breakable window breaks from:
 
 - **any Strike made through it, every time.** If the straight line from the attacker to the target crosses the glass, the first window on it breaks, hit or miss: a critical success, a success, a failure or a critical failure alike, with no chance roll. That goes for melee, ranged and thrown Strikes, as long as the weapon's damage type breaks glass. A melee hit or miss breaks it as the swing lands, a flying weapon as it reaches the glass. A missed swing breaks a window its line goes through.
 - **a missed shot flying past.** A missed ranged or thrown Strike flies on past its target, a little to one side, as its animation shows. The first window on that path breaks as the shot reaches it.
 - **a missed melee strike beside the target**, never on the attacker's side, if the weapon's damage type breaks glass. Only this case goes by the scene's **Chance a miss breaks a prop (%)**. A critical failure always breaks it.
-- an area spell over its middle, of bludgeoning, piercing, slashing, fire, cold, electricity, acid, sonic or force damage,
+- an area spell or Energy blast over its middle, of bludgeoning, piercing, slashing, fire, cold, electricity, acid, sonic or force damage, unless it's set to **Spells break it: No**. A window shatters even with **Spells wear doors down** on.
 - a creature of any size forced or charging into it. The creature still stops at the frame, but the glass breaks.
 - a powder keg's burst.
 
-Poison and the other damage types that never break a prop never break glass. The GM's Shift+right-click, Force open and Attack the door are for doors only.
+Poison and the other damage types that never break a prop never break glass. The GM's Shift+right-click, Force open and Attack the door are for doors only. A locked window can be picked.
 
-**A broken window opens.** A glass window becomes an open one, letting light, sight and sound through, and shutters stand open. It still blocks movement: you'd have to climb through the frame. The pane goes dark with glass teeth left in the frame, and shards fan out on the far side. **Repair** puts it back.
+**A broken window opens.** A glass window becomes an open one, letting light, sight and sound through, and shutters stand open. It still blocks movement: you'd have to climb through the frame. The pane goes dark with glass teeth left in the frame, and shards fan out on the far side. It also lets room smoke out (see [[Fire and Smoke]]). **Repair** puts it back.
 
 ## Breakable walls
 
@@ -286,7 +376,7 @@ The scene's **Breakable props** and **Doors and windows break** must be on too. 
 | **Stone** | A powder keg, or a Gargantuan creature |
 | **Metal** | Only a powder keg |
 
-Misses and Strikes never breach a wall. A creature too small to breach it just stops at the wall.
+Misses and Strikes never breach a wall. A creature too small to breach it just stops at the wall. An area or Energy blast never breaches a wall set to **Spells break it: No**.
 
 **Where it opens:**
 
@@ -302,7 +392,7 @@ A ragged dark hole is painted over the gap, with debris on the far side from the
 
 **One breach per wall.** The rest of the wall stands as a second piece, and neither piece breaches again until it is repaired.
 
-In PF2e the wall's configuration shows its Hardness, HP and Broken Threshold from the core rules: wood 10/40/20, brick 12/48/24, stone 14/56/28, iron 18/72/36. Walls can't be attacked yet.
+In PF2e the wall's configuration shows its Hardness, HP and Broken Threshold from the core rules: wood 10/40/20, brick 12/48/24, stone 14/56/28, iron 18/72/36. Walls can't be attacked with a Strike yet, but with **Spells wear doors down** on, a spell that would breach a wall takes HP off it instead and only breaches it at 0 (see [Spells wear doors down](#spells-wear-doors-down-pf2e)).
 
 ### Breach wall (GM)
 
@@ -310,7 +400,7 @@ The Animater controls have a **Breach wall** button (a brick wall). Click it, th
 
 ### Repairing a wall
 
-**Repair broken props** closes every breach and puts the wall back exactly as it was, one wall again. If you move or change either piece of a breached wall by hand, your edit stays and Repair leaves that wall alone. If you delete the second piece by hand, Repair still puts the whole wall back.
+**Repair broken props**, or **Put this one back** in either piece's Wall configuration, closes the breach and puts the wall back exactly as it was, one wall again, with the second piece taken away. If you move or change either piece of a breached wall by hand, your edit stays and Repair leaves that wall alone. If you delete the second piece by hand, Repair still puts the whole wall back.
 
 ## What everyone sees
 
@@ -324,9 +414,10 @@ On a scene with levels, a prop, door or window breaks only from something on its
 
 ## Repairing
 
-- **Repair broken props**, in Scene configuration → **This place**, or the hammer button in the Animater controls, puts the whole scene back after asking. Broken props show again and their walls block again. Doors come back as they were, so a locked door is locked again, and an attacked door has its full HP back. Windows are mended, breached walls are closed, the lights that went out are lit, every region's broken decorations come back, rubble regions go and burning oil goes out.
+- **Repair broken props**, in Scene configuration → **This place**, or in the Animater controls under **Tidy up**, puts the whole scene back after asking. Broken props show again and their walls block again. Doors come back as they were, so a locked door is locked again, and an attacked door has its full HP back. Windows are mended, breached walls are closed, the lights that went out are lit, every region's broken decorations come back, rubble regions go and burning oil goes out. Fires go out, burnt props and grass come back and room smoke clears (see [[Fire and Smoke]]), and cracks and holes in thin ice close (see [[Water]]).
+- **Put this one back**, in a door's, window's or wall's own configuration (Wall configuration → **Breakable** → **Repair**), mends just that one and leaves the rest of the scene alone: whole, closed, its HP restored, a breach closed up. It shows only when there is something to mend, and the configuration closes once it's done. GM only. *New in 4.5.1.*
 - **Repair decorations**, in a region's **Decorations** section, puts back just that region's decorations and removes their rubble. See [[Decorations]].
-- **Unhiding one broken tile** puts just that prop back, with its walls, lights and rubble.
+- **Unhiding one broken tile**, or the arrow on its HUD (see [Breaking a prop by hand](#breaking-a-prop-by-hand)), puts just that prop back, with its walls, lights and rubble.
 - **Deleting a broken tile** gives its walls back.
 
 If you edit a broken door's type or restrictions by hand, Animater forgets the break: its wreckage goes and Repair leaves your edit alone.
@@ -338,6 +429,7 @@ If you edit a broken door's type or restrictions by hand, Animater forgets the b
 - A hidden tile.
 - A door set to **Never**, a window whose **Window** is No (or Automatic on a wall that isn't a glass window) or whose **Material** is **Won't break**, and a plain wall not marked **Breakable wall: Yes**.
 - A wall already breached, until it's repaired.
+- A door, window or wall set to **Spells break it: No**, from a spell's area or an Energy blast. Everything else still breaks it.
 - A decoration in a region without **Decorations can break**, or of a kind that never breaks (see [[Decorations]]).
 - Anything on a scene without **Breakable props**, or without a GM connected.
 
@@ -345,30 +437,31 @@ If you edit a broken door's type or restrictions by hand, Animater forgets the b
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Show the Repair broken props button** | — | On | — | In the Animater controls, for the GM: unhides every broken prop in the scene and puts its walls, doors, windows and decorations back, as the scene configuration's Repair button does. *(GMs only.)* |
+| **Show the Repair broken props button** | — | On | — | In the Animater controls, under Tidy up, for the GM: unhides every broken prop in the scene and puts its walls, doors, windows and decorations back, as the scene configuration's Repair button does. *(GMs only.)* |
 | **Show the Breach wall button** | — | On | — | In the Animater controls, for the GM: click on a wall marked Breakable wall: Yes to breach it there at once. *(GMs only.)* |
+| **Energy blasts break what they catch** | On | — | — | A blast breaks the props, doors, windows and decorations its own energy would break: fire takes a rug and lights lamp oil, force and sonic smash stone, psychic breaks nothing at all. The same rules a spell's area goes by. Turn it off to keep blasts to the eye alone. *New in 4.5.0.* |
 | **Force and sonic blasts really push** | Off | — | — | The creatures a force or sonic **Energy blast** catches are really moved half a square away from the blast (never through a wall), instead of only being thrown back and settling. It changes where their tokens stand. Only with it on does a blast shove creatures into props, doors, windows and decorations that break. |
 
 Everything else is set per scene, per tile, per wall and per region, as above.
 
 ## See also
 
-[[Windows and Doors]] · [[Decorations]] · [[Fire and Lights]] · [[Scene and Region Options]] · [[Recipe Studio and Finishers]] · [[The Animater Workspace]]
+[[Windows and Doors]] · [[Fire and Smoke]] · [[Decorations]] · [[Fire and Lights]] · [[Water]] · [[Scene and Region Options]] · [[Recipe Studio and Finishers]] · [[The Animater Workspace]]
 
 ## Technical details
 
-*For developers and the curious. Read from the Unreleased code, and not run or measured.*
+*For developers and the curious. Read from the 4.9.0 code, and not run or measured.*
 
-**Source:** `scripts/engines/props/` (pure rules and drawing), `scripts/ui/prop-config.mjs` (the Tile, Wall and Scene fields), and the wiring in `scripts/main.mjs`.
+**Source:** `scripts/engines/props/` (pure rules and drawing; `pick-lock.mjs` for locks, `success-choices.mjs` for Ask me what a success does), `scripts/ui/prop-config.mjs` (the Tile, Wall and Scene fields), and the wiring in `scripts/main.mjs`. Fire and smoke are on [[Fire and Smoke]].
 
 ### Where it's stored
 
 | Document | Flags | Notes |
 |---|---|---|
-| Scene | `flags.animater.breakableProps`, `propMissChance`, `breakWalls`, `rubbleDifficult` | `breakWalls` counts as on unless it's `false`. |
+| Scene | `flags.animater.breakableProps`, `propMissChance`, `breakWalls`, `rubbleDifficult`, `askSuccess`, `wearDoors`, `fireSpreads`, `smokeFills` | `breakWalls` counts as on unless it's `false`. `wearDoors` only counts in `DOOR_ATTACK_SYSTEMS` (PF2e). |
 | Tile | `flags.animater.prop.material`, `style`, `contents`, `light`, `tips`, `burst`, `rubble` | Blank means Automatic, guessed by `propGuesses` in `prop-traits.mjs`. |
 | Tile, broken | `flags.animater.prop.broken` | The note: seed, cut angle, where the blow came from, pattern, mark, the walls it opened, the lights it put out, and for kegs `powder` and `burst`, for toppled statues the rubble `region`. `readNote` clamps everything read back. |
-| Wall | `flags.animater.breakWall.door`, `material`, `forceOpen`, `forceDC`, `ac`, `hardness`, `maxHp`, `bt`, `window`, `wall`, `wallMaterial` | The window group's Material is submitted as `windowMaterial` and merged into `material` by `wallBreakFormMerge`, by the Door Type saved. `window` is `"yes"`, `"no"` or blank for Automatic (`true`/`false` from before Automatic are still read); Automatic is on when `flags.animater.window` is one of `GLASS_PANES` (`wall-break.mjs`). `wall` is `"yes"` for a breakable wall. |
+| Wall | `flags.animater.breakWall.door`, `material`, `forceOpen`, `forceDC`, `ac`, `hardness`, `maxHp`, `bt`, `window`, `wall`, `wallMaterial`, `lock`, `lockDC`, `lockSuccesses`, `lockProgress`, `spells`, `hp` | `spells` is `"no"` (or `false`) to bar spells. `lockProgress` is the successes won so far, never more than one short of `lockSuccessesNeeded`. `hp` is a hit door's (or worn wall's) HP left, cleared by Repair. The window group's Material is submitted as `windowMaterial` and merged into `material` by `wallBreakFormMerge`, by the Door Type saved. `window` is `"yes"`, `"no"` or blank for Automatic (`true`/`false` from before Automatic are still read); Automatic is on when `flags.animater.window` is one of `GLASS_PANES` (`wall-break.mjs`). `wall` is `"yes"` for a breakable wall. |
 | Wall, breach piece | `flags.animater.breakWall.breachOf` | The second piece of a breached wall names the wall it was split from (`wall-breach.mjs`). A wall with `breachOf`, or one that is a window of any kind, is never a breakable wall. |
 | Region | `flags.animater.decorBroken` | The region's broken decorations, written only with `options.animater.decorBreak` or `decorRepair` (`decor-break.mjs`). |
 | Wall, broken | `flags.animater.breakWall.broken` | Its `restore` keeps the wall's `door`, `ds`, `move`, `sight`, `light` and `sound` (a window only `sight`, `light`, `sound`), which Repair writes back. A Force Open break keeps the chat message's id. |
@@ -393,6 +486,10 @@ Checks include the scene switches, the sender viewing the scene, the material ru
 | `TOPPLE_REACH` | 1.375 times the longer side | `prop-topple.mjs` |
 | Default DCs | d20 systems wood 15, reinforced 20, metal 20, stone 25; Daggerheart 13/16/16/19; Draw Steel tiers at 12 and 17 | `force-open.mjs` |
 | Force Open reach | 1 square from the token's footprint | `force-open.mjs` |
+| `LOCKS` | DC / successes: poor 15/2, simple 20/3, average 25/4, good 30/5, superior 40/6; `LOCK_DEFAULT` average | `pick-lock.mjs` |
+| Lock DCs elsewhere | D&D 5e 10/12/15/20/25; Daggerheart 11/13/16/19/22; Draw Steel tier 2, 2, 2, 3, 3 | `pick-lock.mjs` |
+| Successes counted | PF2e and SF2e only (`COUNTS_SUCCESSES`); `lockSuccesses` 1 to 20 overrides in any system | `pick-lock.mjs` |
+| `PICK_STAMP_MS`, `FORCE_STAMP_MS` | 120000 ms | `main.mjs` |
 | Lights on a prop | centre within the tile grown by a quarter square | `prop-lights.mjs` |
 
 ### Walls, lights and regions
@@ -405,4 +502,10 @@ Burning lamp oil is a temporary AmbientLight with `flags.animater.propFire = {ti
 
 A roll from the door carries `flags.animater.forceOpen = {wallId, dc, tokenId}`. Where the system's roll API takes no message data (PF2e/SF2e's `game.pf2e.actions.forceOpen`, Daggerheart's `rollTrait`), the next matching chat message from that actor is stamped in `preCreateChatMessage`, for up to 120 s. A PF2e or SF2e sheet roll is recognised by the `action:force-open` roll option and goes to `closestForcedDoor`. The GM ignores any DC in the message and judges against the wall's own (`forceOpenResult`).
 
-The door control's `_onRightDown` is wrapped at `setup`: the GM's Shift+right-click smashes, a player's right-click or the GM's Alt+right-click forces open (in PF2e, offers Force it open or Attack the door), and anything else goes to Foundry's own handler. Door attacks are in `door-attack.mjs`, wall breaches in `wall-breach.mjs` and `wall-wreck.mjs`, and decoration breaks in `decor-break.mjs` and `decor-options.mjs`.
+The door control's `_onRightDown` is wrapped at `setup`: the GM's Shift+right-click smashes, a player's right-click or the GM's Alt+right-click forces open or picks (`doorChoice` offers Force it open, Pick the lock and, in PF2e, Attack the door), and anything else goes to Foundry's own handler. A window control's `rightdown` locks for the GM and calls `pickLockAsk` for anyone else (or the GM with Alt) on a locked window.
+
+### Picking and asking
+
+A pick roll carries `flags.animater.pickLock = {wallId, dc, tokenId}`, stamped in `preCreateChatMessage` where the system's roll takes no message data. Only the active GM judges it (`judgePickLock`: `pickLockResult`, then `lockPicked`) and writes `ds: 0` (door) or `windowLocked: false` (window) and `lockProgress`. Broken picks post one whisper to the GMs and the roller.
+
+With `askSuccess` on, `applyWallBreak` waits on `askForceOutcome` for a Force Open, and `judgePickLock` on `askPickOutcome`. Choices come from `forceOpenChoices` and `pickLockChoices`. A used Force Open message gets `flags.animater.forceOpenUsed`. With `wearDoors` on, an area cause on a door or wall goes through `wearWall`, which reads the damage roll's total and applies `wallDamageResult`. `repairOneWall` mends one wall or a breach pair (`wallRepairGroup`). The tile HUD button is `propHudButton`, which asks a break with the first of `BY_HAND` (bludgeoning, slashing, force, fire, acid) that breaks the material. Door attacks are in `door-attack.mjs`, wall breaches in `wall-breach.mjs` and `wall-wreck.mjs`, and decoration breaks in `decor-break.mjs` and `decor-options.mjs`.

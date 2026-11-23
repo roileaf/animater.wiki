@@ -2,6 +2,8 @@
 
 The things that make a fight feel heavy. Several can be uncomfortable to watch, so each player has their own switch, and those whose browser asks for reduced motion start with the strongest ones off.
 
+Most of these settings are on the settings window's **Combat drama** tab; camera shake, the kill-cam and map distortion are under **Motion**, screen tint, damage reactions and knockouts under **Look & light**, and energy blasts under **Floor & world → Impacts & breakage**. *New in 4.6.0:* **Choose your immersion** has a **Combat drama** start for a GM, which ticks living creatures, footprints, blood and what a fight leaves behind, and keeps the cave-in, blast, breach, Moments, Blood and Tidy up buttons on the bar. See [[The Animater Workspace]].
+
 ## The damage lens
 
 Blood on the lens, on **players' screens only**. Preview all of it on the workspace's **Damage showcase** page, which plays it on the GM's screen as a player would see it.
@@ -16,7 +18,7 @@ Bloodless creatures, creatures that screen can't see and hidden tokens never ble
 
 ### A friend's blow
 
-*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+*New in 4.0.0. Read from the code, not tested live.*
 
 When a friend strikes the enemy standing next to your creature, the blow itself sweeps across your screen first, much larger than on the map and coming from the friend's side. As it connects, the view flinches, a flash in the damage's colour goes off, and then the enemy's blood lands on the lens.
 
@@ -49,12 +51,14 @@ On the **Damage showcase** page, **A friend hits** plays it on the GM's screen. 
 - **Hide the result of private GM rolls:** a GM's private attack animates without showing whether it hit. **Off by default.**
 - **Hero Point, Mythic Point and Heroic Inspiration glows:** a character awarded one glows, in the systems that have them. *New in 3.3.0, and not tested live:* **Hope glow** in Daggerheart and **Victory glow** in Draw Steel. A recipe can play in place of any of them, and since 3.7.6 each glow comes as a ready starter recipe you can change. See [[Recipe Studio and Finishers]].
 - **Wait for Dice So Nice:** attack and damage animations start when the 3D dice have landed.
+- **Fights break things.** *New in 4.0.0.* On a scene with **Breakable props** on, a melee miss can break a prop beside its target, and a creature thrown into a prop by a finisher's knockback, a push or a blast's push smashes it. See [[Breakable Props]].
+- **The first hit in Firefox.** *Fixed in 4.5.4.* The looks a hit puts on a creature are now prepared ahead in Firefox, so the first hit of a session no longer freezes the map. See [[Performance and Quality]].
 
 Finishers are on [[Recipe Studio and Finishers]].
 
 ## Energy blasts
 
-The **Energy blast** button in the Animater controls (GM) sets off a blast where you click. Pick a kind (Fire, Cold, Lightning, Acid, Force, Void, Radiant, Sonic, Poison or Psychic), scroll to size it, hold Shift to double it, and click. Escape or a right-click cancels. It's **a show only: no one is hurt.** It's drawn at Balanced quality or better. Fire also melts lying snow; see [[Snow and Wet Ground]].
+The **Energy blast** button in the Animater controls (GM) sets off a blast where you click. Its settings are under **Floor & world → Impacts & breakage** in the settings window. Pick a kind (Fire, Cold, Lightning, Acid, Force, Void, Radiant, Sonic, Poison or Psychic), scroll to size it, hold Shift to double it, and click. Escape or a right-click cancels. It's **a show only: no one is hurt.** It's drawn at Balanced quality or better. Fire also melts lying snow; see [[Snow and Wet Ground]].
 
 ### Your own blasts
 
@@ -84,6 +88,8 @@ They're kept for the world. A fired blast carries its whole description, so ever
 With **Blasts touch the creatures** on (the default), creatures caught in a blast react for **Blast reactions last** seconds (5 by default, 2 to 12): fire sets them alight, cold rimes them in frost, lightning crackles round them, force and sonic throw them back, and void and psychic make them tremble. Acid, radiant and poison have no reaction. A creature is caught when its middle is inside the ring, or a big one's body reaches into it.
 
 Since 3.7.6 the flames, frost and dark haze are sized by the creature's squares, not by its art, so a one-square token with oversized art no longer burns several squares high.
+
+**Blasts break things.** *New in 4.5.0. Read from the code, not tested live.* With **Energy blasts break what they catch** on (the default), a blast breaks the props, doors, windows and decorations its own energy would break, by the same rules a spell's area follows: fire burns a rug and lights lamp oil, force and sonic smash stone, psychic breaks nothing. As for a spell's area, what may break at all is up to the scene's own switches. See [[Breakable Props]]. Turn it off to keep blasts a show for the eye alone.
 
 **Force and sonic blasts really push** (off by default, GM) moves the caught creatures' tokens half a square away from the blast instead of only throwing them back for show. A wall stops the push, but a breakable prop or door in the way is smashed (see [[Breakable Props]]). This one does change where tokens stand.
 
@@ -140,7 +146,8 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 | **Dispels shatter lasting effects** | On | On | — | After a successful counteract check (PF2e, SF2e) or Dispel Magic or Counterspell (D&D 5e), Animater's lasting areas and auras that end in the next few seconds break apart like glass. A failed one makes the lasting animations on its targets flicker, then hold. |
 | **Energy blasts** | On | On | — | The GM can set off a blast of fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind (the Energy blast button in the Animater controls; scroll to size it): a flash, a shockwave bending the floor, the energy, and a mark left behind. A show only: no one is hurt. Heavy on the graphics card for the few seconds it plays. Drawn at Balanced quality or better. |
 | **Blasts touch the creatures** | On | — | — | Creatures caught in an energy blast react: fire sets them alight a while, cold rimes them with frost, lightning crackles round them, force and sound throw them back, the void and the mind make them tremble. A show only. |
-| **Blast reactions last** | undefined | — | undefined to undefined | How many seconds a caught creature burns, stays rimed, crackles or trembles. |
+| **Blast reactions last** | 5 | — | 2 to 12 | How many seconds a caught creature burns, stays rimed, crackles or trembles. |
+| **Energy blasts break what they catch** | On | — | — | A blast breaks the props, doors, windows and decorations its own energy would break: fire takes a rug and lights lamp oil, force and sonic smash stone, psychic breaks nothing at all. The same rules a spell's area goes by. Turn it off to keep blasts to the eye alone. *(New in 4.5.0.)* |
 | **Force and sonic blasts really push** | Off | — | — | The creatures they catch are really moved half a square away from the blast (never through a wall), instead of only being thrown back and settling. It changes where their tokens stand. |
 
 ## See also
@@ -204,7 +211,7 @@ DOM canvases, not PIXI, and players only.
 
 **Caps.** `maxAlive 20`, `maxDroplets 1100`, `cooldownMs 600` per source. Effects have `maxAlive 4`, `maxEnergy 2`.
 
-**A friend's blow (not yet released).** `lens-friend-hit.mjs` adds a `#animater-lens-friend-hit` DOM layer over the board and under the lens blood, playing a JB2A clip (`jb2a_patreon` first, then `JB2A_DnD5e`) as a CSS-transformed video. `FRIEND_HIT_CLIPS` holds nine clips, each with measured `from`, `hit` and `end` fractions, an impact point and the art's span; melee art is sized to about 0.95 of the screen height. `isFriendlyHit` accepts an attacker the player owns or one of the same non-negative disposition. The blood's `lensShow` runs as `onHit`, or at once if the clip can't play.
+**A friend's blow (4.0.0).** `lens-friend-hit.mjs` adds a `#animater-lens-friend-hit` DOM layer over the board and under the lens blood, playing a JB2A clip (`jb2a_patreon` first, then `JB2A_DnD5e`) as a CSS-transformed video. `FRIEND_HIT_CLIPS` holds nine clips, each with measured `from`, `hit` and `end` fractions, an impact point and the art's span; melee art is sized to about 0.95 of the screen height. `isFriendlyHit` accepts an attacker the player owns or one of the same non-negative disposition. The blood's `lensShow` runs as `onHit`, or at once if the clip can't play.
 
 **Quality.** Off draws none. Low forces the amount to Subtle and draws static marks only. Balanced, Light and Full are the same. "Every screen decides for itself", from the HP changes and messages it observed.
 
@@ -222,4 +229,4 @@ One `PIXI.Graphics` per shatter, cleared and redrawn every frame, on `sortLayer`
 
 ## Calling these by hand
 
-Everything on this page happens because Animater read the game. For the moments it cannot read — the floor shuddering because something moved in the dark — see [[Moments]], the GM's dashboard of the same effects called by hand.
+*New in 4.4.3.* Everything on this page happens because Animater read the game. For the moments it cannot read — the floor shuddering because something moved in the dark — see [[Moments]], the GM's dashboard of the same effects called by hand.

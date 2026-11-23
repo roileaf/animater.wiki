@@ -34,8 +34,8 @@ Lamps, torches and fires show up against the dark, as far as walls let their lig
 - Small changes wait, so a gust of wind doesn't save the scene over and over.
 - A GM has to be connected, because the GM's client writes the change.
 - It won't touch a scene whose darkness is locked in Foundry's scene settings.
-- **With Darkness follows the sun on** (*new in 3.7.1*), the sun sets the darkness the storm returns to, in the same way as the clock does. A storm still darkens the scene further. See [[Sun Moon and Shadows]].
-- **Lamps and torches on the ground.** *Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.* The light Animater draws from lamps on floors, water and snow follows the scene's real darkness. With real darkness on, a storm brings that light out as dusk does. In **Look only** mode it stays at its daytime strength, though the storm's own wash still lets lights show up against it.
+- **With Darkness follows the sun on** (*new in 3.7.1*), the sun sets the darkness the storm returns to, in the same way as the clock does. A storm still darkens the scene further. Since 4.1.0 that darkness follows the real twilight, so a storm at dusk darkens a scene that is already darkening. See [[Sun Moon and Shadows]].
+- **Lamps and torches on the ground.** *New in 4.0.0. Read from the code, not tested live.* The light Animater draws from lamps on floors, water and snow follows the scene's real darkness. With real darkness on, a storm brings that light out as dusk does. In **Look only** mode it stays at its daytime strength, though the storm's own wash still lets lights show up against it.
 
 ## Settings
 
@@ -65,7 +65,7 @@ The **Storm darkness** setting runs from 0 to 1, where 1 is the 100% this page t
 
 ## How far this was checked
 
-The behaviour above comes from the code and the 3.2.0 and 3.2.1 changelog, and was read again against the code after 3.8.12. The effect on PF2e and PF2e Visioner wasn't tested in a live game while writing this page.
+The behaviour above comes from the code and the 3.2.0 and 3.2.1 changelog, and was read again against the code after 3.8.12 and at 4.9.0. Nothing in the 4.x changelog changes how storm darkness works. The effect on PF2e and PF2e Visioner wasn't tested in a live game while writing this page.
 
 ## See also
 

@@ -17,6 +17,8 @@ It works on any scene, including one with no map image, where the water brings i
 
 To find water on a map for you, use the experimental [[Floor Regions]] generator. It took over the old water detection in 3.8.0 and now finds other floors too.
 
+You can also paint water straight onto the map with [[Map Painting]]'s Floors tab. Pick water, then which kind of water new regions are. **Each kind is its own to the brush:** a still pool, a river, rapids, a waterfall and the sea are kept apart, so a stroke only grows water of the kind you picked, stays off the other kinds as it stays off grass or stone, and rubs out only its own kind. To rub out a lake, pick the lake's kind first. *New in 4.5.8.* Before, a waterfall painted against a lake was folded into it as still water.
+
 ## The kinds of water
 
 Pick these in the region panel, under **Water** → **Kind**.
@@ -33,15 +35,56 @@ The rest of the **Water** section:
 
 | Control | What it does |
 |---|---|
-| **Flows toward** and **Current** | A compass of eight directions, with the wind in the middle, and a speed: Crawl, Slow, Gentle or Swift. Rivers, rapids and falls. North is up the map. |
+| **Flows toward** and **Current** | A compass of eight directions, with the wind in the middle, and a speed: Very slow, Slow, Gentle or Swift. Rivers, rapids and falls. North is up the map. When the step showing has a current of its own, a note under **Current** says so and offers **Use the river's** to go back. See [Current here](#current-here). |
 | **Waves toward** and **Beach along the shore** | Sea only. With the beach on, Animater's own sand runs up to a wandering waterline. With it off, the map's own ground shows through the shallows and the water fills its region to the edge. |
 | **Depth** | Shallow, Medium, Deep, Very deep or Clear turquoise. Changes the look only. Not on falls. *New in 3.5.0:* **Clear turquoise** uses the water's own colours, not the map's, from pale turquoise to deep blue. |
 | **Reflections** | Off stops reflections in this region. |
 | **Freezes in the cold** | Off keeps it open in a hard frost, like a hot spring. |
+| **Thin ice** | Ice that holds a light creature and breaks under a heavy one, with **Holds up to** and **Refreeze** below it. Off unless you turn it on. See [Thin ice](#thin-ice). *New in 4.4.0.* |
 | **Water sound** | Off silences this region's water. |
 | **More: drips, coast, waterfall…** | Drips from the ceiling, and the two older effects below. |
 
-The region's **Animals** section has its own **Animal sounds** switch. A step's **Speed** is in the **Steps** section, when a [step](Region-Steps-and-Painted-Floors) sets one.
+The region's **Animals** section has its own **Animal sounds** switch.
+
+### Current here
+
+When a [step](Region-Steps-and-Painted-Floors) on a water region changes how fast it runs, the **Steps** section shows **Current here**: **As the river** (the **Current** set under Water), or **Very slow**, **Slow**, **Gentle** or **Swift** while that step shows. It uses the same words as **Current**, so the two can't be read as different things. *New in 4.3.0:* it was called **Speed**, and the Water section didn't say a step was overriding the river.
+
+## Thin ice
+
+*New in 4.4.0. Read from the code, not tested live.*
+
+A water region can be thin ice: frozen over whatever the weather, safe for a light creature and dangerous for a heavy one. It's for one region on one scene, and off until a GM turns it on.
+
+**Turning it on.** Right-click the region, open its **Water** section and turn on **Thin ice**. The region has to be water. Then pick **Holds up to**: **Tiny**, **Small**, **Medium** (the default), **Large**, **Huge** or **Gargantuan**, the sizes on an actor's sheet. Gargantuan holds every creature, so it's a way to say "frozen hard here" without turning the switch off. While thin ice is on, the region's **Steps** section only shows a note, because the ice sets the step, and the step's heading reads **Frozen over · thin ice**. Taking the region out of water turns thin ice off.
+
+**Who goes through.** The ice goes by the creature's size as its system names it. For a system with no sizes it goes by the token's width, and a creature whose size can't be found is treated as safe.
+
+- **The size you picked, or smaller,** is always safe.
+- **One size over** cracks each square it walks onto, once per crossing. Fresh ice only ever cracks. The ice gives way where it was already cracked: a square this same walk cracked a few squares back, one an earlier move cracked, or one another heavy creature cracked. So a creature one size over can cross a lake it has never walked on and leave only cracks, but it goes in if it crosses its own tracks or someone else's. Standing still on a cracked square is safe, because nothing new is entered.
+- **Two or more sizes over** breaks the ice at the first square it walks onto.
+- **The square a creature starts on** doesn't count as entered.
+
+Nothing waits for a move to end, so the ice acts the same however Foundry reports the walk. For a creature with an even number of squares across, the ice reads its weight on the square nearer its own corner, which keeps a Large creature's hole behind it as it walks on.
+
+**What leaves it alone.** Flying, burrowing, swimming, teleporting and blinking across (Foundry's displace) don't touch the ice, and nor does a move above or below the level's own floor.
+
+**What a break looks like.** A jagged hole of dark water about the creature's width plus a square. The ice that was there floats on it as **plates**: a few big angular slabs split along straight lines, still nearly fitting together, pale on top with the edge of their thickness showing, the water in the seams widest where the creature went in. They tilt and swing slowly on the water, and the water's ripples run under them. Cracks are drawn as crack lines on the ice. Every screen draws the same cracks and holes, because they're saved on the region.
+
+**What the table sees and hears.**
+
+- **CRACK!** floats up off a square as it cracks, and **THROUGH!** off one that gives way, on every screen. A square that cracked and gave way in the same move only says **THROUGH!**, and at most 8 words show at once.
+- A break sounds as the ice giving way, then a body going into the water a moment after, heard up to about 18 squares away and muffled by walls. There are three recordings of ice and four of water, and every screen picks the same pair for the same hole. However many squares go at once, one break is heard.
+- Cracking makes no sound. A hole melted by fire is silent, and so is coming to a map whose ice is already broken, or reloading it.
+- *Code and changelog differ:* the changelog speaks of a whisper to the GM for each crack and break. The code sends nothing to chat: the words and the break on the map are all there is.
+
+**Inside a hole.** The floor there reads as water, so footsteps and the movement feel treat it as water. A creature standing in the hole on the level's floor is drawn sunk, as one under water, while **Submerged token appearance** is on. With that setting off it isn't drawn sunk. Its elevation never changes. Nothing changes HP and no condition is applied: the system's own swimming rules are yours to call.
+
+**Fire melts it.** A fire area over thin ice melts the squares it covers to open water with a slushy edge. It needs **Breakable props** on for the scene, so with Breakable props off a fireball on thin ice does nothing. Thin ice that's already broken there keeps its hole.
+
+**Putting it back.** Cracks and holes stay until a GM clears them. **Refreeze**, under **Holds up to**, asks first, then freezes over every crack and hole in that region. **Repair broken props** clears the thin ice of every region too. After either, the floor stops reading as water.
+
+**Who judges it.** Only the active GM's screen watches the moves and writes the cracks and holes, so a GM has to be connected. Melting goes through the active GM too.
 
 ## Keeping to the region
 
@@ -76,7 +119,7 @@ On a small sea, or a sea with **Waves toward** set to a compass direction, waves
 
 ### Waves breaking on a ship
 
-*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+*New in 4.0.0. Read from the code, not tested live.*
 
 Tick **Animater: waves break on it** in a tile's configuration, on its **Appearance** tab. A sea's waves then burst white along the edge of that tile's picture on the side they come from, a stretch at a time as each wave arrives, and its far side lies calm. It's meant for a ship or a rock standing in the sea. It's off unless ticked.
 
@@ -89,7 +132,7 @@ Tick **Animater: waves break on it** in a tile's configuration, on its **Appeara
 
 *New in 3.3.3. Read from the code, not tested live.*
 
-A dock, a bridge or a raft is a region with **Over water** on. In the region panel, pick **Ground** as what it is, then turn on **Over water** in its section. *Not yet released (in the changelog's Unreleased section):* there's no separate Dock kind any more. A dock shows as Ground, and its dock settings appear in the Ground section while Over water is on. Docks made before keep working. The [[Floor Regions]] generator can also make a region with Over water on.
+A dock, a bridge or a raft is a region with **Over water** on. In the region panel, pick **Ground** as what it is, then turn on **Over water** in its section. *Since 4.0.0* there's no separate Dock kind. A dock shows as Ground, and its dock settings appear in the Ground section while Over water is on. Docks made before keep working. The [[Floor Regions]] generator can also make a region with Over water on.
 
 Leave it off for a beach or sandbar laid over a sea.
 
@@ -116,7 +159,7 @@ A region with **Casts a shadow** on throws a shadow on moving water under it. Th
 
 ### A ship's deck traced on a tile
 
-*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+*New in 4.0.0. Read from the code, not tested live.*
 
 The [[Floor Regions]] generator can trace a region on a tile, such as a ship, as well as on the map. See that page for how. For the water, a deck traced this way acts as any dock does while its tile is shown.
 
@@ -136,7 +179,7 @@ Use whichever gives the look you want, or both.
 ## Which water has which animals
 
 - **Gulls** live only over water marked as sea, by either the **Coast waves and tide** switch or the **Sea** kind. They're never on rivers or ponds, however wide.
-- **Ducks and frogs keep to fresh water.** *Not yet released (in the changelog's Unreleased section):* on a map with both a sea and a river or pond, a duck no longer lands on the sea or paddles out into it. Only when a map has no fresh water do ducks wait on the sea.
+- **Ducks and frogs keep to fresh water.** *New in 4.0.0:* on a map with both a sea and a river or pond, a duck no longer lands on the sea or paddles out into it. Only when a map has no fresh water do ducks wait on the sea.
 - **Herons and lily pads** keep to fresh water.
 - **Fish** swim in water, and can leave and return where water reaches the map's edge. *New in 3.8.12:* one that swims off the map is replaced within seconds (5 to 15 for the first, then 6 to 20 each), and one a heron catches within 20 to 45 seconds, so a river running off the map keeps its fish.
 - **Fish seen through moving water** show as the painted fish, tinted by the water, not as a dark shape. *New in 3.8.0.*
@@ -150,7 +193,18 @@ Use whichever gives the look you want, or both.
 - Blood clouds out and dissolves, carried along by any current. See [[Blood and Aftermath]].
 - Water freezes in a hard frost, unless **Freezes in the cold** is off. See [[Snow and Wet Ground]].
 - Region steps can turn it bloody, oily, boiling or poisoned. See [[Region Steps and Painted Floors]].
-- The sun, moon and flames glint on it. Under a roof it gets no sun or moon and barely stirs.
+- The sun glints on it. Torches, lamps and the moon glint on it as described under [Glints from lights and the moon](#glints-from-lights-and-the-moon). Under a roof it gets no sun or moon and barely stirs.
+- Thin ice cracks and breaks under heavy creatures. See [Thin ice](#thin-ice).
+
+## Painted floors and water
+
+*New in 4.8.0. Read from the code, not tested live.*
+
+Moving water is drawn under painted floors. Where water lies inside a larger painted floor, such as a pond in a painted meadow, the floor is opened over the water so the pond shows. Before 4.8.0 the meadow covered it.
+
+- **Which floor lies on which.** The biggest painted floor lies at the bottom and smaller ones on top of it: a road on its meadow, a room's boards on the yard round it. Floors of the same size go by their ids, so every screen and every reload puts them in the same order.
+- **Smaller water opens the floor.** A floor is opened only over water smaller than itself that reaches it. A floor smaller than the water it lies on, such as an islet or stepping stones, stays on top of the water.
+- **Anything built over water** (a region with **Over water**, such as a dock) is never opened.
 
 ## Sounds
 
@@ -163,7 +217,9 @@ Each is loudest at the bank and fades with distance, and frozen water is silent.
 
 ## Reflections
 
-**Reflections on still water** mirrors creatures and tiles on the bank, throws long lights from nearby fires, and lays the moon's path across the water. Swift water, rapids, falls and the sea show none. Turn them off per scene or per region, for a map that paints its own water.
+**Reflections on still water** mirrors creatures and tiles on the bank in still water, and lets nearby flames and the moon glint on any water. Swift water, rapids, falls and the sea show no mirrored copies, though they glint. Turn reflections off per scene or per region, for a map that paints its own water. Off, that water gets no glints from lights either.
+
+*The setting's own description still speaks of long lights from fires and the moon's path. Since 4.3.0 the code draws glints instead, as below.*
 
 *New in 3.7.6. Read from the code, not tested live:*
 
@@ -171,6 +227,24 @@ Each is loudest at the bank and fades with distance, and frozen water is silent.
 - Each copy grows and fades with its distance from the water, and eases in and out rather than jumping from one bank to the other. It keeps up with a token as it glides.
 - A creature wading in open water shows only the copy below it.
 - A region with **Over water** (a dock, a bridge) shows no reflection on its deck.
+
+**Token rings.** With the **Reflect token rings** setting on, a token with Foundry's dynamic ring mirrors whole, its ring and background with the creature, as it's drawn on the map. Off, as by default, only the creature reflects. *New in 4.1.2.*
+
+**Lock Rotation.** A token with **Lock Rotation** on stays upright when it's turned, and so does its reflection now. *Fixed in 4.1.2:* the reflection used to spin with it.
+
+### Glints from lights and the moon
+
+*New in 4.3.0. Read from the code, not tested live.*
+
+Seen from straight above, as a map is, water shows neither a long column of light under a torch nor a path under the moon. So Animater draws glints worked out from the water's ripples instead of those.
+
+- **Torches and lamps.** A flame's glints gather in a small twinkling cluster close round it, never more than 2 squares off. A torch held over the bank gives few, one at the water's edge or over it more.
+- **Only where the light reaches.** A light's glints stop at walls and doors, as its light does. They never show on a dock or bridge, nor on water whose region has **Reflections** off.
+- **The moon** twinkles here and there anywhere on the water, and only when it's high. Below 35 degrees there are none, and none by day.
+- **Any water glints.** Swift water, the sea and falls glint too, wider and thinner, though they mirror nothing.
+- **Over the lighting.** Glints are drawn above Foundry's lighting, so a torch's own light can't wash them out. In bright sun a flame's glints are much fainter.
+- **Carried torches** glint at once: light a torch at the water or walk it there, and its glints show straight away, whether or not embers and motes are on.
+- **They need Reflections on still water** on, on your screen and for the scene, like the mirrored copies.
 
 ## Settings
 
@@ -183,6 +257,7 @@ Each is loudest at the bank and fades with distance, and frozen water is silent.
 | **River sounds** | On | On | — | Running water, gentle or swift, from any water region with a way to flow (the region's right-click panel → Water → Flows toward), quiet lapping by still water (Pond), and insects and slow mud bubbles instead where its Texture style is Swamp: loudest at the bank, fading with distance, silent while frozen. A region's Sound: Off quiets its own. |
 | **River volume** | — | 1 | 0 to 2 | How loud running water is for you: 0 silent, 1 as recorded, 2 twice as loud. |
 | **Reflections on still water** | On | On | — | Creatures and tiles (trees, statues, walls of a ruin) on the bank mirror in still water and dripping pools, falling out across it from the nearest bank; nearby fires throw long lights across it, and the moon lays a broken path on it. Swift water shows none. Drawn at Balanced quality or better. |
+| **Reflect token rings** | Off | — | — | A token with Foundry's dynamic ring mirrors whole in still water: its ring and background with the creature, as it is drawn on the map. Off: only the creature reflects. |
 | **Sun on water, snow and ice** | On | On | — | Small glints of sun and a faint drifting sheen on water, more in a wind; snow and ice sparkle. Golden at dusk, silver under the moon. Water, snow and ice are the regions with that floor (or named as water), and the scene's own floor. Drawn at Balanced quality or better. |
 
 ## Scene and region fields
@@ -192,26 +267,30 @@ Each is loudest at the bank and fades with distance, and frozen water is silent.
 | **Reflections on still water** | Scene configuration → Animater | On (default), Off |
 | **Reflections** | Region panel → Water | On (default), Off |
 | **Freezes in the cold** | Region panel → Water | On (default), Off |
+| **Thin ice** | Region panel → Water | Off (default), On. *New in 4.4.0.* |
+| **Holds up to** | Region panel → Water, with Thin ice on | Tiny, Small, Medium (default), Large, Huge, Gargantuan |
+| **Current here** | Region panel → Steps, for a step with its own current | As the river (default), Very slow, Slow, Gentle, Swift. *Renamed from Speed in 4.3.0.* |
 | **Water sound** | Region panel → Water | On (default), Off |
 | **Over water** | Region panel → Ground | Off (default), On |
-| **Animater: waves break on it** | Tile configuration → Appearance | Tick. *Not yet released.* |
+| **Animater: waves break on it** | Tile configuration → Appearance | Tick. *New in 4.0.0.* |
 
 ## Limits
 
 - **Moving water draws according to each screen's Animation quality:** Full and Light in full, Balanced simpler, Low not at all. At Low, or with the **Moving water** setting off, water keeps the older still look.
 - A map with waves or foam painted on its water may look better with the Moving water setting off.
-- Reflections need still water. Swift water shows none.
+- Mirrored copies need still water. Swift water shows none, though it glints.
+- Thin ice is judged only while the active GM is connected.
 - A ship's waves and an Over water deck only act on moving water.
 
 ## See also
 
-[[Region Steps and Painted Floors]] · [[Floor Regions]] · [[Wildlife and Town Life]] · [[Scene and Region Options]]
+[[Region Steps and Painted Floors]] · [[Map Painting]] · [[Floor Regions]] · [[Wildlife and Town Life]] · [[Scene and Region Options]]
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the changes up to 3.8.12 and the changelog's Unreleased section added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the changes up to 4.9.0 added, and not run or measured.*
 
-**Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs` and `drips.mjs`. Wiring is in `scripts/main.mjs`.
+**Source:** `scripts/engines/motion/` `water-engine.mjs`, `water-mirror.mjs`, `waterfall.mjs`, `coast.mjs`, `wake-ripples.mjs`, `step-ripples.mjs`, `drips.mjs` and `floor-stack.mjs`, and `scripts/engines/regions/` `thin-ice.mjs`, `ice-break-look.mjs`, `ice-break-draw.mjs`, `ice-break-sound.mjs` and `ice-break-word.mjs`. Wiring is in `scripts/main.mjs`.
 
 **Shared.** Every shader engine here builds `new PIXI.Mesh(geometry, PIXI.Shader.from(...))` with a pass-through vertex shader and premultiplied output. None sets a blend mode, so *PIXI's default applies (inferred, not checked)*. Water, ripples and drips sample the map picture from `canvas.primary.background`, not a capture of the rendered scene, so tiles and tokens aren't in what they refract.
 
@@ -259,9 +338,9 @@ The switch is **Over water** in the region panel (`ui/region-panel-sections.mjs`
 
 `movementFeelFloor` sorts `overWater` regions last, because `floorAt` takes the last match with a floor, and tests each region at the token's elevation. For an `overWater` region, `onWhatStandsOver` in `movement-feel.mjs` is true when the token is below the region's `bottom` and its `movementAction` isn't `swim`, and the test then uses `bottom` instead. A call with no token skips this. Footsteps, prints and water ripples read that floor. `regionFloor` is null for a region with no floor flag and no water word in its name, so such a region can't win. The animals' `wildGround` sorts its list the same way for `floorHere`, and adds `overDock`, a test of the regions' areas with no elevation, which takes those points out of `waters` and `inWater`. The flag is also in `wildKeyOf`'s floors key, so ticking the box rebuilds the map at once. The coast and painted looks don't read it. From 3.7.6 reflections do: see below.
 
-**Regions traced on a tile (Unreleased).** `regionsWithPicture` in `engines/regions/image-plane.mjs` drops a region whose `imageRegion.source` is a tile with no plane, and the tile's plane is null while it's hidden. `drawnRegions()` in `main.mjs` is `regionsHere()` passed through it, and `movingWaterList`, `syncFloorShadows`, the animals' `overDock` and the mirror's `decks` read `drawnRegions()`. So while the tile is gone, its deck neither cuts nor shades the water and isn't a deck to animals or reflections. The calm water list in `rebuildWater` still reads `regionsHere()`.
+**Regions traced on a tile (4.0.0).** `regionsWithPicture` in `engines/regions/image-plane.mjs` drops a region whose `imageRegion.source` is a tile with no plane, and the tile's plane is null while it's hidden. `drawnRegions()` in `main.mjs` is `regionsHere()` passed through it, and `movingWaterList`, `syncFloorShadows`, the animals' `overDock` and the mirror's `decks` read `drawnRegions()`. So while the tile is gone, its deck neither cuts nor shades the water and isn't a deck to animals or reflections. The calm water list in `rebuildWater` still reads `regionsHere()`.
 
-**Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`, from 3.4.0 a ninth, `uOver`, from 3.5.0 a tenth, `uCells`, from 3.8.0 `uFishLook`, the wildlife's painted fish picture, used when `uFishLookOn` is 1, and in the Unreleased code `uHull`. With no map picture, a 1×1 deep-water colour stands in.
+**Samplers:** 8, `uSand`, `uMap`, `uMask`, `uFlow`, `uWaves`, `uBed`, `uSunlit` and `uTreeShade`, from 3.4.0 a ninth, `uOver`, from 3.5.0 a tenth, `uCells`, from 3.8.0 `uFishLook`, the wildlife's painted fish picture, used when `uFishLookOn` is 1, and from 4.0.0 `uHull`. With no map picture, a 1×1 deep-water colour stands in.
 
 **Shadows on the water (new in 3.4.0).** *Read from the 3.4.0 code, and not run.* `movingWaterList` passes `over`, the regions with `overWater` or `castsShadow` whose bounding boxes meet the water's, each with `overShadowOf` from `region-steps.mjs`, `cut` for `overWater`, `casts` for `castsShadow`, and `painted`. This replaces `cuts`: `takenOut` erases each `cut` region from the mask's red, 2 cells short of its edge when it's painted, so the water runs under it whatever Soft edge says. A dock's boards follow one another along its longer side, so they lie across it (`across`). `make` bakes them into `uOver`, at the mask's scale, only when there are some: red is the shape times darkness, blurred by `0.05 + soft * 0.5` squares, green is unused while `contact` is false, and blue which shadow it is and which way its boards go.
 
@@ -269,13 +348,13 @@ The shader samples it at `vWorld + uToSun * uOverLift * (1 + 1.6 * clamp((0.62 -
 
 `overLiftOf` in `water-engine.mjs` is pure. A bottom that isn't finite counts as 0, so a dock and water with no bottom elevation get the shortest length, 0.15 squares. Under a roof `uSun` is 0.
 
-**Waves breaking on a ship (Unreleased).** *Read from the code, and not run.* `hullsOver` in `main.mjs` lists tiles with `flags.animater.wavesBreak` true, not hidden, with a loaded picture, whose bounding circle meets the water's box; `movingWaterList` passes them as `hulls` only for `kind === "sea"`. `hullField` draws each tile's own picture, rotated and scaled as the tile is, onto the mask's canvas and blurs it by `0.9` squares, so the field follows the picture's alpha, not its frame. It's baked into `uHull` only for a sea. In the shader, `hullFacing` keeps the white to the side whose gradient faces `uSwellDir`, `band` keeps it to a strip near the edge, and each burst is timed on `dot(w, uSwellDir) / 2.4` and scaled by `0.5 + 0.5 * smoothstep(0.03, 0.4, uSeaState + uWind * 0.5)`. `hullKey` adds each hull's id, picture, frame, rotation and scale to the rebuild key, and `createTile`, `updateTile` and `deleteTile` on a flagged tile call `floorLooksSoon`. The checkbox is added to the Appearance tab by a `renderTileConfig` hook.
+**Waves breaking on a ship (4.0.0).** *Read from the code, and not run.* `hullsOver` in `main.mjs` lists tiles with `flags.animater.wavesBreak` true, not hidden, with a loaded picture, whose bounding circle meets the water's box; `movingWaterList` passes them as `hulls` only for `kind === "sea"`. `hullField` draws each tile's own picture, rotated and scaled as the tile is, onto the mask's canvas and blurs it by `0.9` squares, so the field follows the picture's alpha, not its frame. It's baked into `uHull` only for a sea. In the shader, `hullFacing` keeps the white to the side whose gradient faces `uSwellDir`, `band` keeps it to a strip near the edge, and each burst is timed on `dot(w, uSwellDir) / 2.4` and scaled by `0.5 + 0.5 * smoothstep(0.03, 0.4, uSeaState + uWind * 0.5)`. `hullKey` adds each hull's id, picture, frame, rotation and scale to the rebuild key, and `createTile`, `updateTile` and `deleteTile` on a flagged tile call `floorLooksSoon`. The checkbox is added to the Appearance tab by a `renderTileConfig` hook.
 
 **Limits:** `MOST_FISH = 14`, `MOST_LIGHTS = 6`, `MOST_RINGS = 16`, `RING_LIFE = 3`. Sea uses three sine swells and three shore-wave iterations.
 
 **Updates.** `visible` comes from a box test against the view. Sky values update every 0.5 s (`SKY_EVERY`), or every frame during a lightning flash, and lights every 0.2 s (`LIGHTS_EVERY`). Time and wind update per frame on visible meshes only.
 
-**Rebuild.** A JSON key of areas, holes, angle, current, kind, wind following, wave direction, map, beach, sand, edge, depth, bed and quality, plus what stands over the water and, from the Unreleased code, the hulls. A changed key drops and remakes the mesh and its textures.
+**Rebuild.** A JSON key of areas, holes, angle, current, kind, wind following, wave direction, map, beach, sand, edge, depth, bed and quality, plus what stands over the water and, from 4.0.0, the hulls. A changed key drops and remakes the mesh and its textures.
 
 **`#define FULL` adds:** the third wave size, rings across a fall's pool, step rings, a third bubble size in sea foam, a second speck size in fall foam, and lapping at the bank.
 
@@ -283,17 +362,41 @@ The shader samples it at `vWorld + uToSun * uOverLift * (1 + 1.6 * clamp((0.62 -
 
 ### Reflections
 
-`createWaterMirror` uses a holder container masked by a `PIXI.Graphics` of the calm water. Inside are flipped sprites of each token's or tile's own texture, tinted, and one light mesh for lamp columns and the moon path, with no samplers.
+`createWaterMirror` uses a holder container masked by a `PIXI.Graphics` of the calm water. Inside are flipped sprites of each token's or tile's own texture, tinted. Since 4.3.0 the lamp columns and moon path are gone: glints go in their own container, `glowRoot`, over the lighting, masked to all the water (calm and rough), with one quad mesh per lamp cut to that light's own shape and one each for the moon on calm and on rough water.
 
-**Limits:** `MAX_MIRRORS = 12`, `MAX_COLUMNS = 8`, `MAX_TILES = 16`, `BIGGEST_TILE = 12` squares, `LAMP_REACH = 4` squares. The nearest to the view's centre win. Selection runs every 0.25 s, token positions are fed every 50 ms and tiles every 1000 ms.
+**Glints (4.3.0).** *Read from the code, and not run.* `rebuildWater` passes calm water, `rough` water and `dull` (regions with `reflections === "off"`) to `waterMirror.water`, so the mirror is built wherever there's water while `waterMirror` is on and the scene's `reflections` flag isn't `"off"`. `mirrorLamps` reads `canvas.effects.lightSources` on every look, not the embers' list, which is why a carried torch counts at once; each lamp brings `source.shape.points`. `lampGlints` samples a 9×9 grid within `GLINT_REACH = 2` squares, leaving out points outside the light's shape or on a deck or dull water, and drops the lamp when none are wet; without a shape, a wall between the lamp and the nearest water hides it. Strength is 0.25 while `sunny` (the sun up with strength over 0.3), else 1. `moonGlints` returns null below `MOON_LOWEST = 35` degrees or while sunny. In the shader a point flashes when its ripple tilts half way from overhead toward the flame, and rough water spreads them wider.
+
+**Rings and Lock Rotation (4.1.2).** With `waterMirrorRings` on, `createRingPictures` renders each ringed token's mesh into its own texture once, again only when its texture, `ring` data, size or tint changes. `tokenTurn` gives 0 for a token with `lockRotation`.
+
+**Limits:** `MAX_MIRRORS = 12`, `MAX_COLUMNS = 8` (now the most lamps glinting at once), `MAX_TILES = 16`, `BIGGEST_TILE = 12` squares, `LAMP_REACH = 4` squares. The nearest to the view's centre win. Selection runs every 0.25 s, token positions are fed every 50 ms and tiles every 1000 ms.
 
 **What counts as calm.** `waterStillness` makes a region `rough`, with no reflections, for the old `waterfall` or `sea` tick, `current === 'swift'` or `reflections === 'off'`. `rebuildWater` treats the engine's Falls and Sea kinds as rough too. Reflections also need the scene's `reflections` flag not `"off"`.
 
 **Every way (new in 3.7.6).** *Read from the code, and not run.* `MIRROR_WAYS` is down, up, right and left, and `mirrorOf` is asked once per way, so each water a token reaches shows its own copy. `decks`, the areas of drawn `overWater` regions, are passed to the mirror: nothing shows on them and a token on one isn't wading.
 
+### Painted floors over water (4.8.0)
+
+`floorStack` in `floor-stack.mjs` sorts painted floors by area, biggest first, ties by id, and gives each `under`: the areas of every moving water smaller than it whose bounding box meets its own, which the painter opens. A floor with `over` (built over water) gets none.
+
+### Thin ice (4.4.0)
+
+*Read from the code, and not run.*
+
+**Flags.** `iceThin` (exactly `true`) and `iceHolds` (one of `SIZES`: `tiny`, `sm`, `med`, `lg`, `huge`, `grg`; `med` otherwise) on the region. `thinIceOn` also wants the region still water: its own floor is water, or it has none and isn't a cave, deck or indoors. Leaving the water kind writes `iceThin: false`. `activeStep` in `region-steps.mjs` returns `THIN_ICE_STEP` while it's on. State is `flags.animater.thinIce` `{ cracks: { "c,r": 1 }, holes: { "c,r": <squares across> | "melt" } }`, keyed by grid square and changed key by key, never written whole.
+
+**Judging.** A `moveToken` hook, on the active GM only (`isActiveGM`), on the scene in view, with thin ice regions there. `sizeNameOf` reads the actor's size (`actor.size`, `system.traits.size.value` and so on), else the token's width. `moveSince` skips waypoints an earlier firing of the same move already walked (`movement.id` and a path signature, 8 tokens kept). `walkedLegs` drops legs with `fly`, `burrow`, `swim` or `displace` (`OFF_THE_FLOOR`), teleports, and those off the level's base elevation. `squaresEntered` walks each leg boundary by boundary and drops the first square. `weightOffset` reads an even footprint at the square nearer its corner. Per region, only squares whose middle tests inside it are passed to `iceStep`: `holdsUp` gives 0, 1 or 2 sizes over; at 2 the first square breaks; at 1 a square already cracked (stored or earlier in the walk) breaks, else it cracks. `iceUpdatesFor` writes them in one `updateEmbeddedDocuments("Region")` with `{ animater: { thinIce: true } }`, deleting cracks through the database operator (`withDeletes`). Nothing is posted to chat.
+
+**Each screen.** `syncIceBreak` reads every drawn region's state through `iceBreakOf` and draws cracks, shards and plates on floor layer `iceBreak` (`sortLayer` 643) and the hole's dark water on `iceHoleBed` (390, under the moving water). `newKeys` keeps what this screen has seen per region; a region seen for the first time is learned silently. New holes (not melts) play one `iceBreakSound` pair, chosen by a hash of the square key and region id from three `ice-break-*.ogg` and four `body-splash-*.ogg` files, the splash `ICE_SPLASH_GAP_MS = 120` ms after, volumes 0.55 and 0.45, reach 18 squares, walls muffling; `iceBreakVoice` lets one through per 0.45 s. `iceWords` gives `CRACK!` and `THROUGH!` to Foundry's `createScrollingText`, `THROUGH!` winning on a shared square, capped at 8.
+
+**Floor and sinking.** `inIceHole` asks `iceHoleAt` against the hole's drawn shape, and `movementFeelFloor` returns `water` there. The sinking pass passes `hole` to `movementEnvironment` for a token on the level's floor in a hole, only while `underwaterLooksOn()`.
+
+**Melt.** `breakAreaThings` (which needs `propsOn`) claims a fire area once per template when the scene has thin ice and asks the active GM (`ICE_MELT_MESSAGE` by socket otherwise). `iceMeltSquares` walks the squares where the region's box and the area's box overlap, at most 4000, and `iceMeltUpdates` stores each as `"melt"` unless it's a hole already.
+
+**Clearing.** `iceRefreezeUpdates` deletes every key in both maps; the panel's **Refreeze** confirms with a dialog first and works for any GM. Repair runs `iceRepairUpdates` over every region of the scene.
+
 ### Life and sound by the water
 
-- **Fresh water (Unreleased).** `freshWaterFor` in `pond-life.mjs` is true while any water spot isn't sea and isn't kept out. While it is, ducks and frogs don't take the sea; with none, ducks wait on the sea and fly back once there's fresh water.
+- **Fresh water (4.0.0).** `freshWaterFor` in `pond-life.mjs` is true while any water spot isn't sea and isn't kept out. While it is, ducks and frogs don't take the sea; with none, ducks wait on the sea and fly back once there's fresh water.
 - **Fish refill (3.8.12).** `FISH_REFILL` in `wildlife.mjs` is `{ first: [5, 15], next: [6, 20], caught: [20, 45] }` seconds. *The changelog says a caught fish is replaced within half a minute; the code allows up to 45 s.*
 - **Still water sound (3.8.7, 3.8.8).** `readRivers` in `main.mjs` gives a region with no `flowTo` the voice `swamp` when `textureStyles.water === "swamp"`, else `lake`. It skips falls, the old `sea` tick, `regionSound === "off"`, and non-still kinds with no flow.
 

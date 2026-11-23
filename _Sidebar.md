@@ -13,6 +13,7 @@
 - [[Looks and Tokenshade]]
 - [[Combat Drama]]
 - [[Moments]]
+- [[Handouts and Arrivals]]
 
 **The world**
 - [[Weather Panel]]
@@ -20,17 +21,21 @@
 - [[Snow and Wet Ground]]
 - [[Sun Moon and Shadows]]
 - [[Water]]
+- [[Map Painting]]
+- [[Buildings]]
 - [[Region Steps and Painted Floors]]
 - [[Decorations]]
 - [[Floor Regions]]
 - [[Windows and Doors]]
 - [[Breakable Props]]
 - [[Fire and Lights]]
+- [[Fire and Smoke]]
 - [[Wildlife and Town Life]]
 - [[Caves and Underground]]
 
 **Creatures and sound**
 - [[Movement Effects]]
+- [[Carriers]]
 - [[Blood and Aftermath]]
 - [[Sounds and Voices]]
 

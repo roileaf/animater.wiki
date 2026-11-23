@@ -1,6 +1,6 @@
 # Looks and Tokenshade
 
-**Tokenshade** is Animater's built-in shader engine for effects on the token's own artwork: flames off the outline, frost creeping in, auras, force fields, material changes and bindings. It needs no other module, and it's drawn on each screen. Most of it writes nothing to tokens or scenes. The exception is a look you apply to a token for everyone (below), which is kept in that token's data. Hidden tokens pause their effects.
+**Tokenshade** is Animater's built-in shader engine for effects on the token's own artwork: flames off the outline, frost creeping in, auras, force fields, material changes and bindings. It needs no other module, and it's drawn on each screen. Most of it writes nothing to tokens or scenes. The exception is a look you put on a token, tile or drawing for everyone (below), which is kept in that thing's own data. Hidden tokens pause their effects.
 
 In a PF2e test world at 3.2.2, its page listed 263 token presets and 45 region presets. Every Token Magic FX preset name works, so older recipes keep playing. With Token Magic FX active, your world's own presets are listed too and drawn by Tokenshade.
 
@@ -8,6 +8,7 @@ In a PF2e test world at 3.2.2, its page listed 263 token presets and 45 region p
 
 - **Tokenshade page** in the workspace (Tools): browse, build and save your own. *New in 3.3.0.* Its search stays as you move between Token, Region and Mine.
 - **The token HUD:** a quick picker on the right-click menu of a token. See below.
+- **The Tile HUD and the Drawing HUD:** the same picker, for a tile or a drawing. *New in 4.9.0.* See below.
 - **Recipe Studio:** open *Customize effect* on a token filter stage to change every layer's settings. GMs can save the result to **My presets**.
 
 **Token art from another site.** *New in 3.8.6.* The Tokenshade page's preview works with token pictures hosted elsewhere, such as on The Forge or given as an https:// link. It asks that site for leave to use the picture. Where the site refuses, the preview shows its stand-in figure instead. Effects on tokens on the map weren't affected.
@@ -18,7 +19,7 @@ In a PF2e test world at 3.2.2, its page listed 263 token presets and 45 region p
 
 ## Putting a look on a token
 
-*Not yet released (in the changelog's Unreleased section). Read from the code, not tested live.*
+*New in 4.0.0. Read from the code, not tested live.*
 
 A look you put on a token stays there for everyone until it's taken off, through reloads and scene changes. It's kept in the token's own data, so every screen draws it. Each screen still needs **Animation quality** at Full to draw it, as with any Tokenshade filter.
 
@@ -45,7 +46,21 @@ The **Use it** card has two buttons beside **Preview on the canvas**:
 - **Apply to selected tokens** puts the look you're viewing, with any changes you've made to its layers, on each selected token you own.
 - **Remove** takes applied looks off the selected tokens. It clears all of them on each token, including those added from the HUD.
 
-To take off just one look among several, use the HUD's **×** instead. The Tokenshade page itself is GM only.
+To take off just one look among several, use the HUD's **×** instead. The Tokenshade page itself is GM only, and its two buttons work on tokens only.
+
+### On tiles and drawings
+
+*New in 4.9.0. Read from the code, not tested live.*
+
+Right-click a tile or a drawing and its HUD has the same **Tokenshade** button as a token's, opening the same picker: hover a look to try it on your screen only, click it to put it on for everyone, and use **×** under **On this tile** or **On this drawing** to take it off.
+
+- **A tile** takes every look a token can, on its picture. Animater's own work on the tile carries on beside the look, so a tree tile still sways in the wind. A look never changes how fast a tile's video plays; on a token, some looks slow or stop animated art (a creature turned to stone, for example), but never on a tile.
+- **A drawing** takes looks on its shape and its text together. Looks that reach out round the edge, such as glows, flames and outlines, show around it. Looks that change the art itself, such as stains, stone or a shift in colour, show only where the drawing has paint: on a drawing with no fill they show on its line only.
+- **Not offered on a drawing:** the **Body forms** section (wings and growths), which grow out of a creature's body. As on tokens, **Transitions** and looks that follow the game aren't offered anywhere.
+
+The looks are kept on the tile or drawing itself, in the same way as on a token: at most eight, the same look again replaces the older copy, and they stay through reloads and are copied with the tile or drawing. Rings and halos are sized to the tile's or drawing's own width and height on the map. Each screen needs **Animation quality** at Full to draw them.
+
+**Who can use it:** the GM on any tile or drawing, and a player on a drawing they own. Players don't normally get the Tile HUD at all.
 
 ## Conditions and effects
 
@@ -56,6 +71,12 @@ Persistent looks follow a token while the native condition or effect is active, 
 - **Condition looks grow with their value:** Frightened 1 to 4 and the like show stronger looks.
 - **Subtle effects, conditions and auras** draws them all smaller, fainter and calmer. Attack, spell and one-time animations, and your own recipes, are unchanged.
 - **Lasting condition animations (this device)** lets each player show them always, on application and at the creature's turn, or only on application.
+
+**Sized to the token's art.** *New in 4.1.0.* A condition's look, a lasting marker or a spell landing on a creature is sized to the token as it's drawn. Art scaled up to 2 in the token's settings gets effects twice as big, smaller art gets smaller ones, and on a token with a dynamic ring the creature is measured as the ring draws it. Auras still measure their reach from the token's square, as the rules do.
+
+**Rings that fit.** *New in 4.1.0.* The spinning or glowing border many lasting states draw round a creature (Hasted, Fly Speed, Climb Speed and many more, in PF2e, SF2e and D&D 5e) is no bigger than the token, at its art's scale. Before, it was drawn about half again as big. Auras that show a reach keep their own size.
+
+**Who sees a condition's look.** *Changed in 4.3.2.* A condition's look shows to anyone who can see the token, as its status icon does. In PF2e, **Hide Condition Update Message** used to hide NPCs' condition looks from players; that setting only hides the chat and floating messages, so it no longer affects looks. A token the GM hid, or one a player can't see, still shows nothing. An unidentified effect's look shows only to the GM, and an entry the catalog marks as private only to the GM and the token's owners.
 
 Each conditions and effects catalog has a **Lasting animation** choice: Stay while active, Play once, then fade, or Play once and at turn start. The conditions catalog also has a **Condition look** switch. The numbers on these pages are from one PF2e test world, so yours may differ.
 
@@ -126,7 +147,7 @@ Several of these **need Tokenshade token filters on**, meaning **Animation quali
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured. Individual filters' shader bodies weren't reviewed one by one.*
+*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added and the applied looks checked against the 4.9.0 code, and not run or measured. The counts below are still 3.2.2's. Individual filters' shader bodies weren't reviewed one by one.*
 
 **Source:** `scripts/engines/tokenshade/` `engine.mjs`, `filter-factory.mjs`, `glsl.mjs`, `animation.mjs`, `layers.mjs`, `warmup.mjs`, `aura-field.mjs`, `wave-field.mjs`, `swarm-field.mjs` and `filters/*`. Also `scripts/engines/playback/` `aura-fields.mjs`, `persistent-states.mjs`, `tethers.mjs` and `tether-art.mjs`.
 
@@ -172,7 +193,9 @@ The code's claim, in a comment, not measured here: on Windows (ANGLE to Direct3D
 
 The engine does no networking, and its header says nothing is synced. That's true of the shader state, but looks applied to a token (below) are kept in its flags, and a recipe's one-shot `tokenfx` stage is broadcast by the playback layer as a socket message, validated by each receiver and dropped if `allowsTokenFx` is false. Lasting condition filters use no socket: each client derives them.
 
-**Applied looks (not yet released).** `scripts/engines/playback/applied-looks.mjs`. The token HUD picker (`scripts/ui/tokenshade-hud.mjs`) and the studio's **Apply to selected tokens** write `flags.animater.appliedLooks`: a list of `{ id, name, stage }`, each a `tokenfx` stage, at most `MAX = 8`, the oldest dropped. A stage with the same signature (library, preset, layers, speed, tint, strength) replaces the older entry. Each client's `AppliedLooks.sync` keeps its drawn filters in step with the flag on `createToken`, `updateToken`, `deleteToken` and 1.5 s after `canvasReady`, through `optionalFx.retain`, and only where `allowsTokenFx` holds, so Full only. The HUD's hover preview is `startTokenFxPreview` on this client for up to 30 s. Recents are `localStorage` key `animater.tokenshadeHudRecent`, at most 8. The picker leaves out the `Transitions` and `Follows the game` groups.
+**Applied looks (4.0.0; tiles and drawings 4.9.0).** `scripts/engines/playback/applied-looks.mjs`. The HUD picker (`scripts/ui/tokenshade-hud.mjs`) and the studio's **Apply to selected tokens** write `flags.animater.appliedLooks`: a list of `{ id, name, stage }`, each a `tokenfx` stage, at most `MAX = 8`, the oldest dropped. A stage with the same signature (library, preset, layers, speed, tint, strength) replaces the older entry. `APPLIED_ON` is `Token`, `Tile` and `Drawing`: each client's `AppliedLooks.sync` keeps its drawn filters in step with the flag on `create…`, `update…` (only when the change touches the flag) and `delete…` for all three, and 1.5 s after `canvasReady` for every token, tile and drawing of the scene, through `optionalFx.retain`, and only where `allowsTokenFx` holds, so Full only. The picker is mounted on `renderTokenHUD`, `renderTileHUD` and `renderDrawingHUD`, for a GM or a user for whom `doc.isOwner` is true. `HUD_SKIP_FOR` leaves out `Transitions` and `Follows the game` everywhere, plus `Body forms` on a drawing. The HUD's hover preview is `startTokenFxPreview` on this client for up to 30 s. Recents are `localStorage` key `animater.tokenshadeHudRecent`, at most 8, shared by all three HUDs.
+
+**Hosts (4.9.0).** `scripts/engines/tokenshade/hosts.mjs`. `hostKind` reads the document name; `hostMesh` is the tile's `mesh` or the drawing's `shape` (its text is a child of the shape, so it is filtered too). `tokenFxSize` uses `hostSize`, the tile's `width`/`height` or the drawing's `shape.width`/`shape.height`, for tiles and drawings, and the token's square times `tokenArtScale` for tokens (4.1.0). The top-down forms and `pace()` (video playback rate) apply to tokens only.
 
 `tokenFx.engine.enabled` follows `allowsTokenFx`, so filters run on Full only. The exception is `fxEssential` condition looks, which keep playing at Light, Balanced and Low even though the choice labels say token filters are skipped.
 
@@ -188,6 +211,8 @@ A `PIXI.Mesh` with a custom shader on one shared unit quad, one mesh per field. 
 *Not confirmed:* the setting calls the Tokenshade aura "lighter on slower computers". No measurement is in the code.
 
 ### Lasting looks
+
+**Sizes (4.1.0).** `lastingScale` caps a JB2A `token_border` stage, and an aura granted by another creature, at scale 1; a stage with an `auraRadius` keeps its own. `stateVisible` (4.3.2) shows a condition to anyone who can see the token: the GM always, players unless the token is hidden, the effect is unidentified, or the catalog entry is `private` and they don't own it. PF2e's `metagame_secretCondition` isn't read.
 
 `persistent-states.mjs` has no renderer of its own. It composes Sequencer effects, Tokenshade filters, aura fields and body motion, and each client derives them from native documents, with `sequence.play({local:true})` and `.temporary()` per effect.
 

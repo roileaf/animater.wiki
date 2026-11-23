@@ -2,7 +2,7 @@
 
 ## Windows that open
 
-Animater has windows that open and close with a control on the map, like a door's.
+Animater has windows that open and close with a control on the map, like a door's. Windows you draw into a wall with Map painting's Structures tab are on [[Buildings]]. The ones that open and shut there are the same window types as below, so what this page says about opening, locking, picking and breaking applies to them.
 
 **To make one:** Wall configuration → **Animater window** → **Window**. Setting a type makes any wall a window, even a solid one.
 
@@ -45,7 +45,9 @@ Air and fog also come through only when a window is open.
 | **GM** | Always, unless it's locked. |
 | **Players** | They need Foundry's permission to use doors, the game not paused, and one of their creatures within reach: 1.5 squares past its edge. With the Arms Reach module active, Arms Reach decides the reach instead, as it does for doors (*new in 3.7.0*). Otherwise they're told they're too far away. |
 
-**The GM's right-click locks one shut or unlocks it**, as on a door. Locking also shuts it. A locked window won't open for anyone until the GM unlocks it, and clicking it says it's locked.
+**The GM's right-click locks one shut or unlocks it**, as on a door. Locking also shuts it. A locked window won't open for anyone until it's unlocked, and clicking it says it's locked.
+
+**A locked window can be picked.** *New in 4.5.0.* On a scene with **Breakable props** on, a player right-clicks the locked window with their token beside it and rolls the system's lockpicking check (the GM does it with **Alt+right-click** and a token selected). The lock's quality is set in Wall configuration → **Breakable** → **Lock**. See [Picking a lock](Breakable-Props#picking-a-lock).
 
 Right-clicking a window's or a door's icon is about that icon, even with a region under it. The region's panel doesn't open over it.
 
@@ -104,31 +106,46 @@ See [[Sun Moon and Shadows]]. Sunlight shines in by day and a lit room's glow sp
 
 ### Windows that break
 
-*Not yet released (in the changelog's Unreleased section).* With **Breakable props** on for the scene, a wall with no door can be a window that breaks: Wall configuration → **Breakable** → **Window**. **Automatic**, the default, makes it one when its **Animater window** type above is glass, leaded, mosaic, rose or frosted. **Yes** makes any wall a breakable window, **No** never.
+*New in 4.0.0.* With **Breakable props** on for the scene, a wall with no door can be a window that breaks: Wall configuration → **Breakable** → **Window**. **Automatic**, the default, makes it one when its **Animater window** type above is glass, leaded, mosaic, rose or frosted. **Yes** makes any wall a breakable window, **No** never.
 
-Any Strike made through the glass breaks it, hit or miss, thrown weapons included. A missed shot breaks the window it flies into past its target, and a melee miss can break one beside its target by the scene's chance. Blows, spells and creatures shoved into it break it too.
+Any Strike made through the glass breaks it, hit or miss, thrown weapons included. A missed shot breaks the window it flies into past its target, and a melee miss can break one beside its target by the scene's chance. Blows, spells, a GM's Energy blast (*new in 4.5.0*) and creatures shoved into it break it too. **Spells break it: No** (*new in 4.5.1*) keeps spells and blasts from breaking it while everything else still does.
 
-A broken window opens: a glass window becomes an open one, letting light, sight and sound through, and shutters stand open. It still blocks movement. **Repair** puts it back as it was. Scene configuration → Animater → **This place** → **Make all doors and windows breakable** or **Make none breakable** sets every door and window on the scene at once. See [[Breakable Props]].
+A broken window opens: a glass window becomes an open one, letting light, sight and sound through, and shutters stand open. It still blocks movement. An open or broken window lets room smoke out, and a shut one stops fire like a wall (see [[Fire and Smoke]]). **Repair broken props** puts it back as it was, and so does **Put this one back** in its own Wall configuration (*new in 4.5.1*). Scene configuration → Animater → **This place** → **Make all doors and windows breakable** or **Make none breakable** sets every door and window on the scene at once. See [[Breakable Props]].
 
 ## Doors
 
+Doors you draw with Map painting's Structures tab (planked, banded, iron, a portcullis, double doors that swing as one) are on [[Buildings]]. Everything below works on any Foundry door, drawn or not.
+
 ### Doors that break
 
-*Not yet released (in the changelog's Unreleased section).* With **Breakable props** on for the scene, doors break from heavy blows, creatures forced through them and exploding powder kegs, and locked doors break too. Each door's **Breakable** section in Wall configuration sets its material (Wood, Reinforced wood, Metal or Stone), whether it can be forced open, its DC, and in PF2e its AC, Hardness, HP and Broken Threshold. A broken door becomes an open gap. See [[Breakable Props]] for what breaks each material and the DC in each game system.
+*New in 4.0.0.* With **Breakable props** on for the scene, doors break from heavy blows, creatures forced through them, exploding powder kegs and, from 4.5.0, the GM's Energy blasts. Locked doors break too. Each door's **Breakable** section in Wall configuration sets its material (Wood, Reinforced wood, Metal or Stone), whether it can be forced open, its DC, its lock, and in PF2e its AC, Hardness, HP and Broken Threshold. A broken door becomes an open gap. See [[Breakable Props]] for what breaks each material and the DC in each game system.
 
 On a door's control:
 
 | Who | Click | What it does |
 |---|---|---|
 | **GM** | **Shift+right-click** | Smashes the door, whatever its material, in any game system. |
-| **GM** | **Alt+right-click**, with a token selected beside the door | Rolls to force it open for that token. In PF2e, asks Force it open or Attack the door. |
-| **Player** | Right-click a closed or locked door | Rolls to force it open, for their token within a square of the door. In PF2e, SF2e, D&D 5e, Daggerheart and Draw Steel. In PF2e it asks first: **Force it open** or **Attack the door**. |
+| **GM** | **Alt+right-click**, with a token selected beside the door | Rolls to force it open, or offers a choice, for that token, as a player's right-click does. |
+| **Player** | Right-click a closed or locked door | For their token within a square of the door, in PF2e, SF2e, D&D 5e, Daggerheart and Draw Steel. On a closed door it rolls to force it open. On a locked door it offers **Force it open** and **Pick the lock**. In PF2e it always asks first, with **Attack the door** among the choices. |
+
+**Picking a lock:** *New in 4.5.0.* A locked door can be picked with the system's own check: Thievery in PF2e and SF2e, thieves' tools in D&D 5e, Finesse in Daggerheart, Agility in Draw Steel. Each door has a **Lock** quality, Poor to Superior, with a **Lock DC** and **Successes to pick** (*new in 4.5.1*) of your own if you want them. In PF2e and SF2e a better lock takes several successes, a critical success counts twice and a critical failure breaks the picks. Progress is never lost. A picked door is unlocked and left shut. See [Picking a lock](Breakable-Props#picking-a-lock).
 
 **Attacking a door (PF2e):** pick one of your token's Strikes that reaches the door. It rolls against the door's AC, and on a hit you roll damage. The damage less the door's Hardness comes off its HP. At its Broken Threshold the door shows cracks, and at 0 HP it smashes open. **Repair** gives it full HP again.
+
+**The scene's say.** Two scene switches in **This place**, both *new in 4.5.1* and off by default:
+
+- **Ask me what a success does**: a won Force Open or lockpicking roll waits for the GM, who can break the door, push it open unbroken on a critical, let it hold and take damage (PF2e), or rule it stays shut. See [Ask me what a success does](Breakable-Props#ask-me-what-a-success-does).
+- **Spells wear doors down** (PF2e only): a spell's area takes HP off a door instead of breaking it outright. See [Spells wear doors down](Breakable-Props#spells-wear-doors-down-pf2e).
+
+**Spells break it: No** on one door keeps spells off it while blows, shoves, Force Open and kegs still break it. **Put this one back** in the door's own Wall configuration mends just that door and gives back its HP (*new in 4.5.1*).
 
 **Walls can break too.** A plain wall marked **Breakable wall: Yes** can be breached by a powder keg, the right spell or a huge creature slammed into it, and the GM can breach one with **Breach wall** in the Animater controls. Windows never breach as walls. See [[Breakable Props]].
 
 The GM's plain right-click still locks and unlocks a door as usual.
+
+### Fire and smoke at doors
+
+With **Fire spreads** on, a closed door stops fire like a wall and an open one lets it through. With **Fires fill rooms with smoke** on, a shut door holds smoke in, an open door to the outside lets it out, an open door between two rooms passes it next door, and a door swinging open shoves the smoke through. See [[Fire and Smoke]].
 
 ### Things bursting through
 
@@ -156,7 +173,7 @@ Once a door's creatures have gone, set it to Nothing and back, or to Every time,
 | **Casts no shadow** | Animater shadow | No shadow in sunlight. |
 | **Shadow top**, **Shadow bottom** | Animater shadow | The wall's height for shadows. Hidden when the Wall Height module is on. |
 | **Wildlife passes through** | Animater wildlife | Animals treat this wall as if it weren't there: a thicket a character can't get through, say. Creatures, sight and light aren't changed. |
-| **Breakable** | Breakable | Whether a door or window breaks, or a plain wall can be breached. *Not yet released.* See [[Breakable Props]]. |
+| **Breakable** | Breakable | Whether a door or window breaks, or a plain wall can be breached, its lock, whether spells break it, and a **Repair** button for that one wall. *New in 4.0.0; locks in 4.5.0; Spells break it and Repair in 4.5.1.* See [Breakable Props](Breakable-Props). |
 
 ## Settings
 
@@ -175,11 +192,11 @@ The window types themselves have no on-off setting.
 
 ## See also
 
-[[Sun Moon and Shadows]] · [[Breakable Props]] · [[Scene and Region Options]]
+[[Sun Moon and Shadows]] · [[Breakable Props]] · [[Buildings]] · [[Fire and Smoke]] · [[Scene and Region Options]]
 
 ## Technical details
 
-*For developers and the curious. Read from the Unreleased code, and not run or measured.*
+*For developers and the curious. Read from the 4.9.0 code, and not run or measured.*
 
 **Source:** `scripts/engines/motion/window-state.mjs` and the wiring in `scripts/main.mjs`. Light through windows is in `scripts/engines/motion/wall-shadows.mjs` and on [[Sun Moon and Shadows]]. Breaking doors and windows is in `scripts/engines/props/` and on [[Breakable Props]].
 
@@ -221,7 +238,7 @@ Every client derives its edge from the synced flags, and the edge change itself 
 
 A breakable window is `flags.animater.breakWall.window` (`"yes"`, `"no"`, or blank for Automatic: on when `flags.animater.window` is glass, leaded, mosaic, rose or frosted), door type 0. Breaking writes `sight`, `light` and `sound` 0 on the wall document and keeps the old values in the note. On a window kind that closes, it also sets `flags.animater.windowOpen` to true and keeps the old value in the note's `restore.windowOpen`, so the window's own state lets everything through too. Repair writes both back (`wall-break.mjs`).
 
-The door control's `_onRightDown` is wrapped for Shift+right-click (smash) and right-click or Alt+right-click (Force open, and in PF2e Attack the door). Window controls aren't door controls, so neither applies to them.
+The door control's `_onRightDown` is wrapped for Shift+right-click (smash) and right-click or Alt+right-click (Force open, Pick the lock on a locked door, and in PF2e Attack the door). Window controls aren't door controls, so none of that applies to them. Instead a window control's `rightdown` locks or unlocks for the GM, and for anyone else (or the GM holding Alt) calls `pickLockAsk` on a window whose `windowLocked` is true. A picked window has `windowLocked` set false; a picked door has `ds` set to 0. The lock lives in `flags.animater.breakWall` (`lock`, `lockDC`, `lockSuccesses`, `lockProgress`), as on [[Breakable Props]].
 
 ### Wall shadows and windows
 

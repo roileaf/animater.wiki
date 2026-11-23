@@ -2,7 +2,7 @@
 
 The Weather panel builds a scene's weather. Start from any weather, or from your calendar's, change what falls, add effects, and save the result as a preset.
 
-**Where:** the **Weather** button (a cloud with sun and rain) in the Animater controls, GM only. If you don't see it, check **Show the Weather button** in Configure Settings. It's the one button switch not in the Animater settings window.
+**Where:** the **Weather** button (a cloud with sun and rain) in the Animater controls, GM only. If you don't see it, check **Show the Weather button** in Configure Settings. Like **Show the Animals button** and **Show the Breach wall button**, it isn't in the Animater settings window. *Checked in the 4.9.0 code.* Since 4.6.0, saving Choose your immersion with a start pressed also sets the controls bar: the Weather buttons stay with the **Map making** or **Everything** start, and are hidden if you pressed only Animations or Combat drama.
 
 **How changes reach players:** a slider previews on your own screen as you drag it, and reaches everyone when you let go. Anything else, such as a button, is saved to the scene at once.
 
@@ -101,6 +101,10 @@ The climate is one choice for the whole world. A scene's own weather still comes
 
 Choosing snow means it's cold enough to lie, whatever the calendar's temperature says.
 
+**Rain and fire.** *New in 4.4.3.* With **Fire spreads** on, rain and wet snow damp how far a fire reaches and put out burning things sooner. See [[Fire and Smoke]].
+
+**Rain that stays scattered.** *Fixed in 4.4.1.* After hours on one map, most often on coming back to a tab left in the background, every raindrop could fall into step, one shape repeated in rings. The clock the drops are drawn from is now kept small enough for the graphics card to tell drops apart, so a storm in its fifth hour looks as it did in its first.
+
 ### Puddles and splashes
 
 *New in 3.7.0.* These two sliders show only while rain is falling, chosen here or the weather's own.
@@ -154,6 +158,13 @@ Drawn clouds, Low mist, Rain sheets, Spiral clouds, Tornado, Dust devil, Smoke, 
 ## Wind
 
 **Strength** sets how hard it blows, for the clouds, the grass, the leaves and the water too. **Blows from** is a compass, with north up the map. The middle button is the weather's own direction.
+
+Other things move with the scene's wind as well:
+
+- **Bridges and climbing ropes** from Map painting's Heights tab sway, gently in a breeze and more in a gale. Ladders stay put. *New in 4.2.0.*
+- **Feast-day garlands and lanterns** on a building you drew swing in the wind the panel is blowing. *New in 4.7.0. Read from the code, not tested live.* See [[Buildings]].
+- **Painted decorations**: bushes, grass, reeds and tree crowns sway, awnings and tents ripple, loose papers flutter. *New in 4.0.0.* See [[Decorations]].
+- **Fire.** Out of doors, fire spreads faster downwind. See [[Fire and Smoke]].
 
 ## My presets
 
@@ -238,14 +249,14 @@ These are on-screen previews on a small test map, from one GM's screen, taken be
 
 ## Limits
 
-- Falling rain and snow, fog and clouds don't show inside rooms. A region that suppresses weather acts as a roof, and a region marked **Open to the sky** lets the weather reach the floor there as wet ground, puddles and snow. See [[Scene and Region Options]].
+- Falling rain and snow, fog and clouds don't show inside rooms. A region that suppresses weather acts as a roof, as do a painted roof from Map painting's Structures tab (*since 4.7.0*) and, on a scene with **Buildings here are roofed** on, every room the walls close in (see [[Sun Moon and Shadows]]), and a region marked **Open to the sky** lets the weather reach the floor there as wet ground, puddles and snow. See [[Scene and Region Options]].
 - On an underground scene, weather only shows in regions marked **Open to the sky**.
 - Moving a slider doesn't write to the scene until you let go, so players won't see a drag in progress.
 - **Weather from the date** isn't offered on the all-scenes panel; the climate is set from a scene's panel.
 
 ## See also
 
-[[Storm Darkness]] · [[Snow and Wet Ground]] · [[Sun Moon and Shadows]]
+[[Storm Darkness]] · [[Snow and Wet Ground]] · [[Sun Moon and Shadows]] · [[Fire and Smoke]]
 
 ## Technical details
 
@@ -287,6 +298,7 @@ These are on-screen previews on a small test map, from one GM's screen, taken be
 - Rain and snow draw 4 depths, or 3 and 4 seen from above. Sand and gusts draw 2, and ember, spore, ash and the generic layer draw 3.
 - `fbm` runs 5 octaves. Meteors loop 6 times, aurora curtains 2.
 - The veil's falling amount is capped at `MOST_FALLING = 1.5`.
+- **The falling clock (4.4.1, read from the 4.9.0 code).** Drops are hashed from cells of a lattice scrolled by `uFallTime`, which the card holds in float32. `fallClock` in `sky-light.mjs` caps each frame's step at `SKY_STEP_MAX = 0.25` s and winds the clock back by `FALL_WRAP = 3600` s once it passes an hour, while nothing is falling, or regardless after `FALL_WRAP_FORCED` (four hours).
 
 **Quality.** The gate is `bothSettingsOn`: world setting on, `...Local` on and rank at least 2. So Full, Light and Balanced build the same passes, and the sky shader has no quality uniform. The only differences are lamp counts on snow, ice and puddles (3, 3 and 2, because `floorDetail` lights are capped at 3) and heat shimmer, which is Full only.
 

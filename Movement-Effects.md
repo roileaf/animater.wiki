@@ -34,8 +34,25 @@ A [region step](Region-Steps-and-Painted-Floors) can change what a floor walks a
 - **Diving and surfacing** each play a splash as the creature crosses the surface. *New in 3.8.11.*
 - **Swimmers walk out of the water.** *New in 3.8.11. Read from the code, not tested live.* A creature set to Swim whose move leaves the water, onto land, a bridge or ice, swims to the edge and walks from there, and one under the surface comes up at the edge first. A move made some other way that ends off the water switches it to walking once it stops. Turn this off with **Swimmers walk out of the water** (GM, on by default): the creature's movement action and elevation then stay as you leave them.
 - **Dripping:** a creature climbing out of deep water drips as it walks.
-- **Burrowing** leaves a hole where the creature goes under and a wider one where it comes up.
+- **Burrowing** leaves a hole where the creature goes under and a wider one where it comes up. *Changed in 4.2.1:* the holes are painted in the map's own style, a ragged inked opening whose inner wall is shaded into the dark, with dug earth heaped round it.
+- **Holes that stay.** *Read from the code, not tested live.* With **Burrow holes stay until cleared** on (the default), each hole is kept with the scene, on every screen and after a reload, on the level it was dug on, until the GM takes them away with **Tidy up → Clear rubble** in the Animater controls. Off, each fades after about 20 seconds. The active GM's screen saves them.
 - **Sinking out of sight:** a creature below the floor vanishes for players who don't own it. They still see the ground churn and hear it dig. Its owner and the GM see a faint ghost.
+
+**On thin ice.** *New in 4.4.0.* A creature too heavy for a water region set to thin ice cracks it as it moves, and goes through where it was already cracked. Inside the hole the floor counts as water, so movement and footsteps treat it as water, and the token is drawn sunk when **Submerged token appearance** is on. Flying, burrowing, swimming and teleporting leave the ice alone. See [[Water]].
+
+**Riding.** *New in 4.4.0.* Tokens loaded on a wagon, cart, boat, sled or mount keep their seats as it moves. A sled's runners and its team's paws mark snow, mud and sand, and a boat on water drives the same ripples as the ducks. See [[Carriers]].
+
+## Raised ground
+
+*New in 4.2.0 and 4.2.1. Read from the code, not tested live.*
+
+Map painting's Heights tab raises parts of the map, with cliffs, hills and crossings: ramps, ladders, ropes and bridges. How they're painted is on [[Map Painting]]. For moving tokens:
+
+- **A walker takes the ground's height.** A token standing on the ground, or below it, takes the height of the ground it arrives on, worked out in small steps along its path, so it climbs a ramp, ladder or rope and walks up a hill as it goes. A token already above the ground, such as a flier, keeps its own elevation.
+- **Cliffs.** With cliff walls set to **Block**, nothing walks up a cliff or onto its rock face. They stop movement, not sight. Wildlife on foot keeps off cliffs and their faces too.
+- **Bridges.** A bridge counts only for a token already about at its height, so a token can walk onto it from either landing, and one walking underneath stays on the ground below it. A token on a crossing keeps to it where crossings overlap, so a ladder under a bridge doesn't take over someone walking down the bridge.
+- **Shadows.** A token on a bridge deck or a raised top casts its shadow on that, not on the ground below. Since 4.2.1, a bridge's rope rails shadow its deck, and wall and roof shadows no longer fall on higher ground.
+- **Ladders and ropes** reach from the rim to the foot of the face, with a rung every foot.
 
 ## Idle life
 
@@ -84,7 +101,8 @@ Foundry highlights every square a token moves through, which hides what it leave
 | **Swimmers walk out of the water** | On | — | — | A creature set to swim that ends its move off the water (on land, a bridge or ice) walks again, and one still under the surface comes up first. Off: its movement action and elevation stay as you leave them. |
 | **Burrow path lifetime (seconds)** | 0 | — | 0 to 3600 | Time until fully faded. 0 keeps natural fading (8 seconds). Applies to existing and new effects. Burrow holes keep their own lifetime. |
 | **Hide burrow paths at relative elevation** | -10 | — | -1000 to 0 | Burrowing at or below this elevation relative to the viewed level’s floor leaves no visible path. -10 hides paths 10 scene units below that floor; 0 hides every underground path. Entrance and exit holes still appear when the creature crosses the surface. Existing shallow trails fade normally. |
-| **Burrow holes** | On | — | — | A burrowing creature leaves a hole where it goes under and a wider one where it comes up, with earth thrown out, lingering about 20 seconds. |
+| **Burrow holes** | On | — | — | A burrowing creature leaves a hole where it goes under and a wider one where it comes up, with earth thrown out. |
+| **Burrow holes stay until cleared** | On | — | — | On: burrow holes stay with the scene, on every screen and after a reload, until the GM takes them away with the Clear rubble button in the Animater controls. Off: each fades after about 20 seconds. |
 | **Burrowed creatures sink out of sight** | On | — | — | A creature below the floor sinks into its hole and vanishes for players who don't own it (they still see the ground churn and hear it dig); its owner and the GM see a faint ghost. It rises back out where it surfaces. |
 | **Movement respects stealth** | On | — | — | Players only see and hear what their characters could: an undetected or unnoticed creature moves in silence and leaves no tracks, and a hidden one is heard but leaves nothing to see (PF2e Visioner, judged from each player's own tokens, else the creature's conditions). Off: everyone sees and hears every movement drawn on their screen. Tokens the GM hid never give anything away either way. |
 | **GM perceives movement** | — | As my selected token | Everything / As my selected token | As my selected token: with a token selected, you see and hear only what it could, as its player would (a creature PF2e Visioner says it has not detected leaves no tracks and makes no sound); with none selected, everything. Everything: you always see and hear every creature move (except tokens hidden in Foundry). *(GMs only.)* |
@@ -103,7 +121,7 @@ Foundry highlights every square a token moves through, which hides what it leave
 
 ## See also
 
-[[Sounds and Voices]] · [[Blood and Aftermath]] · [[Water]] · [[Scene and Region Options]]
+[[Sounds and Voices]] · [[Blood and Aftermath]] · [[Water]] · [[Map Painting]] · [[Carriers]] · [[Scene and Region Options]]
 
 ## Technical details
 
@@ -180,6 +198,12 @@ Neither is a draw pass. Both multiply alpha and scale into the token's own mesh 
 Both are worked out on each client and aren't saved.
 
 **Since 3.8.11:** the ground shadow is skipped while a token is below the floor or submerged (`movement-feel.mjs`). Going under and coming up play `dive` and `surface` splash sounds. **Swimmers walk out of the water** wraps the token document's `_preUpdate` so a swim move that leaves the water is rewritten to swim to the edge and walk on; an `updateToken` hook switches a plain position update that ends off the water, run only by the user who made it. *Read from the code, not tested.*
+
+**Kept burrow holes.** With `burrowHolesStay` on, `keepBurrowHole` in `main.mjs` takes over a hole from `movementFeel`: it's drawn from a list rather than left to fade, and the active GM saves it to the scene flag `burrowHoles` (500 ms debounce, up to `BURROW_HOLES_MOST`), with the level it was dug on. Clearing the flag clears every screen's list.
+
+### Raised ground (4.2.0)
+
+`scripts/engines/regions/heights.mjs`, pure. A raised part is a region with `flags.animater.height`, a crossing one with `flags.animater.ramp` and a `kind` of `ramp`, `ladder`, `rope` or `bridge`. `heightField` gives `groundAt`, `rampAt` and `heightAt`; a bridge counts only within `BRIDGE_REACH = 2.5` units of the walker's height, and `stay` keeps a walker on the crossing it's on. `walkerPath` steps every 10 px between waypoints (up to 400 steps) and rounds to half units; a token more than 0.5 above the ground there is left alone.
 
 ### Ripples
 

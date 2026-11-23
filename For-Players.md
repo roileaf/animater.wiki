@@ -30,11 +30,11 @@ If your browser asks sites for reduced motion, camera shake, the damage lens, da
 
 ## Looks on your own token
 
-*Not yet released (in the changelog's Unreleased section).* Right-click your token and press **Tokenshade** for a quick picker of looks. Hovering a look tries it on your screen only, and clicking puts it on for everyone. You can also put a look on your selected tokens from Animater's Tokenshade page. See [[Looks and Tokenshade]].
+*New in 4.0.0.* Right-click your token and press **Tokenshade** for a quick picker of looks. Hovering a look tries it on your screen only, and clicking puts it on for everyone. You can also put a look on your selected tokens from Animater's Tokenshade page. *From 4.9.0* the same button is on the HUD of a drawing of your own. See [[Looks and Tokenshade]].
 
 ## Your own animations
 
-Press **Alt+Shift+A**, or the **A** button in the Token controls, to open your own Studio. You can build animations under **My animations** and browse **Assets**. Your GM reviews the animations you make: they appear on the GM's Recipes page for approval.
+Press **Alt+Shift+A**, or the **A** button in the Token controls, to open your own Studio. You can build animations under **My animations** and browse **Assets**. What happens to them depends on your GM's **Player animations** setting: **Submit for approval** (the default) sends them to the GM's Recipes page for approval, **No approval needed** lets them play, and **Off** turns players' animations off. *From 4.3.1* you can also open one of the GM's animations read-only, watch its preview on stand-in tokens and press **Copy to mine** to make your own copy. See [[Recipe Studio and Finishers]].
 
 ## Windows
 
@@ -43,6 +43,10 @@ If your character is within reach, you can click a window's control on the map, 
 <img width="523" height="535" alt="open-window" src="https://github.com/user-attachments/assets/8f0fa154-cdb7-4861-9a92-5cee2fa2501b" />
 
 *Clicking the window icon will cycle the open-state.*
+
+## Handouts
+
+*New in 4.5.0.* If your GM has turned it on, a page your GM shows arrives on your screen as something handed to you, such as a letter unfolding or a scroll running open. A click or Escape puts it down. **Handouts arrive on my screen** turns this off for you. See [[Handouts and Arrivals]].
 
 ## What you see can differ from your GM
 

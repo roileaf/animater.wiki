@@ -65,6 +65,42 @@ The animation catalogs no longer download and load with the module. The changelo
 
 For the first second or two after joining, catalog animations don't play until their data is in.
 
+## Firefox and the first hit
+
+*New in 4.5.4. Read from the code, not tested live.*
+
+Most browsers compile Animater's shaders in the background, a few seconds after a scene loads. Firefox on Windows can't do that, so each look was compiled the first time it was needed. The first time a creature was hit in a session, the look the hit puts on it (Electrocuted, Burning, Frostbitten and the rest) could hold the whole map still: the changelog measured 1.3 seconds for an Electric Arc.
+
+In a browser like that, Animater now builds those damage looks in the quiet moments after a scene loads, one at a time with a pause between them, so frames still come in between. Map distortion's own shader is built while the scene loads, rather than at the first blast. Both happen only on screens at Full quality, which draw these looks. Nothing changes in browsers that compile in the background.
+
+## Decorated maps and their shadows
+
+*New in 4.5.3 and 4.5.5, from the changelog; the code wasn't traced in full.*
+
+A map's painted decorations cast three layers of soft shadow, and each layer is a blur the graphics card pays for. Since 4.5.3 a layer is drawn only when it has something in it, has light on it, and is near enough the screen to be seen, so an empty layer, the sun's layer at night or underground, and a corner of the map out of view cost nothing. Shadows come back by themselves as you pan toward them. The changelog gives one busy farm map going from 26.8 to 59.8 frames a second.
+
+Since 4.5.5 the work itself is smaller, which also helps a GM looking at the whole map at once:
+
+- The shadows on a floor are blurred once for that floor, not once for every stroke of undergrowth painted on it.
+- The blur is two passes at half size rather than four at full.
+- The dark at the foot of a finished stroke is drawn once into a picture and reused until something is added to that stroke or taken out of it.
+- Overlapping strokes no longer darken the ground twice where their shadows meet.
+
+**Faster map drawing.** *New in 4.2.0.* Painted floors, decorations and raised ground redraw only when something they show changes, not on every tick of the clock.
+
+## Maps with many tiles
+
+*New in 4.8.0, from the changelog.* Tiles that stand as objects throw shadows (see [[Sun Moon and Shadows]]). The changelog measured a map with every tile on screen: under a millisecond a frame for the shadows of five hundred object tiles, and about two for a thousand. Two things keep it there:
+
+- Only a tile whose picture has metal that shines is drawn lit, on its own. Plain tiles are drawn many at a time, and most tiles have nothing to glint.
+- Lamps' shadows, for tiles and painted decorations alike, aren't worked out again while no lamp and nothing on the map has moved.
+
+## The smart model on more graphics cards
+
+*New in 4.1.4. Read from the code, not tested live.*
+
+The smart model behind Map painting's **Edges: Model** and Floor regions' Smart selection runs its main part on the graphics card through WebGPU, and needs the card to handle half-precision (fp16) maths. Before loading, Animater now asks whether it does. If not, or if loading on the card fails, it loads on the computer's processor from the same download: slower to read a map, but it works. Before, some cards (the changelog names an RX 9070 XT in Chrome) failed with "does not support fp16" and fell back to Colour.
+
 ## Macs
 
 *New in 3.7.6.* On a Mac whose browser draws WebGL through Metal (Apple Silicon, and Intel Macs in Chrome or Safari), Animater gives each of the canvas's drawing batches its own vertex buffer, which avoids stalls and lifts the frame rate. It happens by itself, with no setting, and the browser console notes it when it's on. Thanks to camrun91 for the fix.
@@ -93,7 +129,7 @@ The weather on the map is drawn in one pass on the graphics card, so a blizzard 
 
 ## How far this was checked
 
-The table above comes from setting text and code, and wasn't measured. No frame-rate numbers are given because none were measured for this wiki.
+The table above comes from setting text and code, and wasn't measured. None of the numbers on this page were measured for this wiki: the few given are the changelog's own.
 
 ## See also
 
@@ -164,6 +200,12 @@ In-memory patches on Sequencer for every effect in the world. A missing internal
 ### Shader warm-up
 
 `scene-shaders.mjs` lists floor, water, wake, coast, ripple, mirror, waterfall, sky, lamp and canopy programs. They warm on the first `canvasInit` with `parallel: 4, tick: 20`. The code's claim, in a comment, not measured here: a compile on the main thread "can hold the frame for a few hundred milliseconds" on Windows.
+
+**Without `KHR_parallel_shader_compile` (4.5.4).** In `main.mjs`, 3 s after each `canvasReady` and only where `allowsTokenFx` holds (Full), the Tokenshade warm-up checks `parallelCompile(renderer)`. Without the extension it calls `buildWhenIdle` in `engines/tokenshade/warmup.mjs` on the programs of `DAMAGE_LOOK_PRESETS`: one `renderer.shader.generateProgram` per `requestIdleCallback` (timeout 2000 ms), 250 ms apart, stopping if the context is lost. `buildSceneWarpNow` builds map distortion's program at once on `canvasReady` when this client draws distortion. With the extension, `warmShaders` runs as before.
+
+### Smart model (4.1.4)
+
+`ui/smart-model.mjs`. `webgpuFp16()` asks `navigator.gpu.requestAdapter()` and checks for the `shader-f16` feature. With it, the model loads with the vision encoder on `webgpu` and the prompt decoder on `wasm`; a WebGPU load that throws is retried on `wasm`, as is any card without the feature.
 
 ### Catalog data (3.8.12)
 
