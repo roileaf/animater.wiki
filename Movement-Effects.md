@@ -62,11 +62,25 @@ Scene configuration → **Climate** can force this: From the weather and floor (
 
 ## Stealth
 
-**Movement respects stealth** means players only see and hear what their characters could. An undetected or unnoticed creature moves in silence and leaves no tracks, and a hidden one is heard but leaves nothing to see. It uses PF2e Visioner when active, judged from each player's own tokens, and the creature's conditions otherwise. Tokens the GM hid never give anything away.
+**Movement respects stealth** means players only see and hear what their characters could. An undetected or unnoticed creature moves in silence and leaves no tracks, and a hidden one is heard but leaves no tracks. It uses PF2e Visioner when active, judged from each player's own tokens, and the creature's conditions otherwise. Tokens the GM hid never give anything away.
 
 **GM perceives movement** sets what the GM gets: everything, or only what the selected token could perceive.
 
 **Sneaking is quiet** covers PF2e's Avoid Notice or a Sneak effect, PF2e Visioner's sneaking, and D&D 5e's Hiding status.
+
+**Heard footsteps.** *New in 4.13.0. From the module's own description, not tested live.* A creature a player hears but cannot see (hidden or invisible; with PF2e Visioner, also one heard through a wall) has each footstep marked on the floor in a few struck ink strokes, where the foot fell. The mark is wider for a bigger creature and small and faint for one that sneaks, and it is only made within the **Footstep hearing range**. An undetected or unnoticed creature is never marked. A GM sees the marks when perceiving as a selected token. **Heard footsteps land** chooses between **Exact square** (the default) and **Vague**, which puts each mark up to a square and a half off so a patrol can't be followed square by square. Each player can turn the marks off on their own screen.
+
+## Huge creatures
+
+*New in 4.13.0. From the module's own description, not tested live.*
+
+A Huge or bigger creature moves the world around it:
+
+- **On the wing** it drags a gust of wind behind it: the trees it passes bend, flames and torches lean, cloth snaps. This is **Gusts of wind**: a gust at one place that leaves the rest of the map as it was, and doesn't come in under a roof. Trees, flames and cloth each still need their own switch on. Drawn at Balanced quality or better.
+- **Animals bolt** from it, ahead of one on the wing and at each heavy footfall of one that walks (**Huge creatures scare animals**). Only on screens that see or hear the creature.
+- **Its weight rings the water** (**Giant footfalls ring the water**): one big ripple spreads through a pond from its middle to its banks a moment after the step, fainter the further off the creature is, up to eight squares for a Huge one and twelve for a Gargantuan. A river, a lake or the sea ripples from where the blow reaches it. Water regions only, not rain puddles.
+
+A creature that sneaks does neither of the last two. For a great shadow crossing the map, see **Something flies over** in [[Moments]].
 
 ## The token's own movement sounds
 
@@ -104,9 +118,14 @@ Foundry highlights every square a token moves through, which hides what it leave
 | **Burrow holes** | On | — | — | A burrowing creature leaves a hole where it goes under and a wider one where it comes up, with earth thrown out. |
 | **Burrow holes stay until cleared** | On | — | — | On: burrow holes stay with the scene, on every screen and after a reload, until the GM takes them away with the Clear rubble button in the Animater controls. Off: each fades after about 20 seconds. |
 | **Burrowed creatures sink out of sight** | On | — | — | A creature below the floor sinks into its hole and vanishes for players who don't own it (they still see the ground churn and hear it dig); its owner and the GM see a faint ghost. It rises back out where it surfaces. |
-| **Movement respects stealth** | On | — | — | Players only see and hear what their characters could: an undetected or unnoticed creature moves in silence and leaves no tracks, and a hidden one is heard but leaves nothing to see (PF2e Visioner, judged from each player's own tokens, else the creature's conditions). Off: everyone sees and hears every movement drawn on their screen. Tokens the GM hid never give anything away either way. |
+| **Movement respects stealth** | On | — | — | Players only see and hear what their characters could: an undetected or unnoticed creature moves in silence and leaves no tracks, and a hidden one is heard but leaves no tracks (its steps are marked where they are heard, with Heard footsteps on; PF2e Visioner, judged from each player's own tokens, else the creature's conditions). Off: everyone sees and hears every movement drawn on their screen. Tokens the GM hid never give anything away either way. |
 | **GM perceives movement** | — | As my selected token | Everything / As my selected token | As my selected token: with a token selected, you see and hear only what it could, as its player would (a creature PF2e Visioner says it has not detected leaves no tracks and makes no sound); with none selected, everything. Everything: you always see and hear every creature move (except tokens hidden in Foundry). *(GMs only.)* |
 | **Sneaking is quiet** | On | — | — | A creature moving stealthily steps softer, slower and duller, and only a Huge or bigger one still thuds: PF2e's Avoid Notice exploration activity or a Sneak effect, PF2e Visioner's sneaking, D&D 5e's Hiding status. |
+| **Heard footsteps** | On | On | — | *New in 4.13.0.* A creature a player hears but cannot see (hidden or invisible; with PF2e Visioner, also one heard through a wall) has each footstep marked on the floor with a few struck ink strokes: wider for a bigger creature, small and faint for one that sneaks, only within the footstep hearing range. An undetected or unnoticed creature is never marked. A GM sees them when perceiving as a selected token. |
+| **Heard footsteps land** | Exact square | — | Exact square / Vague | *New in 4.13.0.* Exact square: the mark is struck where the foot fell, as a hidden creature's square is known. Vague: it lands up to a square and a half off, so a patrol cannot be followed square by square. |
+| **Gusts of wind** | On | On | — | *New in 4.13.0.* A gust at one place on the map (the air a Huge creature's wings push, or a flyover) bends the trees, leans the flames and torches and snaps the cloth near it, and leaves the rest of the map as it was. It does not come in under a roof. Each of those still needs its own switch on. Drawn at Balanced quality or better. |
+| **Huge creatures scare animals** | On | — | — | *New in 4.13.0.* The animals on the map bolt from a Huge or bigger creature: ahead of one on the wing as it comes, and at each heavy footfall of one that walks (not when it sneaks). Only on screens that see or hear the creature. |
+| **Giant footfalls ring the water** | On | — | — | *New in 4.13.0.* A Huge or bigger creature's weight shakes the water near where it treads, even from some way off: one big ripple spreads through a pond from its middle to its banks, a moment after the step, fainter the further off the creature is (up to eight squares for a Huge one, twelve for a Gargantuan). A river, a lake or the sea ripples from where the blow reaches it. Not when it sneaks. A flyover that lands shakes it too. Water regions only, not rain puddles. |
 | **How much a step kicks up** | 1 | — | 0 to 1.5 | The chips, dust, splinters, blades and spray thrown up at each step, on every floor, against the usual: lower for less (fainter too), 0 for none. Footprints and trampled grass stay. |
 | **Feet carry mud, water and snow** | On | — | — | A creature that walked through water, mud or snow leaves wet, muddy or snowy prints in its own tracks on the next floor for a few strides, fainter each stride. Creatures that slither, ooze or leave no prints carry nothing. |
 | **Weather on the ground** | On | — | — | When it rains on the scene (Foundry's scene weather or FXMaster), every step splashes, dirt turns to mud (its sound and prints), stone, wood, grass and sand get puddles under each step, and prints on sand, dirt and mud look wet; when it snows, every step kicks up a light dusting. Never under a region that suppresses weather. |

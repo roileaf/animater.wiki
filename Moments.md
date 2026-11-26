@@ -40,6 +40,20 @@ The **Works with** column says which of the three places (see [Where it happens]
 | | **Bob** | It rides up and down, as on water. | Picked |
 | | **Tether** | A line drawn between the things you picked. Needs two or more. | Picked |
 
+### Something flies over
+
+*New in 4.13.0. From the module's own description, not tested live.*
+
+From the dashboard a GM can send **Something flies over**: a great shadow crosses the map in the creature's own shape, with its wing beats and its cry heard where it is.
+
+- **Its shape** is the creature's top-down token art, wings spread and beating. For a portrait or a framed token it is a drawn dragon, bird, bat-winged thing, insect or wingless serpent.
+- **Where and which way.** Press on the map where it crosses and drag the way it flies.
+- **What it does.** It can cross, circle once, or come down. Coming down, its shadow shrinks to the creature as it lands, the ground thuds, and its token is put on the spot. One of it already on the scene is brought there instead of a second.
+- **Who sees it.** **Try it here** shows only you, though a token it lands is still put down for everyone. **Send to everyone** shows every screen on the scene.
+- **Where it isn't cast.** The shadow stays off the floors of rooms and is not cast underground.
+
+It pushes a gust of wind along its path and scares the animals under it, and one that lands shakes the water nearby. See **Huge creatures** in [[Movement Effects]].
+
 ## Where it happens
 
 This is the part worth knowing, and the reason Moments is more than a set of screen filters. The row of three buttons at the top of the dashboard decides it — **Screen**, **A place** or **Picked** — and the dashboard then shows only the moments that can work there.
@@ -129,10 +143,17 @@ The same API is open to other modules and to your own scripts:
 | `api.moment({ kind, strength, where, x, y, radius, ids, ms, fade, colour, style, beat, heard, sound, audience })` | Calls a moment. GM only. |
 | `api.stopMoments()` | Stops everything, everywhere. GM only. |
 | `api.moments()` | The moments there are, with their names and what they want. |
+| `api.flyover({ x, y, angle, … })` | Something flies over. GM only. *New in 4.13.0.* |
+
+`flyover` takes `{ x, y, angle }` (where it crosses and which way, in radians), `squares` (its true width, 3 by default), `art` (a picture of it from above; `faces` "down", "up", "left" or "right" says which way that picture points) or `shape` ("dragon", "bird", "bat", "insect", "wingless"), `spread` (false to leave its wings as drawn), `height` ("low" or "high"), `pass` ("straight", "circle" or "land"), `wings` (false for no wing beats), `voice` (an actor's uuid, or "group:dragon" for a voice family) and `actor` (the uuid of the one whose token is put down where it lands; `place: false` not to). `here: true` shows and sounds it on your screen only; its token is still put down where it lands.
+
+```js
+game.modules.get("animater").api.flyover({ x, y, angle, pass: "land", actor: actor.uuid });
+```
 
 ## What it will not do
 
-- **It changes nothing in the world.** No flags, no scene data, no token data. The only document any of it writes is a macro, and only when you press **Macro**.
+- **It changes nothing in the world.** No flags, no scene data, no token data. The only document any of it writes is a macro, and only when you press **Macro**. The one exception is **Something flies over** when it lands: that puts the creature's token on the map.
 - **Only a GM can put a moment on another screen.** What arrives over the wire is read back through Animater's own rules before anything is drawn. A sound file has to be a plain path to an audio file in your world's files.
 - **It cannot make a map unusable.** Strengths are capped, several shakes at once do not add up past one, and nothing runs longer than ten minutes, so a moment left behind cannot outlast the session.
 - **It stops.** Changing scene stops it and closes the dashboard, and so does **Stop everything**.

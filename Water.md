@@ -82,6 +82,17 @@ Nothing waits for a move to end, so the ice acts the same however Foundry report
 
 **Fire melts it.** A fire area over thin ice melts the squares it covers to open water with a slushy edge. It needs **Breakable props** on for the scene, so with Breakable props off a fireball on thin ice does nothing. Thin ice that's already broken there keeps its hole.
 
+**Cold mends it.** *New in 4.13.0. From the module's own description and code, not tested live.* A cold area does the opposite, under the same condition (**Breakable props** on): the holes and cracks it covers freeze over, whether a creature broke them or a fire melted them.
+
+**Cold freezes water.** *New in 4.13.0.* With **Cold freezes water** ticked for the scene (Scene configuration → Animater, beside **Fire spreads**; off by default), a cold area freezes the part of a still pond or lake it covers: a sheet of thin ice in the shape of the spell where it crosses the water and of the bank where it meets the land. The sheet holds a Medium creature, and the rest stays open water. On each screen the ice is seen to spread out from where the spell was cast for as long as the spell's animation plays; it is whole underfoot from the first moment.
+
+- **It stands on its own.** In the code the switch works with **Breakable props** off too, and a fire then still melts the sheets it laid. The field's own hint in Scene configuration still says "Needs Breakable props on"; the code and the changelog say otherwise.
+- **The pond is never changed.** The sheet is a region of its own laid over the pond, named after it with "(frozen)".
+- **Fire takes its own shape out of the sheet,** so the pond shows there again with the fire's edge, and a fire over nearly all of it takes the sheet away. Cold lays ice over the gap again, and another cold spell beside it lays more.
+- **No marks on water.** A fire's scorch mark and a cold spell's frost mark are left off water altogether, so ice looks like ice and not like frost laid over it.
+- **Repair broken props** takes every sheet away.
+- **Rivers, waterfalls and the sea stay water.**
+
 **Putting it back.** Cracks and holes stay until a GM clears them. **Refreeze**, under **Holds up to**, asks first, then freezes over every crack and hole in that region. **Repair broken props** clears the thin ice of every region too. After either, the floor stops reading as water.
 
 **Who judges it.** Only the active GM's screen watches the moves and writes the cracks and holes, so a GM has to be connected. Melting goes through the active GM too.
@@ -195,6 +206,9 @@ Use whichever gives the look you want, or both.
 - Region steps can turn it bloody, oily, boiling or poisoned. See [[Region Steps and Painted Floors]].
 - The sun glints on it. Torches, lamps and the moon glint on it as described under [Glints from lights and the moon](#glints-from-lights-and-the-moon). Under a roof it gets no sun or moon and barely stirs.
 - Thin ice cracks and breaks under heavy creatures. See [Thin ice](#thin-ice).
+- A cold spell mends thin ice, and can freeze part of a still pond. See [Thin ice](#thin-ice). *New in 4.13.0.*
+- A fire area over water steams, and lightning over open water runs across it to the bank and the creatures standing in it. See **Spells that move the world** in [[Spell and Action Animations]]. *New in 4.13.0.*
+- A Huge or bigger creature's footfalls ring it. See [[Movement Effects]]. *New in 4.13.0.*
 
 ## Painted floors and water
 
@@ -269,6 +283,7 @@ Seen from straight above, as a map is, water shows neither a long column of ligh
 | **Freezes in the cold** | Region panel → Water | On (default), Off |
 | **Thin ice** | Region panel → Water | Off (default), On. *New in 4.4.0.* |
 | **Holds up to** | Region panel → Water, with Thin ice on | Tiny, Small, Medium (default), Large, Huge, Gargantuan |
+| **Cold freezes water** | Scene configuration → Animater | Off (default), On. *New in 4.13.0.* |
 | **Current here** | Region panel → Steps, for a step with its own current | As the river (default), Very slow, Slow, Gentle, Swift. *Renamed from Speed in 4.3.0.* |
 | **Water sound** | Region panel → Water | On (default), Off |
 | **Over water** | Region panel → Ground | Off (default), On |

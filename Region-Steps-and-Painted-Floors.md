@@ -22,6 +22,7 @@ Every Animater setting of a region lives in one place: the **region panel**.
 - **It closes** with its × button, Esc, a click outside it, or when the map is panned.
 - **The cog** by the close button closes the panel and opens Foundry's own region window.
 - **The trash can** beside the cog closes the panel and deletes the region, after Foundry's own "Delete Region?" question. *New in 4.1.1.*
+- **The ring** beside the trash can cuts a hole in the region. *New in 4.14.0. From the module's own description, not tested live.* Press it, then press and drag round the hole on the map: an island in a river, a pier in a lake. It is cut as you let go, and Esc gives it up. Where the smart model is already downloaded (for Map painting or Floor regions; it is never downloaded from here) and the level's map is not moved, scaled or rotated, the ring you draw is fitted to the thing it goes round, and a plain click on a thing outlines it. That outline is shown first: Enter or a click inside cuts it, and drawing again replaces it. Hold Shift to keep a ring exactly as drawn. A hole is taken away again in Foundry's own region configuration (the cog).
 - **Every change saves at once,** and reaches every screen. There is no Save button.
 
 ### Choosing what opens it

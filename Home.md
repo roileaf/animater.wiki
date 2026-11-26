@@ -4,7 +4,7 @@ Animater brings a Foundry VTT game to life. It plays automatic animations and so
 
 It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has catalogs for **Pathfinder 2e, Starfinder 2e, D&D 5e, Daggerheart and Draw Steel**. PF2e has had the most live table testing.
 
-> **About this wiki.** It covers Animater **4.9.0**. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
+> **About this wiki.** It covers Animater **4.9.0**, with what the README described of **4.13** and **4.14** added on the pages it belongs to, marked *New in 4.13.0* or *New in 4.14.0*. Other changes between 4.9.0 and 4.14.0 are in the changelog only. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
 >
 > **About the pictures.** They are real captures from a PF2e test world, limited to what could be reached without changing it. So they mostly show windows, bars, forms and workspace pages, plus a few on-screen examples. Each caption says when a picture is older than the version it sits beside. Many features aren't pictured in action, and some pages have no picture yet.
 

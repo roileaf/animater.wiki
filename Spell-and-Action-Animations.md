@@ -102,6 +102,20 @@ Glowing effects light the scene around them while they play. See [[Fire and Ligh
 
 With FXMaster active, weather-like catalog spells add brief scene effects such as rain, fog or embers. Skipped automatically when the module is missing.
 
+## Spells that move the world
+
+*New in 4.13.0. From the module's own description, not tested live.*
+
+Some spells are felt where they are cast, beyond their own animation. All of it is for the eye and ear: nothing is rolled, pushed or damaged.
+
+- **Wind spells blow.** A spell with the air trait, or named for it (Gust of Wind, Whirlwind, Wind Wall and the like), moves the air in its area as it is cast: trees bend, flames, torches and smoke lean, cloth snaps and the animals bolt, for a moment. A line and a cone blow the way they point; a burst blows outward from its middle. It blows indoors too. Nothing is put out or moved. Needs **Gusts of wind** on.
+- **Earth spells shake the ground.** A spell with the earth trait, or named for it (Earthquake, Tremor, Rockslide and the like), jolts the view, brings dust down from any ceiling over its area, rings the ponds nearby and sends the animals running. No rubble is left and nothing falls on anyone. The jolt needs **Camera shake** on and the dust needs **Dust from the ceiling**. *Since 4.13.1* the dust comes down for as long as the spell is seen.
+- **Water spells put fires out.** A spell with the water trait, or a name such as Tidal Wave or Create Water, quenches the fires in its area, as cold already did. Only on scenes with **Breakable props** on. See [[Fire and Smoke]].
+- **Fire and lightning over water.** A fire area over water steams. A lightning area over open water sends the charge out across it: forked arcs to the bank and no further, and one that finds each creature standing in that water and crawls over it for a moment. Not on ice, and not on a creature in the air. This is part of **Element reactions**; see [[Blood and Aftermath]].
+- **Cold freezes water.** A cold area closes the holes in thin ice, and on a scene with **Cold freezes water** ticked it freezes the part of a still pond it covers. See [[Water]].
+
+The switches are **Wind spells blow** (under **Gusts of wind**) and **Earth spells shake the ground** (under **Camera shake**), both on by default. See [[Settings Reference]].
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
