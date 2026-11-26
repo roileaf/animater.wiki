@@ -36,7 +36,7 @@ Required. **Faster animations (this device)** makes every Sequencer effect in th
 
 Gives Animater the time, sunrise, sunset, moon phase, season, weather, wind and temperature. Animater draws Calendaria's weather itself with **Weather on the map**.
 
-- **Weather on the map** on: FXMaster's effects for Calendaria's weather are hidden on your screen. FXMaster's settings aren't changed.
+- **Weather on the map** on: Animater draws Calendaria's weather. *Changed in 4.9.1:* FXMaster's effects for Calendaria's weather are no longer hidden. With Calendaria, FXMaster and **Weather on the map** together, both weathers show at once: turn FXMaster's weather off.
 - **Weather light** on: the GM's client turns off Calendaria's **Sync Scene Ambience with Weather**, and says so in a notification.
 - **Sunrise and sunset colour** on: the GM's client turns off Calendaria's **Sync Scene Ambience with Time of Day**, and says so in a notification.
 - **Color the scene as the time of day** off: *new in 3.7.0.* Animater leaves Calendaria's Sync Scene Ambience settings as you set them and steps aside, for tables that prefer Calendaria's colouring.
@@ -53,7 +53,9 @@ Gives the time, sunrise, sunset, moon phase and season. It has no weather of its
 
 ### FXMaster
 
-Brief scene effects for weather-like catalog spells, with **FXMaster scene effects in catalog animations**. Its rain, snow and lightning are also read by **Weather on the ground**, **Weather on creatures** and **Lightning flashes**.
+Brief scene effects for weather-like catalog spells, with **FXMaster scene effects in catalog animations**. That is all Animater does with it.
+
+*Changed in 4.9.1:* FXMaster's weather is no longer read, followed or hidden. Animater used to cast cloud shadows from FXMaster's clouds, take its wind from them, flash for FXMaster's lightning, wet the ground and soak creatures for FXMaster's rain and snow, and list FXMaster's effects in the Weather panel. All of that is gone, with the work it did every frame. Rain and snow on the ground and on creatures now come from Foundry's scene weather or Animater's own only. The **FXMaster scene effect** stage in recipes is unchanged and still plays FXMaster's effects.
 
 ## PF2e
 

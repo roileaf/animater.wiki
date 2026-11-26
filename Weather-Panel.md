@@ -40,9 +40,10 @@ The top of the panel lists what's at work on this scene and where it comes from.
 | What you set falling, and any **Cloud cover**, **Cloud height**, **Cloud transparency**, **Storm darkness**, **Fog**, **Lightning**, wind **Strength** or **Temperature** you set | Animater | Yes |
 | Any effect you turned on | Animater | Yes |
 | **Storm darkness**, while a storm is raising the scene's real darkness | Animater | No, this row has no off button. See [[Storm Darkness]] |
-| FXMaster's effects and filters | FXMaster | No, turn them off in FXMaster |
 
 With nothing active it says "No weather or effects on this scene."
+
+*Changed in 4.9.1:* FXMaster's effects and filters are no longer listed here. Animater doesn't read them.
 
 ## Start from
 
@@ -182,10 +183,10 @@ Rain coming on, or a storm breaking, eases in over a set time instead of switchi
 
 Without the panel, weather comes from these sources:
 
-- **Calendaria:** its weather, wind and temperature, which Animater draws itself. FXMaster's effects for Calendaria's weather are hidden on your screen while **Weather on the map** is on, and FXMaster's settings are never changed. See [[Integrations]] for what happens to Calendaria's own colouring.
+- **Calendaria:** its weather, wind and temperature, which Animater draws itself. *Changed in 4.9.1:* another module's weather is no longer hidden, so with FXMaster also drawing Calendaria's weather both show at once: turn FXMaster's weather off. See [[Integrations]] for what happens to Calendaria's own colouring.
 - **Weather from the date:** with no Calendaria, the climate you picked above.
 - **Scene configuration → Weather Effect:** Animater adds its weathers to Foundry's list, as *Animater: Rain* and so on. The panel's Start from buttons set this same field.
-- **Foundry's scene weather** or **FXMaster's rain and snow:** several features read these too, such as **Weather on the ground** and **Weather on creatures**.
+- **Foundry's scene weather:** several features read this too, such as **Weather on the ground** and **Weather on creatures**. *Changed in 4.9.1:* FXMaster's rain and snow are no longer read.
 
 **A region's own weather.** *New in 3.7.0.* A region can have weather of its own, drawn only inside it, such as mist in a hollow or snow on one peak, and its own climate. Only the look changes: the ground, the sounds and the footsteps follow the scene's. At most six such regions are drawn on a scene. It's set in the region's right-click panel. See [[Region Steps and Painted Floors]].
 
@@ -231,7 +232,7 @@ These are on-screen previews on a small test map, from one GM's screen, taken be
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Weather on the map** | On | On | — | Animater draws Calendaria’s weather itself: clouds seen from above with their shadows where the sun throws them, rain, drizzle, hail, snow and sleet blowing with the wind, fog, sand, ash, embers, petals and leaves, and the fantasy weathers (blood and acid rain, aurora, ley sparks, divine light, a black sun, static, spectral wisps, meteors, a tornado). All in one pass on the graphics card, whatever the weather. FXMaster’s effects for Calendaria’s weather are hidden on your screen while this is on (its settings are never changed). Drawn at Balanced quality or better. |
+| **Weather on the map** | On | On | — | Animater draws Calendaria’s weather itself: clouds seen from above with their shadows where the sun throws them, rain, drizzle, hail, snow and sleet blowing with the wind, fog, sand, ash, embers, petals and leaves, and the fantasy weathers (blood and acid rain, aurora, ley sparks, divine light, a black sun, static, spectral wisps, meteors, a tornado). All in one pass on the graphics card, whatever the weather. Another module’s weather on the scene is not hidden: with one that also draws Calendaria’s weather, turn its weather off. Drawn at Balanced quality or better. |
 | **Rain and snow fall down the map** | Off | — | — | They always come down the map, the wind only leaning them over a little, so they never go sideways or upward. Off: the wind takes them whichever way it blows, and a strong one can. Each scene can say otherwise in its own configuration. |
 | **Weather changes take** | 10 | — | 0 to 120 | How many seconds the weather on the map takes to change, from no rain to rain, or rain to a storm: what falls, the clouds, the fog and the light ease across. 0 changes at once. A slider being dragged in the Weather panel always shows at once. |
 | **Clouds over the map** | On | On | — | The clouds' shade moving over the map with the wind, and how they dull the day. They show on the ground, with the sun out, not as shapes in the air (only smoke and ash do). Turn off for the weather without them; what falls, the fog and the rest stay. Drawn at Balanced quality or better. |
@@ -240,10 +241,10 @@ These are on-screen previews on a small test map, from one GM's screen, taken be
 | **Weather sounds** | On | On | — | Rain, wind and hail you can hear, growing and fading with the weather and the scene's wind and muffled under a roof, and thunder after each lightning flash. Calendaria's own weather sound stands down on this screen for the weathers sounded here; its fantasy weathers keep theirs. |
 | **Weather volume** | — | 100 | 0 to 100 | How loud rain, wind, hail and thunder are for you, in percent: 0 silent, 100 as recorded. Only on your screen; everyone sets their own. |
 | **Thunder from the side it struck** | — | On | — | Thunder plays to the left or right of your selected token, or of the middle of your view with none selected, as it struck. Off: in both ears alike. Either way, how far off it struck says how loud it is. |
-| **Lightning flashes** | On | On | — | In a thunderstorm (Calendaria's weather, the scene's storm, or FXMaster's lightning), lightning flashes over the map now and then, throwing the creatures' shadows hard for a moment. Drawn at Balanced quality or better. |
+| **Lightning flashes** | On | On | — | In a thunderstorm (Calendaria's weather or the scene's storm), lightning flashes over the map now and then, throwing the creatures' shadows hard for a moment. Drawn at Balanced quality or better. |
 | **Lightning flash strength** | — | 1 | 0 to 1 | How bright lightning flashes are on your screen: 0 none, 1 as they come. A repeating bright flash can be hard on the eyes: this is yours to turn down. |
-| **Weather on creatures** | Off | — | — | In rain every creature on the scene is soaked (darker, bluer, wet), in snow dusted with snow, from Foundry’s scene weather or FXMaster’s rain and snow. A creature under a roof (a Suppress Weather region) stays dry. Needs Tokenshade token filters on. |
-| **Weather on the ground** | On | — | — | When it rains on the scene (Foundry's scene weather or FXMaster), every step splashes, dirt turns to mud (its sound and prints), stone, wood, grass and sand get puddles under each step, and prints on sand, dirt and mud look wet; when it snows, every step kicks up a light dusting. Never under a region that suppresses weather. |
+| **Weather on creatures** | Off | — | — | In rain every creature on the scene is soaked (darker, bluer, wet), in snow dusted with snow, from Foundry’s scene weather. A creature under a roof (a Suppress Weather region) stays dry. Needs Tokenshade token filters on. |
+| **Weather on the ground** | On | — | — | When it rains on the scene (Foundry's scene weather), every step splashes, dirt turns to mud (its sound and prints), stone, wood, grass and sand get puddles under each step, and prints on sand, dirt and mud look wet; when it snows, every step kicks up a light dusting. Never under a region that suppresses weather. |
 | **Rainbows** | On | On | — | When the rain stops and the sun comes out under a clearing sky, a soft rainbow arcs over the map away from the sun, fading as the ground dries. Drawn at Balanced quality or better. |
 | **Flames in the wind** | On | On | — | Out of doors, flames, torches and their smoke lean with the wind, swelling in the gusts and pressed low by the strongest. Under a roof or in a room they feel none of it. Never changes the light itself. Drawn at Balanced quality or better. |
 
@@ -308,7 +309,7 @@ game.modules.get("animater").api.weatherBurst({ weather: "snow", strength: 0.4, 
 
 **Samplers.** The shader uses 16, and a comment calls that the number "a card takes for sure". To stay within it, some masks pack several meanings into their channels.
 
-**Masks.** Scale is `min(0.25, 2048 / longest side)`. Roof picture, FXMaster cloud shadow and lamp reach use half of that.
+**Masks.** Scale is `min(0.25, 2048 / longest side)`. Roof picture and lamp reach use half of that. *Changed in 4.9.1:* no cloud shadow is cast from FXMaster's clouds any more.
 
 **Shader limits.**
 
@@ -348,7 +349,7 @@ Everything but a slider being dragged is saved with `scene.update`: `weather`, p
 
 **Lightning flash strength** scales only the flash mask. The bolt, its glow and its sparks use the strike level, so they still draw at 0.
 
-**FXMaster and Calendaria.** FXMaster's Lightning filter is stopped once a second while Animater's is on, and Calendaria's `hudEffect` is swapped in memory.
+**FXMaster and Calendaria.** Calendaria's `hudEffect` is swapped in memory. *Changed in 4.9.1:* FXMaster's Lightning filter is no longer stopped, and Animater no longer flashes for it. FXMaster's weather is left entirely to FXMaster.
 
 ### Fog indoors
 
@@ -358,6 +359,6 @@ Everything but a slider being dragged is saved with `scene.update`: `weather`, p
 
 *Checked against the 3.3.0 code.*
 
-`activeWeather` in `scripts/ui/weather-panel.mjs` is pure and returns one row each: `{ key, icon, name, detail, source, action, data }`. A row with no `action` has no off button. `main.mjs` passes the calendar's weather from `getCurrentWeather`, the scene's `stormDark` flag, and FXMaster's `effects` and `filters` scene flags.
+`activeWeather` in `scripts/ui/weather-panel.mjs` is pure and returns one row each: `{ key, icon, name, detail, source, action, data }`. A row with no `action` has no off button. `main.mjs` passes the calendar's weather from `getCurrentWeather` and the scene's `stormDark` flag. *Changed in 4.9.1:* FXMaster's scene flags are no longer passed.
 
-The panel rerenders 400 ms after an `updateScene` touching `weather`, `flags.fxmaster` or Animater's flags, or an `updateSetting` of `calendaria.currentWeather`, and not while `tuneDragged` is set.
+The panel rerenders 400 ms after an `updateScene` touching `weather` or Animater's flags, or an `updateSetting` of `calendaria.currentWeather`, and not while `tuneDragged` is set.
