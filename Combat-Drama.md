@@ -46,6 +46,7 @@ On the **Damage showcase** page, **A friend hits** plays it on the GM's screen. 
 
 - **Momentum:** hits in a row by the same attacker on the same target land harder. In PF2e and SF2e, a third Strike in a turn that misses looks strained.
 - **Damage reactions:** a token taking energy damage flashes in that damage's look.
+- **Saving throw reactions:** a creature reacts to its own saving throw: it shrugs it off, resists, or staggers as it takes the brunt. *New switch in 4.10.2;* the reaction itself is not a catalog entry, so this is the only place to turn it off. *Also since 4.10.2,* a prone creature takes what is done to it (a stagger, a shake, a recoil) lying down, and is shown on its feet only for what it does itself (a lunge, a leap, a throw).
 - **Damage-typed knockouts:** a creature dropping to 0 HP goes down in the look of what dropped it.
 - **Dispels shatter lasting effects:** a successful counteract or dispel breaks lasting areas and auras like glass.
 - **Hide the result of private GM rolls:** a GM's private attack animates without showing whether it hit. **Off by default.**
@@ -142,6 +143,7 @@ The Combat Tracker shows **⚡ Opening** and **Ending** menus for the current co
 | **Screen tint strength** | — | 1 | 0.25 to 2 | How strongly the colour washes over this screen, as a multiple of the usual tint. |
 | **Afterimage trails** | On | On | — | Charges, leaps, knockbacks and teleports that Animater plays leave a brief trail of ghost copies behind the token. |
 | **Damage reactions** | On | — | — | A token that takes energy damage (fire, cold, lightning, acid, poison and so on) flashes in that damage's look. Physical damage keeps its weapon animation only. |
+| **Saving throw reactions** | On | — | — | *New in 4.10.2.* A creature reacts to its own saving throw against a spell or effect: it shrugs it off, resists, or staggers as it takes the brunt (Activity shows it as "Saving throw: ..."). Off: nothing moves for a save. One lying on the floor takes it lying down either way. |
 | **Damage-typed knockouts** | On | — | — | A creature dropping to 0 HP goes down in the look of the damage that dropped it: burned to ash, frozen and shattered, fried by lightning. Off: a plain collapse. |
 | **Dispels shatter lasting effects** | On | On | — | After a successful counteract check (PF2e, SF2e) or Dispel Magic or Counterspell (D&D 5e), Animater's lasting areas and auras that end in the next few seconds break apart like glass. A failed one makes the lasting animations on its targets flicker, then hold. |
 | **Energy blasts** | On | On | — | The GM can set off a blast of fire, cold, lightning, acid, force, void, radiance, sound, poison or the mind (the Energy blast button in the Animater controls; scroll to size it): a flash, a shockwave bending the floor, the energy, and a mark left behind. A show only: no one is hurt. Heavy on the graphics card for the few seconds it plays. Drawn at Balanced quality or better. |

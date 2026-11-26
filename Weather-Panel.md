@@ -247,6 +247,24 @@ These are on-screen previews on a small test map, from one GM's screen, taken be
 | **Rainbows** | On | On | — | When the rain stops and the sun comes out under a clearing sky, a soft rainbow arcs over the map away from the sun, fading as the ground dries. Drawn at Balanced quality or better. |
 | **Flames in the wind** | On | On | — | Out of doors, flames, torches and their smoke lean with the wind, swelling in the gusts and pressed low by the strongest. Under a roof or in a room they feel none of it. Never changes the light itself. Drawn at Balanced quality or better. |
 
+## A burst of weather, for other modules
+
+*New in 4.10.0, shown to everyone since 4.10.1. From the changelog and the module's own text, not tested live.*
+
+Another module, or a macro, can ask for a short fall of weather over the map that then lets go: a dice set's natural 20 bringing half a minute of snow.
+
+```js
+game.modules.get("animater").api.weatherBurst({ weather: "snow", strength: 0.4, ms: 30000 });
+```
+
+- **What it takes.** `weather` is any of Animater's weathers with something falling or a fog ("snow", "rain", "hail", "ashfall", "fog", "thunderstorm", "sakura-bloom" and the rest); `strength` from 0 to 1; `ms` from 2 to 60 seconds. `here: true` keeps it to the caller's screen.
+- **Who sees it.** One call shows it to everyone looking at that scene: the caller shows it and tells the other clients, and each shows it by its own settings (**Weather on the map**, animation quality). Called on several clients at once, it is still one burst.
+- **Who may call it.** A player's client may, unlike `api.moment`, while **Players' rolls can bring a burst of weather** is on (the default). Off, only a GM's may. Every client that shows it checks what was asked again, so nothing longer than a minute or stronger than a full fall can be sent.
+- **Over the scene's own weather.** In the rain, the rain goes on and the snow falls with it. It eases in and out over three seconds. The same weather asked for again while it runs carries on to the later end at the greater strength and never doubles; another weather takes its place.
+- **Heard.** Rain, hail and a blizzard use Animater's own weather sounds at the viewer's Weather volume. Rain rings the open water, and a storm's burst flashes with its thunder where the viewer has lightning on. None of its bolts land on the map.
+- **What it leaves alone.** The ground stays dry, no snow is laid and nothing is darkened. Nothing is stored on the scene.
+- **What it returns.** What is running, `{ weather, strength, ms }`, or `null` where it does not show: a weather it does not know, **Weather on the map** off for that viewer or that scene, an animation quality that leaves the weather out, or underground with nothing open to the sky.
+
 ## Limits
 
 - Falling rain and snow, fog and clouds don't show inside rooms. A region that suppresses weather acts as a roof, as do a painted roof from Map painting's Structures tab (*since 4.7.0*) and, on a scene with **Buildings here are roofed** on, every room the walls close in (see [[Sun Moon and Shadows]]), and a region marked **Open to the sky** lets the weather reach the floor there as wet ground, puddles and snow. See [[Scene and Region Options]].

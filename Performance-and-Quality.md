@@ -118,6 +118,16 @@ Work down this list on the slow computer:
 
 The weather on the map is drawn in one pass on the graphics card, so a blizzard costs what a drizzle does.
 
+### Measuring it
+
+*New in 4.10.3. From the changelog and the module's own text, not tested live.*
+
+`api.skyCost(ms)` reports what each part of Animater's ambient frame costs over that long, as `[{ part, msPerFrame, worstMs }]`, worst first. Nothing is timed unless it is asked for.
+
+```js
+console.table(await game.modules.get("animater").api.skyCost(10000))
+```
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |

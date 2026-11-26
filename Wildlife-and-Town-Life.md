@@ -118,6 +118,10 @@ The same **Animals** section has **Animal sounds**, to silence the animals insid
 
 A region can have animals of its own, on top of the scene's, that live inside it and keep to it. In the region panel's **Animals** section each kind is a card with its count: click for one more, right-click for one fewer. **Their size** sets them from half to twice the usual. *Counts and the size slider are new in 3.8.0.* They show even with the scene's Outdoor life off. The panel itself is described on [[Region Steps and Painted Floors]].
 
+**Their pace** sets how fast the region's own animals live, on top of the map's **Pace**. *New in 4.13.0. From the changelog and the module's own text, not tested live.*
+
+**Out in the dark too.** *New in 4.13.0.* The day's animals (snakes, insects, deer, rabbits, birds and the rest) go in as it gets dark: they turn half clear at a scene Darkness Level of 0.65 and are gone from 0.75, are gone by the clock's night whatever the darkness, and never come out in a scene marked Underground. That suits a forest and leaves no snakes or insects for a dungeon. With **Out in the dark too** on (off by default), that region's day animals stay out at any darkness, at night and underground, drawn solid, and the dark dims them like the rest of the map. Other regions, and the scene's own animals, keep the day as before.
+
 ## Wolves, balance and newcomers
 
 *New in 3.3.0. A wolf bringing down a deer, the haul afterwards and the return for a carcass haven't been seen in Foundry, and the details below are read from the code.*
@@ -196,6 +200,7 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 | **Reshuffle** | Scatters the animals afresh, on your own screen only. Each screen scatters its own. |
 | **Place by hand** | See below. |
 | **All animals on this map** | *New in 3.4.1.* Multiplies every size below. |
+| **Pace** | *New in 4.13.0.* Under **All animals on this map**, from 25% to 200%, usual at 100%. How fast every animal on the map lives: how quickly it walks, flies and swims, and how often it does anything. Rats that dart about too fast for a map can be brought down to a walk. The moths and beetles underground keep their usual pace. |
 | **Bird height** | How high birds fly over this map, from 25% to 300%. Higher, they look bigger and their shadows land further off, wider, softer and fainter. *New in 3.7.0.* |
 | **Open ground**, **Water**, **Town**, **Farm**, **Dark places** | A row per kind, as above. Letting go of a slider saves it, and the animals scatter afresh. |
 

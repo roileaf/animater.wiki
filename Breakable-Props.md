@@ -444,6 +444,17 @@ If you edit a broken door's type or restrictions by hand, Animater forgets the b
 
 Everything else is set per scene, per tile, per wall and per region, as above.
 
+## Things lifted from the map
+
+*New in 4.11.0. From the changelog and the module's own text, not tested live.*
+
+A table, crate or barrel lifted out of the map's picture (Map painting → Decorate → **Lift from map**) can break in two ways. Both need the scene's **Breakable props** on, and **Repair broken props** mends a broken lifted thing as it does any prop.
+
+- **Breaks,** beside **It stands** when lifting, gives the next thing lifted a material. See [[Map Painting]].
+- **The region it stands in.** A region with lifted things in it counts them on its **Decorations** heading ("3 lifted") and offers **Decorations can break** even with no decorations of its own. Turned on, the lifted things there break too, by the region's **Material**, **Breaks as**, **Contents** and the rest: as wood where Material is left on Automatic, and a bush or a tree by burning.
+
+A thing given a material of its own, with **Breaks** or in its Tile configuration (including "Won't break"), keeps it. Turn the region's switch off, or move the thing out of the region, and it no longer breaks.
+
 ## See also
 
 [[Windows and Doors]] · [[Fire and Smoke]] · [[Decorations]] · [[Fire and Lights]] · [[Water]] · [[Scene and Region Options]] · [[Recipe Studio and Finishers]] · [[The Animater Workspace]]

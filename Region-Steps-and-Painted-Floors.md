@@ -137,6 +137,7 @@ On a Lava region, Look holds **More: its shadow…** in place of the soft edge.
 | **Size** | 0.3x to 3x. Every decoration bigger or smaller, those painted by hand too. |
 | **Height** | *New in 4.1.0.* 30% to 300%, usually 100%. How tall every decoration here stands for its size, times each one's own **Decoration height** from the brush. Taller ones throw longer shadows. It never moves a decoration or changes how it breaks. |
 | **Decorations can break** | Off by default. The region's crates, barrels, bushes and other breakable kinds break like props. A note says so while the scene's **Breakable props** is off, since nothing breaks until it's on. |
+| Lifted things | *New in 4.11.0.* A region with things lifted from the map in it counts them on the **Decorations** heading ("3 lifted") and offers **Decorations can break** even with no decorations of its own. Turned on, they break by the region's material and the rest. See [[Breakable Props]]. |
 | **Material**, **Breaks as**, **Contents**, **Burst (squares)**, **Light prop**, **Tips over** | Shown with Decorations can break on, each on **Automatic (by kind)**. Burst shows only with Black powder. **Tips over** is the tile's **Tips over instead of breaking**. |
 | **Repair decorations** | A button, shown while they can break or any are broken: puts back every broken decoration in this region. |
 

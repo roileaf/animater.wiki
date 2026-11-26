@@ -14,12 +14,24 @@ Animater never changes a creature's HP or gives it a condition. What the fire an
 |---|---|---|
 | **Fire spreads** | Off | A burning prop sets fire to what stands next to it, round by round. Needs **Breakable props** on. |
 | **Fires fill rooms with smoke** | Off | A fire indoors fills its room with smoke, round by round. Needs **Breakable props** and **Fire spreads** on. |
+| **Fires burn for (rounds)** | Empty | *New in 4.12.0.* How many rounds a fire goes on burning, and making smoke, before it chars what it is burning. Up to 600. Needs **Fire spreads** on. |
 
 Both are per scene and off until you turn them on. Smoke suits a closed inn, a cellar or a mine far better than an open market.
 
 A GM has to be connected. Only the active GM's screen works out the rounds and writes what happens, and every screen draws what was written, so everyone sees the same fire and the same cloud.
 
 ## Fire spreads
+
+### How long a fire burns
+
+*New in 4.12.0. From the changelog and the module's own text, not tested live.*
+
+Left alone, a burning prop chars after 3 rounds and grass after 2, and the smoke stops with it, so a room with a door or window open clears almost at once. Scene configuration → Animater → **Fires burn for (rounds)**, under **Fire spreads**, sets how many rounds a fire on that scene goes on burning and making smoke.
+
+- **A round** is six seconds out of combat, so 10 is a minute and 600, the most, an hour. In combat it is the tracker's round.
+- **A longer fire burns where it is.** It sets its neighbours alight exactly as far as a usual fire does, and no further.
+- **Open doors and windows still let the smoke out,** but the fire keeps feeding it until its time is up, then chars what it was burning as before.
+- **Left empty, nothing changes.** Fires already burning when the number is set keep the time they were lit with.
 
 ### How a fire starts
 
