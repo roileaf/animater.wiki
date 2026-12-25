@@ -1,21 +1,25 @@
 # Fire and lights
 
-Animater gives fire lights a body: a real flame, smoke, sparks, heat and sound. A "fire light" means a light animated as a torch, flame, fire, candle or flicker, or one you've set on yourself.
+Animater gives fire lights a body: a real flame, smoke, sparks, heat and sound. A "fire light" means a light animated as a torch, flame, fire, candle or flicker, or one you've set on yourself. Lights that aren't fires can have [looks of their own](#light-looks), from a rune circle to a neon sign.
 
 ## On each light
 
 **Where:** Ambient Light configuration → Light Animation → **Animater**.
 
+![Light configuration's Animater box with Flame, Fire, Flame size and the smoke rows](images/light-config-animater.png)
+
+*The Animater box in a light's configuration, on the Light Animation tab. Taken on Animater 4.26.0.*
+
 *Changed in 3.8.7:* the choices are rows of buttons instead of drop-downs, and the light previews each click at once. Hover a name or a button for what it does. Auto follows the light's animation.
 
 | Row | Buttons | What it does |
 |---|---|---|
-| **Flame** | Auto, On, Off | A flame burning where this light stands. Turn it off where the map already draws its fire. |
-| **Fire** | Auto, Torch, Lantern, Brazier, Campfire, Cooking pot | One tongue for a torch or lantern, a bed of flames across a brazier or campfire, or under a cooking pot. Each kind has its own sound. Auto is one flame. |
-| **Flame size** | 40%, 60%, 80%, 100%, 125%, 150%, 200% | Fit the sconce or bowl the map draws. 100% is as its light. |
-| **Moths** | Auto, On, Off | Moths loop round it. Auto: every fire light in an underground scene. On: this light, on any map. |
+| **Flame** | Auto, On, Off | A flame burning where this light stands. Turn it off where the map already draws its fire. On a failing tube or neon sign it's the lamp itself. |
+| **Fire** | Auto, Torch, Lantern, Brazier, Campfire, Cooking pot, Electric | A small fire for a torch or lantern, a bowlful for a brazier, a wide bed for a campfire, and a ring of fire round a cooking pot. Each kind has its own sound. Auto is one small flame. **Electric** (*new in 4.24.0*) is no fire at all: see [Electric lights](#electric-lights). |
+| **Flame size** | A slider, 25% to 400% | Fit the sconce or bowl the map draws. 100% is as its light. *Changed in 4.19.0:* it was seven fixed sizes up to 200%. Lights set before keep their size. A big flame has more and finer licks, and its sparks, smoke and moths grow with it. It also sets the length of a failing tube or neon sign, and how far a sparking lamp throws its sparks. |
+| **Moths** | Auto, On, Off | Moths loop round it. Auto: a fire light in an underground scene with **Cave life on this scene** turned on (*changed in 4.25.5*; see [[Caves and Underground]]). On: this light, on any map. |
 | **Soot** | Auto, On, Off | The wall behind it blackened. Auto: a fire light against a wall in an underground scene. On: any light against a wall, anywhere. |
-| **Smoke** | Auto, On, Off | Smoke rising from this light. |
+| **Smoke** | Auto, On, Off | Smoke rising from this light. *Changed in 4.24.0:* Off also keeps it out of the haze that gathers in an underground room. |
 | **Heat haze** | Auto, On, Off | The heat shimmer over it. |
 | **Sparks** | Auto, On, Off | *New in 3.8.7.* Sparks and embers rising from it. |
 | **Sound** | Auto, On, Off | *New in 3.8.9.* The fire heard close by. On gives any light a sound, Off silences a fire. |
@@ -25,9 +29,115 @@ Animater gives fire lights a body: a real flame, smoke, sparks, heat and sound. 
 
 Each switch is its own. *Changed in 3.8.7:* before, turning **Heat haze** off also stopped the sparks, and the light stopped counting as a fire for its flame, moths and soot. Now it leaves them alone.
 
+A light with one of Animater's looks has a few more rows. See [Light looks](#light-looks).
+
+**On raised ground.** *Changed in 4.18.0:* a fire light set on a raised tile, such as a 10 ft walkway, shows its smoke, sparks and moths above that tile. *Changed in 4.22.0:* a fire on a bridge or an upper floor is hidden from creatures below it, and seen by those on it or above.
+
+## How a fire is seen
+
+*New in 4.17.0.* **Fire lights are seen** sets which way the map's fires are drawn. It's under **Flames on fire lights** on the Light & shadow tab.
+
+| Choice | What it looks like |
+|---|---|
+| **From above** (the default) | Curling flame over glowing coals, seen from straight overhead like the rest of the map, with warm light on the ground. In a wind the fire leans over its fuel, and its smoke and sparks blow away downwind. In still air the smoke is a thin haze over it. |
+| **From the side** | Flame tongues stand up on the fire, as before 4.17.0: one for a torch or lantern, a bed of them across a brazier or campfire. |
+
+**For one scene.** *New in 4.18.0.* Scene configuration → Animater → The place → **Fire lights are seen**: **World setting**, **From above here** or **From the side here**. The side view suits a map drawn at an angle.
+
+A torch in a creature's hand is always seen from the side.
+
+**Calmer or livelier.** *New in 4.18.0.* The light's own animation **Speed** sets the pace of a fire seen from above.
+
+## Electric lights
+
+*New in 4.24.0.* Foundry's Torch and Flickering Light animations count as fires, so a ship's failing lamp would burn and smoke. Set the light's **Fire** to **Electric**, and it keeps its flicker but has no flame, smoke, sparks, heat haze, crackle, moths or soot. Any of those you set to On still shows.
+
+**For a whole map:** Scene configuration → Animater → The place → **Lights here are electric**. A light given a fire of its own under **Fire** still burns, and so do the torches creatures carry.
+
+For a lamp that looks broken or modern, see the failing tube, neon sign and others under [Light looks](#light-looks).
+
+## Light looks
+
+*New in 4.24.0.* A light's **Animation Type** list has 31 looks of Animater's own, under two headings. They work on placed lights and on a token's light.
+
+| Heading | Looks |
+|---|---|
+| **Animater: fantasy** | Torch walk, Candle cluster, Rune circle, Holy light, Portal, Witchlight, Will-o'-wisp, Fairy lights, Watching eyes, Heartbeat, Star map, Prism, Veils of light, Water light, Treasure gleam, Rolling mist |
+| **Animater: sci-fi and modern** | Scanner, Radar, Force dome, Storm coil, Reactor, Circuit floor, Beacon, Runway lights, Patrol lights, Welding, Mirror ball, Failing tube, Alarm strobe, Neon sign, Sparking lamp |
+
+Each follows the light's own colour, reach, Speed and Intensity. With no colour set, it has one of its own. A look with a direction, such as a torch walk or a scanner, faces the way the light is turned, and an unturned one faces down the map. None of them is a fire, so none smokes or crackles.
+
+The first light of a kind can take a moment to appear, while its look is prepared.
+
+### Pick a look from pictures
+
+**Browse**, beside Animation Type in a light's or a token's configuration, opens the **Light looks** window. It shows each look as it would be on your map, in your light's colour.
+
+![The Light looks window with pictures of Torch walk, Candle cluster, Rune circle and more](images/light-looks.png)
+
+*The Light looks window. Taken on Animater 4.26.0.*
+
+- Narrow the list with **Search**, or with **All**, **Fantasy** and **Sci-fi**.
+- Point at a picture to see it move. A footprint marks a look that can react to creatures.
+- Click one to try it on the light. **Use it** keeps it, **Cancel** puts back what was there. A double-click keeps it at once.
+
+Foundry's own animations stay in the Animation Type list and aren't in the window.
+
+### Torch walks and runways
+
+A torch walk is two rows of torches running away from the light, with a ring of eight at the end. A light with this look has rows of its own under Animater:
+
+| Row | Choices | What it does |
+|---|---|---|
+| **Walk width** | 0.5 to 10 squares, 2.5 by default | How far apart the two rows stand. A runway has it too. |
+| **Pairs of torches** | 1 to 8, 5 by default | How many pairs stand along the walk. With 1 (*new in 4.24.1*), the pair stands either side of the light. |
+| **Ends in a ring** | Yes, No | The ring of torches at the end. It isn't offered with one pair. |
+| **Fit to sconces** | **Click two on the map** | *New in 4.24.1.* Click the two sconces your map draws. The light moves between them, and turns and widens so its first pair stands in them. Escape or a right click stops it. Save the light's window to keep it. |
+
+### Lights that react
+
+Eleven looks can answer whoever comes near:
+
+| Look | What it does |
+|---|---|
+| **Torch walk** | Leads the way: its torches catch two by two ahead of the walker, and the ring closes at the end. They go out a moment after everyone has left. A walk of one pair lights whole. |
+| **Rune circle** | Wakes underfoot. |
+| **Watching eyes** | Follow, and shut when someone is close. |
+| **Candle cluster** | The flames bow as someone passes. |
+| **Fairy lights** | Scatter. |
+| **Will-o'-wisp** | Backs away. |
+| **Heartbeat** | Quickens. |
+| **Scanner** | Turns red and marks who it crosses. |
+| **Force dome** | Ripples where its edge is crossed. |
+| **Storm coil** | An arc reaches for whoever is near. |
+| **Runway lights** | Wake around whoever walks along them. |
+
+**Reacts to**, in the light's Animater rows, chooses who:
+
+- **Nobody** (the default).
+- **Characters.**
+- **Anyone.** Monsters and NPCs count only where the viewer can see them, so a monster a player can't see never sets a light off on that player's screen.
+- **When I say.** The light stays dark until you click its button on the map, and goes out when you click it again. Only the GM sees the button, with any tools but the lighting ones. Everyone sees the light change, and it stays as you left it.
+
+A creature has to be within the light's reach, with no wall between. Hidden creatures never count. Only lights placed on the map react, not a token's own. It's for show: no damage and no rules.
+
+**Lights react to creatures** (Light & shadow tab) turns this off for the world or for your own screen. **When I say** buttons still work with it off.
+
+### Flashing
+
+Turn **Flickering and flashing effect lights** off on your screen, and the electric looks (failing tube, alarm strobe, neon sign, sparking lamp) hold steady, while the others move at a quarter of their pace. With it on, no electric look flashes more than three times a second.
+
+## Darkness looks
+
+*New in 4.25.0.* Tick **Darkness** on a light, and Animation Type lists eight looks of Animater's own beside Foundry's: **Shadow tendrils**, **Eclipse**, **Creeping rot**, **Void rift**, **Ink in water**, **Eyes in the dark** and **Shadow swarm** under fantasy, and **Blackout** under sci-fi. **Browse** shows them as pictures too, in a window called **Darkness looks**.
+
+They follow the light's colour, reach, Speed and Intensity, and blend into the scene's own darkness. The light's rotation turns a void rift, and Intensity sets how many bats are in a shadow swarm. Darkness looks don't react to creatures.
+
+**What players see.** *Changed in 4.25.1.* A darkness blocks sight like a wall, so players used to see only flat grey there. They now see the look itself over that grey, never the map or anyone inside it. **Players see it**, in the light's Animater rows, turns that off for one light.
+
 ## The Flames button
 
-**Where:** the lighting controls, GM only. It sets the same options on the selected lights, or on all of them if none are selected, as drop-downs in one window. Each choice can keep what's already there. It includes **Cooking pot**, **Sound**, **Sparks** and, *since 4.6.1*, **Smoke colour**. It doesn't set **Fills the room with smoke**, which is ticked on each light. **Show the Flames button** (Animater settings → Interface & performance, per screen) hides it.
+**Where:** the lighting controls, GM only. It sets the same options on the selected lights, or on all of them if none are selected, as drop-downs in one window. Each choice can keep what's already there. To change **Flame size**, tick **Set** and move its slider. It includes **Cooking pot**, **Electric**, **Sound**, **Sparks** and, *since 4.6.1*, **Smoke colour**. It doesn't set **Fills the room with smoke**, which is ticked on each light. To hide it on your screen, untick **Flames** under **Buttons in the Animater controls** (Animater settings → Interface & performance).
 
 ## Smoke colour
 
@@ -49,7 +159,7 @@ Each colour is four tones, so a plume keeps its variation instead of turning int
 
 ## The plume
 
-Smoke rises from a fire as many small soft puffs that run together into one thin column, more for a bigger fire. *Changed in 4.6.2:* the column's sway is a seeded wander, two at once (a long, slow lean and a shorter one over it), drawn fresh from the fire's own key. Before, it followed one sine that came back round every 25 puffs, so a plume traced the same S over and over, and every fire swayed alike. Now it never repeats, and no two fires on a map sway the same way.
+Smoke rises from a fire as many small soft puffs that run together into one thin column, more for a bigger fire. Over a fire seen from above it's a thin haze in still air, and a widening trail downwind in a wind (*changed in 4.17.0*). *Changed in 4.6.2:* the column's sway is a seeded wander, two at once (a long, slow lean and a shorter one over it), drawn fresh from the fire's own key. Before, it followed one sine that came back round every 25 puffs, so a plume traced the same S over and over, and every fire swayed alike. Now it never repeats, and no two fires on a map sway the same way.
 
 **Smoke in the room.** A fire's plume is only a look. Smoke that fills a room and hides what is in it is a separate feature, switched on per scene with **Fires fill rooms with smoke**. See [[Fire and Smoke]].
 
@@ -73,11 +183,11 @@ Fire lights crackle close by, each by its **Fire** kind. Torches and lanterns th
 - **No loop heard over and over.** *Changed in 4.0.0:* a fire burning a long while crossfades into the next recording of its kind over about three seconds, instead of repeating one loop. The nine-second torch loop that was noticeable on a held torch is gone.
 - There are thirteen CC0 recordings: two torch loops (a lantern uses them, quieter), three for a brazier, and four each for a campfire and a cooking pot.
 
-**Fire sounds** turns them on for the world, with a switch for your own screen, and **Fire volume** sets how loud they are for you, from silent to twice as loud. They're on the Floor & world tab of the Animater settings, under Indoors & air. See [[Sounds and Voices]].
+**Fire sounds** turns them on for the world, with a switch for your own screen, and **Fire volume** sets how loud they are for you, from silent to twice as loud. They're on the Caves & indoors tab of the Animater settings, under Fire, smoke and air. See [[Sounds and Voices]].
 
 ## Fire on creatures
 
-A creature whose own light burns holds a small burning torch in its square, or carries a hanging lantern. A creature lit by a Light spell has an orb floating at its shoulder. In each case its light comes from what it holds.
+A creature whose own light burns holds a small burning torch in its square, or carries a hanging lantern. A creature lit by a Light spell has an orb floating at its shoulder. In each case its light comes from what it holds. *Changed in 4.14.3:* D&D's Lamp and Hooded Lantern hang as a lantern, and a candle burns as a small torch. They're known in translated games too.
 
 Token configuration has two fields for this:
 
@@ -96,7 +206,7 @@ Out of doors, a torch or lantern is weighed against the daylight round it. At no
 
 ## Wind and draft
 
-- **Flames in the wind:** out of doors, flames, torches and their smoke lean with the wind. Under a roof they feel none of it. The light itself never changes.
+- **Flames in the wind:** out of doors, flames, torches and their smoke lean with the wind. Under a roof they feel none of it. The light itself never changes. *New in 4.13.0:* gusts from huge fliers and wind spells lean them too. See [[Weather Panel]].
 - **Flames in the draft:** where the air moves underground, flames lean and flicker harder. When a door opens on their way out, they gutter for a few seconds.
 
 ## Effects from spells
@@ -111,9 +221,13 @@ Fire that spreads from prop to prop and through grass, rain damping it, and the 
 
 ## Settings
 
+**Flames on fire lights**, **Fire lights are seen**, **Lights react to creatures** and **Flames in the wind** are on the **Light & shadow** tab. The smoke, sparks, haze, dust, draft and sound settings are on **Caves & indoors**, under Fire, smoke and air. Held lights, light orbs and effect lighting are on **Look & light**.
+
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
 | **Flames on fire lights** | On | On | — | A light animated as a torch, flame or fire burns with a real flame where it stands (the held torch's own fire), flickering, leaning with the draft; for maps whose torches and braziers are drawn without fire. Light configuration → Animater → Flame turns it off for one light, or on for any light. Drawn at Balanced quality or better. |
+| **Fire lights are seen** | From above | — | From above / From the side | *New in 4.17.0.* From above: a fire on the map is seen as the rest of the map is, from straight overhead: a mass of curling flame over glowing coals, leaning with the wind, its smoke and sparks blown away downwind. From the side: flame tongues stand up on it, as a creature's held torch does. Held torches are always seen from the side. |
+| **Lights react to creatures** | On | On | — | *New in 4.24.0.* Some of Animater's light looks answer who is near: torches catch as a character walks in, a rune circle wakes underfoot. Each light chooses who (Light configuration → Animater → Reacts to); none does until asked. Off: no light reacts to a creature; "When I say" still works. |
 | **Sparks from fires** | On | On | — | Every fire light (a light animated as a torch, flame or fire; each light can turn its own Sparks on or off in its Animater options) throws sparks now and then, rising on the heat, flaring and dying out; brightest in the dark. Drawn at Balanced quality or better. |
 | **Dust in the light** | On | On | — | In dim and dark scenes, fine dust turns slowly in the air where the lights reach, a soft sparkle inside each light's glow that stops at the walls. Drawn at Balanced quality or better. |
 | **Smoke above fires** | On | On | — | Every fire light (a light animated as a torch or flame: braziers, campfires, a carried torch) sends up a thin trail of smoke that rises, sways and thins out. A bigger fire smokes more. Drawn at Balanced quality or better, only for fires you can see. |
@@ -129,7 +243,7 @@ Fire that spreads from prop to prop and through grass, rain damping it, and the 
 | **Flames in the draft** | On | On | — | Where the air moves ("Drafts"), the flames of fire lights lean with it and flicker harder; when a door opens on their way out they gutter for a few seconds, then settle. Drawn at Balanced quality or better. |
 | **Effect lighting** | On | On | — | Fire, lightning and other glowing effects light up the scene around them while they play (lasting areas and auras until they end), blocked by walls like any light. |
 | **Effect lighting in daylight** | On | — | — | Also add a soft coloured glow around effects in fully lit scenes. |
-| **Flickering and flashing effect lights** | — | On | — | Turn off to see effect lights as a steady glow, without flicker or strobe. |
+| **Flickering and flashing effect lights** | — | On | — | Turn off to see effect lights as a steady glow, without flicker or strobe. Also holds Animater's electric lights steady (failing tube, alarm strobe, neon sign, sparking lamp) and slows its other light looks to a quarter of their pace. |
 
 ## Limits
 
@@ -188,9 +302,20 @@ Lanterns reuse the flame shader, with `PIXI.Graphics` parts. `inside` and `halo`
 
 ### Flames on map lights
 
-Per fire, a container of flame meshes from `flameMesh` plus two sprites from one shared 64×64 radial texture. Torch has 1 tongue, brazier 3, bonfire 5. Per frame it only sets uniforms and sprite properties, with no `Graphics` redraw, and a comment says redrawing shapes "made the garbage that stalled the canvas". Sync runs every 500 ms, or 100 ms near a gust. No cap on the number of map flames was found.
+**From the side.** Per fire, a container of flame meshes from `flameMesh` plus two sprites from one shared 64×64 radial texture. Torch has 1 tongue, brazier 3, bonfire 5. Per frame it only sets uniforms and sprite properties, with no `Graphics` redraw, and a comment says redrawing shapes "made the garbage that stalled the canvas". Sync runs every 500 ms, or 100 ms near a gust. No cap on the number of map flames was found.
 
-**Visibility.** Foundry's `testVisibility`, then `flameCovered`. A map's foreground picture hides a fire only if it covers at least `FIXTURE_AROUND = 6` of 8 surrounding points.
+**From above (4.17.0, read from the 4.26.0 code).** Each fire is one mesh, `topFlameMesh` in `light-flames.mjs`, spanning `TOP_SPAN = 6` radii. It runs at `TOP_PACE = 0.5`, scaled by the light's animation speed, up to twice. The scene flag `fireView` overrides the world setting.
+
+**Visibility.** Foundry's `testVisibility`, at the light's own elevation (since 4.22.0), then `flameCovered`. A map's foreground picture hides a fire only if it covers at least `FIXTURE_AROUND = 6` of 8 surrounding points.
+
+### Light looks (new in 4.24.0) and darkness looks (new in 4.25.0)
+
+*Read from the 4.26.0 code, not run.*
+
+In `scripts/engines/lighting/`: `light-looks.mjs`, `light-look-shaders.mjs`, `light-reactions.mjs`, `electric-looks.mjs`, `darkness-looks.mjs` and `darkness-look-shaders.mjs`. Each look is an entry in Foundry's own `CONFIG.Canvas.lightAnimations` or `darknessAnimations`, so walls, sight, colour and reach are Foundry's. A look draws in the light's colour layer only, so it costs one shader. That shader is built in the background, so on a graphics card that has never drawn a look, the first light with it appears a moment late.
+
+- **Reactions:** each light considers at most `CREATURES = 4` creatures, nearest first.
+- **Saved on the light:** `reactsTo`, `lightNow` (the **When I say** button), `walkWidth`, `walkRows`, `walkRing`, `darkSeen`, and `fireKind: electric`. The scene's own switch is `electricLights`.
 
 ### Light orbs
 

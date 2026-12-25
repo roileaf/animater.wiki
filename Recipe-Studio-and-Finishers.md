@@ -93,7 +93,7 @@ Things to know about a changed recipe, read from the code and not tested:
 
 ### Teleport recipes
 
-A teleport recipe has a **Teleport** track with one stage. The token vanishes as it starts and reappears at the picked spot when it ends. Its length, **Gone for**, defaults to 0.5 seconds, and 0 means reappear at once. **Teleport look** in Recipe settings sets the departure and arrival effects, including your own media.
+A teleport recipe has a **Teleport** track with one stage. The token vanishes as it starts and reappears at the picked spot when it ends. Its length, **Gone for**, defaults to 0.5 seconds, and 0 means reappear at once. **Teleport look** in Recipe settings sets the departure and arrival effects, including your own media. *New in 4.15.0:* tick **Below tokens** there to play both effects under the tokens, so the creature shows over them.
 
 ### Your own media
 
@@ -116,7 +116,7 @@ Right-click it on the Recipes or Finishers page:
 
 ## Players' own animations
 
-**Player animations** (Interface & performance, GM) sets how much players may do in Animater. *New in 4.2.0:* before, players could only submit animations for approval.
+**Player animations** (Automation & catalogs, GM) sets how much players may do in Animater. *New in 4.2.0:* before, players could only submit animations for approval.
 
 | Choice | What players get |
 |---|---|
@@ -135,6 +135,12 @@ The **Finishers** page holds your finishing moves. Design one in the studio or c
 **Assign it** from either side: the finisher's **Applies to** list, or the Finisher dropdown on a catalog entry. It plays on a killing blow or on every successful use.
 
 **Finishers really move the token**, and the ending plays: it vanishes, stays as a Defeated body, or stays put. Unhide the token and remove Defeated to undo. It stays on the square where it landed. Player-side moves are written by the active GM.
+
+**A creature that gets back up.** *Changed in 4.25.25.* One that is above 0 HP again before its finisher ends is no longer marked Defeated or hidden by it. If it gets up within two minutes after, Animater takes back the Defeated mark and shows the token again. In D&D 5e, a finisher also waits for an Undead Fortitude save; see [[Combat Drama]].
+
+**A finisher for one weapon in D&D 5e.** *Fixed in 4.25.25:* on version 6 of the system, a finisher given to one weapon or spell never played on its kills.
+
+**Bosses** have defeats of their own, which play in place of a finisher. See [[Boss Fights]]. A finisher can also be played in a [[cutscene|Cutscenes]].
 
 **Movement** is a keyframed path you draw: drag points on a grid and retime keyframes. At the table it's aimed away from the attacker and stopped at walls.
 
@@ -164,7 +170,7 @@ This section comes from the README and wasn't re-checked line by line against th
 
 ## See also
 
-[[Spell and Action Animations]] · [[Looks and Tokenshade]] · [[Integrations]]
+[[Spell and Action Animations]] · [[Boss Fights]] · [[Cutscenes]] · [[Looks and Tokenshade]] · [[Integrations]]
 
 ## Technical details
 

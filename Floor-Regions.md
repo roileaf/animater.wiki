@@ -16,15 +16,15 @@ The regions it makes are ordinary Animater floor regions. What they do in play i
 
 For a quick floor or a touch-up, the **Map painting** button in Animater's controls (a paintbrush) has a **Ground** tool (press **2**; earlier versions called it the Floors tab). It needs no experimental switch: it reads the level's map picture once and paints straight onto it. Pick a floor, drag, and each stroke is saved as it ends.
 
-Its **Edges: Model** uses the same smart model as **Smart** here: one download, one agreement and one background worker for both. Once this browser holds the model, Ground starts on Model by itself. Each kind of water (still pool, river, rapids, waterfall, sea) is its own floor to the brush, and Shift-drag rubs out only the floor picked. The whole tool is described on [[Map Painting]].
+Its **Edges: Model** uses the same smart model as **Smart** here: one download, one agreement and one background worker for both. Once this browser holds the model, Ground starts on Model by itself. On a level with no map picture it paints whole dabs *(new in 4.25.18)*. Each kind of water (still pool, river, waterfall, sea) is its own floor to the brush, and Shift-drag rubs out only the floor picked. The whole tool is described on [[Map Painting]].
 
 Regions painted this way are ordinary floor regions: this window lists them, and the region's right-click panel changes them. Ground's **More ▾** has **Read the whole map…**, which opens this window, shown only while **Experimental: floor regions from the map** is on.
 
-The **Map making tools** switch (Animater settings → Interface & performance) hides the Map painting button. It does not hide the Floor regions button.
+The **Map making tools** switch (Animater settings → **Scenes & map making**) hides the Map painting button. It does not hide the Floor regions button.
 
 ## Turning it on
 
-1. As GM, open Animater settings → **Floor & world** → **Ground & movement** and turn on **Experimental: floor regions from the map**. This is for the whole world.
+1. As GM, open Animater settings → **Ground & tracks** and turn on **Experimental: floor regions from the map**. This is for the whole world.
 2. A **Floor regions** button (a polygon icon) appears in the Animater controls on the left. Only GMs see it.
 3. If you'd rather not see the button on your own screen, untick **Show the Floor regions button**, in the same row just below. That's per screen.
 
@@ -91,7 +91,7 @@ The first time you switch to Smart, it asks before downloading about 456 MB. The
 
 Your yes is remembered in this browser, and a model already in the cache isn't asked about again.
 
-The map is read on your computer and isn't sent anywhere. Smart reads the map once when you switch to it, then answers each click in a moment. Without WebGPU it runs on the CPU, which is much slower, and it tells you so. *New in 4.1.0:* the model works in a background worker, so Foundry keeps drawing while it reads and answers; Map painting's Edges: Model and Lift from map share the same worker and download. *Changed in 4.1.4:* on a graphics card that can't run the model's half-precision maths, it loads on the CPU from the same download instead of failing.
+The map is read on your computer and isn't sent anywhere. Smart reads the map once when you switch to it, then answers each click in a moment. Without WebGPU it runs on the CPU, which is much slower, and it tells you so. *New in 4.1.0:* the model works in a background worker, so Foundry keeps drawing while it reads and answers; Map painting's Edges: Model and Lift from map share the same worker and download. *Changed in 4.25.9:* Smart works on The Forge, where it used to fail with "Failed to construct 'Worker'". In a browser that refuses background workers, it loads on the page instead. *Changed in 4.1.4:* on a graphics card that can't run the model's half-precision maths, it loads on the CPU from the same download instead of failing.
 
 ## Things both tools do
 
@@ -149,9 +149,9 @@ These show for the selected area. Water fields show only on water.
 | **Floor** | What the region is. Changing a saved region off water clears its water settings. Changing one to lava gives it lava's steps. |
 | **Step** | The state the floor starts in: fresh, bloodied, burnt and so on. The same list as the region's right-click menu. A saved region keeps its own list. See [Region Steps and Painted Floors](Region-Steps-and-Painted-Floors). |
 | **Over water** | For any floor you can stand on: a deck, jetty or bridge built over water. Not offered for water or lava. |
-| **Kind** | Water only: **Still pool**, **River**, **Rapids**, **Waterfall** or **Sea**. See [Water](Water). |
-| **Flows** | River, rapids and waterfall: a compass direction, or **Follows the wind**. |
-| **Current** | River only: **Gentle** or **Swift**. Rapids and waterfalls are always swift. |
+| **Kind** | Water only: **Still pool**, **River**, **Waterfall** or **Sea**. See [Water](Water). *Changed in 4.19.0:* Rapids are now a river's **Current**. |
+| **Flows** | River and waterfall: a compass direction, or **Follows the wind**. |
+| **Current** | River only: **Gentle**, **Swift** or **Rapids**. A waterfall is always swift. A region saved with the old Rapids kind opens as a river with that current. |
 | **Waves toward** and **Beach along the shore** | Sea only. |
 | **Floor texture** | Whether the region paints its floor's texture over the map: **As the scene says**, **Paint it** or **Don't paint it**. Don't paint suits a map that's already painted. Lava never paints. |
 | **Pattern** | The floor's texture style. Shows only while the area will paint. |
@@ -249,7 +249,7 @@ On a tile, the solid parts of its image are proposed as areas. They start untick
 
 ## Technical details
 
-*For developers and the curious. Read from the 4.9.0 code, and not run or measured.*
+*For developers and the curious. Read from the 4.9.0 code, and not run or measured. The water settings and how the model's worker starts were read from the 4.26.0 code.*
 
 **Source:** `scripts/ui/floor-regions-ui.mjs` (the window, save plan and floor memory store), `scripts/ui/smart-model.mjs` (model loading), and in `scripts/engines/regions/`: `floor-detect.mjs` (automatic water read, colour clicks, region data), `smart-select.mjs` (smart clicks, cuts, spots), `floor-memory.mjs` (learning), `area-outline.mjs` (outline editing) and `image-plane.mjs` (tiles and decks). The button is registered in `scripts/main.mjs`.
 

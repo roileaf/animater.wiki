@@ -22,12 +22,12 @@ Every Animater setting of a region lives in one place: the **region panel**.
 - **It closes** with its × button, Esc, a click outside it, or when the map is panned.
 - **The cog** by the close button closes the panel and opens Foundry's own region window.
 - **The trash can** beside the cog closes the panel and deletes the region, after Foundry's own "Delete Region?" question. *New in 4.1.1.*
-- **The ring** beside the trash can cuts a hole in the region. *New in 4.14.0. From the module's own description, not tested live.* Press it, then press and drag round the hole on the map: an island in a river, a pier in a lake. It is cut as you let go, and Esc gives it up. Where the smart model is already downloaded (for Map painting or Floor regions; it is never downloaded from here) and the level's map is not moved, scaled or rotated, the ring you draw is fitted to the thing it goes round, and a plain click on a thing outlines it. That outline is shown first: Enter or a click inside cuts it, and drawing again replaces it. Hold Shift to keep a ring exactly as drawn. A hole is taken away again in Foundry's own region configuration (the cog).
+- **The ring** beside the trash can cuts a hole in the region. *New in 4.14.0. From the module's own description, not tested live.* Press it, then press and drag round the hole on the map: an island in a river, a pier in a lake. It is cut as you let go, and Esc gives it up. Where the smart model is already downloaded (for Map painting or Floor regions; it is never downloaded from here) and the level's map is not moved, scaled or rotated, the ring you draw is fitted to the thing it goes round, and a plain click on a thing outlines it. That outline is shown first: Enter or a click inside cuts it, and drawing again replaces it. Hold Shift to keep a ring exactly as drawn. A hole is taken away again in Foundry's own region configuration (the cog). A hole cut in water is dry: no water, sheen or reflections show in it. *Fixed in 4.25.8:* before, the reflections and the sea shore still treated it as water.
 - **Every change saves at once,** and reaches every screen. There is no Save button.
 
 ### Choosing what opens it
 
-*New in 4.4.2.* A GM who pans with the right button, or aims at a token and misses, can open the panel by accident. **A region's panel opens on** (Animater settings → Interface & performance) lets each GM pick, for their own screen:
+*New in 4.4.2.* A GM who pans with the right button, or aims at a token and misses, can open the panel by accident. **A region's panel opens on** (Animater settings → **Interface & performance**) lets each GM pick, for their own screen:
 
 | Choice | What opens the panel |
 |---|---|
@@ -57,7 +57,7 @@ The panel starts with a row of kinds. Pick what the region is, and only the sect
 
 **More sections.** A line at the bottom lists the sections the kind doesn't show yet. Click one to add it, open. A section the region already uses always shows, whatever the kind, so no setting is ever out of reach.
 
-**Height.** *New in 4.2.0.* A region painted as raised ground or a crossing with Map painting's Heights tab gets a **Height** section, first and open: its height, its edge (Cliff or Hill), its cliff look, the scene's cliff walls and cliff view, and **Add crossing**; a crossing shows its kind and the heights of its two ends. It's never offered under More sections. See **Map Painting**.
+**Height.** *New in 4.2.0.* A region painted as raised ground or a crossing with Map painting's Heights tab gets a **Height** section, first and open: its height, its edge (Cliff or Hill), its cliff look, the scene's cliff walls and cliff view, and **Add crossing**; a crossing shows its kind and the heights of its two ends. It's never offered under More sections. See [[Map Painting]].
 
 **Inside a section,** rarer settings wait under a "More: …" line. Click it to unfold them.
 
@@ -88,12 +88,15 @@ Where two or more regions overlap at the click, the panel shows a tab for each, 
 
 **Water:** kind, flow and current, depth, reflections, freezing, **Thin ice**, sound, and under **More** drips, coast and waterfall. See [[Water]].
 
+- **Rapids are a current.** *Changed in 4.19.0.* **Kind** is **Pond**, **River**, **Falls** or **Sea**, and a river's **Current** runs from **Very slow** to **Swift** and **Rapids**. A region saved with the old Rapids kind still runs as rapids.
+- **A sea's own waves.** *New in 4.25.4.* **Waves** is **With the wind**, or **Calm**, **Choppy**, **Rough** or **Stormy** to keep that sea so whatever the weather. **Waves break on tokens** *(4.25.18, off by default)* breaks them white against every token standing in it.
+
 - **Thin ice.** *New in 4.4.0.* Off until you turn it on. The water is frozen thinly whatever the weather, and **Holds up to** (Tiny to Gargantuan, Medium by default) sets the biggest creature it carries safely; heavier ones crack it or go through. **Refreeze** freezes every crack and hole in the region over again. While it's on, the Steps section shows only a note, because thin ice sets the step. Leaving the Water kind turns it off. How the ice cracks and breaks is on [[Water]].
 - **When a step overrides the current.** *New in 4.3.0.* If the step showing has a current of its own, a note under **Current** names the step and its current, with **Use the river's** to go back to the river's.
 
 **Steps:** the region's steps, as buttons. See [Using steps](#using-steps).
 
-**Animals:** cards for each animal, grouped (Open ground, Water, Town, Farm, Dark places), with the kinds that suit the region first and the rest under **More animals…**. Each card shows its count: click for one more, right-click for one fewer. **Their size** runs from 50% to 200%. Also **Animal sounds** and **Keep out**. See [[Wildlife and Town Life]].
+**Animals:** cards for each animal, grouped (Open ground, Water, Town, Farm, Dark places), with the kinds that suit the region first and the rest under **More animals…**. Each card shows its count: click for one more, right-click for one fewer. **Their size** runs from 50% to 200%. **Their pace** sets how fast they live, on top of the map's own pace, and **Out in the dark too** keeps the day's animals out at night, in a dark scene and underground *(both new in 4.13.0)*. Also **Animal sounds** and **Keep out**. *Changed in 4.25.13:* a region's own animals show even where the scene's outdoor life is off, or your screen's; only Low quality hides them. See [[Wildlife and Town Life]].
 
 **Air:**
 
@@ -120,6 +123,7 @@ The 3.7.0 changelog calls the weather edge **Edge softness** and puts it and the
 | Setting | What it does |
 |---|---|
 | **Floor texture**, **Texture style**, **Texture opacity**, **Pattern size** | As in Ground, for kinds with no Ground section (Water, Cave, and Ground with Over water on). |
+| **Floor cover** | *New in 4.20.0.* **As the scene**, **Off**, **Light**, **Full** or **Lush**. Small plants, leaves or pebbles over the floor here. Not on a Cave region. See [Floor cover](#floor-cover). |
 | **Creatures inside** | A Tokenshade look every creature inside shows. See [[Looks and Tokenshade]]. |
 | **More: soft edge…** | **Soft edge** and its **Softness**, 0.1 to 3 squares. Off gives a hard edge along the region's own line, for painted looks and moving water. On brings back the softness you had. A painted floor meets its region's line. |
 
@@ -136,6 +140,8 @@ On a Lava region, Look holds **More: its shadow…** in place of the soft edge.
 | **How dense** | 0x to 2x, usually 0.6x. How many there are, all kinds together. |
 | **Size** | 0.3x to 3x. Every decoration bigger or smaller, those painted by hand too. |
 | **Height** | *New in 4.1.0.* 30% to 300%, usually 100%. How tall every decoration here stands for its size, times each one's own **Decoration height** from the brush. Taller ones throw longer shadows. It never moves a decoration or changes how it breaks. |
+| **Kinds** | *New in 4.15.1.* A chip for each kind that fits the place. Click one to leave it out, and again to bring it back. |
+| **Paint or rub out here** | *New in 4.15.1.* Opens the decorations brush on this region only: drag to paint one of its kinds, Shift-drag to rub out single decorations, scattered ones too. |
 | **Decorations can break** | Off by default. The region's crates, barrels, bushes and other breakable kinds break like props. A note says so while the scene's **Breakable props** is off, since nothing breaks until it's on. |
 | Lifted things | *New in 4.11.0.* A region with things lifted from the map in it counts them on the **Decorations** heading ("3 lifted") and offers **Decorations can break** even with no decorations of its own. Turned on, they break by the region's material and the rest. See [[Breakable Props]]. |
 | **Material**, **Breaks as**, **Contents**, **Burst (squares)**, **Light prop**, **Tips over** | Shown with Decorations can break on, each on **Automatic (by kind)**. Burst shows only with Black powder. **Tips over** is the tile's **Tips over instead of breaking**. |
@@ -155,7 +161,7 @@ The section also has:
 
 | Setting | What it does |
 |---|---|
-| **Current here** | *Changed in 4.3.0, where it was **Speed**.* On flowing water: how fast the water runs while this step shows. **As the river** (the default) uses the Water section's **Current**; **Very slow**, **Slow**, **Gentle** and **Swift** are the same words Current uses. |
+| **Current here** | *Changed in 4.3.0, where it was **Speed**.* On flowing water: how fast the water runs while this step shows. **As the river** (the default) uses the Water section's **Current**; **Very slow**, **Slow**, **Gentle**, **Swift** and **Rapids** are the same words Current uses. |
 | **Strength** | 10% to 200%, for a step with a look: how strong it is, such as how much blood. |
 | **Hide this step** | Hides the current look without leaving the step. |
 | **Edit steps…** | Opens the editor below. |
@@ -169,12 +175,16 @@ Every floor starts with a ready-made list. For example:
 | Floor | Some of its steps |
 |---|---|
 | Grass | Fresh, Rain-soaked, Bloodied, Trampled, Flowering, Withered, Blighted, Burning, Burnt |
-| Water | Clear, Murky, Bloody, Frozen over, Oil slick, Burning oil, Boiling, Glowing, Poisoned, Drained to mud |
+| Water | Clear, Murky, Bloody, Frozen over, Oil slick, Burning oil, Boiling, Glowing, Poisoned, Drained to mud, Dry (map as painted) |
 | Stone | Dry, Rain-wet, Dripping, Steam vents, Lava, Bloodied, Crystals, Webbed, Flooded, Rubble, Runes glowing |
 | Snow | Fresh, Churned to slush, Bloodied, Melted, Blizzard-drifted, Crusted ice, Scorched |
 | Lava | Crust, Cracking, Molten. *New in 3.7.0.* See [[Caves and Underground]]. |
 
 After its own list, each floor adds what any floor can become, such as Bloodied, Frozen over, Flooded or Scorched, where that makes sense.
+
+**Turning water on and off.** *Changed in 4.25.14.* A step that isn't water, such as Drained to mud, drains the water away along the current, and stepping back fills it in again from the upstream end (or from where you clicked, or fading in, as the step is set to), over the step's seconds. Before, the water came and went all at once. The new step **Dry (map as painted)** draws nothing and walks as the scene's floor, so a river can start hidden and be revealed by stepping it to **Clear**.
+
+**Stacked floors.** *Changed in 4.22.0.* Where floor regions overlap at different heights, footsteps and movement effects take the floor nearest under the creature's feet, whatever order the regions were made in. A deck with **Over water** on still carries tokens left at the water's height below it, but only when it is up to one square high. Under a higher bridge, whoever wades there is in the water.
 
 *New in 3.3.2. Read from the code, not tested live.* Narrow holes cut in a region stay clear in every painted look.
 
@@ -262,7 +272,7 @@ Below the list are the texture style, **Pattern size**, **Soft edge** and its so
 
 For a bare or blank map, a region can paint its floor, including grass blades that respond to wind, sun and whatever walks through them.
 
-- **For a whole scene:** Scene configuration → Animater → **Region floor textures**, default **Off** because the map is usually painted already.
+- **For a whole scene:** Scene configuration → Animater → **The place** → **Regions paint their floors**. The default is **No: the map is already painted**. Pick **Yes: for a bare map**. *Changed in 4.16.0:* it was called **Region floor textures**.
 - **For one region:** **Floor texture** in its panel (Ground or Look section), or in its steps.
 
 Painted floors, shiny looks and moving water respond to the world around them: the sun and moon, nearby lights, clouds, rain, wind, lightning and wall shadows.
@@ -273,14 +283,46 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 
 *Read from the code, not tested live.*
 
+## Floor cover
+
+*New in 4.20.0. Read from the code, not tested live.* **Floor cover** fills a floor with small painted pieces of its own that move out of the way as creatures walk through.
+
+- **For a whole scene:** Scene configuration → Animater → **The place** → **Floor cover**: **Off** (the default), **Light**, **Full** or **Lush**.
+- **For one region:** the panel's **Look** → **Floor cover**. **As the scene** follows the scene. **Off** keeps this floor bare. **Light**, **Full** and **Lush** are its own amount, even on a scene with none.
+
+| Floor | What lies on it |
+|---|---|
+| Grass | Grass tufts, golden grass, buttercups, poppies, forget-me-nots, tiny flowers, wildflowers, ferns, a few twigs and leaves |
+| Dirt | Clods of earth, grass, pebbles, twigs, leaves |
+| Sand | Dune grass, seashells, spiky plants, pebbles, feathers |
+| Snow | Frosted grass, pebbles, a few old leaves |
+| Water | Reeds, cattails, lily pads, floating debris |
+| Mud | Reeds, cattails, grass, wet leaves |
+| Pebbles | Pebbles, a little grass |
+| Stone | Moss, lichen, grass, pebbles, leaves |
+| Wood | Wood shavings, papers, feathers, leaves |
+| Metal | Rust flakes, nuts and bolts, papers, leaves |
+| Ice | Ice chips, pebbles, leaves, feathers |
+| Glass | Broken glass, leaves, papers |
+| Lava | Glowing mushrooms, mushrooms, bones, pebbles |
+
+- **Where it lies.** Animater reads the map's colours and lays the pieces only where the map shows that floor, so a meadow's paths, rocks and river stay bare. A region with its own floor gets that floor's pieces. A floor Animater paints is covered all over. Where the map can't be read (no picture, a video, or a picture from another site), only regions are covered.
+- **What it does.** Plants lean away from whoever walks through and swing back. Leaves, pebbles and scraps slide aside and stay where they stop, further on ice and glass. Lily pads bob and drift back. Moss and lichen stay put. Creatures up in the air don't touch it.
+- **Season and weather.** It takes the season's colours, darkens in the rain and carries lying snow. Flowers are gone in winter, and deep snow buries most of the rest. It sways in the scene's wind, but not in a scene marked Underground or in an Indoors region.
+
+How it moves is each screen's own, so a leaf kicked aside may lie elsewhere on another screen. The world's and your own **Floor cover** switch must both be on, and it is drawn at Balanced quality or better.
+
 ## Settings
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
 | **Region steps** | On | On | — | The GM right-clicks a region on the map and moves it through its steps in its panel's Steps: grass goes from fresh to bloodied to burnt, a cave from dry to steam to lava. A region can also paint its floor for a bare map (Scene configuration, or its menu). A step can draw blood, wet or burnt on the floor, change what the floor walks as (its footsteps, sounds and prints), switch on a region effect such as mist or steam, and set a river's speed. The steps are set with Edit steps in the panel's Steps. Off stops the looks (the panel still opens); steps already chosen keep their floor and effects. Each screen's Animation quality sets how much it draws: Full and Light keep grass blades, moving flames and bubbles and shine on every look, Light with fewer torches; Balanced keeps floors catching the sun, moon and two lights; Low draws them still. Drawn at Balanced quality or better. |
+| **Floor cover** | On | On | — | On scenes and regions that ask for it, fills every floor with small painted pieces of its own (see [Floor cover](#floor-cover)). Drawn at Balanced quality or better. *New in 4.20.0.* |
 | **A region’s panel opens on (this device)** | — | Right-click | Right-click, Shift + right-click, Double right-click, Only the region's sheet | Which press opens a region’s Animater panel on the map, for you. A right-click that is held or dragged pans as it always has and never opens it, but a quick one on the open floor does — pick another gesture if you keep opening it while aiming at a token. Whatever you choose, the panel also opens from the region’s own configuration, on its Animater tab. *(GMs only.)* |
 
-**Off** stops the looks, but the panel still opens. Steps already chosen keep their floor and effects.
+**Region steps** and **Floor cover** are in Animater settings → **Ground & tracks**, and **A region’s panel opens on** is in **Interface & performance**. *Changed in 4.16.0.*
+
+Turning **Region steps** off stops the looks, but the panel still opens. Steps already chosen keep their floor and effects.
 
 ## Limits
 
@@ -289,13 +331,17 @@ Painted floors, shiny looks and moving water respond to the world around them: t
 
 ## See also
 
-[[Water]] · [[Decorations]] · **Fire and Smoke** · **Map Painting** · [[Movement Effects]] · [[Caves and Underground]] · [[Scene and Region Options]]
+[[Water]] · [[Decorations]] · [[Fire and Smoke]] · [[Map Painting]] · [[Movement Effects]] · [[Caves and Underground]] · [[Scene and Region Options]]
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2, 3.3.3, 3.4.0 and 3.8.0 changes added, and the panel, the opening press, region dragging and floor stacking read from the 4.9.0 code, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with the 3.3.0, 3.3.2, 3.3.3, 3.4.0 and 3.8.0 changes added, and the panel, the opening press, region dragging and floor stacking read from the 4.9.0 code, and not run or measured. The panel's sections, floor cover and the water steps were read again from the 4.26.0 code.*
 
 **Source:** `scripts/engines/motion/floor-looks.mjs`, `floor-motion.mjs` and `region-steps.mjs`. The panel is `scripts/ui/region-panel.mjs`, `region-panel-model.mjs` and `region-panel-sections.mjs`, with the steps editor and tabs in `region-steps-ui.mjs`. `FLOOR_DETAIL` is in `scripts/core/quality.mjs`.
+
+### Floor cover
+
+`engines/motion/floor-cover.mjs` is pure: `FLOOR_COVER` lists each floor's pieces, `coverPieces` lays them from a seed taken from the region's id, `stepCover` moves them, and `COVER_AMOUNTS` are Light 0.5, Full 1 and Lush 1.7. A region holds at most 3000 pieces and a scene's own floor 6000. The scene's choice and a region's are both the flag `flags.animater.floorCover` (blank, `off` on a region only, `light`, `on` or `lush`).
 
 ### Region steps
 

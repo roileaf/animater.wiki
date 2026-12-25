@@ -8,15 +8,15 @@ Animater never changes a creature's HP or gives it a condition. What the fire an
 
 ## Turning it on
 
-**Where:** Scene configuration → Animater → **This place**, beside **Breakable props**.
+**Where:** Scene configuration → Animater → **Breaking, fire and ice**, under **Breakable props** (*changed in 4.16.0*; the group used to be called This place). Each switch shows once the one it needs is on.
 
 | Field | Default | What it does |
 |---|---|---|
 | **Fire spreads** | Off | A burning prop sets fire to what stands next to it, round by round. Needs **Breakable props** on. |
 | **Fires fill rooms with smoke** | Off | A fire indoors fills its room with smoke, round by round. Needs **Breakable props** and **Fire spreads** on. |
-| **Fires burn for (rounds)** | Empty | *New in 4.12.0.* How many rounds a fire goes on burning, and making smoke, before it chars what it is burning. Up to 600. Needs **Fire spreads** on. |
+| **Fires burn for** … rounds | Empty | *New in 4.12.0.* How many rounds a fire goes on burning, and making smoke, before it chars what it is burning. Up to 600. Needs **Fire spreads** on. |
 
-Both are per scene and off until you turn them on. Smoke suits a closed inn, a cellar or a mine far better than an open market.
+All three are per scene, and the two switches are off until you turn them on. Smoke suits a closed inn, a cellar or a mine far better than an open market.
 
 A GM has to be connected. Only the active GM's screen works out the rounds and writes what happens, and every screen draws what was written, so everyone sees the same fire and the same cloud.
 
@@ -26,7 +26,7 @@ A GM has to be connected. Only the active GM's screen works out the rounds and w
 
 *New in 4.12.0. From the changelog and the module's own text, not tested live.*
 
-Left alone, a burning prop chars after 3 rounds and grass after 2, and the smoke stops with it, so a room with a door or window open clears almost at once. Scene configuration → Animater → **Fires burn for (rounds)**, under **Fire spreads**, sets how many rounds a fire on that scene goes on burning and making smoke.
+Left alone, a burning prop chars after 3 rounds and grass after 2, and the smoke stops with it, so a room with a door or window open clears almost at once. Scene configuration → Animater → **Fires burn for** … rounds, under **Fire spreads**, sets how many rounds a fire on that scene goes on burning and making smoke.
 
 - **A round** is six seconds out of combat, so 10 is a minute and 600, the most, an hour. In combat it is the tracker's round.
 - **A longer fire burns where it is.** It sets its neighbours alight exactly as far as a usual fire does, and no further.
@@ -83,7 +83,7 @@ Each region decides whether its ground burns: right-click the region → **Groun
 
 - **Walls.** A wall stops fire in every direction: between two props, between grass and a prop, and between two squares of grass. Closed doors and windows count as walls. Open doors don't. A wall here is one that stops movement or sight.
 - **Levels.** Fire only passes between things on the same level.
-- **Water and cold.** A water or cold area puts out every fire under it, burning or only warm. A kineticist impulse goes by the damage type its roll comes to. A charred grass square stays charred.
+- **Water and cold.** A water or cold area puts out every fire under it, burning or only warm. *New in 4.13.0:* a spell of water does this whatever damage it deals, or if it deals none: one with the water trait, or a name such as Tidal Wave. A kineticist impulse goes by the damage type its roll comes to. A charred grass square stays charred.
 - **Rain.** *New in 4.4.3.* Out of doors, rain and wet snow fight fire. A fire reaches less far through falling water: in a downpour a burning thing gives its neighbours about a seventh of the heat it would under a clear sky. What is only smouldering cools each round instead of catching. In heavy rain, what is already burning goes out a round early. Under a roof, or in a region that keeps the weather out, the rain does nothing.
 - **Wind.** Out of doors, a burning thing gives half again more heat (more in a strong wind) to what lies downwind of it. Indoors the wind does nothing.
 
@@ -91,7 +91,7 @@ Each region decides whether its ground burns: right-click the region → **Groun
 
 ### Repair
 
-**Repair broken props** (Scene configuration → **This place**, or the Animater controls under **Tidy up**) puts everything back at once: every fire out, every burnt prop whole, every charred square of grass unburnt and the room smoke gone.
+**Repair broken props** (Scene configuration → Animater → **Breaking, fire and ice**, or the Animater controls under **Tidy up**) puts everything back at once: every fire out, every burnt prop whole, every charred square of grass unburnt and the room smoke gone.
 
 ### Messages
 
@@ -110,7 +110,7 @@ With **Fires fill rooms with smoke** on, a fire indoors fills its room with smok
 ### What makes smoke
 
 - Anything burning: props, decorations, burning lamp oil and burning grass under a roof.
-- Any fire light with **Fills the room with smoke** ticked: Ambient Light configuration → Animater, among its fire switches. A fire light is one animated as a torch, flame, fire, candle or flicker. The tick is off by default, so a lit hearth or brazier doesn't fog the inn. Tick it for a fire that really is smoking the place out.
+- Any fire light with **Fills the room with smoke** ticked: Ambient Light configuration → Animater, among its fire switches. A fire light is one animated as a torch, flame, fire, candle or flicker. A light set to **Electric** isn't one (*new in 4.24.0*). The tick is off by default, so a lit hearth or brazier doesn't fog the inn. Tick it for a fire that really is smoking the place out.
 
 A fire out of doors fills nothing. Smoke only gathers in rooms.
 
@@ -160,7 +160,7 @@ On an underground scene with all three switches on, this smoke takes the place o
 
 ## Settings
 
-Everything here is set per scene, per light and per region, as above. Two world settings touch it:
+Everything here is set per scene, per light and per region, as above. Two world settings touch it, the first on the **Spells & impacts** tab and the second on **Caves & indoors**:
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|

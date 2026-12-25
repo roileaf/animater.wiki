@@ -4,7 +4,7 @@ Each player chooses for themselves, so one slow computer doesn't change what any
 
 ## Animation quality
 
-**Where:** **Animation quality (this device)**, in Configure Settings and the Look & light tab. Default: Full. It's the first thing to change on a slow computer.
+**Where:** **Animation quality (this device)**, in Configure Settings and the Interface & performance tab. Default: Full. It's the first thing to change on a slow computer.
 
 | Level | What that player sees |
 |---|---|
@@ -24,8 +24,12 @@ The player who starts an animation only sends optional layers to viewers whose l
 | Camera shake, kill-cam | Yes | Yes | No | No |
 | Tokenshade filters | Yes | No | No | No |
 | Moving water | Full | Full | Simpler | No |
-| Floor looks | Full | Fewer torches | Sun, moon and two lights | Still |
+| Floor looks | Full | Full | No moving grass or drifting sheen | Still, with no lights |
+| Lights shining on water and floors | Up to 32 | Up to 32 | Up to 32 | No |
+| Floor cover | Yes | Yes | Yes | No |
 | Most world effects (idle life, smoke, wildlife, wall shadows, Tavern murmur and more) | Yes | Yes | Yes | No |
+
+*Changed in 4.25.13:* every light whose glow reaches your screen lights the water and floors, at Balanced as at Full. Before, only the nearest few did: 6 at Full, 3 at Light and 2 at Balanced. If a map has more than 32, the ones standing on screen come first.
 
 The window shows a note on a row when your quality level never draws it. Full and Light also paint floors at twice the resolution, while Balanced and Low keep the smaller size to save memory.
 
@@ -54,16 +58,27 @@ Single patches can be switched too, for example `game.modules.get("animater").ap
 
 ## Faster first load
 
-*New in 3.8.12. Read from the code, not tested live.*
+*New in 3.8.12, changed in 4.25.6. Read from the code, not tested live.*
 
 The animation catalogs no longer download and load with the module. The changelog puts their data at about 58 MB in a PF2e world. Instead:
 
 - A moment after the scene has drawn (or a few seconds after joining with no scene), each catalog that is turned on loads.
+- *Changed in 4.25.6:* on a player's screen the big ones load one at a time, a few seconds apart, while the browser is idle. The NPC actions load only when they're needed.
 - A catalog that is off never loads for players, and the other system's catalogs (SF2e in a PF2e world, or PF2e in an SF2e one) load only with **Also use the … catalogs** on.
 - Turning a catalog on mid-session loads it then.
 - Opening the Animater workspace loads every catalog of the world, on or off, because the workspace lists them all.
 
-For the first second or two after joining, catalog animations don't play until their data is in.
+For the first moments after joining, catalog animations don't play until their data is in. A player's own roll waits for the data it needs, so it still finds its animation (*new in 4.25.6*).
+
+## The first login after an update
+
+*New in 4.18.5, improved up to 4.18.9. From the changelog and the code, not tested live.*
+
+After an update, or when the browser's cache has been cleared, the graphics card has to build Animater's shaders again. That could freeze the game for a minute or more. They're now built in the background, and the map shows its normal look until each is ready.
+
+The changelog's figures, from one world with 128 modules: the longest freeze went from about 75 seconds to about 1, with the sky's effects fully back about 20 seconds after login and the water after about 13. So if the weather or water is missing just after an update, give it half a minute.
+
+The same goes for something new to your graphics card later on: weather you've just chosen, or the first light with one of the [light looks](Fire-and-Lights#light-looks), appears a moment late.
 
 ## Firefox and the first hit
 
@@ -86,6 +101,13 @@ Since 4.5.5 the work itself is smaller, which also helps a GM looking at the who
 - The dark at the foot of a finished stroke is drawn once into a picture and reused until something is added to that stroke or taken out of it.
 - Overlapping strokes no longer darken the ground twice where their shadows meet.
 
+**Less work for a map at rest.** *From the changelog.* Later versions cut what Animater does each frame when nothing has changed:
+
+- *4.9.1 and 4.9.2:* looks on tokens take fewer drawing passes, and tokens off the screen have theirs switched off.
+- *4.25.4:* tokens with a dynamic ring no longer use up more memory the longer the game runs.
+- *4.25.6 and 4.25.7:* memory is freed with the scene, and one creature's change re-checks only that creature.
+- *4.25.24:* while one token walks, the others keep their shadows instead of having them drawn again.
+
 **Faster map drawing.** *New in 4.2.0.* Painted floors, decorations and raised ground redraw only when something they show changes, not on every tick of the clock.
 
 ## Maps with many tiles
@@ -100,6 +122,8 @@ Since 4.5.5 the work itself is smaller, which also helps a GM looking at the who
 *New in 4.1.4. Read from the code, not tested live.*
 
 The smart model behind Map painting's **Edges: Model** and Floor regions' Smart selection runs its main part on the graphics card through WebGPU, and needs the card to handle half-precision (fp16) maths. Before loading, Animater now asks whether it does. If not, or if loading on the card fails, it loads on the computer's processor from the same download: slower to read a map, but it works. Before, some cards (the changelog names an RX 9070 XT in Chrome) failed with "does not support fp16" and fell back to Colour.
+
+*Changed in 4.25.9:* Smart selection also works on The Forge, where it used to fail with "Failed to construct 'Worker'".
 
 ## Macs
 
@@ -129,6 +153,8 @@ console.table(await game.modules.get("animater").api.skyCost(10000))
 ```
 
 ## Settings
+
+They're on the **Interface & performance** tab.
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
@@ -198,7 +224,7 @@ Per client, reading each incoming Animater effect.
 
 In-memory patches on Sequencer for every effect in the world. A missing internal means that patch isn't applied. `PATCHES` are engine, effects, sound, culling, preload, stagger, lod and budget.
 
-- **engine:** captures Sequencer's private animation engine with a one-shot `Function.prototype.bind` hook, and replaces `addAnimation`, `nextFrame`, `_animate` and `_animateAttribute`. It's gated by an FNV-1a hash of five method sources against Sequencer 4.3.0, so any other version keeps its own engine.
+- **engine:** captures Sequencer's private animation engine with a one-shot `Function.prototype.bind` hook, and replaces `addAnimation`, `nextFrame`, `_animate` and `_animateAttribute`. It's gated by an FNV-1a hash of five method sources against Sequencer 4.3.0, so any other version keeps its own engine. Without Sequencer the hook is let go (since 4.25.7).
 - **effects:** dirty-checks four per-frame transform methods with a numeric fingerprint, forcing a recompute every `refreshFrames` frames.
 - **culling:** skips `render()` for effects with filters or masks whose bounds, padded by `SCREEN_MARGIN = 64` plus filter padding, miss the render frame.
 - **sound:** not rendering. It reuses one `PointSoundSource` per placed sound and memoises `_configurePlayback`.
@@ -209,7 +235,7 @@ In-memory patches on Sequencer for every effect in the world. A missing internal
 
 ### Shader warm-up
 
-`scene-shaders.mjs` lists floor, water, wake, coast, ripple, mirror, waterfall, sky, lamp and canopy programs. They warm on the first `canvasInit` with `parallel: 4, tick: 20`. The code's claim, in a comment, not measured here: a compile on the main thread "can hold the frame for a few hundred milliseconds" on Windows.
+`scene-shaders.mjs` lists floor, water, wake, coast, ripple, mirror, waterfall, sky, lamp and canopy programs. They warm on the first `canvasInit` with `parallel: 4, tick: 20`. *Since 4.18.5 (read from the 4.26.0 code):* none is given up for being slow, and the sky, the water and the light looks aren't drawn until `drawableNow` says their shader is ready, so none holds a frame. The code's claim, in a comment, not measured here: a compile on the main thread "can hold the frame for a few hundred milliseconds" on Windows.
 
 **Without `KHR_parallel_shader_compile` (4.5.4).** In `main.mjs`, 3 s after each `canvasReady` and only where `allowsTokenFx` holds (Full), the Tokenshade warm-up checks `parallelCompile(renderer)`. Without the extension it calls `buildWhenIdle` in `engines/tokenshade/warmup.mjs` on the programs of `DAMAGE_LOOK_PRESETS`: one `renderer.shader.generateProgram` per `requestIdleCallback` (timeout 2000 ms), 250 ms apart, stopping if the context is lost. `buildSceneWarpNow` builds map distortion's program at once on `canvasReady` when this client draws distortion. With the extension, `warmShaders` runs as before.
 
@@ -219,7 +245,7 @@ In-memory patches on Sequencer for every effect in the world. A missing internal
 
 ### Catalog data (3.8.12)
 
-`loadWorldCatalogs` in `main.mjs`. Catalog data loads on demand: once, 1 s after the first `canvasReady` after `ready` (or 8 s on with no scene), for the systems in `catalogSystemsHere` (this one, plus the borrowed one when crossover is on), and only the files `catalogDataWanted` lists for catalogs that are on (PF2e's NPC actions while NPC abilities is on). Any Animater `updateSetting` loads again, so a catalog turned on mid-session loads. Opening the workspace calls it with `all: true`. The API has `loadCatalogs()` and `catalogLoaded(system, name)`.
+`loadWorldCatalogs` in `main.mjs`. Catalog data loads on demand: once, 1 s after the first `canvasReady` after `ready` (or 8 s on with no scene), for the systems in `catalogSystemsHere` (this one, plus the borrowed one when crossover is on), and only the files `catalogDataWanted` lists for catalogs that are on (PF2e's NPC actions while NPC abilities is on). Any Animater `updateSetting` loads again, so a catalog turned on mid-session loads. Opening the workspace calls it with `all: true`. *Since 4.25.6:* `catalogPlan` splits the list for a player into what loads at once, what loads when idle (`CATALOG_IDLE_GAP = 3000` ms apart) and what loads on demand. A GM still gets it all at once. The API has `loadCatalogs()` and `catalogLoaded(system, name)`.
 
 ### Metal GPUs (3.7.6)
 

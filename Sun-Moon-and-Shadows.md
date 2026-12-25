@@ -4,8 +4,8 @@ Animater works out where the sun and moon are and casts shadows from them. Almos
 
 ## Setting the sun
 
-- **For the world:** Animater settings → Floor & world → **Sun and time of day** (GM).
-- **For one scene:** Scene configuration → Animater, on the sun dial.
+- **For the world:** Animater settings → Light & shadow → **Sun** → **Sun and time of day** (GM).
+- **For one scene:** Scene configuration → Animater → Sun and shadows, on the sun dial.
 
 | Mode | What it does |
 |---|---|
@@ -20,9 +20,13 @@ Animater works out where the sun and moon are and casts shadows from them. Almos
 
 *The world's Sun window, set to Time of day in a test world. A scene's own version adds a World default button.*
 
+![Scene configuration, Sun and shadows group with the dial, Shadow strength and the shadow switches](images/scene-sun-and-shadows.png)
+
+*A scene's own Sun and shadows group. Taken on Animater 4.26.0.*
+
 ### No shadows on a map
 
-*New in 3.7.0.* Scene configuration → Animater → **No shadows on this map**. The sun and moon still light the map, but walls, roofs, trees, creatures and animals cast no shadow from them. It's for a map that paints its own shadows. **No sun** takes the light away as well. Shadows from lamps, and a raised floor's own shadow, stay.
+*New in 3.7.0, renamed in 4.16.0.* Scene configuration → Animater → Sun and shadows → **Shadows from sun and moon**. It's ticked by default. Untick it, and the sun and moon still light the map, but walls, roofs, trees, creatures and animals cast no shadow from them. It's for a map that paints its own shadows. **No sun** takes the light away as well. Shadows from lamps, and a raised floor's own shadow, stay.
 
 ### Which calendar tells the time
 
@@ -30,7 +34,7 @@ The **Sun and time of day** window chooses the clock: **Automatic** (Calendaria,
 
 ### The moon
 
-**Moonlight** tints the map silver-blue at night and casts faint shadows, by how much of the moon is lit: bright at full, nothing at new. It needs Calendaria or Simple Calendar Reborn for the phase.
+**Moonlight** tints the map silver-blue at night and casts faint shadows, by how much of the moon is lit: bright at full, nothing at new. It needs Calendaria or Simple Calendar Reborn for the phase. The night's blue doesn't come from the moon: see [Night colour](#night-colour). How far the moon lifts the scene's darkness is under [Darkness follows the sun](#darkness-follows-the-sun).
 
 ![Sun and shadows row open in the Choose your immersion window](images/immersion-sun-row.png)
 
@@ -44,19 +48,20 @@ With it on, the active scene's real **Darkness Level** follows how far the sun i
 
 *Changed in 4.1.0:* the sun sinks as it really does. A calendar gives only the day's length (its sunrise and sunset, which it counts, as real calendars do, from the sun's top edge with refraction, its centre 0.833° under). The world is taken as mid-latitude, 45°, and the season read from the day's length, so a long summer day has a long, lingering dusk and a winter one a shorter. A day longer than 45° ever gets (over about 15½ hours) is read as further north at midsummer: its night may never get fully dark.
 
-The darkness follows the light outdoors under a clear sky, on the eye's (logarithmic) scale: about 2000 lux a few degrees up is full day, about 400 at sunset is a tenth dark, about 3 lux at the end of civil twilight (6° under) is nearly half, about 0.03 at the end of nautical twilight (12°) is three quarters, and starlight at the end of astronomical twilight (18°) is full dark.
+The darkness follows the light outdoors under a clear sky, on the eye's (logarithmic) scale: about 2000 lux a few degrees up is full day, about 400 at sunset is a tenth dark, about 3 lux at the end of civil twilight (6° under) is nearly half, about 0.03 at the end of nautical twilight (12°) is a little over three quarters, and starlight at the end of astronomical twilight (18°) is full dark.
 
 | A 15½-hour midsummer day (sunset 19:43) | Sun | Darkness |
 |---|---|---|
 | Sunset | −0.8° | 0.16 |
 | 20:20, civil twilight ends | −6° | 0.45 |
-| 21:15, nautical twilight ends | −12° | 0.79 |
+| 21:15, nautical twilight ends | −12° | 0.77 |
 | 22:15, astronomical twilight ends | −18° | 1 |
 | Midnight | −22.6° | 1 |
 
-That is close to a real midsummer evening at 45°N (Montreal: civil twilight 39 minutes, nautical ending 87 and astronomical 153 minutes after sunset). Dawn lifts it the same way.
+That is close to a real midsummer evening at 45°N (Montreal: civil twilight 39 minutes, nautical ending 87 and astronomical 153 minutes after sunset). Dawn lifts it the same way. The table is for a night with no moon.
 
-- **Only a full moon lightens the night.** With **Moonlight** on, a full moon (within about a day of it) high in a clear sky keeps the night from going fully dark, lightening it by a fifth at most. Any other night goes fully dark. *Changed in 3.7.2:* before, any moon lightened it by how much of it was lit.
+- **The moon lightens the night.** *Changed in 4.20.0.* With **Moonlight** on, every phase lifts the darkness, by how much of the moon is lit, how high it stands (full effect from 20° up) and how clear the sky is. A full moon high in a clear sky brings the night to 0.8. A new moon or a covered sky leaves it fully dark. Before, only a full moon did.
+- **A bright moon is dim light.** *New in 4.20.0.* With this setting on, a clear gibbous or full moon high in the sky brings the night to 0.749, just under the line where the game's darkness begins, and never lighter. Under PF2e's light rules that's dim light. A crescent or new moon, a low moon or a cloudy sky leaves it darkness. It's on by default in Pathfinder 2e and Starfinder 2e, and off in other systems.
 - **Calendaria:** its darkness by the time of day only reached full dark around the middle of the night. It's turned off while this is on.
 - **Left alone:** scenes under the ground, scenes whose darkness is locked in Foundry, and scenes where Calendaria was told to leave the darkness alone.
 - **Storms** still darken it further. See [[Storm Darkness]].
@@ -70,9 +75,17 @@ That is close to a real midsummer evening at 45°N (Montreal: civil twilight 39 
 
 ### Sunrise and sunset colour
 
-**Sunrise and sunset colour** turns everything outdoors golden, then deep orange at the horizon. *Changed in 4.1.0:* once the sun is down the colour carries on from the sunset's red at full strength, then cools as the sun sinks: crimson, the pink afterglow, then the blue hour, gone by 8° under (and the other way before sunrise), with no jump at the moment it sets. The scene's lighting and darkness aren't changed. Roofs and tokens take the colour, and a room seen under a faded roof keeps its own.
+**Sunrise and sunset colour** turns everything outdoors golden, then deep orange at the horizon. *Changed in 4.1.0:* once the sun is down the colour carries on from the sunset's red at full strength, then cools as the sun sinks: crimson, the pink afterglow, then the blue hour, over by 8° under (and the other way before sunrise), with no jump at the moment it sets. With [Night colour](#night-colour) on, it runs into the night's blue instead of fading to nothing. The scene's lighting and darkness aren't changed. Roofs and tokens take the colour, and a room seen under a faded roof keeps its own.
 
-It only shows where the sun follows the time of day. A scene can choose its own (as the module's setting, off, subtle or strong) in Scene configuration.
+It only shows where the sun follows the time of day. A scene can choose its own (**World setting**, **Off here**, **Subtle here** or **Strong here**) in Scene configuration → Animater → Sun and shadows → **Sunrise and sunset colour**.
+
+### Night colour
+
+*New in 4.25.16.* The map takes a deep blue every night, moon or no moon, under a clear sky or cloud. The rose afterglow runs into it, so late dusk and early dawn turn purple. With **Moonlight** on, a bright moon pales the blue toward silver.
+
+The **Night colour** setting is under **Sunrise and sunset colour**, beside **Colour strength**. It goes from 0 to 1: 0 is none (only the moon's silver), 1 is deepest, and 0.5 is the default. It's only as strong as **Colour strength** allows.
+
+It shows where the sun's colours do: in scenes whose sun follows the time of day. A scene with its **Sunrise and sunset colour** set to **Off here** has no night colour either. It's drawn on each screen and doesn't change the scene's darkness.
 
 ### Color the scene as the time of day
 
@@ -108,7 +121,7 @@ For the floors, water and snow, the darkness is read where each light stands, so
 
 **Which way the art lies.** *New in 3.7.6, changed since.* A standing creature's shadow in sunlight, moonlight, lamplight or window light lies with its head away from the light. Thrown down or across the map, its sides stay where they are on the map, as a reflection in water does. *Changed in 4.0.0:* a shadow thrown up the map now shows the creature as its token does, right side on the right, instead of mirrored. A flipped token's shadow follows the token's flip. Fliers keep the art as drawn from above.
 
-A token can opt out with Token configuration → **Animater casts no shadow**, for a ghost, a marker or art with its own shadow drawn in.
+A token can opt out with Token configuration → **Animater casts no shadow**, for a ghost, a marker or art with its own shadow drawn in. A hidden creature casts no shadow, on the GM's screen either (*changed in 4.9.2*).
 
 ## Shadows from walls
 
@@ -129,9 +142,9 @@ A wall can also tick **Casts no shadow**, for one round the map's edge or one th
 
 **One shadow, in the roof's shape.** *Changed in 4.7.4. Read from the code, not tested live.* With **Walls cast shadows in sunlight** on, a roofed building throws a single shadow that follows its roof. The eaves cast from the top of the tallest wall in that room, and the ridge, or the point of a pyramid or cone, from its own height above them. So a gable pushes a peak out past its end wall, a hipped roof tapers toward its ridge, and a pyramid or cone comes to a point. Roofs are pitched as steep as they are wide, so the shape shows whenever the sun is lower than 45°. Under a high sun the peak's shadow falls inside the eaves' and the shadow is a plain box, as it would be. With wall shadows off, the short shadow painted into the roof's own picture shows instead.
 
-### Buildings here are roofed
+### Buildings are roofed
 
-*New in 4.7.0.* Scene configuration → Animater, beside the sun dial: **Buildings here are roofed**, off by default. It's for a map whose roofs are painted into its picture, which Animater can't see. With it on, every room that walls close in counts as under cover, for the weather as well as the sun: the furniture and creatures inside stop casting sun shadows across the floor, and no rain or snow lands there. Light still comes in through windows, open doors and anything **Open to the sky**, and lamps light the room as before. Leave it off for a map of walled yards, pens or cloisters that really are open above.
+*New in 4.7.0, renamed in 4.16.0.* Scene configuration → Animater → The place → **Buildings are roofed**, off by default. It's for a map whose roofs are painted into its picture, which Animater can't see. With it on, every room that walls close in counts as under cover, for the weather as well as the sun: the furniture and creatures inside stop casting sun shadows across the floor, and no rain or snow lands there. Light still comes in through windows, open doors and anything **Open to the sky**, and lamps light the room as before. Leave it off for a map of walled yards, pens or cloisters that really are open above.
 
 ## Shadows from decorations, cliffs and more
 
@@ -142,7 +155,7 @@ A wall can also tick **Casts no shadow**, for one round the map's edge or one th
 
 ## Light through windows and roofs
 
-- **Light through windows** shines through windows and open doors onto the floor inside, and **Warm light from windows** spills a lit room's light outside at night. The kinds of window and the patterns their light prints are on [[Windows and Doors]].
+- **Light through windows** shines through windows and open doors onto the floor inside, and **Warm light from windows** spills a lit room's light outside at night. The kinds of window and the patterns their light prints are on [[Windows and Doors]]. *Changed in 4.20.0:* sunlight and moonlight through a window show in a dark room too, as strongly as the floor there is dark.
 - **Roof shadows** casts a building's shadow from overhead roof tiles, and lets the sun in through their holes.
 - **Sunlight through holes in roofs.** *New in 3.7.0.* A region marked **Open to the sky** inside a room lets the sun in: the floor under it is lit and warm, creatures there cast sun shadows, and a passing cloud darkens it. As the sun gets low the pool of light slides away from the opening, but stops at the room's wall. Its edge fades as far as the region's **Weather edge** says. See [[Region Steps and Painted Floors]].
 
@@ -156,6 +169,8 @@ A wall can also tick **Casts no shadow**, for one round the map's edge or one th
 - **Bushy tiles.** *New in 3.7.1.* A tile holding a few thick bushes with open ground between them is judged by the bushes, not the open ground, so its shade comes out full instead of about half as dark.
 
 Painted trees from [[Decorations]] join the same shade.
+
+**Only where your token sees.** *Changed in 4.25.23.* Tree shade and its flecks of sun show only where your token can see. A GM with no token selected sees all of it.
 
 ### Which tiles count
 
@@ -179,7 +194,7 @@ Tile configuration → Animater decides for one tile.
 
 A map dressed with tiles, such as barrels, carts and bushes from an asset pack laid with any placing tool, can have those tiles live in the light and weather the way Animater's own decorations do.
 
-**Where:** Scene configuration → Animater, beside the sun dial: **Tiles stand as objects**. It's on unless you turn it off.
+**Where:** Scene configuration → Animater → Sun and shadows → **Tiles stand as objects**. It's on unless you turn it off.
 
 Each tile it takes:
 
@@ -193,11 +208,11 @@ Each tile it takes:
 
 **One tile.** Tile configuration → Animater → **Sunlight** → **Object: its own shadow, snow and rain** makes a tile an object even with the scene's switch off. **Tree**, **Roof** or **None** keep it out. **Height** sets how tall it stands, and so how far its shadow reaches. On Auto it goes by the file name: a statue, a cart, a boulder or a well a square tall, a sack, a campfire or a stump about a third of a square, anything else a little over half, and never much taller than it is wide.
 
-**Object relief** (0 to 1), beside the switch, lays the shading of each object's form on top: the side toward the light paler, the side away darker. It's at 0 by default, where a tile is drawn as painted and only its metal glints. Art with its light already painted in looks swollen with much of it.
+**Object relief** (0 to 1), under the switch, lays the shading of each object's form on top: the side toward the light paler, the side away darker. It's at 0 by default, where a tile is drawn as painted and only its metal glints. Art with its light already painted in looks swollen with much of it.
 
 > **Two drop shadows.** If the tool you placed the tiles with draws its own drop shadow, turn that off in the tool, or each tile will have two.
 
-With **No shadows on this map** on, no tile is drawn as an object at all, so the snow, rain and glints go with the shadows.
+With **Shadows from sun and moon** unticked, no tile is drawn as an object at all, so the snow, rain and glints go with the shadows.
 
 ### Things lifted from the map
 
@@ -208,16 +223,26 @@ With **No shadows on this map** on, no tile is drawn as an object at all, so the
 
 Something lifted as **A tree** in 4.8.4 is still an object: set its Sunlight to Tree, or take it back and lift it again.
 
+## With other modules
+
+- **PF2e Visioner.** *New in 4.20.0.* Visioner can light a room by the rules where daylight comes in. Animater goes on painting how that light looks, and doesn't count Visioner's daylight as lamps, so nothing is lit twice.
+- **Calendar modules** give the hour, the season and the moon. See [Which calendar tells the time](#which-calendar-tells-the-time).
+- **Other modules can ask** where the sun and moon are and where sunlight falls (*new in 4.20.0*). See the technical details.
+
 ## Settings
+
+They're on the **Light & shadow** tab, except **Creatures lit by their surroundings**, which is on **Look & light**. The six after **Sunrise and sunset colour**, down to **A bright moon is dim light**, sit under it.
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
 | **Sunrise and sunset colour** | On | On | — | In scenes whose sun follows the time of day, the low sun turns everything outdoors golden, then deep orange at the horizon, with a rose afterglow just after sunset and before sunrise (and moonlight by night, below). Roofs and tokens take it too; a room seen under a faded roof keeps its own colour. Drawn on each screen: the scene's own lighting and darkness are not changed. A scene can say otherwise in its configuration. On, it turns off Calendaria's own “Sync Scene Ambience with Time of Day”, so the map is not coloured twice. |
 | **Colour strength** | 0.6 | — | 0.1 to 1 | How strongly dawn and dusk colour the map. |
+| **Night colour** | 0.5 | — | 0 to 1 | *New in 4.25.16.* How deep a blue the map takes by night, moon or no moon, under a clear sky or cloud: 0 none (only the moon's silver), 1 deepest. The rose afterglow runs into it, so late dusk and early dawn turn purple. A bright moon pales it toward silver (with Moonlight on). Drawn on each screen, like the sunset colour, and as strong as Colour strength allows; a scene can turn it off with its sunrise and sunset colour. |
 | **Color the scene as the time of day** | On | — | — | On (the usual), Animater colours the scene through the day and turns off a calendar module's own scene ambience (such as Calendaria's “Sync Scene Ambience” settings), so the map is never coloured twice. Off, for those who prefer that module's: Animater leaves its settings as you set them, and steps aside while it colours the scene. |
 | **Darkness follows the sun** | Off | — | — | The active scene's Darkness Level follows how far the sun is under the horizon, as real twilight does: a little dark at sunset, half dark half an hour later, fully dark about an hour and a half after sunset until dawn's first light, then lightening the same way; a full moon high in a clear sky keeps the night a little lighter (with Moonlight on). Foundry's lighting and vision and the game's light rules follow it. It takes over from Calendaria's darkness by the time of day (turned off while this is on). Not in scenes under the ground, scenes with their darkness locked, or scenes where Calendaria was told to leave the darkness alone; a storm still darkens it further. |
 | **Moonlight** | On | — | — | By night the moon tints the map silver-blue and casts faint shadows from creatures and walls, by how much of it is lit: bright at full moon, nothing at new moon. Needs Calendaria or Simple Calendar Reborn for the moon's phase. |
-| **Shadows under every token** | On | On | — | Every creature standing on the ground casts its shadows too, not only fliers, so tokens sit on the map instead of floating over it, and taking off reads at a glance. Needs Movement effects on. |
+| **A bright moon is dim light** | On | — | — | *New in 4.20.0.* With Darkness follows the sun and Moonlight on: a clear gibbous or full moon high in the sky brings the night to just under the line where the game's darkness begins (0.749, dim light under PF2e's light rules) and never lighter; a crescent or new moon, a low moon or a cloudy sky leaves it darkness. Off, the moon only takes the edge off the night. On by default in Pathfinder and Starfinder 2e. |
+| **Shadows under every token** | On | On | — | Every creature standing on the ground casts its shadows too, not only fliers, so tokens sit on the map instead of floating over it, and taking off reads at a glance. Needs Movement feel on. |
 | **Flier shadows fall on creatures** | On | On | — | A flying creature’s shadow darkens the creatures it passes over, not only the floor between them; so does a large or bigger creature’s standing between a light and smaller creatures. |
 | **Shadows in creatures' shapes** | On | On | — | Each creature's shadow is its own outline (wings, tail and all), laid on the floor and stretched along the light. Off: the round shadows. Art with no outline of its own (an opaque square portrait) always casts a round one. |
 | **A shadow for each light** | On | On | — | A creature lit by both the sun and a lamp (a torch, a lantern, a Light orb, a placed light) casts a shadow from each, as dark as that light's share: in full day the torch's is faint, at dusk both show, at night only the torch's. Off: one shadow, from the stronger light. |
@@ -253,11 +278,21 @@ Something lifted as **A tree** in 4.8.4 is still an object: set its Sunlight to 
 
 The result is cached per client and refreshed on hooks, not per frame. Saved data is the scene's `flags.animater.sun` and two hidden world settings. The scene flag `noShadows` (3.7.0) keeps the sun's light but drops the shadows it throws.
 
-### Darkness by the sun (new in 3.7.1, changed in 3.7.2)
+### Darkness by the sun (new in 3.7.1, changed in 4.1.0 and 4.20.0)
 
-*Read from the code after 3.8.12, not tested live.*
+*Read from the 4.26.0 code, not tested live.*
 
-`darknessBySun(elevation, lift)` in `sun.mjs` is a smoothstep of `(LIGHT_ABOVE - e) / (LIGHT_ABOVE + DARK_UNDER)`, with `LIGHT_ABOVE = 4` and `DARK_UNDER = 16` degrees, capped at `1 - lift`. `moonLift` is non-zero only for a full moon (`FULL_MOON = 0.97` lit) above the horizon at night: `MOON_LIFT = 0.2` times its height over 20 degrees and the clear sky. Only the lead GM writes it, 400 ms after a change, with `animateDarkness: 2000`, skipping changes under 0.01. It compares with `stormDark.base` while a storm holds the darkness. It skips the scene when `darknessLock` is set, the scene is underground, or the scene's `calendaria.darknessSync` flag is off, and it waits for `calendaria.ready` when Calendaria is active.
+`darknessBySun(elevation, lift)` in `sun.mjs` reads the light outdoors off `SKY_LUX` (2000 lux at 4 degrees up, 400 at 0, 3 at -6, 0.03 at -12, 0.001 at -18), in straight lines on a logarithmic scale between those, and turns it into 0 to 1 darkness, capped at `1 - lift`. `LIGHT_ABOVE = 4` and `DARK_UNDER = 18` degrees. `moonLift` is the share of the moon that's lit, times its height over 20 degrees (at most 1), times the clear sky, times `MOON_LIFT = 0.2`. With **A bright moon is dim light** on, the factor is `MOON_DIM_LIFT = 0.335` instead, held at `MOON_DIM_MOST = 0.251`. Only the lead GM writes it, 400 ms after a change, with `animateDarkness: 2000`, skipping changes under 0.01. It compares with `stormDark.base` while a storm holds the darkness. It skips the scene when `darknessLock` is set, the scene is underground, or the scene's `calendaria.darknessSync` flag is off, and it waits for `calendaria.ready` when Calendaria is active.
+
+### Night colour (new in 4.25.16)
+
+*Read from the 4.26.0 code, not tested live.*
+
+`sunGlow(clock, nightColor)` in `sun.mjs` mixes the afterglow into the night's own colour as the sun sinks. The night's part is the setting times `NIGHT_TINT = 0.85`. The moon's is how much of it is lit times `MOON_TINT = 0.6`, less under cloud, and less the deeper the night's blue. The scene's `skyColour` flag and **Colour strength** scale the result.
+
+### For other modules (new in 4.20.0)
+
+`animater.sun()`, `animater.moon()` and `animater.sunlight()` give the sun, the moon and where sunlight falls on the scene that's open. The hooks `animater.sunChanged`, `animater.moonChanged` and `animater.sunlightChanged` say when they change, and `animater.paintedRoofLayer()` gives the container the painted roofs are drawn in. The shapes they return are in the module's README.
 
 ### Lights against the sky (new in 4.0.0)
 

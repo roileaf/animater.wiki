@@ -6,7 +6,7 @@ Tokens leave traces as they move. They kick up dust, print the ground, ripple wa
 
 What a token walks on decides everything else.
 
-**For a scene:** Scene configuration → Animater → **Floor**. **For part of a scene:** Region configuration → Animater → **Animater floor**.
+**For a scene:** Scene configuration → Animater → **Floor**. **For part of a scene:** the region's panel → **Ground** → **Floor**. A region marked Water or Lava there walks as that.
 
 The choices are Stone, Pebbles, Wood, Dirt, Grass, Sand, Snow, Water, Ice, Mud, Glass, Metal, and **None** (no step sounds, no marks).
 
@@ -17,6 +17,8 @@ Left on auto:
 
 A [region step](Region-Steps-and-Painted-Floors) can change what a floor walks as during play.
 
+**Stacked floors.** *Changed in 4.22.0.* Where floor regions overlap at different heights, such as a stone bridge over a river, footsteps and movement effects take the floor nearest under the creature's feet, whatever order the regions were made in. A deck ticked **Over water** still carries tokens left at the water's height below it, but only up to one square higher.
+
 ## What creatures leave behind
 
 - **Dust and scuffs:** dust on dirt, grass, sand and snow, ripples on water, a faint scuff on stone and wood.
@@ -26,6 +28,7 @@ A [region step](Region-Steps-and-Painted-Floors) can change what a floor walks a
 - **Carried prints:** a creature that walked through water, mud or snow leaves wet, muddy or snowy prints on the next floor for a few strides.
 - **Rain and snow:** in rain every step splashes and dirt turns to mud. In snow every step kicks up a dusting.
 - **Fliers:** a soft shadow on the ground, and dust blown out when they take off and land.
+- **Floor cover:** *new in 4.20.0.* On scenes and regions that ask for it, small painted pieces lie over the map's own floor. Grass and flowers lean away from whoever walks through and swing back; leaves and pebbles slide aside and stay moved. Turn it on in Scene configuration → Animater → **Floor cover** (off by default), or for one region in its panel → **Look**. **Floor cover** in Animater's settings switches it for everyone or for your screen.
 
 ## Swimming and burrowing
 
@@ -40,7 +43,7 @@ A [region step](Region-Steps-and-Painted-Floors) can change what a floor walks a
 
 **On thin ice.** *New in 4.4.0.* A creature too heavy for a water region set to thin ice cracks it as it moves, and goes through where it was already cracked. Inside the hole the floor counts as water, so movement and footsteps treat it as water, and the token is drawn sunk when **Submerged token appearance** is on. Flying, burrowing, swimming and teleporting leave the ice alone. See [[Water]].
 
-**Riding.** *New in 4.4.0.* Tokens loaded on a wagon, cart, boat, sled or mount keep their seats as it moves. A sled's runners and its team's paws mark snow, mud and sand, and a boat on water drives the same ripples as the ducks. See [[Carriers]].
+**Riding.** *New in 4.4.0.* Tokens loaded on a wagon, cart, boat, sled or mount keep their seats as it moves. *Changed in 4.25.3:* they travel with it the whole way, and make no footsteps or tracks of their own. A sled's runners and its team's paws mark snow, mud and sand, and a boat on water drives the same ripples as the ducks. See [[Carriers]].
 
 ## Raised ground
 
@@ -68,7 +71,11 @@ Scene configuration → **Climate** can force this: From the weather and floor (
 
 **Sneaking is quiet** covers PF2e's Avoid Notice or a Sneak effect, PF2e Visioner's sneaking, and D&D 5e's Hiding status.
 
-**Heard footsteps.** *New in 4.13.0. From the module's own description, not tested live.* A creature a player hears but cannot see (hidden or invisible; with PF2e Visioner, also one heard through a wall) has each footstep marked on the floor in a few struck ink strokes, where the foot fell. The mark is wider for a bigger creature and small and faint for one that sneaks, and it is only made within the **Footstep hearing range**. An undetected or unnoticed creature is never marked. A GM sees the marks when perceiving as a selected token. **Heard footsteps land** chooses between **Exact square** (the default) and **Vague**, which puts each mark up to a square and a half off so a patrol can't be followed square by square. Each player can turn the marks off on their own screen.
+**Heard footsteps.** *New in 4.13.0. Read from the 4.26.0 code, not tested live.* A creature a player hears but cannot see (hidden or invisible; with PF2e Visioner, also one heard through a wall) has each footstep marked on the floor in a few struck ink strokes, where the foot fell. The mark is wider for a bigger creature and small and faint for one that sneaks, and it is only made within the **Footstep hearing range**, fainter the further off it is. Each mark lasts a little over a second.
+
+*Changed in 4.19.3:* the marks follow the same rule as hearing. A wall that blocks sound stops them, an open door lets them through, and a closed one stops them again. A wall that blocks only sight doesn't stop them.
+
+An undetected or unnoticed creature is never marked. A GM sees the marks when perceiving as a selected token. **Heard footsteps land** chooses between **Exact square** (the default) and **Vague**, which puts each mark up to a square and a half off so a patrol can't be followed square by square. Each player can turn the marks off on their own screen. Turning your footsteps down doesn't hide them.
 
 ## Huge creatures
 
@@ -96,6 +103,12 @@ Foundry highlights every square a token moves through, which hides what it leave
 
 ## Settings
 
+*Changed in 4.16.0.* Most of these are in Animater settings → **Ground & tracks**. Under **Movement effects** they fold into four groups: Dust and splashes, Footprints, Swimming, and Burrowing. The rest are elsewhere:
+
+- **Idle life** and its rows, **Breath shows in the cold** and **Giant footfalls ring the water** are in **Motion**.
+- **Gusts of wind** is in **Weather & seasons**.
+- **Huge creatures scare animals** is in **Life**.
+
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
 | **Movement effects** | On | On | — | Moving tokens kick up dust on dirt, grass, sand and snow, ripple water and faintly scuff stone and wood; fliers cast a soft shadow on the ground. Set each scene's floor in its configuration. Footprint lifetimes below are separate for each ground (0 = natural fading). Drawn on each screen and never saved. |
@@ -121,7 +134,7 @@ Foundry highlights every square a token moves through, which hides what it leave
 | **Movement respects stealth** | On | — | — | Players only see and hear what their characters could: an undetected or unnoticed creature moves in silence and leaves no tracks, and a hidden one is heard but leaves no tracks (its steps are marked where they are heard, with Heard footsteps on; PF2e Visioner, judged from each player's own tokens, else the creature's conditions). Off: everyone sees and hears every movement drawn on their screen. Tokens the GM hid never give anything away either way. |
 | **GM perceives movement** | — | As my selected token | Everything / As my selected token | As my selected token: with a token selected, you see and hear only what it could, as its player would (a creature PF2e Visioner says it has not detected leaves no tracks and makes no sound); with none selected, everything. Everything: you always see and hear every creature move (except tokens hidden in Foundry). *(GMs only.)* |
 | **Sneaking is quiet** | On | — | — | A creature moving stealthily steps softer, slower and duller, and only a Huge or bigger one still thuds: PF2e's Avoid Notice exploration activity or a Sneak effect, PF2e Visioner's sneaking, D&D 5e's Hiding status. |
-| **Heard footsteps** | On | On | — | *New in 4.13.0.* A creature a player hears but cannot see (hidden or invisible; with PF2e Visioner, also one heard through a wall) has each footstep marked on the floor with a few struck ink strokes: wider for a bigger creature, small and faint for one that sneaks, only within the footstep hearing range. An undetected or unnoticed creature is never marked. A GM sees them when perceiving as a selected token. |
+| **Heard footsteps** | On | On | — | *New in 4.13.0.* A creature a player hears but cannot see (hidden or invisible; with PF2e Visioner, also one heard through a wall) has each footstep marked on the floor with a few struck ink strokes: wider for a bigger creature, small and faint for one that sneaks, only within the footstep hearing range and never through a wall that blocks sound (an open door lets it through). An undetected or unnoticed creature is never marked. A GM sees them when perceiving as a selected token. |
 | **Heard footsteps land** | Exact square | — | Exact square / Vague | *New in 4.13.0.* Exact square: the mark is struck where the foot fell, as a hidden creature's square is known. Vague: it lands up to a square and a half off, so a patrol cannot be followed square by square. |
 | **Gusts of wind** | On | On | — | *New in 4.13.0.* A gust at one place on the map (the air a Huge creature's wings push, or a flyover) bends the trees, leans the flames and torches and snaps the cloth near it, and leaves the rest of the map as it was. It does not come in under a roof. Each of those still needs its own switch on. Drawn at Balanced quality or better. |
 | **Huge creatures scare animals** | On | — | — | *New in 4.13.0.* The animals on the map bolt from a Huge or bigger creature: ahead of one on the wing as it comes, and at each heavy footfall of one that walks (not when it sneaks). Only on screens that see or hear the creature. |

@@ -10,7 +10,7 @@ Everything else Animater does, it does because it read the game: a hit landed, a
 
 ## Opening it
 
-**Animater controls → Moments** (the wand). GM only, and you can hide the button with **Show the Moments button**, in Animater's settings window under **Interface & performance**.
+**Animater controls → Moments** (the wand). GM only, and you can hide the button with **Moments** (in **Buttons in the Animater controls**), in Animater's settings window under **Interface & performance**.
 
 Drag the dashboard by its title bar to wherever suits you; where you leave it is remembered on that screen. Press a moment to call it; press it again to stop it.
 
@@ -90,6 +90,8 @@ A moment can be heard as well as seen. Four have a sound of their own from Anima
 | **Pulse** | **Thunder, close** |
 | **Rumble** | **Thunder, far off** |
 
+*Fixed in 4.20.0:* before, these four were silent unless you gave them a file of your own.
+
 The **Heard** row chooses for the moments you call next:
 
 - **What suits it** (the default): the moment's own sound above, or none.
@@ -162,7 +164,7 @@ game.modules.get("animater").api.flyover({ x, y, angle, pass: "land", actor: act
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Show the Moments button** | — | On | — | The button in the Animater controls, on your screen. GM only either way. In Animater's settings window under **Interface & performance**. |
+| **Moments** (in **Buttons in the Animater controls**) | — | On | — | The button in the Animater controls, on your screen. GM only either way. In Animater's settings window under **Interface & performance**. |
 
 Sets of your own are kept with the world, in a hidden world setting (**Moment sets**), and have no row of their own.
 
@@ -177,6 +179,8 @@ The dashboard's HTML is `ui/moments-panel.mjs` (`momentsPanelHtml`, `momentsPane
 ## See also
 
 - [[Combat Drama]]: the camera shake, damage lens and kill-cam Animater plays by itself
+- [[Boss Fights]]: a boss's arrival, title card and defeat
+- [[Cutscenes]]: camera, tokens, effects and words on a timeline
 - [[Handouts and Arrivals]]: what a scene does when the party arrives on it, and handouts that take the screen
 - [[Sounds and Voices]]: Animater's sound switches
 - [[The Animater Workspace]]: the main window

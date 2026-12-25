@@ -54,14 +54,14 @@ The narrowest choice wins: the page's own, then the journal's, then the scene's,
 
 - **The button on the journal's window.** A GM sees a scroll button in the header of an open journal, **How this arrives (Animater)**. It opens a small dialog with two rows: **This page:** followed by the name of the page in front of you, and **This journal, for pages that say nothing**. **Save** keeps both, **Cancel** keeps neither.
 - **Preview.** *New in 4.5.1.* **Preview**, beside **Save**, plays the arrival on your screen alone with the choices as they stand in the dialog, saved or not, then opens the dialog again. You can try one look after another without showing anything to the table. With nothing to show (the arrival is off, or the page has no picture or words yet) it says so.
-- **On the page itself.** The page's edit sheet (image, text, video or PDF) has a row, **How this one arrives**. It's the same choice as the dialog's page row. The page keeps it, so it travels with the page into any scene or world.
-- **On the scene.** **Scene configuration → Animater → Handouts arriving here** sets the arrival for handouts shown while the players are on that map. **From the module** uses the world setting. See [[Scene and Region Options]].
+- **On the page itself.** The page's edit sheet (image, text, video or PDF) has a row, **How this one arrives**. It's the same choice as the dialog's page row. The page keeps it, so it travels with the page into any scene or world. *Changed in 4.13.0:* the row shows only where arrivals are in use, which means the world setting, the scene you're viewing, the page's journal or the page itself has one. The scroll button in the journal's header is always there.
+- **On the scene.** **Scene configuration → Animater → Arriving here → Handouts arriving here** sets the arrival for handouts shown while the players are on that map. **From the module** uses the world setting. See [[Scene and Region Options]].
 
 A picture opened in the image window has no journal to ask, so it goes by its page (when Foundry says which page it came from), then the scene, then the world setting.
 
 ### Sounds
 
-Seven of the eight have a sound of their own, from CC0 recordings: **Unfolds**, **Unrolls**, **Spread open**, **Held up**, **Blown in**, **Pinned up** and **Lamplight over it**. **Laid down** has no recording in 4.9.0 and arrives silently. A page that is pinned up is quiet until the pins go in. The same handout always picks the same recording. The sound plays only on the screen the handout arrives on, and it follows **All Animater sounds**.
+Seven of the eight have a sound of their own, from CC0 recordings: **Unfolds**, **Unrolls**, **Spread open**, **Held up**, **Blown in**, **Pinned up** and **Lamplight over it**. **Laid down** still has no recording in 4.26.0 and arrives silently. A page that is pinned up is quiet until the pins go in. The same handout always picks the same recording. The sound plays only on the screen the handout arrives on, and it follows **All Animater sounds**.
 
 ### Reduced motion
 
@@ -88,7 +88,7 @@ The beat moves and veils the picture only. It doesn't touch the scene's sound.
 
 ### Choosing per scene
 
-Each scene says for itself, in **Scene configuration → Animater**:
+Each scene says for itself, in **Scene configuration → Animater**, under **Arriving here**:
 
 - **Arriving on this scene**: **From the module** (the world setting), **No arrival: the map is simply there**, or one of the six beats.
 - **Name the place**: **Name it as they arrive** or **Say nothing**. The text box beside it takes a line of your own, said under the name instead of the hour and the weather, on this map only.
@@ -99,7 +99,7 @@ It plays when a screen arrives on a new scene: when you pull the party there, an
 
 ## Settings
 
-Both pairs are in Animater's settings window, under **Interface & performance**.
+Both pairs are in Animater's settings window, under **Scenes & map making**. *Changed in 4.16.0:* before, they were under Interface & performance.
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
@@ -120,5 +120,7 @@ The shell is in `main.mjs`. Image handouts come from `renderImagePopout`. Journa
 
 - [[Scene and Region Options]]: every row on a scene's Animater tab
 - [[Moments]]: effects the GM calls by hand during play
+- [[Cutscenes]]: a scene of your own on a timeline, played on every screen
+- [[Boss Fights]]: a boss's arrival and title card
 - [[Sounds and Voices]]: Animater's sound switches
 - [[Performance and Quality]]: animation quality on each screen

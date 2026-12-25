@@ -22,6 +22,8 @@ Open the region's right-click panel (see [[Region Steps and Painted Floors]]). A
 | **How dense** | How many decorations it scatters, all kinds together. 0 to 2, usually 0.6. At 0 the region holds only what was painted. |
 | **Size** | Every decoration larger or smaller, painted ones too. 0.3 to 3, usually 1. |
 | **Height** | How tall every decoration here stands against its size, 30% to 300%, usually 100%. It multiplies each one's own **Decoration height** from the brush. Taller ones throw longer shadows. It never moves them or changes their breaks. |
+| **Kinds** | *New in 4.15.1.* A chip for each kind that fits the place, lit while the region scatters it. Click one to leave that kind out, and again to bring it back. While it is left out, what you painted of it by hand here is hidden too. |
+| **Paint or rub out here** | *New in 4.15.1.* Opens the decorations brush on this region only. Drag to paint one of its lit kinds. Shift-drag rubs out single decorations, scattered ones too. Ctrl+Z takes a stroke back, and Esc or a right-click stops. |
 | **Decorations can break** | Off by default, for each region. With the scene's **Breakable props** on, this region's breakable decorations break like props. The panel says so when the scene's switch is off. See [Breaking decorations](#breaking-decorations). |
 | **Material**, **Breaks as**, **Contents**, **Burst (squares)**, **Light prop**, **Tips over instead of breaking** | Show under **Decorations can break** while it's on, each on **Automatic (by kind)**. Burst shows only while Contents is Black powder. See [Their options](#their-options). |
 | **Repair decorations** | GM. After asking, puts back every broken decoration in this region and removes their rubble. |
@@ -33,6 +35,8 @@ The usual kinds it scatters:
 
 To lay other kinds, paint them with the brush.
 
+**Not the same as floor cover.** *New in 4.20.0.* **Floor cover** fills a floor with small plants, leaves and pebbles that part as creatures walk through. It is set in the panel's **Look** section, or for the whole scene, and it isn't kept as decorations: you can't pick up, rub out or break a piece of it. See [[Region Steps and Painted Floors]].
+
 **Same on every screen.** The layout comes from the region and its saved settings. It is never random per player.
 
 **Limit.** A region holds at most 600 decorations, scatter and painted together. Painted ones come first, and the scatter fills what is left.
@@ -41,7 +45,7 @@ To lay other kinds, paint them with the brush.
 
 ## Painting by hand
 
-Open the brush with the **Map painting** button in Animater's controls (a paintbrush) and pick its **Decorate** tool (or press **5**). Click the button again to put the brush away. The world's **Map making tools** switch and your own **Show the Map painting button** decide whether the button is there. The same bar paints the ground, lays paths, draws buildings and raises heights: the bar's header, its undo and redo, and the brush it shares with the other tools are on [[Map Painting]].
+Open the brush with the **Map painting** button in Animater's controls (a paintbrush) and pick its **Decorate** tool (or press **5**). Click the button again to put the brush away. The world's **Map making tools** switch and your own **Map painting** (in **Buttons in the Animater controls**) decide whether the button is there. The same bar paints the ground, lays paths, draws buildings and raises heights: the bar's header, its undo and redo, and the brush it shares with the other tools are on [[Map Painting]].
 
 Decorate has two modes. **Lay decorations** is the brush described here. **Lift from map** cuts a thing out of the map's own picture and stands it on the map as a tile (see [Lifted from the map](#lifted-from-the-map)).
 
@@ -110,7 +114,7 @@ A right-click no longer puts the brush away. Keys typed into the search box go t
 ### Other ways decorations are laid
 
 - **Paths.** Map painting's **Paths** tool lays fences, stake fences, cart rails, piers, hedges, stepping stones, rows of rocks and paving piece by piece along a line, as decorations in a region of their own. See [[Map Painting]].
-- **Buildings and Build a map.** Furnishing a room and building a whole map lay decorations too. See [[Buildings]].
+- **Buildings and Build a map.** Furnishing a room, building a whole map and painting a plan from the **Plan view** lay decorations too. In a built map or a painted plan, the ones that burn (street lamps, braziers, hearths and candles) get a light saved on the scene in place of the one described under [Lights](#lights). See [[Buildings]].
 
 ### Your own pictures
 
@@ -151,6 +155,8 @@ Notes in the tables:
 | Mine rails, Dropped tools, Broken pillars, Collapsed timbers, Stake fences, Straw beds, Bones in rubble, Bedrolls | |
 | Tents | Ripples |
 | Bird nests, Burrows, Anthills, Carcasses, Feathers, Tracks, Old bloodstains | Offered since 4.8.0 |
+| Golden grass, Buttercups, Forget-me-nots, Poppies, Tiny flowers, Fallen twigs | *New in 4.20.0* |
+| Seashells, Dune grass, Wood shavings, Rust flakes, Nuts and bolts, Broken glass, Ice chips, Clods of earth | *New in 4.20.0.* The pieces floor cover lays on the other floors. |
 
 ### Town
 
@@ -283,7 +289,7 @@ A region's painted decorations can break, the same way prop tiles do (see [[Brea
 
 **Turning it on:**
 
-1. Scene configuration → Animater → **This place** → tick **Breakable props**.
+1. Scene configuration → Animater → **Breaking, fire and ice** → tick **Breakable props**. *Changed in 4.16.0:* it was under **This place**.
 2. Right-click the region → **Decorations** → tick **Decorations can break**. It's off by default, for each region.
 
 They break from the same things as props: an area spell when its animation lands (with animations off, when its damage is rolled), a melee strike that misses beside its target (never on the attacker's side), a creature shoved, blasted or charging into one, and a powder keg's burst. An Energy blast only shoves creatures into them while **Force and sonic blasts really push** is on. A missed ranged Strike never breaks a decoration. On a scene with levels, only a decoration on the cause's level breaks.
@@ -319,9 +325,9 @@ They break from the same things as props: an area spell when its animation lands
 
 A toppled stalagmite, rock column, gravestone or statue leaves rubble. With the scene's **Rubble is difficult terrain** on, the fallen strip is difficult terrain, and the GM is whispered the names of any tokens under it. A broken or tipped brazier and a fallen street lamp put their light out until they're repaired.
 
-Every other kind never breaks: rocks, boulders, stumps, logs, mushrooms, bones, bones in rubble, broken pillars, mine timbers, wells, paving, anvils, treasure, hearths, dock sections, broken furniture, lily pads, stepping stones, stream rocks, floating debris and the rest.
+Every other kind never breaks: rocks, boulders, stumps, logs, mushrooms, bones, bones in rubble, broken pillars, mine timbers, wells, paving, anvils, treasure, hearths, dock sections, broken furniture, lily pads, stepping stones, stream rocks, floating debris, the small plants and pieces new in 4.20.0, and the rest.
 
-**Underground**, cobwebs and crystals are drawn by the cave's own webs and crystals. A cobweb breaks only where the cave hangs a web (in a corner against walls, on floor the scene's placed lights reach). Crystals break only while the world's **Cave crystals** setting is on. Every screen agrees on this: a player's own Quality and their own cave and lamp switches never change what can break. A screen that doesn't draw a web or crystal shows no wreck for it either.
+**Underground**, cobwebs and crystals are drawn by the cave's own webs and crystals. A cobweb breaks only where the cave hangs a web (in a corner against walls, on floor the scene's placed lights reach). Crystals break only while the world's **Crystals** setting (Animater settings → **Caves & indoors**) is on. Every screen agrees on this: a player's own Quality and their own cave and lamp switches never change what can break. A screen that doesn't draw a web or crystal shows no wreck for it either.
 
 ### Their options
 
@@ -365,5 +371,5 @@ Turning **Decorations can break** off stops new breaks, but the ones already mad
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Show the Map painting button** | — | On | — | In the Animater controls: a brush for painting floors (water, grass, stone…) and decorations (rocks, trees, crates…) onto the map. A region's Decorations section can still scatter decorations. |
+| **Map painting** (in **Buttons in the Animater controls**) | — | On | — | In the Animater controls: a brush for painting floors (water, grass, stone…) and decorations (rocks, trees, crates…) onto the map. A region's Decorations section can still scatter decorations. |
 | **Light through trees** | On | On | — | Overhead tree tiles cast their shade on the ground away from the sun, broken by sun flecks that drift and wink as the leaves move: short at noon, long and golden at dawn and dusk, silver under a bright moon, faint under clouds. A tile counts as a tree when its file name says so (tree, oak, pine, canopy, foliage…); Tile configuration → Animater → Sunlight decides for one tile. Drawn at Balanced quality or better. |

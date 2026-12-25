@@ -45,15 +45,25 @@ Gives Animater the time, sunrise, sunset, moon phase, season, weather, wind and 
 
 **Animater changes those two Calendaria settings for real, and doesn't change them back.** It turns them off again at each start while its own setting is on. If you turn Animater's setting off and want Calendaria's colouring back, turn it on in Calendaria's settings yourself. Calendaria's darkness by the hour and the weather stays, because that's game rules.
 
+Calendaria's weather comes before any other calendar's, and before Simple Weather's. A weather you set for a scene in the [[Weather Panel]] comes before them all.
+
 *Not confirmed from Animater's code:* Calendaria is reported to sync the weather only on its active scene. If a scene's weather looks wrong, set it in the [[Weather Panel]].
 
 ### Simple Calendar Reborn
 
-Gives the time, sunrise, sunset, moon phase and season. It has no weather of its own, so *from 3.7.6* the Weather panel can make weather from the date, with a climate you pick, and shows the coming week with the calendar's day names. See [[Weather Panel]].
+Gives the time, sunrise, sunset, moon phase and season. It has no weather of its own, so *from 3.7.6* the Weather panel can make weather from the date, with a climate you pick, and shows the coming week with the calendar's day names. *From 4.21.0* the GM can also choose the weather for any part of a coming day by hand. See [[Weather Panel]].
+
+### Simple Weather
+
+*New in 4.20.0. Read from the 4.26.0 code, not tested live.* The weather Simple Weather has rolled for today is used as the calendar's weather: rain, snow, fog, wind, storms with lightning, and its temperature. It works beside Simple Calendar Reborn, for example. There is nothing to set up, and the [[Weather Panel]] says the weather comes from Simple Weather.
+
+- With Calendaria active, Calendaria's weather is used instead.
+- While Simple Weather gives the weather, Animater doesn't make any from the date, so there is no climate to pick in the panel.
+- A scene's own weather still overrides it.
 
 ### FXMaster
 
-Brief scene effects for weather-like catalog spells, with **FXMaster scene effects in catalog animations**. That is all Animater does with it.
+Brief scene effects for weather-like catalog spells, with **FXMaster scene effects in catalog animations**. That is all Animater does with it. *Changed in 4.20.0:* its switch on the Setup page shows only while FXMaster is active.
 
 *Changed in 4.9.1:* FXMaster's weather is no longer read, followed or hidden. Animater used to cast cloud shadows from FXMaster's clouds, take its wind from them, flash for FXMaster's lightning, wet the ground and soak creatures for FXMaster's rain and snow, and list FXMaster's effects in the Weather panel. All of that is gone, with the work it did every frame. Rain and snow on the ground and on creatures now come from Foundry's scene weather or Animater's own only. The **FXMaster scene effect** stage in recipes is unchanged and still plays FXMaster's effects.
 
@@ -61,7 +71,9 @@ Brief scene effects for weather-like catalog spells, with **FXMaster scene effec
 
 ### PF2e Visioner
 
-- Footsteps, tracks and other movement effects respect what each player's tokens have detected (**Movement respects stealth**). A sneaking creature counts for **Sneaking is quiet**.
+- Footsteps, tracks and other movement effects respect what each player's tokens have detected (**Movement respects stealth**). A sneaking creature counts for **Sneaking is quiet**, and a creature only heard can leave **Heard footsteps**. See [[Movement Effects]].
+- **Visioner's daylight.** *New in 4.20.0.* Its daylight through windows and openings lights the map for the rules only, and Animater paints how it looks. Those lights don't count as lamps on Animater's floors, water, snow or window glows, so nothing is lit twice.
+- **Smoke** that fills a room conceals who is in it, through Visioner. See **Fire and Smoke**.
 - **Effect light reveals creatures** is off by default and homebrew: a creature lit by a spell's light counts as lit. Needs Visioner 8.14.12 or later.
 - With **Storms change the scene's darkness** on, Visioner follows the real Darkness Level. See [[Storm Darkness]].
 
@@ -70,6 +82,7 @@ Brief scene effects for weather-like catalog spells, with **FXMaster scene effec
 - Large and bigger NPCs sometimes growl as their turn starts (**Creatures growl on their turn**).
 - It voices attacking, hurt and dying creatures in place of Animater's own cries, except tokens given an Animater voice.
 - Picking an Animater voice mutes it for that token's actor, and going back restores its sound set.
+- *New in 4.15.0.* A boss entrance roars with the creature's attack sound from this module, and the boss's death cry is left to it.
 
 ### PF2e Summons Assistant
 
@@ -99,9 +112,12 @@ Its tracker has the flash screen menus.
 
 | Module | What it does with Animater |
 |---|---|
-| **Dice So Nice** | Attack and damage animations wait for the 3D dice. |
+| **Dice So Nice** | Attack and damage animations wait for the 3D dice (**Wait for Dice So Nice**). *New in 4.19.0:* so does a critical hit's flash screen, for 12 seconds at most, in PF2e, SF2e and D&D 5e. |
+| **Dicer** | *New in 4.19.0.* A critical hit's flash screen waits for its dice too. *From 4.10.0,* a dice set made for it can ask for a short burst of weather over the map, such as snow on a natural 20. **Players' rolls can bring a burst of weather** (Weather & seasons, on by default) says whether a player's roll may. |
+| **Light Sources** | *Improved in 4.14.2 and 4.14.3.* Animater knows the lamp, lantern, torch or candle that is lit, in any language, and draws the token holding it. See [[Fire and Lights]]. |
+| **The Forge** | *Changed in 4.18.0:* files from its assets library work in flash screens. *Changed in 4.25.9:* the smart selection model runs there. |
 | **libWrapper** | *New in 4.3.0.* If it's active, every Foundry method Animater wraps goes through it, so it no longer warns about Animater. |
-| **FA Nexus** | *New in 4.8.0.* **Pick in Nexus** on the Map painting bar opens its asset browser and takes the picture you click for walls, doors, windows, roofs, ground, paths or decorations. Nothing of the art is shipped or stored by Animater. See [Map Painting](Map-Painting). |
+| **FA Nexus** | *New in 4.8.0.* **Pick in Nexus** on the Map painting bar opens its asset browser and takes the picture you click for walls, doors, windows, roofs, ground, paths or decorations. Nothing of the art is shipped with Animater. *New in 4.23.0:* rooms in **Build a map** and the **Plan view** can be furnished with its pieces, which are downloaded into your world. See [Map Painting](Map-Painting) and [Buildings](Buildings). |
 | **DAS · Core** (D&D 5e) | *New in 4.8.3.* A smite it casts after a weapon hit counts as the spell's cast, so its animation plays, on the smite's area or the creature hit. See [Spell and Action Animations](Spell-and-Action-Animations). *From 4.26.0,* while DAS's own floating text is on, it shows in place of Animater's. See [Floating Text](Floating-Text). |
 | **Wall Height** | Its top and bottom give wall shadows their height, and Animater's own fields hide. |
 | **Token Magic FX** | Optional. Your world's presets are listed and drawn by Tokenshade. |
@@ -113,6 +129,10 @@ Its tracker has the flash screen menus.
 ![Animater settings, Integrations tab with one row](images/settings-integrations.png)
 
 *Only rows for active modules show. This world had PF2e Visioner active and none of the others listed there, so there is one row, and its value isn't the default.*
+
+## For other modules' authors
+
+Animater offers other modules the sun, the moon, sunlight through windows, bursts of weather, boss arrivals and cutscenes. The [API section of the README](https://github.com/roileaf/animater#api) describes the sun, the moon and sunlight; [[Boss Fights]] and [[Cutscenes]] have macros for theirs.
 
 ## How far this was checked
 

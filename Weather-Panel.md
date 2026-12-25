@@ -2,7 +2,7 @@
 
 The Weather panel builds a scene's weather. Start from any weather, or from your calendar's, change what falls, add effects, and save the result as a preset.
 
-**Where:** the **Weather** button (a cloud with sun and rain) in the Animater controls, GM only. If you don't see it, check **Show the Weather button** in Configure Settings. Like **Show the Animals button** and **Show the Breach wall button**, it isn't in the Animater settings window. *Checked in the 4.9.0 code.* Since 4.6.0, saving Choose your immersion with a start pressed also sets the controls bar: the Weather buttons stay with the **Map making** or **Everything** start, and are hidden if you pressed only Animations or Combat drama.
+**Where:** the **Weather** button (a cloud with sun and rain) in the Animater controls, GM only. If you don't see it, check **Weather** (in **Buttons in the Animater controls**) in the Animater settings window, on the **Interface & performance** tab, with the other buttons you can show or hide. *Changed in 4.16.0.* Since 4.6.0, saving Choose your immersion with a start pressed also sets the controls bar: the Weather buttons stay with the **Map making** or **Everything** start, and are hidden if you pressed only Animations or Combat drama.
 
 **How changes reach players:** a slider previews on your own screen as you drag it, and reaches everyone when you let go. Anything else, such as a button, is saved to the scene at once.
 
@@ -36,7 +36,7 @@ The top of the panel lists what's at work on this scene and where it comes from.
 |---|---|---|
 | **No weather on this scene** | Animater | Yes |
 | The scene's own weather | Animater, or Foundry if it isn't one of Animater's | Yes |
-| The calendar's weather | Calendaria, or Animater when it's made from the date | No, change it in Calendaria or at **Weather from the date** |
+| The calendar's weather | Calendaria, Simple Weather, or Animater when it's made from the date | No, change it in that module or at **Weather from the date** |
 | What you set falling, and any **Cloud cover**, **Cloud height**, **Cloud transparency**, **Storm darkness**, **Fog**, **Lightning**, wind **Strength** or **Temperature** you set | Animater | Yes |
 | Any effect you turned on | Animater | Yes |
 | **Storm darkness**, while a storm is raising the scene's real darkness | Animater | No, this row has no off button. See [[Storm Darkness]] |
@@ -51,7 +51,7 @@ The top row sets the base weather.
 
 | Button | What it does |
 |---|---|
-| **No weather** | None on this scene, whatever the calendar says. No rain, snow, clouds, wind sounds or lightning, and what lay on the ground goes. The sun still follows the time of day. Also in Scene configuration as **No weather on this scene**. |
+| **No weather** | None on this scene, whatever the calendar says. No rain, snow, clouds, wind sounds or lightning, and what lay on the ground goes. The sun still follows the time of day. The same as unticking **Weather on this scene** in Scene configuration → Animater → **Weather**. *Changed in 4.16.0:* that tick was called **No weather on this scene** and worked the other way round. |
 | **Calendar** | Your calendar's weather, or none. |
 | **Clear** | Clear, Partly Cloudy, Cloudy, Overcast, Windy, Heat Wave |
 | **Rain** | Drizzle, Rain, Sunshower, Monsoon, Sleet, Hail |
@@ -69,14 +69,24 @@ The top row sets the base weather.
 
 *New in 3.7.6. Read from the code, not tested live.*
 
-Simple Calendar Reborn and Foundry's own clock have no weather of their own. When Calendaria isn't active, the scene's panel shows **Weather from the date** under Start from, with a climate to pick: **Off** (the default), **Temperate**, **Cold**, **Dry (desert)** or **Tropical**.
+Simple Calendar Reborn and Foundry's own clock have no weather of their own. When neither Calendaria nor [Simple Weather](#where-weather-comes-from) gives one, the scene's panel shows **Weather from the date** under Start from, with a climate to pick: **Off** (the default), **Temperate**, **Cold**, **Dry (desert)** or **Tropical**.
 
 - Animater then makes the weather from the date, the season and the climate. It changes every six hours and drifts from clear to cloudy to rain and back, rather than jumping about.
-- Every screen works out the same weather from the same date, so nothing is saved or sent. Each world rolls its own.
+- Every screen works out the same weather from the same date, so nothing is saved or sent but the parts you set by hand. Each world rolls its own.
 - The temperature comes with it, from the climate and season, a little colder in rain or fog and hotter in a heat wave. Snow always comes cold enough to lie.
 - **The coming week** shows under it as a table: a row a day, with its night, morning, afternoon and evening. The part of today it is now is marked. With Simple Calendar Reborn the rows carry the calendar's own day names, and with Foundry's clock they read Today, Tomorrow, In 2 days and so on.
 
-The climate is one choice for the whole world. A scene's own weather still comes first. With Calendaria active, its weather is used as before and this row doesn't show.
+**Players never see the forecast.** The coming week is for the GM only: it isn't on a player's screen in any form, not even to read. Players see the weather when it comes. *Changed in 4.21.0.*
+
+**Setting the coming week by hand.** *New in 4.21.0. Read from the code, not tested live.* Click any part of any day in the table and choose its weather from the menu that opens under it:
+
+- **Rolled**, with the weather the date gives, hands that part back to the date.
+- The climate's own weathers for the season come next. **More…** shows every weather, and **Fewer** goes back.
+- **Escape**, or a second click on the part, closes the menu.
+
+A part you set is marked, and its tooltip says what the date would have rolled. **Undo my changes** gives the whole week back to the date. What you set decides the sky and the temperature for everyone when that time comes. Days gone by are forgotten.
+
+The climate is one choice for the whole world. A scene's own weather still comes first, before the parts you set by hand too. With Calendaria active, or Simple Weather giving a weather, that is used and this row doesn't show.
 
 ## Precipitation
 
@@ -99,6 +109,8 @@ The climate is one choice for the whole world. A scene's own weather still comes
 | **With wind** | The wind takes it whichever way it blows. |
 | **Down map** | Always down the map, and the wind only leans it. |
 | **From above** | For top-down maps: rain and snow stream in toward the point under the camera, and rain lands in ripples. |
+
+Scene configuration → Animater → **Weather** has the same choice as **Rain and snow fall**: World setting, Straight down the map, With the wind, or Seen from straight above.
 
 Choosing snow means it's cold enough to lie, whatever the calendar's temperature says.
 
@@ -160,12 +172,27 @@ Drawn clouds, Low mist, Rain sheets, Spiral clouds, Tornado, Dust devil, Smoke, 
 
 **Strength** sets how hard it blows, for the clouds, the grass, the leaves and the water too. **Blows from** is a compass, with north up the map. The middle button is the weather's own direction.
 
+Scene configuration → Animater → **Weather** has a **Wind** field too: **From the weather**, **Sheltered** (half the weather's), **Calm**, **Breeze**, **Windy** or **Gale**, with where it blows from beside it.
+
 Other things move with the scene's wind as well:
 
 - **Bridges and climbing ropes** from Map painting's Heights tab sway, gently in a breeze and more in a gale. Ladders stay put. *New in 4.2.0.*
 - **Feast-day garlands and lanterns** on a building you drew swing in the wind the panel is blowing. *New in 4.7.0. Read from the code, not tested live.* See [[Buildings]].
 - **Painted decorations**: bushes, grass, reeds and tree crowns sway, awnings and tents ripple, loose papers flutter. *New in 4.0.0.* See [[Decorations]].
+- **Floor cover.** Its plants sway, outdoors only. *New in 4.20.0.* See [[Scene and Region Options]].
 - **Fire.** Out of doors, fire spreads faster downwind. See [[Fire and Smoke]].
+
+### Gusts and wind spells
+
+*New in 4.13.0. Read from the code, not tested live.*
+
+A gust is wind at one place on the map. The trees there bend, flames and torches lean and cloth snaps, and the rest of the map stays as it was.
+
+- **Huge creatures on the wing** drag a gust behind them. It's strongest when they fly low, within 2 squares of the ground, and gone from 12 squares up. It stays out from under roofs, and only shows to players who can see or hear the creature. A flyover brings one too. See [[Moments]].
+- **Wind spells** move the air in their area as they are cast: those with the air trait in Pathfinder and Starfinder 2e, or named for wind, such as Gust of Wind or Whirlwind. A line and a cone blow the way they point, and a burst blows outward from its middle. The gust lasts about three seconds, or as long as the spell's animation plays. It blows indoors too, and the animals bolt. See [[Spell and Action Animations]].
+- **Only seen.** Nothing is put out, moved or changed.
+
+The switches are **Gusts of wind** and, under it, **Wind spells blow**, both on by default. The trees, flames and cloth each still need their own setting on.
 
 ## My presets
 
@@ -179,12 +206,17 @@ Name the weather and press **Save**. Presets belong to the world, so you can pic
 
 Rain coming on, or a storm breaking, eases in over a set time instead of switching at once. What falls, the clouds, the fog and the light all move across together. **Weather changes take** sets how many seconds, from 0 (at once) to 120, and it's 10 by default. A slider you're dragging in the panel always shows at once.
 
+A kind of falling weather this screen hasn't drawn yet can start a moment after the rest, while it's made ready in the background. For the same reason the weather shows some seconds after login just after an update. *Changed in 4.18.5 and 4.18.8:* before, the game could freeze while it was made.
+
+A cutscene can change the weather too, from the editor's **World** tab. *New in 4.19.0.* See [[Cutscenes]].
+
 ## Where weather comes from
 
-Without the panel, weather comes from these sources:
+Without the panel, weather comes from these sources. A scene's own weather comes first, then Calendaria's, then Simple Weather's, then the date's:
 
 - **Calendaria:** its weather, wind and temperature, which Animater draws itself. *Changed in 4.9.1:* another module's weather is no longer hidden, so with FXMaster also drawing Calendaria's weather both show at once: turn FXMaster's weather off. See [[Integrations]] for what happens to Calendaria's own colouring.
-- **Weather from the date:** with no Calendaria, the climate you picked above.
+- **Simple Weather:** with that module and no Calendaria, the weather it rolled for today counts as the calendar's: rain, snow, fog, wind, storms with lightning, the temperature, and the sky and shadows under its clouds. The panel names it as Simple Weather's. *New in 4.20.0. Read from the code, not tested live.*
+- **Weather from the date:** with neither of those, the climate you picked above and any part of the week you set by hand.
 - **Scene configuration → Weather Effect:** Animater adds its weathers to Foundry's list, as *Animater: Rain* and so on. The panel's Start from buttons set this same field.
 - **Foundry's scene weather:** several features read this too, such as **Weather on the ground** and **Weather on creatures**. *Changed in 4.9.1:* FXMaster's rain and snow are no longer read.
 
@@ -230,6 +262,8 @@ These are on-screen previews on a small test map, from one GM's screen, taken be
 
 ## Settings
 
+These are on the **Weather & seasons** tab of the Animater settings window, but for **Cloud shadows** and **Flames in the wind** (**Light & shadow**), **Weather on creatures** (**Look & light**) and **Weather on the ground** (**Ground & tracks**).
+
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
 | **Weather on the map** | On | On | — | Animater draws Calendaria’s weather itself: clouds seen from above with their shadows where the sun throws them, rain, drizzle, hail, snow and sleet blowing with the wind, fog, sand, ash, embers, petals and leaves, and the fantasy weathers (blood and acid rain, aurora, ley sparks, divine light, a black sun, static, spectral wisps, meteors, a tornado). All in one pass on the graphics card, whatever the weather. Another module’s weather on the scene is not hidden: with one that also draws Calendaria’s weather, turn its weather off. Drawn at Balanced quality or better. |
@@ -237,6 +271,7 @@ These are on-screen previews on a small test map, from one GM's screen, taken be
 | **Weather changes take** | 10 | — | 0 to 120 | How many seconds the weather on the map takes to change, from no rain to rain, or rain to a storm: what falls, the clouds, the fog and the light ease across. 0 changes at once. A slider being dragged in the Weather panel always shows at once. |
 | **Clouds over the map** | On | On | — | The clouds' shade moving over the map with the wind, and how they dull the day. They show on the ground, with the sun out, not as shapes in the air (only smoke and ash do). Turn off for the weather without them; what falls, the fog and the rest stay. Drawn at Balanced quality or better. |
 | **Cloud shadows** | On | On | — | On a cloudy day, the clouds' shadows drift over the open ground with the wind: a few under scattered clouds, more as it clouds over. From Calendaria's weather, else the scene's. Drawn at Balanced quality or better. |
+| **Players' rolls can bring a burst of weather** | On | — | — | *New in 4.10.1.* Another module can ask Animater for a short burst of weather over the map for everyone: a dice set's natural 20 bringing half a minute of snow. On: a player's roll can bring one as well as the GM's. Off: only the GM's. It is a minute at most, changes nothing on the scene, and each player sees it only with "Weather on the map" on. |
 | **Weather light** | On | On | — | The weather lights the outdoors its own way: a grey sky's flat, cool light, rain's grey-blue, a thunderstorm's dark green-grey (deeper the fiercer), falling snow's pale cold, a sandstorm's dusty amber; over the roofs too, while a room you look into keeps its own light. Stands in for Calendaria's “Sync Scene Ambience with Weather”, which colours the whole scene one hue (turned off while this is on). Drawn at Balanced quality or better. |
 | **Weather sounds** | On | On | — | Rain, wind and hail you can hear, growing and fading with the weather and the scene's wind and muffled under a roof, and thunder after each lightning flash. Calendaria's own weather sound stands down on this screen for the weathers sounded here; its fantasy weathers keep theirs. |
 | **Weather volume** | — | 100 | 0 to 100 | How loud rain, wind, hail and thunder are for you, in percent: 0 silent, 100 as recorded. Only on your screen; everyone sets their own. |
@@ -246,6 +281,8 @@ These are on-screen previews on a small test map, from one GM's screen, taken be
 | **Weather on creatures** | Off | — | — | In rain every creature on the scene is soaked (darker, bluer, wet), in snow dusted with snow, from Foundry’s scene weather. A creature under a roof (a Suppress Weather region) stays dry. Needs Tokenshade token filters on. |
 | **Weather on the ground** | On | — | — | When it rains on the scene (Foundry's scene weather), every step splashes, dirt turns to mud (its sound and prints), stone, wood, grass and sand get puddles under each step, and prints on sand, dirt and mud look wet; when it snows, every step kicks up a light dusting. Never under a region that suppresses weather. |
 | **Rainbows** | On | On | — | When the rain stops and the sun comes out under a clearing sky, a soft rainbow arcs over the map away from the sun, fading as the ground dries. Drawn at Balanced quality or better. |
+| **Gusts of wind** | On | On | — | *New in 4.13.0.* A gust at one place on the map (the air a Huge creature's wings push, or a flyover) bends the trees, leans the flames and torches and snaps the cloth near it, and leaves the rest of the map as it was. It does not come in under a roof. Each of those still needs its own switch on. Drawn at Balanced quality or better. |
+| **Wind spells blow** | On | — | — | *New in 4.13.0.* A spell of wind (one with the air trait, or named for it: Gust of Wind, Whirlwind, Wind Wall and the like) moves the air in its area as it is cast: the trees there bend, flames, torches and smoke lean, cloth snaps and the animals bolt, for a moment. A line and a cone blow the way they point; a burst blows outward from its middle. It blows indoors too. Only seen: nothing is put out, moved or changed. Needs Gusts of wind on. |
 | **Flames in the wind** | On | On | — | Out of doors, flames, torches and their smoke lean with the wind, swelling in the gusts and pressed low by the strongest. Under a roof or in a room they feel none of it. Never changes the light itself. Drawn at Balanced quality or better. |
 
 ## A burst of weather, for other modules
@@ -268,10 +305,10 @@ game.modules.get("animater").api.weatherBurst({ weather: "snow", strength: 0.4, 
 
 ## Limits
 
-- Falling rain and snow, fog and clouds don't show inside rooms. A region that suppresses weather acts as a roof, as do a painted roof from Map painting's Structures tab (*since 4.7.0*) and, on a scene with **Buildings here are roofed** on, every room the walls close in (see [[Sun Moon and Shadows]]), and a region marked **Open to the sky** lets the weather reach the floor there as wet ground, puddles and snow. See [[Scene and Region Options]].
+- Falling rain and snow, fog and clouds don't show inside rooms. A region that suppresses weather acts as a roof, as do a painted roof from Map painting's Structures tab (*since 4.7.0*) and, on a scene with **Buildings are roofed** on, every room the walls close in (see [[Sun Moon and Shadows]]), and a region marked **Open to the sky** lets the weather reach the floor there as wet ground, puddles and snow. See [[Scene and Region Options]].
 - On an underground scene, weather only shows in regions marked **Open to the sky**.
 - Moving a slider doesn't write to the scene until you let go, so players won't see a drag in progress.
-- **Weather from the date** isn't offered on the all-scenes panel; the climate is set from a scene's panel.
+- **Weather from the date** isn't offered on the all-scenes panel; the climate and the coming week are set from a scene's panel.
 
 ## See also
 
@@ -279,13 +316,13 @@ game.modules.get("animater").api.weatherBurst({ weather: "snow", strength: 0.4, 
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with 3.3.0's changes added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with later changes added where marked, and not run or measured.*
 
 **Source:** `scripts/engines/motion/sky-light.mjs`, with the weather data in `sky-weather.mjs`, `weather-tune.mjs` and `cloud-deck.mjs`, the drawn clouds in `drawn-clouds.mjs`, the date's weather in `weather-forecast.mjs`, the bolts in `lightning-bolt.mjs` and the indoor fog in `air-seep.mjs`. The panel is `scripts/ui/weather-panel.mjs`. Wiring is in `scripts/main.mjs`.
 
 ### The surface light engine
 
-`createSurfaceLight` draws almost all the weather with one vertex and fragment shader pair on seven `PIXI.Mesh` quads covering the scene. They share a geometry and differ by the `uMode` uniform:
+`createSurfaceLight` draws almost all the weather on seven `PIXI.Mesh` quads covering the scene. They share a geometry and one shader source, and differ by `uMode`. *Changed in 4.18.6:* `uMode` is no longer a uniform but fixed in the source, so each pass has a program of its own. *Changed in 4.18.8:* the veil's program (`airFrag`) holds only the two falling kinds the weather has now; new ones are built in the background and swapped in when ready. Until a pass's program is ready, it isn't drawn:
 
 | Mode | Name | Blend | Parent | What it draws |
 |---|---|---|---|---|
@@ -319,7 +356,7 @@ game.modules.get("animater").api.weatherBurst({ weather: "snow", strength: 0.4, 
 - The veil's falling amount is capped at `MOST_FALLING = 1.5`.
 - **The falling clock (4.4.1, read from the 4.9.0 code).** Drops are hashed from cells of a lattice scrolled by `uFallTime`, which the card holds in float32. `fallClock` in `sky-light.mjs` caps each frame's step at `SKY_STEP_MAX = 0.25` s and winds the clock back by `FALL_WRAP = 3600` s once it passes an hour, while nothing is falling, or regardless after `FALL_WRAP_FORCED` (four hours).
 
-**Quality.** The gate is `bothSettingsOn`: world setting on, `...Local` on and rank at least 2. So Full, Light and Balanced build the same passes, and the sky shader has no quality uniform. The only differences are lamp counts on snow, ice and puddles (3, 3 and 2, because `floorDetail` lights are capped at 3) and heat shimmer, which is Full only.
+**Quality.** The gate is `bothSettingsOn`: world setting on, `...Local` on and rank at least 2. So Full, Light and Balanced build the same passes, and the sky shader has no quality uniform. Since 4.25.13 the lamp count on snow, ice and puddles is 3 at all of them too (it was 2 at Balanced). Only heat shimmer differs, which is Full only.
 
 *Comment and code differ:*
 
@@ -337,7 +374,7 @@ Everything but a slider being dragged is saved with `scene.update`: `weather`, p
 - **All scenes.** The globe button writes the world setting `globalWeather` (an object of the same shape, `config: false`). A scene's and a level's own values are laid over it.
 - **Puddles and splashes.** `puddleSize` and `splashSize` are tune keys (0 to 1.5, a multiple of 1). `saveLook` strips them from a preset and `applyLook` keeps the scene's own.
 - **Cloud height and transparency.** `cloudHeight` runs 1 to 5 (labelled Low below 1.75, Medium below 3.75, else High). `drawn-clouds.mjs` `cloudHeight` makes each cloud that many times bigger and pushes its shadow out by the square root. `cloudClear` runs 0 to 0.95, default 0.4.
-- **Weather from the date.** `weather-forecast.mjs` is pure. The day is cut into `BLOCK_HOURS = 6` blocks. Each block's weather comes from a seeded slow wave (two value-noise waves, 5 and 2 blocks apart) read against the climate's weighted table for the season, laid mildest first. The seed is a hash of `game.world.id`. The climate is the hidden world setting `dateWeather` (default `"off"`). `calendarWeather` uses Calendaria's `getCurrentWeather` first and falls back to this.
+- **Weather from the date.** `weather-forecast.mjs` is pure. The day is cut into `BLOCK_HOURS = 6` blocks. Each block's weather comes from a seeded slow wave (two value-noise waves, 5 and 2 blocks apart) read against the climate's weighted table for the season, laid mildest first. The seed is a hash of `game.world.id`. The climate is the hidden world setting `dateWeather` (default `"off"`). `calendarWeather` uses Calendaria's `getCurrentWeather` first, then Simple Weather's (`integrations/simple-weather.mjs`, 4.20.0), and falls back to this. Parts set by hand (4.21.0) are in the hidden world setting `dateWeatherSet`, by day and block, and past days are dropped at the next save. `dateWeek` returns null for anyone but a GM.
 
 ### Lightning
 

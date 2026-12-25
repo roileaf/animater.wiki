@@ -4,7 +4,7 @@
 
 *New in 4.1.0, and grown in every release since. Read from the 4.9.0 code, not tested live.*
 
-This page covers the bar and its **Select**, **Ground**, **Paths**, **Decorate** and **Heights** tools. Drawing walls, doors, windows, roofs and furnished rooms (the **Buildings** tool) and laying out a whole map from nothing (**Build a map**) are on [[Buildings]].
+This page covers the bar and its **Select**, **Ground**, **Paths**, **Decorate** and **Heights** tools. Drawing walls, doors, windows, roofs and furnished rooms (the **Buildings** tool), giving a building a whole look (**House styles**), laying out a whole map from nothing (**Build a map**) and moving its rooms about (**Plan view**) are on [[Buildings]].
 
 ## Quick start
 
@@ -17,12 +17,12 @@ This page covers the bar and its **Select**, **Ground**, **Paths**, **Decorate**
 
 ## Opening it
 
-The **Map painting** button sits in Animater's own group of scene controls, beside **Build a map**. Only a GM sees it. Click it again to put the brush away.
+The **Map painting** button sits in Animater's own group of scene controls, beside **Build a map** and, since 4.23.0, **Plan view**. Only a GM sees it. Click it again to put the brush away.
 
 Two switches decide whether the button is there:
 
-- **Map making tools** (world, set by a GM) turns the map-making buttons on or off for the whole world. Off, the **Map painting** and **Build a map** buttons are gone. What is already painted stays exactly as it is and keeps working. *New in 4.6.0.*
-- **Show the Map painting button** (each screen) hides the button on your screen only.
+- **Map making tools** (world, set by a GM) turns the map-making buttons on or off for the whole world. Off, the **Map painting**, **Build a map** and **Plan view** buttons are gone. What is already painted stays exactly as it is and keeps working. *New in 4.6.0.*
+- **Map painting** (in **Buttons in the Animater controls**) (each screen) hides the button, with the two beside it, on your screen only.
 
 **The first time a world loads 4.6.0 or later**, the first GM in decides the switch once. A world with a region painted by the brush or made by Floor regions keeps the tools. Any other world starts with them off, and if it already has scenes, the GM is told where to turn them back on. After that the switch is the GM's alone. **Choose your immersion** also sets it: the **Map making** and **Everything** starts turn it on, **Animations** and **Combat drama** turn it off.
 
@@ -30,10 +30,10 @@ Two switches decide whether the button is there:
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Map making tools** | On | — | — | The Map painting brush in the Animater controls: for drawing floors, decorations and heights onto a map. Off, its button is not there; everything already painted stays exactly as it is, and the settings for it keep working. A world that has built a map with it keeps it on. The experimental Floor regions button (Floor & world) is its own switch and is not hidden by this one. |
-| **Show the Map painting button** | — | On | — | In the Animater controls: a brush for painting floors (water, grass, stone…) and decorations (rocks, trees, crates…) onto the map. A region's Decorations section can still scatter decorations. |
+| **Map making tools** | On | — | — | The Map painting brush in the Animater controls: for drawing floors, decorations and heights onto a map. Off, its button is not there; everything already painted stays exactly as it is, and the settings for it keep working. A world that has built a map with it keeps it on. The experimental Floor regions button (Ground & tracks) is its own switch and is not hidden by this one. |
+| **Map painting** (in **Buttons in the Animater controls**) | — | On | — | In the Animater controls: a brush for painting floors (water, grass, stone…) and decorations (rocks, trees, crates…) onto the map. A region's Decorations section can still scatter decorations. |
 
-Both are under Animater settings → **Interface & performance**.
+In Animater settings, **Map making tools** is under **Scenes & map making** and **Map painting** (in **Buttons in the Animater controls**) is under **Interface & performance**. *Changed in 4.16.0.*
 
 ## The bar
 
@@ -122,9 +122,13 @@ Prefabs are kept with you (your own user in this world), so they are there on ev
 
 ![Map painting bar on the Ground tool, with floor swatches, Brush and Edges](images/map-painting-ground.png)
 
-*The Ground tool, on a scene with no map picture, which is why its line says there's nothing to paint floors on. Taken on Animater 4.9.0.*
+*The Ground tool, on a scene with no map picture. Taken on Animater 4.26.0.*
 
-**Ground** paints floor regions straight onto the map. It reads the level's map picture once, so the map must sit where the scene puts it (not moved, scaled or rotated in its configuration). While the tool is open, the level's floor regions show tinted in their floor's colour.
+**Ground** paints floor regions straight onto the map. It reads the level's map picture once, so the map must sit where the scene puts it (not moved, scaled or rotated in its configuration).
+
+**A level with no map picture** can be painted too. There are no edges to follow, so each dab fills the whole ring, whatever **Edges** says, and the smart model isn't used. *New in 4.25.18.*
+
+While the tool is open, the level's floor regions show tinted in their floor's colour.
 
 - **Pick a floor** from the tiles: Water, Stone, Pebbles, Wood, Dirt, Grass, Sand, Snow, Ice, Mud, Glass, Metal, Lava, and **Cave**. Each tile shows the floor's own painted texture.
 - **Drag.** A stroke grows the region of that floor it touches, and joins any others of that floor it bridges. On open ground it makes a new region named after its floor and numbered on ("Grass 3"). It keeps off other floors' regions.
@@ -156,7 +160,7 @@ The stroke shows as you paint, in the floor's colour, or in its texture as the s
 
 ### Water
 
-With **Water** picked, a **Water** menu sets what new water is: **Still pool**, **River**, **Rapids**, **Waterfall** or **Sea**. Which way it flows is set later in the region's panel (see [[Water]]).
+With **Water** picked, a **Water** menu sets what new water is: **Still pool**, **River**, **Waterfall** or **Sea**. Which way it flows and how hard is set later in the region's panel (see [[Water]]). *Changed in 4.19.0:* Rapids are no longer a kind of their own. Paint a river, then set its **Current** to **Rapids** in the panel.
 
 Each kind of water is its own floor to the brush. A stroke grows only water of the kind picked, keeps off the other kinds, and rubs out only its own kind. So a waterfall painted against a lake stays a waterfall, and to rub out the lake you pick its kind. *Changed in 4.5.8:* before, the brush knew only one water, and a waterfall touching a lake was folded into it.
 
@@ -204,6 +208,8 @@ Click along the map point by point, or drag to draw freehand. **Enter** or a dou
 - **Smooth** (on by default) rounds the corners off, so a road winds and a hedge curves. Off, it turns sharply where you clicked. Fences, stake fences, rails and piers are always straight between corners.
 - **Blocks movement**, for **Fence** and **Stake fence**: lays a wall along the fence that stops movement and nothing else. Sight, light and sound pass over it. The wall keeps in step as the fence is moved or taken away.
 
+A whole map's roads can be laid again in another ground at once, with a house style's **Dress the whole map** (see [[Buildings]]). *New in 4.23.0.*
+
 ### Ground filled in
 
 **Area**, **Box** and **Whole map** fill ground instead of laying a line. Pick any floor from the tiles, its **Style**, and its **Soft edge**.
@@ -235,7 +241,9 @@ This is the decorations brush, described in full on [[Decorations]]: what each k
 
 A stroke paints into the region it starts in, if that region has decorations, or makes a new region round the stroke on open ground. It is saved when you let go.
 
-*New in 4.8.0:* 24 kinds that were already painted but never offered on the bar are offered: Carts, Signposts, Hitching posts, Water pumps, Washing lines, Kennels, Firewood stacks, Chopping blocks, Beehives, Rubbish heaps, Weapon racks, Candles, Chains, Bird nests, Burrows, Anthills, Carcasses, Feathers, Tracks, Old bloodstains, Mine carts, Ore veins, Hanging roots and Drip spots. [[Decorations]] lists which place offers each.
+*New in 4.8.0:* 24 kinds that were already painted but never offered on the bar are offered: Carts, Signposts, Hitching posts, Water pumps, Washing lines, Kennels, Firewood stacks, Chopping blocks, Beehives, Rubbish heaps, Weapon racks, Candles, Chains, Bird nests, Burrows, Anthills, Carcasses, Feathers, Tracks, Old bloodstains, Mine carts, Ore veins, Hanging roots and Drip spots. [[Decorations]] lists which place offers each. *New in 4.20.0:* Outdoors also offers the small pieces floor cover is made of, such as Golden grass, Poppies and Fallen twigs.
+
+**A region's own brush.** *New in 4.15.1.* **Paint or rub out here**, in a region's **Decorations** section, opens this brush on that region alone: its heading names the region, it offers only that region's kinds, one at a time, and there is no place menu. See [[Decorations]].
 
 ### Lift from map
 
@@ -335,7 +343,7 @@ Animater can lay pictures you own (from an asset pack, say) and still work on th
 
 ### The Yours row
 
-Wherever the bar offers Animater's own materials (decorations on Decorate, ground on Paths, and walls, doors, windows and roofs on Buildings), a **Yours** row follows them with the pictures you have picked, each with its own thumbnail. Click one to use it. Right-click one to take it off the row: what is already on maps keeps it.
+Wherever the bar offers Animater's own materials (decorations on Decorate, ground on Paths, and walls, doors, windows and roofs on Buildings), a **Yours** row follows them with the pictures you have picked, each with its own thumbnail. Click one to use it. Right-click one to take it off the row: what is already on maps keeps it. Build a map can use them too, and can add to them (see [[Buildings]]).
 
 The row is kept with you (your user flags), up to 16 pictures of each sort, newest first. At its end:
 
@@ -392,7 +400,7 @@ Tiles you place with any tool can stand as objects, with shadows from the sun an
 
 ## Technical details
 
-*For developers and the curious. Read from the 4.9.0 code, not run or measured.*
+*For developers and the curious. Read from the 4.9.0 code, not run or measured. The bar's modes, the Water menu and Ground on a level with no map were read from the 4.26.0 code.*
 
 **Source.** `scripts/shell/map-painting.mjs` is the brush itself: the pointer, the ghost, the undo stack and the writes to the scene (moved out of main.mjs in 4.7.0). `scripts/ui/decor-brush-bar.mjs` is the bar, which only holds the choices. The thinking is in the engines: `engines/regions/floor-brush.mjs` (Ground strokes and the hover line), `engines/regions/heights.mjs`, `height-look.mjs`, `height-crossings.mjs`, `crossing-sway.mjs` and `light-spill.mjs` (Heights), `engines/mapbuild/path-lay.mjs` (Paths), `decor-select.mjs` (Select, prefabs and the parts list), `map-lift.mjs` (Lift from map) and `own-art.mjs` (Yours). The control button is registered in `scripts/main.mjs` under `getSceneControlButtons`, for GMs only.
 
@@ -402,7 +410,7 @@ Tiles you place with any tool can stand as objects, with shadows from the sun an
 
 **What it writes.** Ground, Paths, Heights and decorations are regions with Animater flags: `floor` for floors, `decor` for decorations (up to 600 painted entries a region), `height` and `openEdges` for raised parts, `ramp` for crossings, and `path`, `pathWide`, `pathSmooth` and the drawn line for a path. A fence path that blocks movement carries `blocks: true` and gets movement-only walls. Ground under the whole map carries `wholeMap: true`. Cliff walls are marked `flags.animater.cliffOf`. With PF2e Visioner active, clifftop walls also carry Visioner's `ledgeElevation`. The scene's Heights ticks are `flags.animater.cliffWalls`, `heightShadows` and `cliffView` (`side` or `topdown`).
 
-**Kept with the GM.** Your own pictures are in your user flag `animater.ownArt` (16 of each sort: wall, door, roof, window, decor, ground). Prefabs are in `animater.prefabs` (up to 60).
+**Kept with the GM.** Your own pictures are in your user flag `animater.ownArt` (16 of each sort: wall, door, roof, window, decor, ground). Prefabs are in `animater.prefabs` (up to 60). House styles of yours are in `animater.houseStyles` (up to 24).
 
 **Lift from map.** The map is read at up to 1024 pixels on its long side. The model is asked at the click, and of its answers the one it scores highest that covers between 0.03% and 12% of the map is kept. The cut is taken from the map's full picture over that box plus a small margin, at most 2048 pixels a side, with a soft edge read smoothly from the coarser mask. It is uploaded as WebP (quality 0.95) to `worlds/<world id>/animater-lifted/`. The tile gets `flags.animater.sunlight` `prop` (or `tree` with `sunTree` for a bush or a tree), `sunHeight` in the scene's units (Low 0.3, Waist 0.6, Tall 1, A bush 1.2, A tree 5 squares) and `lifted: true`.
 

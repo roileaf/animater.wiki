@@ -12,9 +12,22 @@ Open the **Animals** button in the Animater controls and set **Outdoor life on t
 - **Town animals** (pigeons, hens, cats and dogs) come when you give them a number under **Town** in the panel. They don't need Outdoor life. See **Town animals** below.
 - **Farm animals** come when you give them a number under **Farm**. *Read from the code, not tested live:* the scene's own herds also need Outdoor life on.
 - **Animals you put down by hand, or give orders to,** show even with Outdoor life off. See **Placing animals by hand** below.
-- **Rats and bats** belong to underground scenes and come with the **Rats and bats** setting, not with Outdoor life. See **Rats and bats** below.
+- **Cave life** is the underground's own switch: rats, bats, moths and crawlers. See **Cave life** below.
 
-Each screen needs **Birds, rabbits and fish** on in its own settings, and Animater's quality at Balanced or better.
+Each screen needs **Birds, rabbits and fish** on in its own settings, and Animater's quality at Balanced or better. Animals put down by hand and a region's own need only the quality. *Changed in 4.25.13 and 4.25.15.*
+
+### Cave life
+
+*New in 4.23.3, off by default since 4.25.5. Read from the code, not tested live.*
+
+On an underground scene the Animals panel has **Cave life on this scene** in place of Outdoor life. It's **Off** until you set it to **On**, for each scene and each level by itself. Until then no rats, bats, moths or crawlers come, whatever the settings say.
+
+- **A scene counts as underground** when **Underground** is ticked in Scene configuration → Animater, when its **Acoustics** are a cave or a hall, or when the level in view says so itself. The panel says which.
+- **Still there with it off:** any rat or bat you put down by hand, a region's own animals, the moths of a light set to have them, and eyes in the dark.
+- **Bats and rats bursting through doors** need it on.
+- **If your caves went quiet after an update,** this is why: before 4.25.5 they filled by themselves.
+
+See [[Caves and Underground]].
 
 **When nothing shows.** With Outdoor life on and no animal in sight, the panel says why at the top: **Birds, rabbits and fish** is off on your screen, your quality is Low or Off, the scene's floor isn't one animals live on, or the whole map is under roofs or walled in. Animals live on grass, dirt, snow, mud or sand, so set Floor in Scene configuration → Animater, or paint ground regions with one of those floors. *New in 3.8.3.*
 
@@ -29,13 +42,14 @@ Each screen needs **Birds, rabbits and fish** on in its own settings, and Animat
 | Ducks, heron, frogs on lily pads | Fresh water | Ducks paddle, tip up to feed and clatter up, a heron stands in the shallows, frogs croak and leap in. |
 | **Gulls** | **Only over water marked as sea** | Glide, hang on the wind and dive for fish. Never on rivers or ponds, however wide. |
 | Crabs | The shore of water with **This is the sea** ticked | Walk along the shore. Comes with **The coast** setting. |
-| Fireflies, owl, bats | At night | Fireflies blink, an owl glides over, bats hunt round the lamps. |
+| Fireflies, owl, bats | At night | Fireflies blink, an owl glides over, bats hunt round the lamps, but not round campfires, braziers or cooking pots (*changed in 4.17.0*). |
 
 They live only out of doors, on grass, dirt, sand, mud or snow, and in water.
 
 They react to the world:
 
-- They run from noise and from your creatures.
+- They run from noise and from your creatures. One hidden from the players frightens none, on the GM's screen either. *Fixed in 4.10.3.*
+- They bolt from a Huge or bigger creature. See **Huge creatures scare animals** below.
 - Rabbits, songbirds, deer and foxes bolt when heavy rain or snow comes on.
 - They stay off ground a [region step](Region-Steps-and-Painted-Floors) has made dangerous or foul.
 - Water birds and fish leave water that freezes, and come back when it thaws.
@@ -49,16 +63,17 @@ What they do, beyond the table:
 - **Ducks tip up to feed.** A feeding duck shows its head under water, its tail up and its feet kicking, with rings spreading round it. *New in 4.0.0.*
 - **Ducks and frogs keep to fresh water.** On a map with both sea and a river or pond, they stay on the fresh water. Only on a map with no fresh water do ducks settle on the sea. *New in 4.0.0.*
 - **A duck in the air clears walls** instead of sticking against one. *New in 3.7.0.*
+- **Birds fly over terrain walls.** Only a wall that blocks sight outright shuts in a room, where birds overhead don't show. Terrain walls round a tree or bush, and see-through walls, are flown over. They still stop what walks. *Fixed in 4.25.24.*
 - **Rivers keep their fish.** A fish that swims off the map's edge is replaced within 5 to 20 seconds, and one a heron catches within 20 to 45 seconds. *New in 3.8.12.*
 - **The fox looks round.** With no rabbit about, a fox now and then stops, ears up, and looks about before trotting on. *New in 3.8.11.*
 - **Frogs leap from further off.** A frog on a pad with no water close by leaps for the nearest water up to two and a half squares away, away from whoever came near. *New in 3.8.11.*
 - **High birds' shadows.** The hawk, crows, gulls and herons throw a soft shadow as dark as the light allows, landing further off the higher they fly. *New in 3.8.5.* **Bird height** in the Animals panel sets how high birds fly over the map. See below.
 
-**Sounds:** **Wildlife sounds** plays their calls, a few at a time and only near enough to hear. Deer, squirrels, snakes, herons and crabs have calls too (*new in 3.8.0*), and so do the town and farm animals. **Dawn chorus and night shift** has birds sing at first light and go quiet at sunset, then crickets after a hush. Scene configuration → Animater → **Night sounds** → Off leaves one map's nights quiet.
+**Sounds:** **Wildlife sounds** plays their calls, a few at a time and only near enough to hear. Deer, squirrels, snakes, herons and crabs have calls too (*new in 3.8.0*), and so do the town and farm animals. **Dawn chorus and night shift** has birds sing at first light and go quiet at sunset, then crickets after a hush. Scene configuration → Animater → **Life and tracks** → **Night sounds** → **Off here: a quiet night** leaves one map's nights quiet.
 
 ### How many, and how big
 
-*Since 3.8.11, counts and sizes are set only in the Animals panel.* Scene configuration → Animater → **Creatures** now just points to the panel. Its old drop-downs (None, Few, Usual, More, Many) couldn't show an exact count, and saving the form could write None over one.
+*Since 3.8.11, counts and sizes are set only in the Animals panel.* Scene configuration → Animater → **Life and tracks** has only a button, **Open the Animals panel**, which works for the scene you're viewing. Its old drop-downs (None, Few, Usual, More, Many) couldn't show an exact count, and saving the form could write None over one.
 
 Each kind has a row in the panel, with two controls:
 
@@ -80,6 +95,7 @@ Things to know:
 - **Crows, Hawks, Herons and Gulls** have had their own rows since 3.8.0. Left on Auto they come as they always did, with the birds and the water birds. **Ducks** was called Water birds before 3.8.0.
 - **Hawks** go up to 4. Left alone a scene has one.
 - **Wolves, town and farm animals** start at 0 and have no Auto.
+- **0 means none.** Moths and Crawlers at 0 are gone, and Insects at 0 takes the dragonflies and fireflies too. *Fixed in 4.23.3.*
 - **The panel only offers what can live there.** An underground scene shows only Dark places. Elsewhere Dark places is hidden, and Water only shows on a map with water. *New in 3.7.0.* Bats round lamps out of doors go by the **Bats** row, so the panel can't change them on a scene above ground. *Read from the code.*
 - **Some size sliders do nothing yet.** *Read from the code, not tested live:* the sizes of Crows and Hawks come from the **Birds** slider, and Herons and Gulls from the **Ducks** slider. Their own sliders, and those of the Town and Farm rows, aren't read for the scene's animals. Town animals have no size, and the scene's farm animals follow only **All animals on this map**.
 
@@ -116,7 +132,7 @@ The same **Animals** section has **Animal sounds**, to silence the animals insid
 
 ### A region's own animals
 
-A region can have animals of its own, on top of the scene's, that live inside it and keep to it. In the region panel's **Animals** section each kind is a card with its count: click for one more, right-click for one fewer. **Their size** sets them from half to twice the usual. *Counts and the size slider are new in 3.8.0.* They show even with the scene's Outdoor life off. The panel itself is described on [[Region Steps and Painted Floors]].
+A region can have animals of its own, on top of the scene's, that live inside it and keep to it. In the region panel's **Animals** section each kind is a card with its count: click for one more, right-click for one fewer. **Their size** sets them from half to twice the usual. *Counts and the size slider are new in 3.8.0.* They show even with the scene's Outdoor life off, and on a screen with **Birds, rabbits and fish** off. Only Low or Off quality hides them. *Changed in 4.25.13.* The panel itself is described on [[Region Steps and Painted Floors]].
 
 **Their pace** sets how fast the region's own animals live, on top of the map's **Pace**. *New in 4.13.0. From the changelog and the module's own text, not tested live.*
 
@@ -138,7 +154,7 @@ A region can have animals of its own, on top of the scene's, that live inside it
 - **Stragglers:** a wolf more than 6 squares behind crosses water to catch up, and any left behind follow the pack off the map.
 - **After a kill,** the pack feeds beside the deer for 12 to 20 seconds. Then the wolf that made the kill walks up to the deer and hauls it off the nearest map edge with a clear line, holding it by its mouth at any animal size, and the rest follow. If it can't reach the deer within 12 seconds, it leaves it lying and goes on alone. *That walk is new in 3.5.0.* It goes round walls. If it's still at it after 25 seconds, it slips away where it stands, deer and all, and the pack goes after it. *Changed in 4.2.0:* before, it forced a straight way out, even through a wall or a cliff. *Read from the code, not tested live.* They're gone for 90 to 180 seconds, then walk back in from an edge. The pack leaves deer alone for about four minutes after a kill.
 - **If the pack is driven off a carcass,** it comes back for it once things are calm and the leader is trotting again, and then hauls it away. If it can't get there after two tries, the carcass is left to the crows and taken off the map. *Changed in 4.2.0:* the pack used to force a way to it, walls and all. So a carcass doesn't lie for good while the pack is on the map, although nothing removes one on a timer.
-- **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones, and only the 2 nearest the middle of your view. A wolf keeps running only while someone is still close. **Wolves, deer and foxes** all stop after a few seconds, even if they've ended up on ground they'd normally avoid.
+- **They run** from tokens within 3 squares, from noise, and from lights within 2.5 squares. Only lights out of doors count, not carried ones nor, since 4.17.0, campfires, braziers or cooking pots, and only the 2 nearest the middle of your view. A wolf keeps running only while someone is still close. **Wolves, deer and foxes** all stop after a few seconds, even if they've ended up on ground they'd normally avoid.
 - **Howling.** *New in 3.3.1.* The pack's leader howls on coming in from the edge, and otherwise now and then when at ease, more at night, and a pack may join in. They don't howl while hunting, hauling or running. You can hear a howl from up to 45 squares away, and at least 60 to 150 real seconds pass between calls of a kind, so a new scene can stay quiet for over a minute, even when a pack walks in. It follows **Wildlife sounds**. A placed wolf doesn't walk in, so it doesn't howl on arrival.
 - **Growling.** *New in 3.3.1.* A wolf growls at a token coming within 5 squares, once, until nobody is within 7 squares of it. It doesn't growl while hunting, walking in or off the map, but nothing stops it while hauling or running. A growl is heard up to 12 squares away and follows **Wildlife sounds**. At least a second or more passes between growls, and one that's cut off isn't tried again, so a pack won't growl all together. There's one recording, credited under CC BY 3.0 in `assets/sounds/wildlife/wolf/License.txt`.
 - **Keeping them out:** they have their own **Wolves** button, new in 3.3.1. On a haul, heading to a carcass or wading after the pack, they go round a kept-out region. Since 4.2.0 they never force their way through one: a wolf stuck for 25 seconds on a haul slips away where it stands, and a carcass the pack fails to reach twice is taken off the map.
@@ -185,7 +201,7 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 
 ![The Animals panel with Outdoor life, presets, Place by hand and size sliders](images/animals-panel.png)
 
-*The top of the Animals panel on an outdoor test scene. It scrolls on to the rows for each kind. Taken on Animater 4.9.0.*
+*The top of the Animals panel on an outdoor test scene. It scrolls on to the rows for each kind. Taken on Animater 4.26.0.*
 
 **Where:** the **Animals** button in the Animater controls, right after Weather, GM only.
 
@@ -196,6 +212,7 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 | **Changes apply to** | In a scene with levels: **This level** or **Whole scene**. **Use the scene's** clears this level's own settings. *New in 3.7.0.* |
 | Count at the top | How many animals are on the map now, the scene's and every region's together, and how many of those are in regions. *New in 4.0.0.* |
 | **Outdoor life on this scene** | Off or On, with a count of how many are about on your screen. |
+| **Cave life on this scene** | On an underground scene, in place of Outdoor life: Off (the default) or On. *New in 4.23.3.* |
 | **Quiet**, **Usual**, **Lively** | Sets every outdoor kind at once to few, usual or many, and puts their rows back on Auto. **Dark places**, **Wolves**, **Town** and **Farm** are left alone, and sizes aren't changed. |
 | **Reshuffle** | Scatters the animals afresh, on your own screen only. Each screen scatters its own. |
 | **Place by hand** | See below. |
@@ -208,7 +225,7 @@ A rabbit or deer that gets caught is replaced in a while by another walking in f
 
 **The numbers stay current.** While the panel is open, the count at the top, the rows on Auto and the region notes update every two seconds as animals come and go. *New in 3.8.12.*
 
-On an underground scene, only the level choice, the count, **Place by hand** (with **Rat** and **Bat** only), **All animals on this map** and **Dark places** show.
+On an underground scene, only the level choice, the count, **Cave life on this scene**, **Place by hand** (with **Rat** and **Bat** only), **All animals on this map**, **Pace** and **Dark places** show.
 
 ### Placing animals by hand
 
@@ -220,7 +237,7 @@ Under **Place by hand**, pick a kind, then click the map as many times as you li
 - **A placed wolf** joins any pack on the map, and leads if it's the first.
 - **Same start, different paths:** each one starts at that spot on every screen, then wanders separately on each screen, because each screen simulates its own animals. To have one move the same way everywhere, give it an order (below).
 - **Taking one away:** the **−** button removes the last one of that kind. The number beside it shows how many there are.
-- **With Outdoor life off:** placed animals still show. *New in 4.0.0.* Each screen still needs **Birds, rabbits and fish** on. A placed rat or bat needs the **Rats and bats** setting instead. *Text and code differ:* with Outdoor life off, the panel's line under the switch still reads "Off: only placed by you once it is on", but the code shows placed animals with it off.
+- **They always show.** Placed animals show with Outdoor life or Cave life off (*new in 4.0.0*), and on a screen with **Birds, rabbits and fish** or **Rats and bats** off (*changed in 4.25.15*). Only Low or Off quality hides them. *Text and code differ:* with Outdoor life off, the panel's line under the switch still reads "Off: only placed by you once it is on", but the code shows placed animals with it off.
 
 To keep animals out of an area, use the region's **Keep out**, as above.
 
@@ -283,7 +300,7 @@ Give **Cows**, **Goats**, **Sheep**, **Pigs** or **Horses** a number under **Far
 
 ## Rats and bats
 
-On an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics), rats run along the walls, keeping out of the light and scattering from anyone close, and a few bats flit high overhead. They come with the **Rats and bats** setting, not with Outdoor life, and the **Rats** and **Bats** rows under **Dark places** in the Animals panel set how many. More about the underground is on [[Caves and Underground]].
+On an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics) with **Cave life** on, rats run along the walls, keeping out of the light and scattering from anyone close, and a few bats flit high overhead. They need the **Rats and bats** setting too, and the **Rats** and **Bats** rows under **Dark places** in the Animals panel set how many. More about the underground is on [[Caves and Underground]].
 
 - **Rat holes.** A few of the scene's walls are gnawed through near their foot: walls at least a square and a half long, dark on at least one side, between 3 and 8 holes on a map, and none inside a region where **Rats** is kept out. A rat that has gone about 12 seconds without one makes for the nearest hole it can walk to without crossing a wall, slips in, and a few seconds later comes up nose first, on the darker side, out of one of the holes furthest from it. So rats get from room to room. The holes are worked out from the walls, so a map has the same ones each time and nothing is saved on the scene. A rat on an order, or on its way to a hole, doesn't scatter from people. *New in 4.6.2.*
 - **One tail.** A rat used to show a second, too long tail over the painted one. It now keeps the tail it's painted with, at its usual size. *Fixed in 4.5.2.*
@@ -291,11 +308,29 @@ On an underground scene (Scene configuration → Animater: underground, or cave 
 
 Their claws, squeaks, wings and chirps follow **Rat and bat sounds**.
 
+## Huge creatures scare animals
+
+*New in 4.13.0. Read from the code, not tested live.*
+
+The animals on the map bolt from a Huge or bigger creature: at each heavy footfall of one that walks, and ahead of one on the wing as it comes. One that sneaks doesn't frighten them. A flyover sends them running too. See [[Moments]].
+
+- **Only on screens that see or hear the creature.** On the others the animals carry on.
+- **Spells do it too.** A wind spell and an earth spell scatter the animals round them. See [[Spell and Action Animations]].
+- The switch is **Huge creatures scare animals**, one for the whole table, on by default.
+
+The same footfalls send ripples through ponds. See [[Water]].
+
+## Flies and crows on the dead
+
+A body on the map draws flies after a while, and out of doors by day crows come down to it, or a vulture for a big one. They scatter when anyone comes near. Bloodless creatures draw none, and nor does anything on an underground scene. Each player can turn them off with **Bodies draw flies and crows**. See [[Blood and Aftermath]].
+
+**Making them wait.** *New in 4.25.24. Read from the code, not tested live.* The flies gather after about half a minute of real time, which can be in the middle of the fight. **Flies and crows wait (game minutes)** holds them off until that much time has passed on the game clock since the creature fell, however long the fight takes at the table. Set it to 60 and a body draws nothing for an hour of game time. The wait carries on through reloads and scene changes. At 0, the default, there's none.
+
 ## Old tracks
 
 Prints that stay and age by the game's clock, so someone can read who passed and how long ago. Mud and dirt keep them longest, stone hardly at all.
 
-**Turn it on:** Scene configuration → Animater → **Old tracks**.
+**Turn it on:** Scene configuration → Animater → **Life and tracks** → **Old tracks**.
 
 | Choice | Who sees them |
 |---|---|
@@ -303,23 +338,28 @@ Prints that stay and age by the game's clock, so someone can read who passed and
 | **The GM sees them** | For you to describe, or to switch on for everyone when a character finds the trail. |
 | **Everyone sees them** | Everyone, except tracks of creatures that were hidden or sneaking, which only the GM sees. |
 
-The field beside it sets how many game hours they last, and **Clear** wipes this scene's tracks at once.
+**Tracks last for**, under it, sets how many game hours they last, and the **Clear** button beside that wipes this scene's tracks at once.
 
 ## Settings
 
 Since 3.8.4, **Birds, rabbits and fish**, **Fireflies**, **Dawn chorus and night shift** and **Bodies draw flies and crows** have no switch for the whole table. Each scene's Outdoor life and Animals panel decide, and each keeps a switch for your own screen.
 
+These are on the **Life** tab of the Animater settings window, but for **Old tracks** (**Ground & tracks**) and **Animals** (in **Buttons in the Animater controls**) (**Interface & performance**). *Changed in 4.16.0.*
+
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
-| **Birds, rabbits and fish** | — | On | — | Hawks, crows, songbirds, rabbits, fish, ducks, herons, gulls, frogs, deer, foxes, butterflies and dragonflies, and at night an owl and bats. Only on scenes with Outdoor life on, out of doors on grass, dirt, sand, mud or snow, and in water. Each scene sets how many in its Animals panel, and regions can keep them out. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
+| **Birds, rabbits and fish** | — | On | — | Hawks, crows, songbirds, rabbits, fish, ducks, herons, gulls, frogs, deer, foxes, butterflies and dragonflies, and at night an owl and bats. Only on scenes with Outdoor life on, out of doors on grass, dirt, sand, mud or snow, and in water. Each scene sets how many in its Animals panel, and regions can keep them out. A region's own animals (its right-click panel → Animals) and animals put down by hand show anyway. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
 | **Wildlife sounds** | On | On | — | The hawk's cry, crows passing, songbirds chirping and their wings as they burst up, a rabbit's thump when it bolts, a fish's splash as it darts, ducks quacking, gulls crying, frogs croaking and plopping in, a fox's bark, dragonflies, and by night an owl and a constant bed of crickets. A few at a time, only near enough to be heard. With Birds, rabbits and fish on. |
 | **Fireflies** | — | On | — | On warm summer evenings on scenes with Outdoor life on, fireflies glow over the grass and by the water from sunset into the first hours of the night (none in winter, autumn or under 15 °C). Drawn at Balanced quality or better. Turn off to never show them on this screen. |
 | **Dawn chorus and night shift** | — | On | — | Birds sing all around at first light and go quiet as the sun sets; a hush falls, and the crickets take over once it is dark. Needs Wildlife sounds on. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
+| **Bodies draw flies and crows** | — | On | — | After a while a body on the map draws flies, and out of doors by day crows come down to it (a vulture for a big one). They scatter when anyone comes near. Not for bloodless creatures. Never saved. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
+| **Flies and crows wait (game minutes)** | 0 | — | 0 to 1440 | *New in 4.25.24.* How long a body lies, by the game clock, before it draws flies and crows. They come once that much world time has passed since it fell, through reloads and scene changes, and not before, however long the fight takes at the table. 0: no wait, the flies gather after half a minute of real time. |
+| **Huge creatures scare animals** | On | — | — | *New in 4.13.0.* The animals on the map bolt from a Huge or bigger creature: ahead of one on the wing as it comes, and at each heavy footfall of one that walks (not when it sneaks). Only on screens that see or hear the creature. |
 | **Town life** | On | On | — | Where a scene asks for them (Animals panel → Town; none otherwise): pigeons, chickens, a cat on the walls and a stray dog, who run from noise and from your creatures. Drawn at Balanced quality or better. |
 | **Old tracks** | On | On | — | Where a scene asks for it (Scene configuration → Animater → Old tracks; off otherwise), prints stay and age by the game's clock, softer and fainter the older they are, so you can read who passed and how long ago. Mud and dirt keep them longest, stone hardly at all. The GM chooses for each scene whether only the GM or everyone sees them, and how long they last. Drawn at Balanced quality or better. |
-| **Rats and bats** | On | On | — | In an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics), rats scurry along the walls, keeping out of the light and scattering from anyone who comes close, and a few bats flit high overhead. A few walls are gnawed through: a rat that has been in one room a while slips into a hole and comes up out of another, somewhere else on the map. Drawn at Balanced quality or better. |
+| **Rats and bats** | On | On | — | In an underground scene (Scene configuration → Animater: underground, or cave or hall acoustics) whose Cave life is turned on (Animals panel, off until you turn it on), rats scurry along the walls, keeping out of the light and scattering from anyone who comes close, and a few bats flit high overhead. A few walls are gnawed through: a rat that has been in one room a while slips into a hole and comes up out of another, somewhere else on the map. Drawn at Balanced quality or better. |
 | **Rat and bat sounds** | On | On | — | The rats' claws and squeaks, sharper when one bolts, and the bats' wings and chirps, quietly and a few at a time, only near enough to be heard, ringing in the room and muffled by walls. With Rats and bats on. |
-| **Show the Animals button** | — | On | — | In the Animater controls: choose how many of each animal a scene has, and put them down by hand. |
+| **Animals** (in **Buttons in the Animater controls**) | — | On | — | In the Animater controls: choose how many of each animal a scene has, and put them down by hand. |
 
 ## Limits
 
@@ -332,7 +372,7 @@ Since 3.8.4, **Birds, rabbits and fish**, **Fireflies**, **Dawn chorus and night
 
 ## Technical details
 
-*For developers and the curious. Read from the 3.2.2 code, with changes up to 4.9.0 added, and not run or measured.*
+*For developers and the curious. Read from the 3.2.2 code, with changes up to 4.26.0 added, and not run or measured.*
 
 **Source:** `scripts/engines/motion/` `wildlife.mjs`, `field-life.mjs`, `pond-life.mjs`, `town-life.mjs`, `farm-life.mjs`, `vermin.mjs`, `perch-hops.mjs`, `region-animals.mjs`, `animal-art.mjs`, `animal-orders.mjs` and `old-tracks.mjs`, with `scripts/ui/animals-panel.mjs` and `scripts/ui/animal-hud.mjs`. Wiring is in `scripts/main.mjs`.
 
@@ -375,13 +415,17 @@ Left on Auto, the per-scene amount scales these from 0 to 3 times. Since 3.8.0 a
 
 Wildlife, pond and field life need `wildHere()`: `outdoorOn("wildlife")` and the scene's (or level's) `outdoorLife === "on"`. `outdoorOn` is `bothSettingsOn` and not underground. `bothSettingsOn` wants the world switch on, the `...Local` switch on and quality rank at least 2. Since 3.8.4, `SCREEN_ONLY` (`wildlife`, `fireflies`, `dawnChorus`, `carrion`) skips the world half, as those world settings are gone. So Full, Light and Balanced are the same, and Low and Off draw none.
 
-The scene's town animals (`sceneTownWant`) need `outdoorOn("townLife")` and a count for pigeons, hens, cats or dogs, read through `regionAnimalCounts`. Outdoor life isn't needed. `townLevelOf` runs the town busy once any count is over its region usual (6 pigeons, 3 hens, 1 cat, 1 dog). The old `townLife` scene flag is turned into counts by `oldTownCounts` on `canvasReady`, by the active GM only, then unset. The scene's farm (`rebuildSceneFarm`) needs `wildHere()` and a farm count. Placed animals need only `bothSettingsOn("wildlife")`. With Outdoor life off they walk on `placedGround`, worked out from `wildGround`.
+The scene's town animals (`sceneTownWant`) need `outdoorOn("townLife")` and a count for pigeons, hens, cats or dogs, read through `regionAnimalCounts`. Outdoor life isn't needed. `townLevelOf` runs the town busy once any count is over its region usual (6 pigeons, 3 hens, 1 cat, 1 dog). The old `townLife` scene flag is turned into counts by `oldTownCounts` on `canvasReady`, by the active GM only, then unset. The scene's farm (`rebuildSceneFarm`) needs `wildHere()` and a farm count. Placed animals and a region's own need only `regionAnimalsDrawn()`, quality rank 2 or more (regions since 4.25.13, placed ones since 4.25.15). Cave life (`caveLifeOn`, 4.25.5) is the scene's or level's `caveLife === "on"`, and the scene's own rats, bats, moths and crawlers wait for it. With Outdoor life off they walk on `placedGround`, worked out from `wildGround`.
 
 A rebuild happens only when the ground changes enough. Otherwise animals run off or resettle.
 
 ### Fish under moving water
 
 Where the water engine draws the surface, fish are hidden here and passed to it as `fishBeneath`, so they draw inside the water shader. See [[Water]].
+
+### Flies and crows waiting (4.25.24)
+
+*Read from the code, and not run.* While `carrionWaitMinutes` is above 0, the acting GM's client writes the game time a creature fell to its token's `fellAt` flag, and clears it when the creature is up again. `bodyWaits` in `aftermath.mjs` compares it with `game.time.worldTime`. Once the wait is over the body counts as `RIPE_AGE = 90` s old, so its flies are all there and the crows follow.
 
 ### Old tracks
 
@@ -399,7 +443,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Data.** `flags.animater.placedAnimals` holds `{ id, kind, x, y, order? }`, on the level when it has its own list, else on the scene. `placedList` tidies it and keeps the last `MOST_PLACED = 40`. `withoutPlaced` removes the last of a kind. Writes use `scene.update`, and placing is GM only.
 
-**Each screen.** `placedChanges` compares the ids this screen has added against the list, and `syncPlacedAnimals` adds or removes the difference. It drops a placed animal unless `bothSettingsOn("wildlife")` holds, or, for a rat or bat (`PLACED_IN.dark`), `verminOn()`. Before 4.0.0 it needed `wildHere()`. The panel offers `DARK_PLACEABLE` (rat, bat) only on an underground scene, and the rest only above ground. From there each client's own `Math.random` drives it, so screens diverge.
+**Each screen.** `placedChanges` compares the ids this screen has added against the list, and `syncPlacedAnimals` adds or removes the difference. It drops them all unless `regionAnimalsDrawn()` holds. Before 4.25.15 it asked `bothSettingsOn("wildlife")`, or `verminOn()` for a rat or bat, and before 4.0.0 `wildHere()`. The panel offers `DARK_PLACEABLE` (rat, bat) only on an underground scene, and the rest only above ground. From there each client's own `Math.random` drives it, so screens diverge.
 
 **Reshuffle** sets `wildKey` to null and calls `lifeSoon`, so only this client rebuilds. A rebuild clears the engines and `placedShown`, so placed animals go back to their saved spots.
 
@@ -417,7 +461,7 @@ No new rendering: a placed animal is pushed into the same arrays as the others, 
 
 **Hauling (changed in 3.5.0).** The puller has `goingTo`, the carcass, and walks to `wolfGrip`, `grid * (0.4 * wolfSize + 0.35 * deerSize)`, before dragging. After 12 s without reaching it, `pulling` goes false and the carcass stays.
 
-**`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt`, `drag`, `away` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a light within 2.5. Lights come from `wildLamps`: not carried, not under a ceiling, and at most the 2 nearest the view's middle, so which lights count differs by screen. Keep out and walkable ground use `ok('wolves', x, y)`. In 3.3.0 it was `ok('foxes', x, y)`.
+**`wolfStep`** is pure, with modes `arrive`, `trot`, `rest`, `hunt`, `drag`, `away` and `flee`. The first in the array leads, and the rest take `leader` from it. Danger is a heard noise, anyone within 3 squares or a light within 2.5. Lights come from `wildLamps`: not carried, not under a ceiling, not a campfire, brazier or cooking pot since 4.17.0, and at most the 2 nearest the view's middle, so which lights count differs by screen. Keep out and walkable ground use `ok('wolves', x, y)`. In 3.3.0 it was `ok('foxes', x, y)`.
 
 **Hunting.** Only the leader starts one, when its `wait` runs out, `full` is 0 and a deer is within 10 squares. Until then, a hungry leader turns its `want` slowly toward the nearest deer. A hunt ends past 6 s. In the `field-life.mjs` tick each wolf gets one try per hunt within 1 square, with `Math.random() < 0.4`. On a kill the deer's mode is `dead`, the wolf that made it moves to the front of the array and so becomes the leader, and every wolf gets `mode: 'rest'`, `wait: 45` and `full: 240`. `prey2` is empty unless deer are showing (`alpha > 0.01`) and fewer than 3 carcasses lie, so wolves can't hunt or range otherwise.
 

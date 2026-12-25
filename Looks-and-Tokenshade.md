@@ -1,6 +1,8 @@
 # Looks and Tokenshade
 
-**Tokenshade** is Animater's built-in shader engine for effects on the token's own artwork: flames off the outline, frost creeping in, auras, force fields, material changes and bindings. It needs no other module, and it's drawn on each screen. Most of it writes nothing to tokens or scenes. The exception is a look you put on a token, tile or drawing for everyone (below), which is kept in that thing's own data. Hidden tokens pause their effects.
+**Tokenshade** is Animater's built-in shader engine for effects on the token's own artwork: flames off the outline, frost creeping in, auras, force fields, material changes and bindings. It needs no other module, and it's drawn on each screen. Most of it writes nothing to tokens or scenes. The exception is a look you put on a token, tile or drawing for everyone (below), which is kept in that thing's own data. Hidden tokens pause their effects, and so do tokens off your screen (*new in 4.9.1*).
+
+Looks for lights, such as a rune circle or a neon sign, are a separate feature: see [[Fire and Lights]]. The words that float up over a creature are on [[Floating Text]].
 
 In a PF2e test world at 3.2.2, its page listed 263 token presets and 45 region presets. Every Token Magic FX preset name works, so older recipes keep playing. With Token Magic FX active, your world's own presets are listed too and drawn by Tokenshade.
 
@@ -15,7 +17,7 @@ In a PF2e test world at 3.2.2, its page listed 263 token presets and 45 region p
 
 ![Tokenshade page with a preset list, preview and layer controls](images/workspace-tokenshade.png)
 
-*The Tokenshade page, with the Bevel preset open. It was taken before the **Apply to selected tokens** button was added to the Use it card.*
+*The Tokenshade page, with the Bevel preset open. Taken on Animater 4.26.0.*
 
 ## Putting a look on a token
 
@@ -67,7 +69,7 @@ The looks are kept on the tile or drawing itself, in the same way as on a token:
 Persistent looks follow a token while the native condition or effect is active, and end when it ends.
 
 - **Condition looks** chooses Tokenshade (a quiet look on the creature itself) or JB2A (the condition's JB2A animation).
-- **Conditions transition in** plays a transition as one lands: stone creeping up a petrified creature, for example.
+- **Conditions transition in** plays a transition as one lands: stone creeping up a petrified creature, for example. *Changed in 4.18.1:* a condition's look, or a wounded look, plays its start once. A token that goes out of sight and comes back shows it already settled.
 - **Condition looks grow with their value:** Frightened 1 to 4 and the like show stronger looks.
 - **Subtle effects, conditions and auras** draws them all smaller, fainter and calmer. Attack, spell and one-time animations, and your own recipes, are unchanged.
 - **Lasting condition animations (this device)** lets each player show them always, on application and at the creature's turn, or only on application.
@@ -82,7 +84,7 @@ Each conditions and effects catalog has a **Lasting animation** choice: Stay whi
 
 ![PF2e condition catalog with Condition look and Lasting animation](images/workspace-conditions.png)
 
-*Conditions. Taken before 3.8.7, so there's no **Reset catalog…** button.*
+*Conditions. Taken on Animater 4.26.0.*
 
 ![PF2e effect catalog with Lasting animation](images/workspace-effects.png)
 
@@ -99,7 +101,7 @@ Each conditions and effects catalog has a **Lasting animation** choice: Stay whi
 
 **Auras outside combat** can show them, make them subtle, or hide them until initiative is rolled.
 
-**Customizing a Tokenshade aura.** *New in 3.6.0.* With **Aura style** set to Tokenshade, **Customize** on an aura opens it as a Tokenshade ground look, with its pattern and colour ready to change, rather than as its JB2A clip. A customized aura's stage has an **Area look** choice: **JB2A animation** or **Tokenshade ground (round areas)**. Auras you customized before keep their JB2A look until you switch them.
+**Customizing a Tokenshade aura.** *New in 3.6.0.* With **Aura style** set to Tokenshade, **Customize** on an aura opens it as a Tokenshade ground look, with its pattern and colour ready to change, rather than as its JB2A clip. A customized aura's stage has an **Area look** choice: **JB2A animation** or **Tokenshade ground (round areas)**. Auras you customized before keep their JB2A look until you switch them. *Changed in 4.18.3:* the small sign a customized aura keeps on its creature stays on the creature, instead of being drawn across the whole reach.
 
 ## Other looks on creatures
 
@@ -108,7 +110,7 @@ Each conditions and effects catalog has a **Lasting animation** choice: Stay whi
 | **Region looks** | A region gives every creature inside it a look, fading in and out. Region configuration → Animater → **Creatures inside** → **Animater look**. |
 | **Weather on creatures** | Soaked in rain, dusted in snow. **Off by default.** A creature under a roof stays dry. |
 | **Heat and cold around creatures** | A fire creature's air shimmers, a cold one breathes mist. |
-| **Creatures lit by their surroundings** | Takes on a nearby light's colour, with a rim of it on the facing side. |
+| **Creatures lit by their surroundings** | Takes on a nearby light's colour, with a rim of it on the facing side. A hidden creature doesn't, on the GM's screen either (*changed in 4.9.1*). |
 | **Sustained spells show who holds them** | A faint thread from caster to target while a spell is sustained. |
 | **New creatures appear** | A creature placed on the map forms in a look. By default only summoned creatures do. |
 | **Teleports dissolve** | A teleporting creature dissolves away and forms again where it lands. |
@@ -117,6 +119,8 @@ Each conditions and effects catalog has a **Lasting animation** choice: Stay whi
 Several of these **need Tokenshade token filters on**, meaning **Animation quality** at Full on that screen. See [[Performance and Quality]].
 
 ## Settings
+
+Most of these are on the **Look & light** tab. **Defeated look** is on **Combat**, **New creatures appear** and **Teleports dissolve** are on **Spells & impacts**, and **Tokenshade filters in catalog animations** and **Lasting condition animations** are on **Automation & catalogs**.
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
@@ -177,7 +181,9 @@ One `PIXI.Filter` subclass, with each type a plain-data spec: defaults, uniforms
 
 **Update loop.** One ticker callback for all entries, removed when none remain. Each tick writes uniforms and measures transforms, and nothing is rebaked. Animations are pure functions of time. `sync*` types use `game.time.serverTime`, and `driven` ones follow `hpLost`, `height`, `turn`, `darkness` or `weather`, eased over `DRIVE_EASE_MS = 400`.
 
-**Pausing.** If the token or mesh is hidden, not renderable or at zero world alpha, every filter gets `enabled = false` and its uniforms stop advancing. The filters stay attached.
+**Pausing.** If the token or mesh is hidden, not renderable or at zero world alpha, every filter gets `enabled = false` and its uniforms stop advancing. The filters stay attached. *Since 4.9.1 (read from the 4.26.0 code):* the same goes for a token more than `FX_SCREEN_MARGIN = 160` pixels, plus its looks' reach, off the screen.
+
+**Foundry's second drawing.** Foundry draws each token twice a frame, the second time only for its outline. Since 4.9.1, and for more filters since 4.9.2, a filter that only recolours the art (`paintOnly` in its spec) is left out of the second drawing (`leanVoid` in `engine.mjs`).
 
 **Field pass.** A spec with `field` first renders its slow silhouette terms into a smaller pooled texture, and the main pass samples it. Resolution is `min(inputResolution, max(inputResolution / 8, 1 / spacing))`.
 

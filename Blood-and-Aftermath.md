@@ -2,7 +2,7 @@
 
 A fight leaves its mark on the floor. Turn most of this off for a gentler game. **Choose your immersion** has a single "Blood and impact" switch for it, and its **Combat drama** start (*new in 4.6.0*) ticks it along with what a fight leaves behind.
 
-The floor's blood settings sit under **Movement effects** in the settings window (Floor & world → Ground & movement). **Blood on portraits** and **Blood colours** are on the Combat drama tab.
+The blood settings are on the settings window's **Blood** tab. *Changed in 4.16.0:* before, they were spread over other tabs. **Wounded looks** is under **Combat**, ground marks under **Ground & tracks**, stuck shots under **Spells & impacts**, and flies and crows under **Life**. Blood on a player's own screen and interface is on [[Combat Drama]].
 
 ## Blood on the floor
 
@@ -36,17 +36,19 @@ A hit throws blood on the floor, away from the attacker and shaped by the wound,
 
 **Wounded looks** builds blood on a creature's art in stages from four fifths of its HP down, in its own blood's colour. At a quarter or less it stands hunched and limps. Healing takes it back. **Blood on tokens** sets how much.
 
+*Changed in 4.14.2:* each creature has stains of its own, the same on every screen, and they stay where they are as more appear. Before, every wounded creature showed the same stain in the same spot.
+
 ## Blood on portraits
 
 *New in 3.7.0. Read from the code, not tested live.*
 
-**Blood on portraits** (GM, off by default) puts blood on a hurt creature's picture: on its character sheet, on PF2e HUD's portrait of the selected creature, and in the Image Hover module's picture when that module is on. None shows at three quarters of its HP or more, and it builds to full once the creature is down, in its own blood colour. A creature set to bleed nothing shows none. It's drawn over the picture on each screen, so only those who can see the sheet or picture see it, and nothing is saved.
+**Blood on portraits** (GM, off by default) puts blood on a hurt creature's picture: on its character sheet, on PF2e HUD's portrait of the selected creature, and in the Image Hover module's picture when that module is on. None shows at three quarters of its HP or more, and it builds to full once the creature is down, in its own blood colour. A creature set to bleed nothing shows none. It's drawn over the picture on each screen, so only those who can see the sheet or picture see it, and nothing is saved. It isn't the token on the map: blood there is **Wounded looks**.
 
-*Changed in 4.6.0:* the setting now has a row in the Animater settings window, on the **Combat drama** tab. Before, it was only in Configure Settings.
+Its row is on the **Blood** tab of the Animater settings window.
 
 ## Blood colours
 
-**Combat drama → Blood colours** (GM) sets what each creature type bleeds on the lens, on the ground and in the damage showcase: its colour, or no blood at all.
+**Blood → Blood colours** (GM) sets what each creature type bleeds on the lens, on the ground and in the damage showcase: its colour, or no blood at all.
 
 Token configuration → **Animater blood colour** overrides one token: Use creature type, No blood, or This colour.
 
@@ -75,7 +77,7 @@ game.modules.get("animater").api.clearGroundMarks()
 ## What stays after a fight
 
 - **Shots stick where they land:** arrows and bolts stay in walls and floors until the scene changes.
-- **Bodies draw flies and crows:** after a while a body on the map draws flies, and out of doors by day crows come down (a vulture for a big one). They scatter when anyone comes near. Not for bloodless creatures, and not on underground scenes. Since 3.8.4 there is no switch for the whole world: each player turns it off for their own screen with **Bodies draw flies and crows**.
+- **Bodies draw flies and crows:** after a while a body on the map draws flies, and out of doors by day crows come down (a vulture for a big one). They scatter when anyone comes near. Not for bloodless creatures, and not on underground scenes. Since 3.8.4 there is no switch for the whole world: each player turns it off for their own screen with **Bodies draw flies and crows**. *New in 4.25.24:* **Flies and crows wait (game minutes)** (GM) holds them off until that much time has passed on the game clock since the creature fell, however long the fight takes at the table. It counts through reloads and scene changes. At 0, the default, the flies gather after half a minute of real time.
 
 Neither is saved.
 
@@ -104,11 +106,12 @@ Neither is saved.
 | **Spells change the floor** | On | — | — | Marks spells leave on the ground change what creatures walk on: frost is ice underfoot, acid a sludge, fire melts snow to water and burns grass bare, a blast leaves cracked stone. Footsteps and footprints follow. Needs Ground marks on. |
 | **Shots stick where they land** | On | On | — | Arrows and bolts that hit a wall stay stuck in it, and those that miss stay in the floor, until the scene changes. Never saved. Drawn at Balanced quality or better. |
 | **Bodies draw flies and crows** | — | On | — | After a while a body on the map draws flies, and out of doors by day crows come down to it (a vulture for a big one). They scatter when anyone comes near. Not for bloodless creatures. Never saved. Drawn at Balanced quality or better. Turn off to never show them on this screen. |
-| **Blood on portraits** | Off | — | — | A hurt creature's picture shows blood, more the more it is hurt and in its own blood colour: on its character sheet, and in the Image Hover module's picture when that is on. Only those who could see the sheet or picture see it, and nothing is saved. *(On the Combat drama tab since 4.6.0.)* |
+| **Flies and crows wait (game minutes)** | 0 | — | 0 to 1440 | *New in 4.25.24.* How long a body lies, by the game clock, before it draws flies and crows. They come once that much world time has passed since it fell, through reloads and scene changes, and not before, however long the fight takes at the table. 0: no wait, the flies gather after half a minute of real time. |
+| **Blood on portraits** | Off | — | — | A hurt creature's portrait shows blood, more the more it is hurt and in its own blood colour: on its character sheet, and in the Image Hover module's picture when that is on. Not its token on the map: blood there is Wounded looks. Only those who could see the sheet or picture see it, and nothing is saved. |
 
 ## See also
 
-[[Combat Drama]] · [[Movement Effects]] · [[Water]]
+[[Combat Drama]] · [[Boss Fights]] · [[Movement Effects]] · [[Water]]
 
 ## Technical details
 
@@ -152,7 +155,7 @@ One sprite per mark from shared canvas art, on `sortLayer` 648, Normal blend. Ma
 
 ### Blood on portraits (3.7.0)
 
-`scripts/ui/portrait-blood.mjs`. A DOM overlay on the sheet's picture (a list of selectors, PF2e HUD's portrait included) and on Image Hover's element on `hoverToken`. `portraitBloodLevel` is 0 at 75% HP or more, rising to 1 when down, in eighths. Colour from the token's blood setting, and none for a token set to bleed nothing. World setting `bloodOnPortraits`, a row on the window's Combat drama tab since 4.6.0. Nothing is saved.
+`scripts/ui/portrait-blood.mjs`. A DOM overlay on the sheet's picture (a list of selectors, PF2e HUD's portrait included) and on Image Hover's element on `hoverToken`. `portraitBloodLevel` is 0 at 75% HP or more, rising to 1 when down, in eighths. Colour from the token's blood setting, and none for a token set to bleed nothing. World setting `bloodOnPortraits`, a row on the window's Blood tab since 4.16.0. Nothing is saved.
 
 ### The Blood button (4.6.0)
 

@@ -15,6 +15,7 @@
 | Optional | libWrapper | If it's active, Animater wraps Foundry's methods through it. |
 | Optional | FA Nexus | Its asset browser can hand your own pictures to Map painting. See [[Map Painting]]. |
 | Optional | Calendaria or Simple Calendar Reborn | The date, season, moon phase and (Calendaria) the weather and temperature. See [[Sun Moon and Shadows]] and [[Weather Panel]]. |
+| Optional | Simple Weather | *From 4.20.0* the weather it rolls for today shows on the map. See [[Integrations]]. |
 
 Spell, weapon and icon media comes from the packs you install. Animater does ship some sounds of its own for the world around the fight, including creature voices, weather and wildlife.
 
@@ -30,7 +31,7 @@ Map painting's **Edges: Model**, Lift from map and Floor regions' Smart selectio
 | Starfinder 2e | Shares PF2e's rules engine. Less live testing. |
 | D&D 5e | Built from the public 2014 and 2024 SRD content. Less live testing. |
 | Daggerheart | Verified against system 2.10.12, and the least live testing. Its library lists the system's own domain cards, weapons and conditions. |
-| Draw Steel | Verified with Draw Steel 1.1.2, according to the changelog. |
+| Draw Steel | Version 1.2's ability cards are read *from 4.26.0*. Before that it was checked with 1.1.2, according to the changelog. |
 
 Multiplayer playback has also had less testing than single-table PF2e use.
 
@@ -44,7 +45,7 @@ Multiplayer playback has also had less testing than single-table PF2e use.
 
    For a specific version, use the manifest attached to that version on the [releases page](https://github.com/roileaf/animater/releases).
 2. Activate **Sequencer**, one **JB2A** pack and **Animater** in your world.
-3. Carry on with [[Getting Started]].
+3. Carry on with [[Getting Started]]. *From 4.20.0* a welcome tour opens by itself for a GM the first time.
 
 ## If something is missing
 

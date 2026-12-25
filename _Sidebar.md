@@ -13,6 +13,8 @@
 - [[Looks and Tokenshade]]
 - [[Combat Drama]]
 - [[Floating Text]]
+- [[Boss Fights]]
+- [[Cutscenes]]
 - [[Moments]]
 - [[Handouts and Arrivals]]
 

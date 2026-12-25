@@ -4,34 +4,28 @@
 
 **Configure Settings → Animater → Animater settings** opens one window with a tab per topic and a search box that looks through every tab:
 
-Look & light · Motion · Floor & world · Sound · Combat drama · Automation & catalogs · Interface & performance · Integrations
+| Group | Tabs |
+|---|---|
+| **Creatures** | Look & light · Motion · Combat · Blood |
+| **The map** | Ground & tracks · Light & shadow · Weather & seasons · Water · Caves & indoors · Life |
+| **Spells & sound** | Spells & impacts · Sound |
+| **Table** | Scenes & map making · Automation & catalogs · Interface & performance · Integrations |
+
+*Changed in 4.16.0.* The long **Floor & world** tab was split into the map's own tabs, and **Combat drama** became **Combat** and **Blood**. **Integrations** shows only when a module it has a setting for is active.
 
 Changes apply as soon as you make them. There is no Save button in this window.
 
 Configure Settings itself keeps **Animation quality (this device)** and the buttons that open Animater's windows.
 
-**Every setting in one window.** *New in 4.6.0.* Twenty-three settings that used to be listed only in Configure Settings now have a row in the Animater settings window, beside the feature they belong to: among them the interface bleed family, handout and scene arrivals, how long wet ground and snow last, **Blood on portraits**, **Window icons** and the carrier's volume. *Read from the 4.9.0 code:* five are still listed only in Configure Settings, because the window has no row for them: **Show the Breach wall button**, **Show the Animals button**, **Show the Weather button**, **Painted walls** (with its **on my screen** twin) and **Carrier sounds** (with its twin).
+**Every setting in one window.** Every setting has a row here, beside the feature it belongs to. Which buttons you see in the Animater controls is one list of ticks, **Buttons in the Animater controls**, under **Interface & performance**. Every sound's volume can also be set in one place: **Volumes**, under **Sound**.
 
 **Searching.** *New in 3.3.0.* Clicking a tab during a search keeps your words and shows that tab's matches. Typing again looks through every tab.
 
-## Floor & world's headings
+## Rows worth knowing
 
-*New in 4.6.0.* **Floor & world** is the longest tab, so its rows sit under eight headings. Each heading stays at the top of the panel while its rows scroll under it:
+**Caves & indoors** has two headings: **Caves**, for what an underground scene adds, and **Fire, smoke and air**. Each stays at the top of the panel while its rows scroll under it.
 
-| Heading | What's in it |
-|---|---|
-| **Ground & movement** | Choose your immersion, ground marks, movement effects (with footprints, burrowing, swimming and the floor's blood under it), region steps, floor regions |
-| **Shadows & sunlight** | Token, wall, light and cloud shadows, window and canopy light, glints, the sun's colour and time of day |
-| **Weather & seasons** | Lightning, leaves, mist, wet ground, snow, ice, trees in the wind, the season, the weather on the map and its sounds |
-| **Water & shore** | Coasts, waterfalls, reflections, moving water, rocking ships, river sounds |
-| **Caves** | Everything an underground scene adds |
-| **Indoors & air** | Sparks, dust, drips, drafts, smoke, fire sounds |
-| **Life around the map** | Rats and bats, wildlife, fireflies, the dawn chorus, flies and crows, town life, the tavern murmur |
-| **Impacts & breakage** | Energy blasts, doors bursting, projectiles and walls, dispel shatter, shots that stick |
-
-Nothing left the tab, and search works as before. A heading only shows when at least one of its rows does, so a search, a game system or a player's shorter list never leaves an empty heading behind.
-
-**Floor regions in one row.** *Changed in 4.6.3.* The experimental Floor regions button has two switches, and they now sit together in one row under **Ground & movement**: the world's **Experimental: floor regions from the map**, and each screen's **Show the Floor regions button** under it. The row is shown to GMs only. **Map making tools** no longer hides this button; see [[The Animater Workspace]].
+**Floor regions in one row.** *Changed in 4.6.3.* The experimental Floor regions button has two switches, and they now sit together in one row under **Ground & tracks**: the world's **Experimental: floor regions from the map**, and each screen's **Show the Floor regions button** under it. The row is shown to GMs only. **Map making tools** no longer hides this button; see [[The Animater Workspace]].
 
 ## Everyone and My screen
 
@@ -58,6 +52,7 @@ A few rows also have a **Preview** button that plays the feature on your own scr
 
 - **Reset this tab**, beside each tab's heading, resets that tab's settings.
 - **Reset to defaults…**, at the foot of the window, resets every tab.
+- **Tours**, beside it, opens the welcome tour; see [[Getting Started]].
 
 Both ask first. A GM chooses **World settings (everyone)**, **This screen's settings**, or both; a player can only reset their own screen's. Before anything changes, a backup file of the values about to change downloads, named `animater-settings-backup-` plus the date and time. Settings already at their default are left alone, and if any reset setting needs a reload, it asks for one.
 
@@ -84,14 +79,15 @@ For example, **Rain and snow fall down the map** is a world setting, and each sc
 
 ## Other windows
 
-Four rows in the window are buttons that open their own windows:
+Some rows in the window are buttons that open their own windows:
 
 | Button | Where | What it opens |
 |---|---|---|
-| **Show and choose** | Floor & world | [Choose your immersion](Getting-Started#4-choose-what-your-table-wants) |
-| **Sun and time of day** | Floor & world | The world's default sun and calendar (GM). See [[Sun Moon and Shadows]]. |
+| **Show and choose** | Ground & tracks | [Choose your immersion](Getting-Started#4-choose-what-your-table-wants) |
+| **Sun and time of day** | Light & shadow | The world's default sun and calendar (GM). See [[Sun Moon and Shadows]]. |
 | **Hit sounds** | Sound | Weapon surface sounds and your own mix. See [[Sounds and Voices]]. |
-| **Blood colours** | Combat drama | Colours by creature type (GM). See [[Blood and Aftermath]]. |
+| **Floating text styles** | Combat | The lettering of each kind of damage and condition (GM). See [[Floating Text]]. |
+| **Blood colours** | Blood | Colours by creature type (GM). See [[Blood and Aftermath]]. |
 
 The Hit sounds window has its own **Save** button.
 

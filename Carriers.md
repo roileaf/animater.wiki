@@ -21,9 +21,9 @@ You don't have to set any of this first. Pressing **Load** on a token that isn't
 
 ## Loading and unloading
 
-**From the token HUD.** Right-click the carrier. With tokens selected, the HUD has a people button with a count: it puts the selected tokens aboard. On a token already marked as a carrier, with nothing selected, the same button loads the party. With passengers aboard, the button turns into an unload button with their number on it. Its tooltip says whether they will ride in plain sight or hidden. Only a GM sees it.
+**From the token HUD.** Select who is getting in and the carrier with **Shift+click**, or drag a box round them all, then right-click the carrier. With tokens selected, the HUD has a people button with a count: it puts the selected tokens aboard. On a token already marked as a carrier, with nothing selected, the same button loads the party. With passengers aboard, the button turns into an unload button with their number on it. Its tooltip says whether they will ride in plain sight or hidden. Only a GM sees it.
 
-**From the Animater controls.** The **Carrier** button does the same from the left-hand controls, which means it can take a keybind. Target the carrier (press **T** over it), select who is getting in, and press it. Pressed on a carrier that has passengers, it unloads them. **Show the Carrier button** hides it on your screen; the HUD button stays either way.
+**From the Animater controls.** The **Carrier** button does the same from the left-hand controls, which means it can take a keybind. Target the carrier (press **T** over it), select who is getting in, and press it. Pressed on a carrier that has passengers, it unloads them. **Carrier** (in **Buttons in the Animater controls**) hides it on your screen; the HUD button stays either way.
 
 **Who counts as the party.** The members of the world's party actor, if your system has one, and with them the player-owned helpers: familiars, animal companions, eidolons, hirelings and anyone else player-owned and friendly. Without a party actor, it's player-owned characters and familiars plus player-owned friendly tokens. Hostile tokens, tokens already riding something else and other carriers are left where they are.
 
@@ -35,7 +35,11 @@ You don't have to set any of this first. Pressing **Load** on a token that isn't
 
 **Walking onto a carrier boards nobody.** Getting aboard is always asked for, with the HUD or the controls button.
 
-**Selecting the carrier.** While they ride, passengers let clicks through to the carrier under them, so you can take hold of a loaded wagon. A rider on a mount is the exception: the rider takes the click, not the horse. The carrier wears a small badge with the number aboard.
+**On the way.** *Changed in 4.25.3.* Riders travel with the carrier the whole way, in their seats, round every corner and waypoint, whether you drag it, use the keyboard or move it off the grid. Before, they jumped to where it was going and waited. Riding costs them no movement, takes them through no walls and makes no footsteps or tracks of their own.
+
+**Selecting the carrier.** While they ride, passengers let clicks through to the carrier under them, so you can take hold of a loaded wagon. A rider on a mount is the exception: the rider takes the click, not the horse.
+
+**The number at its corner.** A loaded carrier wears a small number at its top right corner saying how many ride it, for everyone who can see the carrier. *New in 4.25.4:* **Show how many are aboard** (GM, on by default) hides it on every carrier.
 
 ## Size and passenger limits
 
@@ -82,6 +86,8 @@ Only the active GM's screen writes any of this, so two GM screens open at once d
 
 **Rolling ships are a different thing.** The changelog's "a ship that rolls" in this release is the ship tile that rocks with the sea (a tile ticked **Animater: rocks with the sea**, setting **Ships rock with the sea**), which carries the tokens on its deck as it rolls. It is a tile, not a carrier. A rowing-boat carrier sways as described above.
 
+**Waves against a ship token.** *New in 4.25.4.* A token can have the sea's waves break along it too: tick **Animater: waves break on it** on the Character tab of its configuration. It works on any token, carrier or not, and the foam lifts while the token moves. See [[Water]].
+
 ## Sounds
 
 Each kind sounds like what it is. Sounds come from the carrier's place: loudest beside it, gone about nine squares away, and quieter through a wall. You hear them from Foundry's listening positions (your tokens) or, with none, from the middle of your view.
@@ -101,16 +107,17 @@ The recordings are CC0. They follow **All Animater sounds**, **Carrier sounds** 
 |---|---|---|---|---|
 | **Carriers** | On | — | — | Tokens that carry other tokens. Off: no carrier button, no riding and no painted vehicle is drawn. Anyone already aboard stays where they are. |
 | **Carrier volume** | — | 1 | 0 to 2 | How loud carriers are for you: 0 silent, 1 as recorded, 2 twice as loud. |
-| **Show the Carrier button** | — | On | — | The **Carrier** button in the Animater controls, on your screen. The carrier's own HUD button is there either way. |
+| **Show how many are aboard** | On | — | — | *New in 4.25.4.* A loaded carrier wears a small number at its corner saying how many ride it, for everyone who can see it. Off: no number on any carrier. |
+| **Carrier** (in **Buttons in the Animater controls**) | — | On | — | The **Carrier** button in the Animater controls, on your screen. The carrier's own HUD button is there either way. |
 | **Carrier sounds** | On | On | — | Carriers you can hear, loudest beside them and fading within a few squares. The hint describes a wagon or a cart; boats, sleds and mounts follow it too. Only for a token set as a carrier. |
 
-**Carriers**, **Carrier volume** and **Show the Carrier button** are in Animater's settings window under **Interface & performance**. **Carrier sounds** and **Carrier sounds on my screen** have no row there in 4.9.0.
+*Changed in 4.16.0.* **Carriers**, with **Carrier volume** and **Show how many are aboard** under it, and **Carrier sounds** are in Animater's settings window under **Scenes & map making**. **Carrier volume** is also with the other volumes in the **Sound** tab. the button's switch is **Carrier** in the **Buttons in the Animater controls** list, under **Interface & performance**.
 
 ## Technical details
 
 The carrying logic is `engines/motion/carriers.mjs` and is pure: `CARRIER_KINDS`, `CAPACITY` (wagon 6, cart 2, sled 2, boat 4, mount 1, party Infinity), `seatsOf`/`seatsLeft`/`overSeats` for the per-token limit, `tooBig`, `boarding` (never the carrier, anyone aboard or another carrier), `aboardSpots`, `boardList`, `ridePlan`, `aroundSpots` (four rings, sorted by angle to `toward` then distance), `landPlan` and `boardLabel`.
 
-Token flags under `flags.animater`: `carrier` (kind), `carrierLook`, `carrierSeats`, `carrierStow` on the carrier, `aboard` (the list: `id`, `dx`/`dy` where it got on, `ax`/`ay` its seat, `dz`, `hidden`) on the carrier, and `ridingOn` on each passenger. Rides are written by the lead GM with `updateEmbeddedDocuments` and the option `animater.carrying`, `teleport: true`, deferred a tick from `updateToken` and read from the change (v14 fires `updateToken` before the document moves). Visibility is only written on load, unload and a Stow change, never on an ordinary move. `orphanRiders` runs on `canvasReady`. A player's drag off the carrier is stopped in `preUpdateToken` and sent as socket message `carrier-off`, which the active GM checks for ownership before acting.
+Token flags under `flags.animater`: `carrier` (kind), `carrierLook`, `carrierSeats`, `carrierStow` on the carrier, `aboard` (the list: `id`, `dx`/`dy` where it got on, `ax`/`ay` its seat, `dz`, `hidden`) on the carrier, and `ridingOn` on each passenger. Rides are written by the lead GM with `updateEmbeddedDocuments` and the option `animater.carrying`, deferred a tick from `updateToken` and read from the change (v14 fires `updateToken` before the document moves). *Since 4.25.3* (`rideCarrier`, `rideMovement`) each rider is given the carrier's own waypoints and the same duration, so it walks the same path; a change with no path (a carrier put somewhere, or Stow changed) still places them at their seats at once. Visibility is only written on load, unload and a Stow change, never on an ordinary move. `orphanRiders` runs on `canvasReady`. A player's drag off the carrier is stopped in `preUpdateToken` and sent as socket message `carrier-off`, which the active GM checks for ownership before acting.
 
 The look is `engines/motion/carrier-look.mjs` (`CARRIER_LOOKS`, `SETS`, `lookStep`, `bodyRide`, `leanTurn`, `teamStep`, `packSize`, `breathAt` at 4 s and 2.5%, `TRUE_FEET`) and `engines/motion/carrier-paint.mjs` (canvas 2D, using the decorations' `PAINT_KIT`). Painted textures are cached per set, coat, power-of-two size (192 to 2048) and one of six tread steps, and dropped at `canvasTearDown`. The rig is a container in `floorLayer("carriers")`; the token mesh is set non-renderable while it wears one. Frames are driven by a canvas ticker (`tickCarrierLooks`). `carrierShadowOf` feeds the shadow engine the worn picture, a true height from `TRUE_FEET` and one extra shadow per team animal lit by `flierLight` at its own spot.
 

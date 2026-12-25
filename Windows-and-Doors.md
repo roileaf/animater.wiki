@@ -25,7 +25,7 @@ Air and fog also come through only when a window is open.
 
 ![Wall configuration with the Animater window section](images/wall-window-setting.png)
 
-*The Window choice in Wall configuration, set to Wooden shutters. It was taken before 3.7.0, so it shows fewer kinds of window and none of the newer fields.*
+*The Animater window box in Wall configuration, below the Breakable box. Taken on Animater 4.26.0.*
 
 ![Window icons on a hut: open shutters, shut glass and an open wooden window](images/map-windows.jpg)
 
@@ -96,6 +96,8 @@ See [[Sun Moon and Shadows]]. Sunlight shines in by day and a lit room's glow sp
 - The patch stops at the far wall, and the rest of the light shows as a bright band along that wall's foot.
 - A sunlit window glows softly. As the sun goes down the room dims and the light through its windows turns deep gold, then orange-pink.
 - A creature standing in that light casts its sun shadow away from the window.
+- *Changed in 4.20.0:* sunlight and moonlight show on a dark floor too, at night or in a room a region darkens, as light rather than a faint grey band.
+- *New in 4.20.0:* PF2e Visioner's daylight through a window works beside this. Visioner's light decides what can be seen, and Animater paints how it looks.
 - Doorways and curtains are lit as before.
 
 **Lamplight going out.** *New in 3.7.1.* A lit room's light spilling out of a window at night carries the window's pattern onto the ground outside: coloured panes from stained glass and rose windows (tinted by the lamp's colour), the net of a leaded window, glass's cross, the lines of lattices and bars. Frosted glass only spreads it, and an open window or door lets it out whole.
@@ -110,7 +112,7 @@ See [[Sun Moon and Shadows]]. Sunlight shines in by day and a lit room's glow sp
 
 Any Strike made through the glass breaks it, hit or miss, thrown weapons included. A missed shot breaks the window it flies into past its target, and a melee miss can break one beside its target by the scene's chance. Blows, spells, a GM's Energy blast (*new in 4.5.0*) and creatures shoved into it break it too. **Spells break it: No** (*new in 4.5.1*) keeps spells and blasts from breaking it while everything else still does.
 
-A broken window opens: a glass window becomes an open one, letting light, sight and sound through, and shutters stand open. It still blocks movement. An open or broken window lets room smoke out, and a shut one stops fire like a wall (see [[Fire and Smoke]]). **Repair broken props** puts it back as it was, and so does **Put this one back** in its own Wall configuration (*new in 4.5.1*). Scene configuration → Animater → **This place** → **Make all doors and windows breakable** or **Make none breakable** sets every door and window on the scene at once. See [[Breakable Props]].
+A broken window opens: a glass window becomes an open one, letting light, sight and sound through, and shutters stand open. It still blocks movement. An open or broken window lets room smoke out, and a shut one stops fire like a wall (see [[Fire and Smoke]]). **Repair broken props** puts it back as it was, and so does **Put this one back** in its own Wall configuration (*new in 4.5.1*). Scene configuration → Animater → **Breaking, fire and ice** → **Make all doors and windows breakable** or **Make none breakable** sets every door and window on the scene at once. See [[Breakable Props]].
 
 ## Doors
 
@@ -120,6 +122,8 @@ Doors you draw with Map painting's Structures tab (planked, banded, iron, a port
 
 *New in 4.0.0.* With **Breakable props** on for the scene, doors break from heavy blows, creatures forced through them, exploding powder kegs and, from 4.5.0, the GM's Energy blasts. Locked doors break too. Each door's **Breakable** section in Wall configuration sets its material (Wood, Reinforced wood, Metal or Stone), whether it can be forced open, its DC, its lock, and in PF2e its AC, Hardness, HP and Broken Threshold. A broken door becomes an open gap. See [[Breakable Props]] for what breaks each material and the DC in each game system.
 
+**Break door.** *New in 4.19.2.* The door's Wall configuration has a **Break door** button under **Breakable**, for the GM. It breaks the door at once, with no roll, and everyone sees and hears it. It shows only on a door that can break: **Breakable props** is on for the scene, the door isn't set to Never, and it isn't already broken.
+
 On a door's control:
 
 | Who | Click | What it does |
@@ -128,11 +132,11 @@ On a door's control:
 | **GM** | **Alt+right-click**, with a token selected beside the door | Rolls to force it open, or offers a choice, for that token, as a player's right-click does. |
 | **Player** | Right-click a closed or locked door | For their token within a square of the door, in PF2e, SF2e, D&D 5e, Daggerheart and Draw Steel. On a closed door it rolls to force it open. On a locked door it offers **Force it open** and **Pick the lock**. In PF2e it always asks first, with **Attack the door** among the choices. |
 
-**Picking a lock:** *New in 4.5.0.* A locked door can be picked with the system's own check: Thievery in PF2e and SF2e, thieves' tools in D&D 5e, Finesse in Daggerheart, Agility in Draw Steel. Each door has a **Lock** quality, Poor to Superior, with a **Lock DC** and **Successes to pick** (*new in 4.5.1*) of your own if you want them. In PF2e and SF2e a better lock takes several successes, a critical success counts twice and a critical failure breaks the picks. Progress is never lost. A picked door is unlocked and left shut. See [Picking a lock](Breakable-Props#picking-a-lock).
+**Picking a lock:** *New in 4.5.0.* A locked door can be picked with the system's own check: Thievery in PF2e and SF2e, thieves' tools in D&D 5e, Finesse in Daggerheart, Agility in Draw Steel. Each door has a **Lock** quality, Poor to Superior, with a **Lock DC** and **Successes to pick** (*new in 4.5.1*) of your own if you want them. In PF2e and SF2e a better lock takes several successes, a critical success counts twice and a critical failure breaks the picks. Progress is never lost. A picked door is unlocked and left shut. If a door you set up before 4.25.11 shows its lock as **Automatic** again, set the lock once more and save. See [Picking a lock](Breakable-Props#picking-a-lock).
 
 **Attacking a door (PF2e):** pick one of your token's Strikes that reaches the door. It rolls against the door's AC, and on a hit you roll damage. The damage less the door's Hardness comes off its HP. At its Broken Threshold the door shows cracks, and at 0 HP it smashes open. **Repair** gives it full HP again.
 
-**The scene's say.** Two scene switches in **This place**, both *new in 4.5.1* and off by default:
+**The scene's say.** Two scene switches in Scene configuration → Animater → **Breaking, fire and ice**, under **Breakable props**, both *new in 4.5.1* and off by default:
 
 - **Ask me what a success does**: a won Force Open or lockpicking roll waits for the GM, who can break the door, push it open unbroken on a critical, let it hold and take damage (PF2e), or rule it stays shut. See [Ask me what a success does](Breakable-Props#ask-me-what-a-success-does).
 - **Spells wear doors down** (PF2e only): a spell's area takes HP off a door instead of breaking it outright. See [Spells wear doors down](Breakable-Props#spells-wear-doors-down-pf2e).
@@ -176,6 +180,8 @@ Once a door's creatures have gone, set it to Nothing and back, or to Every time,
 | **Breakable** | Breakable | Whether a door or window breaks, or a plain wall can be breached, its lock, whether spells break it, and a **Repair** button for that one wall. *New in 4.0.0; locks in 4.5.0; Spells break it and Repair in 4.5.1.* See [Breakable Props](Breakable-Props). |
 
 ## Settings
+
+**Window icons** is on the **Interface & performance** tab, the bursting creatures on **Life**, and the two kinds of window light on **Light & shadow**.
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|

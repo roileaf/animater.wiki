@@ -31,6 +31,8 @@ Moving tokens make their sounds: footsteps by floor and feet, wing beats, a burr
 
 Footstep volume follows the **Volume** slider in Hit sounds. Huge and bigger creatures carry half as far again as **Footstep hearing range** says.
 
+*New in 4.13.0:* **Heard footsteps** marks on the floor the steps of a creature a player hears but can't see. *Since 4.19.3* a wall that blocks sound stops the marks too. See [[Movement Effects]].
+
 ## Creature voices
 
 An attacking creature now and then grunts, snarls or roars. A hurt one now and then cries out, and one that falls always does. Ghosts wail, skeletons rattle and oozes gurgle. Animated objects and elementals stay silent.
@@ -41,7 +43,7 @@ An attacking creature now and then grunts, snarls or roars. A hurt one now and t
 
 ![Animater creature voice with Attack, Hurt and Death buttons](images/token-config-animater.png)
 
-*Animater creature voice on Token configuration, shown with PF2e Creature Sounds active.*
+*Animater creature voice on Token configuration, near the bottom. Taken on Animater 4.26.0.*
 
 ### Your own voice folder
 
@@ -64,6 +66,7 @@ Once it keeps any, only those play.
 
 **All Animater sounds**, at the top of the Sound tab, silences everything Animater plays. There's a switch for the whole table, and one for each player on their own screen. Sounds already playing stop, and your other sound settings stay as they are.
 
+- **Boss entrances and cutscenes** go quiet too. *Fixed in 4.22.1:* a boss's title card and the sounds of a cutscene used to play on a screen with it off.
 - **Previews** you click in Animater's windows still play.
 - **The game's sound and other modules' sound** aren't touched.
 
@@ -90,19 +93,21 @@ A region's right-click panel can turn off its **Water sound**, **Dripping sound*
 | **Carriers** | *New in 4.4.0.* A wagon or cart is heard as its iron rims on whatever it crosses, with the axle creaking when a wheel drops, the load shifting, the harness and chains jingling with the pace and the brake when it stops short; a covered wagon's canvas pulls on its ropes. A wagon also has its team's hooves. A ridden mount is heard at the pace it is going: walk, trot or gallop, working up to a gallop over a few squares. A boat has the wash along its hull, oars and creaking timbers, and water slapping it while it is moored. Loudest beside it, fading within a few squares. All CC0 recordings. **Carrier sounds** turns them on, and **Carrier volume** sets how loud for you. See [[Carriers]]. |
 | **Thin ice** | *New in 4.4.0.* Ice giving way, then a body going into the water just after it, heard up to about 18 squares away and muffled by walls. Seven recordings (three of ice, four of water), and every screen hears the same pair for the same hole. Several squares going at once make one break, not a pile of them. A hole melted by fire is silent, and so is ice already broken when you arrive. Cracking has no sound. See [[Water]]. |
 | **Handouts** | *New in 4.5.0.* A handout shown to players makes a sound as it arrives, by how it arrives: a letter unfolding, a scroll running open, a map pulled apart, a page held up, one blown in, a pin tapped in, a lamp set down. A page laid on the table has none. A pinned page is heard as the pins go in, not as it crosses the screen, and the same handout always picks the same take. See [[Handouts and Arrivals]]. |
-| **Moments** | *New in 4.4.4.* A GM's moment can be heard as well as seen. By default a shockwave and falling dust sound like stone giving way, a pulse like thunder close by and a rumble like thunder far off; the rest are silent. The Moments dashboard's **Heard** row picks another of these, any file of your own, or silence. A moment at a place is heard from there, one on tokens from them, and one over the whole screen from the middle of each person's view. It is louder the stronger it is, and a random take is used where there are several. See [[Moments]]. |
+| **Moments** | *New in 4.4.4.* A GM's moment can be heard as well as seen. By default a shockwave and falling dust sound like stone giving way, a pulse like thunder close by and a rumble like thunder far off; the rest are silent. *Fixed in 4.20.0:* before, those four were silent as well unless you chose a file. The Moments dashboard's **Heard** row picks another of these, any file of your own, or silence. A moment at a place is heard from there, one on tokens from them, and one over the whole screen from the middle of each person's view. It is louder the stronger it is, and a random take is used where there are several. See [[Moments]]. |
+| **Boss fights** | *New in 4.15.0.* Footfalls, rumbles, splashes and slime follow a boss as it arrives and as it dies, and it roars in its own voice. See [[Boss Fights]]. |
+| **Cutscenes** | *New in 4.19.0.* The sounds you put on the timeline, on every screen that shows it. See [[Cutscenes]]. |
 
 **All Animater sounds** silences all of these too. *Read from the code, not tested live.*
 
 ### Volume on your own screen
 
-Each player sets these for their own screen, on the Floor & world tab of the Animater settings:
+Each player sets these for their own screen. *New in 4.16.0:* the **Volumes** row on the **Sound** tab of the Animater settings has every one of them in one place. Each is also under its own feature:
 
 - **River volume** and **Waterfall volume** for running water.
 - **Fire volume**, from silent to twice as loud. *New in 3.8.9.*
 - **Weather volume**, from 0 (silent) to 100% (as recorded), for rain, wind, hail and thunder. *New in 3.8.0.* Moving it changes loops already playing.
 - **Held torches crackle**, under Fire sounds, quiets the torches and lanterns creatures hold. *New in 4.0.0.*
-- **Carrier volume**, from silent to twice as loud, on the Interface & performance tab beside **Carriers**. *New in 4.4.0.*
+- **Carrier volume**, from silent to twice as loud, on the **Scenes & map making** tab beside **Carriers**. *New in 4.4.0.*
 
 ## Where the sounds come from
 
@@ -144,4 +149,4 @@ Every recording Animater ships is credited, with its source and licence, in the 
 
 ## See also
 
-[[Movement Effects]] · [[Combat Drama]] · [[Integrations]] · [[Fire and Lights]] · [[Carriers]] · [[Handouts and Arrivals]] · [[Moments]]
+[[Movement Effects]] · [[Combat Drama]] · [[Integrations]] · [[Fire and Lights]] · [[Carriers]] · [[Handouts and Arrivals]] · [[Moments]] · [[Boss Fights]] · [[Cutscenes]]

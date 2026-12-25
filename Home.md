@@ -4,16 +4,16 @@ Animater brings a Foundry VTT game to life. It plays automatic animations and so
 
 It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has catalogs for **Pathfinder 2e, Starfinder 2e, D&D 5e, Daggerheart and Draw Steel**. PF2e has had the most live table testing.
 
-> **About this wiki.** It covers Animater **4.9.0**, with the features added up to **4.14.0** written in on the pages they belong to, each marked *New in* its version, and [[Floating Text]] from **4.26.0**. Those additions come from the changelog and the module's own text. Fixes and speed-ups between 4.9.0 and 4.14.0 are in the changelog only. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
+> **About this wiki.** It covers Animater **4.26.0**. What came after 4.9.0 is marked *New in* or *Changed in* its version, on the page it belongs to. Setting names, defaults and descriptions were taken from a running world. Behaviour was read from the module's code and its changelog, and most of it wasn't tested in a running game while writing. Where something couldn't be confirmed, the page says so. Foundry's package listing can lag GitHub by a day or more.
 >
-> **About the pictures.** They are real captures from a PF2e test world, limited to what could be reached without changing it. So they mostly show windows, bars, forms and workspace pages, plus a few on-screen examples. Each caption says when a picture is older than the version it sits beside. Many features aren't pictured in action, and some pages have no picture yet.
+> **About the pictures.** They are real captures from PF2e test worlds. They mostly show windows, bars, forms and workspace pages, plus a few on-screen examples. A caption says so when a picture is known to be older than the page. Many features aren't pictured in action, and some pages have no picture yet.
 
 ## Start here
 
 | I want to… | Go to |
 |---|---|
 | Install it and see what it needs | [[Installation and Requirements]] |
-| Get my first animation playing | [[Getting Started]] |
+| Get my first animation playing, or take the welcome tour | [[Getting Started]] |
 | Understand "Everyone" and "My screen" | [[How Settings Work]] |
 | Know what's on my screen as a player | [[For Players]] |
 | Fix something that isn't working | [[Troubleshooting and FAQ]] |
@@ -27,6 +27,8 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Looks and Tokenshade]]: conditions, auras and effects on the token's artwork
 - [[Combat Drama]]: damage lens, camera shake, kill-cam, flash screens
 - [[Floating Text]]: damage, healing, misses and conditions in styled lettering over creatures
+- [[Boss Fights]]: entrances, title cards and defeats for the creature that matters
+- [[Cutscenes]]: short scenes on a timeline, played on every screen
 - [[Moments]]: the same effects called by hand, from a GM dashboard
 - [[Handouts and Arrivals]]: pages handed to the table, and scenes that arrive rather than appear
 
@@ -38,7 +40,7 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Sun Moon and Shadows]]: time of day, shadows, light through windows and trees
 - [[Water]]: still pools, rivers, rapids, waterfalls and the sea
 - [[Map Painting]]: paint floors, decorations, raised ground and paths onto the map, lift things out of it, and use your own art
-- [[Buildings]]: draw walls, doors, windows and roofs that are real walls, or build a whole map
+- [[Buildings]]: draw walls, doors, windows and roofs that are real walls, build a whole map, or change it as a plan
 - [[Region Steps and Painted Floors]]: the region panel, painted floors, steps and cast shadows
 - [[Decorations]]: painted trees, rocks, town and indoor pieces, brushed on or scattered over a region
 - [[Floor Regions]]: make floor and water regions from the map's picture, or paint them with Map painting

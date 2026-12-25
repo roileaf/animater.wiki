@@ -28,7 +28,7 @@ You can also preview any entry, adjust its token motion, sounds and volume from 
 
 Every catalog works the same way. The PF2e NPC abilities page also has three switches, the same as the NPC settings below, and **Leave out** skips one ability. The numbers on these pages are from one PF2e test world, so yours may differ.
 
-**When catalogs load.** *New in 3.8.12.* Catalog data no longer loads with the module. See [[Performance and Quality]].
+**When catalogs load.** *New in 3.8.12.* Catalog data no longer loads with the module. *Since 4.25.6* players' screens load it a little at a time, once the scene is up. See [[Performance and Quality]].
 
 ![PF2e spell catalog with filters and the Fireball entry](images/workspace-spells.png)
 
@@ -63,7 +63,9 @@ Before it changes anything, it keeps a copy of what it removes in the world and 
 | **SF2e** | Its own catalogs. Can borrow PF2e's, and PF2e can borrow its, with **Also use the … catalogs**. |
 | **D&D 5e** | Public 2014 and 2024 SRD content. Passive features are excluded from active ability catalogs. See the changes below. |
 | **Daggerheart** | The system's own domain cards, weapons and conditions. Animations are designed from the card's domain and kind or the weapon's family and range, not from card text. |
-| **Draw Steel** | Hero abilities, with a fallback for monsters and homebrew, and its ten conditions. |
+| **Draw Steel** | Hero abilities, with a fallback for monsters and homebrew, and its ten conditions. *Since 4.26.0* it reads the chat cards of Draw Steel 1.2. Earlier versions of Animater miss abilities used on targets there. |
+
+**Translated worlds.** *Changed in 4.14.1.* Conditions' body motions, held lights and area spells that stay on the map are now recognised in any language, by what stays the same in every translation. Before, a translated name could miss them.
 
 ### D&D 5e changes in 3.3.0
 
@@ -94,6 +96,8 @@ Before it changes anything, it keeps a copy of what it removes in the world and 
 
 Teleport spells let whoever cast them click a spot, and the token jumps there. Turn off **Teleport tokens** if another module already moves tokens for these spells: they then only play their animation.
 
+A teleport recipe of your own can play its effects under the tokens. See [[Recipe Studio and Finishers]].
+
 ## Lighting from effects
 
 Glowing effects light the scene around them while they play. See [[Fire and Lights]].
@@ -109,12 +113,12 @@ With FXMaster active, weather-like catalog spells add brief scene effects such a
 Some spells are felt where they are cast, beyond their own animation. All of it is for the eye and ear: nothing is rolled, pushed or damaged.
 
 - **Wind spells blow.** A spell with the air trait, or named for it (Gust of Wind, Whirlwind, Wind Wall and the like), moves the air in its area as it is cast: trees bend, flames, torches and smoke lean, cloth snaps and the animals bolt, for a moment. A line and a cone blow the way they point; a burst blows outward from its middle. It blows indoors too. Nothing is put out or moved. Needs **Gusts of wind** on.
-- **Earth spells shake the ground.** A spell with the earth trait, or named for it (Earthquake, Tremor, Rockslide and the like), jolts the view, brings dust down from any ceiling over its area, rings the ponds nearby and sends the animals running. No rubble is left and nothing falls on anyone. The jolt needs **Camera shake** on and the dust needs **Dust from the ceiling**. *Since 4.13.1* the dust comes down for as long as the spell is seen.
+- **Earth spells shake the ground.** A spell with the earth trait, or named for it (Earthquake, Tremor, Rockslide and the like), jolts the view, brings dust down from any ceiling over its area, rings the ponds nearby and sends the animals running. No rubble is left and nothing falls on anyone. The jolt needs **Camera shake** on and the dust needs **Dust from the ceiling**. *Since 4.13.1* the dust comes down in rounds, the first the heaviest: at least three, then for as long as the spell's animation plays.
 - **Water spells put fires out.** A spell with the water trait, or a name such as Tidal Wave or Create Water, quenches the fires in its area, as cold already did. Only on scenes with **Breakable props** on. See [[Fire and Smoke]].
 - **Fire and lightning over water.** A fire area over water steams. A lightning area over open water sends the charge out across it: forked arcs to the bank and no further, and one that finds each creature standing in that water and crawls over it for a moment. Not on ice, and not on a creature in the air. This is part of **Element reactions**; see [[Blood and Aftermath]].
 - **Cold freezes water.** A cold area closes the holes in thin ice, and on a scene with **Cold freezes water** ticked it freezes the part of a still pond it covers. See [[Water]].
 
-The switches are **Wind spells blow** (under **Gusts of wind**) and **Earth spells shake the ground** (under **Camera shake**), both on by default. See [[Settings Reference]].
+The switches are **Wind spells blow** (**Weather & seasons**, under **Gusts of wind**) and **Earth spells shake the ground** (**Motion**, under **Camera shake**), both on by default. See [[Settings Reference]].
 
 ## Settings
 
@@ -144,4 +148,4 @@ The switches are **Wind spells blow** (under **Gusts of wind**) and **Earth spel
 
 ## See also
 
-[[Recipe Studio and Finishers]] · [[The Animater Workspace]]
+[[Recipe Studio and Finishers]] · [[Combat Drama]] · [[Cutscenes]] · [[The Animater Workspace]]
