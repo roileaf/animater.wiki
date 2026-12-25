@@ -83,6 +83,10 @@ Players can pick finishers in its item sheet, and sustaining a spell keeps the s
 
 Its tracker has the flash screen menus.
 
+### PF2e RPG Numbers
+
+*New in 4.26.0.* With it active, its own damage and healing numbers show, and Animater's [[Floating Text]] draws only misses and conditions.
+
 ## Blood
 
 ### Splatter
@@ -98,7 +102,7 @@ Its tracker has the flash screen menus.
 | **Dice So Nice** | Attack and damage animations wait for the 3D dice. |
 | **libWrapper** | *New in 4.3.0.* If it's active, every Foundry method Animater wraps goes through it, so it no longer warns about Animater. |
 | **FA Nexus** | *New in 4.8.0.* **Pick in Nexus** on the Map painting bar opens its asset browser and takes the picture you click for walls, doors, windows, roofs, ground, paths or decorations. Nothing of the art is shipped or stored by Animater. See [Map Painting](Map-Painting). |
-| **DAS · Core** (D&D 5e) | *New in 4.8.3.* A smite it casts after a weapon hit counts as the spell's cast, so its animation plays, on the smite's area or the creature hit. See [Spell and Action Animations](Spell-and-Action-Animations). |
+| **DAS · Core** (D&D 5e) | *New in 4.8.3.* A smite it casts after a weapon hit counts as the spell's cast, so its animation plays, on the smite's area or the creature hit. See [Spell and Action Animations](Spell-and-Action-Animations). *From 4.26.0,* while DAS's own floating text is on, it shows in place of Animater's. See [Floating Text](Floating-Text). |
 | **Wall Height** | Its top and bottom give wall shadows their height, and Animater's own fields hide. |
 | **Token Magic FX** | Optional. Your world's presets are listed and drawn by Tokenshade. |
 | **Big Bad Module Manager** | Lock players' Animater options. See [[How Settings Work]]. Features you hard-lock for players are left out when they're asked to choose their immersion. |

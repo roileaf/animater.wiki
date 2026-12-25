@@ -4,7 +4,7 @@ Animater brings a Foundry VTT game to life. It plays automatic animations and so
 
 It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has catalogs for **Pathfinder 2e, Starfinder 2e, D&D 5e, Daggerheart and Draw Steel**. PF2e has had the most live table testing.
 
-> **About this wiki.** It covers Animater **4.9.0**, with the features added up to **4.14.0** written in on the pages they belong to, each marked *New in* its version. Those additions come from the changelog and the module's own text. Fixes and speed-ups between 4.9.0 and 4.14.0 are in the changelog only. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
+> **About this wiki.** It covers Animater **4.9.0**, with the features added up to **4.14.0** written in on the pages they belong to, each marked *New in* its version, and [[Floating Text]] from **4.26.0**. Those additions come from the changelog and the module's own text. Fixes and speed-ups between 4.9.0 and 4.14.0 are in the changelog only. Foundry's package listing lags GitHub until the next manual publish, so a version marked here may not be offered there yet. Setting names and defaults were read from the module's code, and behaviour from its code and changelog. Feature behaviour wasn't tested in a running game while writing it. Where something couldn't be confirmed, the page says so.
 >
 > **About the pictures.** They are real captures from a PF2e test world, limited to what could be reached without changing it. So they mostly show windows, bars, forms and workspace pages, plus a few on-screen examples. Each caption says when a picture is older than the version it sits beside. Many features aren't pictured in action, and some pages have no picture yet.
 
@@ -26,6 +26,7 @@ It runs on **Foundry VTT 14** with **Sequencer** and a **JB2A** pack. It has cat
 - [[Recipe Studio and Finishers]]: build your own animations and finishing moves
 - [[Looks and Tokenshade]]: conditions, auras and effects on the token's artwork
 - [[Combat Drama]]: damage lens, camera shake, kill-cam, flash screens
+- [[Floating Text]]: damage, healing, misses and conditions in styled lettering over creatures
 - [[Moments]]: the same effects called by hand, from a GM dashboard
 - [[Handouts and Arrivals]]: pages handed to the table, and scenes that arrive rather than appear
 

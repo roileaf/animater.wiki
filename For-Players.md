@@ -16,6 +16,7 @@ The ones people change most:
 | A heartbeat or dark edges distract you | **Heartbeat when hurt**, **Tunnel vision when hurt**, **Wounded view** | Combat drama |
 | The world is too loud | **All Animater sounds on my screen**, **River volume**, **Waterfall volume**, **Weather volume**, **Fire volume**, **Footstep sounds on my screen**, **Weather sounds on my screen**, **Fire sounds on my screen** | Floor & world, Sound |
 | Thunder should play in both ears | **Thunder from the side it struck** | Floor & world |
+| You'd rather have the system's plain damage text | **Floating text on my screen**. See [Floating Text](Floating-Text) | Combat |
 | Effects look wrong in general | **Faster animations (this device)** | Interface & performance |
 
 If your browser asks sites for reduced motion, camera shake, the damage lens, damage type effects and tunnel vision all start off for you. You can turn them back on.

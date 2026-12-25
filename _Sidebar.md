@@ -12,6 +12,7 @@
 - [[Recipe Studio and Finishers]]
 - [[Looks and Tokenshade]]
 - [[Combat Drama]]
+- [[Floating Text]]
 - [[Moments]]
 - [[Handouts and Arrivals]]
 

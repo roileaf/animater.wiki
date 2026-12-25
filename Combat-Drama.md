@@ -44,6 +44,7 @@ On the **Damage showcase** page, **A friend hits** plays it on the GM's screen. 
 
 ## Hits and kills
 
+- **Floating text:** *New in 4.26.0.* damage, healing, misses and conditions float over creatures in Animater's own lettering. See [[Floating Text]].
 - **Momentum:** hits in a row by the same attacker on the same target land harder. In PF2e and SF2e, a third Strike in a turn that misses looks strained.
 - **Damage reactions:** a token taking energy damage flashes in that damage's look.
 - **Saving throw reactions:** a creature reacts to its own saving throw: it shrugs it off, resists, or staggers as it takes the brunt. *New switch in 4.10.2;* the reaction itself is not a catalog entry, so this is the only place to turn it off. *Also since 4.10.2,* a prone creature takes what is done to it (a stagger, a shake, a recoil) lying down, and is shown on its feet only for what it does itself (a lunge, a leap, a throw).

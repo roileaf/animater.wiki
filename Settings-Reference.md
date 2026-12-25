@@ -281,6 +281,8 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 ## Combat drama
 
+*This tab is called **Combat** in current versions.*
+
 ![Animater settings, Combat drama tab](images/settings-combat-drama.png)
 
 *A test world's window on Animater 4.9.0: values shown may differ from the defaults, which are in the table.*
@@ -288,6 +290,11 @@ Every setting in **Configure Settings → Animater → Animater settings**, tab 
 
 | Setting | Everyone (GM) | My screen | Choices or range | What it does |
 |---|---|---|---|---|
+| **Floating text** | On | On | — | *New in 4.26.0.* Damage, healing, misses and conditions float over creatures in Animater's own lettering, in place of the system's plain text: fire burns, cold shatters, a critical lands on a brush stroke. Off: the system's own text. See [Floating Text](Floating-Text). |
+| ↳ **Monster damage, for players** | Numbers | — | Numbers / Words / Nothing | What players read when a monster is hurt or healed: the number, a word for how bad it was (Scratched, Wounded, Crushed), or nothing. Misses still show. |
+| ↳ **Show monster conditions to players** | On | — | — | Players see the name of a condition as a monster gains or loses it. Conditions the system keeps secret stay secret either way. |
+| ↳ **Show misses** | On | — | — | An attack that misses says so over its target (in Draw Steel, the power roll's tier). A GM's private roll never does, and players see none while the game system hides attack results from them (D&D 5e does, unless you change its Attack Result Visibility). |
+| **Floating text styles** | Button | — | — | The lettering, font, movement, colour, size and time of each kind of damage and each condition, with a live preview. GM only. |
 | **Momentum** | On | — | — | Hits in a row by the same attacker on the same target, in one turn (or within 12 seconds out of combat), land harder: bigger, louder and with stronger ripples. A miss starts the streak over. In PF2e and SF2e, a third Strike in a turn that misses looks strained. |
 | **Hero Point glow** | On | On | — | A character awarded a Hero Point glows gold for a moment, on every screen that can see their token. A recipe with the Heroic resource trigger plays instead. *(Only PF2e and SF2e.)* |
 | ↳ **Mythic Point glow** | On | — | — | A character who gains a Mythic Point pulses violet and gold; one who spends one flares violet. A recipe with the Heroic resource trigger plays instead. *(Only PF2e and SF2e.)* |
